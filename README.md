@@ -10,7 +10,7 @@
 | `index.html` | 成個網站本體：全部 CSS、JavaScript、頁面渲染邏輯 |
 | `assets/data/meta.json` | 輕量索引：分類清單連每分類句數／詞數、全站統計數字、情景清單。**開頁首屏淨係載呢份**，所以要保持細 |
 | `assets/data/data.json` | 64 個分類嘅句子、分類詞彙、對話、發音指南、學習路線 |
-| `assets/data/vocab.json` | 詞庫：59 組共 1527 詞（分三階段） |
+| `assets/data/vocab.json` | 詞庫：59 組共 1535 詞（分三階段） |
 | `assets/data/scenarios.json` | 40 個情景問答 |
 | `assets/data/grammar.json` | 實用功能詞 12 個（文法頁最頂嗰節，`function_words`，分時間狀態／加強語氣／日常實用三組）+ 基本句型 21 個（`sentence_patterns`）+ 文法教室 21 節 + 造句練習 30 題 |
 | `assets/data/extras.json` | 測驗、俚語、歌曲、附錄、自我介紹產生器＋造句產生器嘅選項 |
@@ -70,7 +70,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   見到報錯就檢查係咪有人手改錯 id，唔好繞過佢。
 - 唔好人手改任何現有條目嘅 `id`，改咗等於將嗰條嘅用戶進度搬去另一條（或者變無主）。
 
-現時派發進度（加新內容前可以對一對）：句子去到 `p-1025`、詞語去到 `w-2314`、情景答案去到 `a-0673`，
+現時派發進度（加新內容前可以對一對）：句子去到 `p-1029`、詞語去到 `w-2322`、情景答案去到 `a-0673`，
 下一個號碼以 `tools/id-counters.json` 為準。
 
 ### 版本同遷移
