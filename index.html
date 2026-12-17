@@ -1,0 +1,2655 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>泰文學習網站 Chrome 版</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fbfbf9;
+        --surface: #ffffff;
+        --surface-alt: #f3f3ef;
+        --text: #1c2422;
+        --dim: #5f6a66;
+        --border: #e2e2da;
+        --accent: #0b5d50;
+        --accent-soft: #e9f0ed;
+        --on-accent: #ffffff;
+        --gold: #8f6214;
+        --rom-c: #0b5d50;
+        --thai-c: #8a5a13;
+        --chip-bg: #edf3ef;
+        --chip-border: #c4dacf;
+        --danger: #b3352b;
+        --radius: 10px;
+        --font: "PingFang TC", "PingFang SC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+        --font-rom: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121514;
+          --surface: #1a1e1c;
+          --surface-alt: #222724;
+          --text: #eef1ee;
+          --dim: #a3aea8;
+          --border: #303632;
+          --accent: #3ec2a4;
+          --accent-soft: #173029;
+          --on-accent: #05231b;
+          --gold: #d9a84e;
+          --rom-c: #3ec2a4;
+          --thai-c: #dfa94f;
+          --chip-bg: #15211c;
+          --chip-border: #2b4a3e;
+          --danger: #e08a80;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 15px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      button { font-family: inherit; cursor: pointer; }
+      a { color: var(--accent); }
+      .rom { font-family: var(--font-rom); letter-spacing: -0.01em; }
+      .th { font-size: 16px; color: var(--thai-c); }
+      .dim { color: var(--dim); }
+      .small { font-size: 13px; }
+      .xs { font-size: 11px; }
+
+      /* ---------- header (compact ~52px) ---------- */
+      header {
+        position: sticky; top: 0; z-index: 40;
+        height: 52px;
+        display: flex; align-items: center; gap: 4px;
+        padding: 0 8px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      header .ttl { font-size: 17px; font-weight: 700; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+      .iconbtn {
+        width: 38px; height: 38px; min-height: 38px; flex: none;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: transparent; border: 0; border-radius: 999px; color: var(--text);
+      }
+      .iconbtn:active { background: var(--surface-alt); }
+      .iconbtn svg { width: 21px; height: 21px; }
+      .genderbtn {
+        flex: none; height: 32px; padding: 0 10px;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+      }
+
+      /* ---------- layout ---------- */
+      main { max-width: 720px; margin: 0 auto; padding: 12px 12px 110px; }
+      h2.page { font-size: 19px; margin: 2px 0 4px; line-height: 1.35; }
+      h3.sec { font-size: 16px; margin: 18px 0 8px; color: var(--accent); border-bottom: 2px solid var(--accent-soft); padding-bottom: 4px; }
+      h3.sec[id] { scroll-margin-top: 60px; }
+      p.lead { margin: 0 0 10px; color: var(--dim); font-size: 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 12px; margin-bottom: 10px;
+        content-visibility: auto; contain-intrinsic-size: auto 150px;
+      }
+      .card.flat { content-visibility: visible; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .grid2 .card { margin-bottom: 0; }
+      .navcard { display: block; text-decoration: none; color: var(--text); }
+      .navcard .t { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+      .navcard .d { font-size: 13px; color: var(--dim); line-height: 1.45; }
+
+      /* ---------- chips row (categories in one row) ---------- */
+      .chiprow {
+        display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+        padding: 2px 0 8px; scrollbar-width: none; -ms-overflow-style: none;
+        margin: 0 -12px; padding-left: 12px; padding-right: 12px;
+      }
+      .chiprow::-webkit-scrollbar { display: none; }
+      .chip {
+        flex: none; height: 32px; padding: 0 12px; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--text); font-size: 13px; font-weight: 600;
+        display: inline-flex; align-items: center; text-decoration: none;
+      }
+      .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .chiprowwrap { position: sticky; top: 52px; z-index: 30; background: var(--bg); }
+
+      /* ---------- phrase / word rows ---------- */
+      .zh { font-weight: 600; font-size: 15px; }
+      .thline { font-size: 17px; margin-top: 1px; color: var(--thai-c); font-weight: 600; }
+      .romline { font-size: 13.5px; color: var(--rom-c); font-weight: 600; }
+      .note { font-size: 13px; color: var(--dim); margin-top: 6px; }
+      .spkrow { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+      .spk {
+        height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+        border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+        display: inline-flex; align-items: center; gap: 5px;
+      }
+      .spk svg { width: 15px; height: 15px; }
+      .spk.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .spk.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .spk.speak { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .spk.slow { background: transparent; border-color: var(--rom-c); color: var(--rom-c); }
+      .spk.slow.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .spk.act-fav.on { background: var(--gold); border-color: var(--gold); color: #3a2703; }
+      .spk.plain { background: transparent; }
+      .toggle {
+        height: 32px; padding: 0 10px; border-radius: 999px; font-size: 13px;
+        border: 0; background: transparent; color: var(--accent); font-weight: 600;
+        display: inline-flex; align-items: center; gap: 4px;
+      }
+      .detail { margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 8px; }
+      .wordchips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .wchip {
+        border: 1px solid var(--chip-border); background: var(--chip-bg); border-radius: 8px;
+        padding: 5px 9px; font-size: 13px; text-align: left; line-height: 1.4; color: var(--text);
+      }
+      .wchip .r { color: var(--rom-c); font-weight: 600; font-size: 12px; }
+      /* ---------- 逐詞小卡片：撳落去即刻讀嗰隻字 ---------- */
+      .wordcards { display: flex; flex-wrap: wrap; gap: 6px; }
+      .wcard {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 10px;
+        padding: 6px 8px 6px 10px; text-align: left; color: var(--text); line-height: 1.3;
+      }
+      .wcard:active { background: var(--accent-soft); }
+      .wcard .wc-main { display: flex; flex-direction: column; min-width: 0; }
+      .wcard .wc-rom { color: var(--rom-c); font-weight: 700; font-size: 14px; }
+      .wcard .wc-zh { font-size: 13px; }
+      .wcard .wc-th { font-size: 13px; color: var(--thai-c); }
+      .wcard .wc-ic { color: var(--accent); flex: none; display: inline-flex; }
+      .wcard .wc-ic svg { width: 15px; height: 15px; }
+      .wcard.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .wcard.speaking .wc-rom, .wcard.speaking .wc-zh, .wcard.speaking .wc-th, .wcard.speaking .wc-ic { color: var(--on-accent); }
+      .exbox { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; margin-top: 8px; }
+      .badge {
+        display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px;
+        border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px;
+      }
+      .badge.warn { background: #f7e3e0; color: var(--danger); }
+      @media (prefers-color-scheme: dark) { .badge.warn { background: #3a2320; } }
+      .badge.gold { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+
+      /* ---------- dialogue ---------- */
+      .dline { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+      .dline:last-child { border-bottom: 0; }
+      .dline .who { flex: none; width: 34px; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; }
+      .audiolabel { font-size: 13px; font-weight: 700; margin-top: 8px; }
+
+      /* ---------- lists ---------- */
+      .rowlink {
+        display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 11px 12px; margin-bottom: 8px;
+      }
+      .rowlink .grow { flex: 1; min-width: 0; }
+      .rowlink .t { font-weight: 700; font-size: 15px; }
+      .rowlink .d { font-size: 13px; color: var(--dim); }
+      .rowlink svg { width: 18px; height: 18px; color: var(--dim); flex: none; }
+
+      /* ---------- bottom nav ---------- */
+      nav.bottom {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        display: flex; background: var(--surface); border-top: 1px solid var(--border);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      nav.bottom a {
+        flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;
+        padding: 7px 0 6px; text-decoration: none; color: var(--dim);
+        font-size: 11px; font-weight: 600; min-height: 48px; justify-content: center;
+      }
+      nav.bottom a svg { width: 20px; height: 20px; }
+      nav.bottom a.on { color: var(--accent); }
+
+      /* ---------- floating back-to-top ---------- */
+      #toTop {
+        position: fixed; right: 14px; z-index: 45;
+        bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--accent);
+        display: none; align-items: center; justify-content: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,.18);
+      }
+      #toTop.show { display: inline-flex; }
+      #toTop svg { width: 20px; height: 20px; }
+
+      /* ---------- drawer ---------- */
+      #scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50; display: none; }
+      #scrim.show { display: block; }
+      #drawer {
+        position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 51;
+        background: var(--surface); display: none;
+        overflow-y: auto; padding: 10px 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      #drawer.show { display: block; animation: drawer-in .18s ease-out; }
+      @keyframes drawer-in { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+      #drawer h4 { font-size: 13px; color: var(--dim); margin: 16px 0 6px; }
+      #drawer a.ditem {
+        display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        padding: 9px 6px; min-height: 40px; color: var(--text); text-decoration: none;
+        border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600;
+      }
+      #drawer a.ditem .n { color: var(--dim); font-weight: 400; font-size: 12px; }
+      .seg { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+      .seg button { flex: 1; border: 0; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; height: 36px; }
+      .seg button.on { background: var(--accent); color: var(--on-accent); }
+      select.sel, input.txt {
+        width: 100%; height: 38px; border: 1px solid var(--border); border-radius: 8px;
+        background: var(--surface); color: var(--text); font-size: 14px; padding: 0 10px; font-family: inherit;
+      }
+
+      /* ---------- misc ---------- */
+      #toast {
+        position: fixed; left: 12px; right: 12px; z-index: 60;
+        bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: var(--text); color: var(--bg); border-radius: var(--radius);
+        padding: 11px 13px; font-size: 13.5px; display: none; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+      }
+      #toast.show { display: block; }
+      #voiceHint {
+        display: none; background: var(--accent-soft); color: var(--text);
+        font-size: 13px; padding: 8px 12px; border-bottom: 1px solid var(--border);
+      }
+      #voiceHint.show { display: block; }
+      .searchbox { display: flex; gap: 8px; margin-bottom: 12px; }
+      .searchbox input { flex: 1; height: 40px; }
+      .btn {
+        height: 38px; padding: 0 16px; border-radius: 8px; border: 0;
+        background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+      }
+      .btn.ghost { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+      .btn:disabled { opacity: .45; }
+      .btn svg { width: 17px; height: 17px; flex: none; }
+      /* ---------- 進度備份／還原 ---------- */
+      .backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+      .backup-actions .btn { width: 100%; min-height: 42px; white-space: normal; line-height: 1.3; }
+      .backup-code {
+        width: 100%; min-height: 132px; resize: vertical; margin-top: 10px;
+        border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+        color: var(--text); font-family: var(--font-rom); font-size: 12px; line-height: 1.45;
+        padding: 10px; overflow-wrap: anywhere;
+      }
+      .backup-file-wrap { position: relative; }
+      .backup-file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+      .backup-file-label { cursor: pointer; }
+      .backup-file:focus-visible + .backup-file-label { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .backup-status { display: none; margin-top: 10px; border-radius: 8px; padding: 10px 11px; font-size: 13.5px; }
+      .backup-status.show { display: block; }
+      .backup-status.ok { background: var(--accent-soft); color: var(--text); }
+      .backup-status.err { border: 1px solid var(--danger); color: var(--danger); background: var(--surface); }
+      .backup-confirm {
+        display: none; margin-top: 12px; border: 1px solid var(--accent); border-radius: var(--radius);
+        background: var(--accent-soft); padding: 12px;
+      }
+      .backup-confirm.show { display: block; }
+      .backup-confirm h3 { margin: 0 0 6px; font-size: 16px; }
+      .backup-confirm p { margin: 6px 0; font-size: 14px; }
+      .backup-summary { display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 8px 0; font-size: 13px; color: var(--dim); }
+      .backup-summary b { color: var(--text); }
+      @media (max-width: 460px) { .backup-actions { grid-template-columns: 1fr; } }
+      .stats { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--dim); margin: 6px 0 12px; }
+      .stats b { color: var(--text); font-size: 15px; }
+      table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0; }
+      table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+      table.tbl th { background: var(--surface-alt); }
+      .optbtn {
+        display: block; width: 100%; text-align: left; margin-bottom: 8px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 11px 12px; color: var(--text); font-size: 14px;
+      }
+      .optbtn.right { border-color: var(--accent); background: var(--accent-soft); }
+      .optbtn.wrong { border-color: var(--danger); }
+      .buildarea {
+        min-height: 52px; border: 1px dashed var(--border); border-radius: var(--radius);
+        padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
+      }
+      .errbox {
+        border: 1px solid var(--danger); color: var(--danger); border-radius: var(--radius);
+        padding: 12px; font-size: 14px; background: var(--surface);
+      }
+      .skel { height: 110px; border-radius: var(--radius); background: var(--surface-alt); margin-bottom: 10px; }
+      details.catd > summary { list-style: none; cursor: pointer; }
+      details.catd > summary::-webkit-details-marker { display: none; }
+      .prose p { margin: 6px 0; font-size: 14px; }
+      .prose h4 { font-size: 15px; margin: 12px 0 4px; }
+      .prose ul, .prose ol { margin: 6px 0; padding-left: 22px; font-size: 14px; }
+      .prose blockquote { margin: 8px 0; padding: 8px 12px; background: var(--surface-alt); border-radius: 8px; font-size: 14px; }
+      @media (prefers-reduced-motion: reduce) { #drawer.show { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button class="iconbtn" id="backBtn" aria-label="返回" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="ttl" id="hdrTitle">泰文學習網站</div>
+      <button class="genderbtn" id="genderBtn" aria-label="切換男女聲講法">女聲 ค่ะ</button>
+      <button class="iconbtn" id="menuBtn" aria-label="選單">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </header>
+    <div id="voiceHint"></div>
+
+    <div id="scrim"></div>
+    <aside id="drawer" aria-label="選單"></aside>
+
+    <main id="view">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+      <p class="dim small" style="text-align:center">載入緊內容…</p>
+    </main>
+
+    <button id="toTop" aria-label="返去頂部">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+    <div id="toast" role="status"></div>
+
+    <nav class="bottom" id="bottomNav">
+      <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>主頁</a>
+      <a href="#/sentences" data-nav="sentences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>句子</a>
+      <a href="#/vocab" data-nav="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>詞語</a>
+      <a href="#/scenarios" data-nav="scenarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg>情景</a>
+      <a href="#/grammar" data-nav="grammar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg>文法</a>
+    </nav>
+
+    <script>
+    "use strict";
+    /* ================================================================
+       泰文學習網站（靜態版）— 資料得一個來源：assets/data/*.json，
+       開頁嗰陣用 fetch 載入（改內容淨係改嗰邊就得）。全部相對路徑，
+       唔使任何伺服器：成個資料夾可以直接 deploy 上 Cloudflare Pages
+       等靜態主機。
+       朗讀全部用裝置本身嘅泰文語音（speechSynthesis）即場讀：逐句、
+       逐詞、分類慢速跟讀同自然對話都係，冇任何預錄 MP3、唔經任何
+       伺服器或線上串流；裝置冇泰文語音就提示加裝，唔會出聲。
+       學習進度（學咗／收藏／繼續學習／測驗成績）存喺瀏覽器 localStorage。
+       ================================================================ */
+
+    /* ---------- boot guard：起唔到嗰陣顯示重載掣，唔好成版黑 ---------- */
+    var __booted = false;
+    window.addEventListener("error", function () {
+      if (__booted) return;
+      setTimeout(function () {
+        if (__booted) return;
+        var v = document.getElementById("view");
+        if (v) v.innerHTML = '<div class="errbox">網站載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      }, 300);
+    });
+
+    /* ---------- 小工具 ---------- */
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function $(sel, el) { return (el || document).querySelector(sel); }
+    function $all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+
+    var ICON_SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>';
+    var ICON_SLOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><circle cx="17" cy="17" r="3.2"/><path d="M17 15.4V17l1.2 1"/></svg>';
+    var ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+
+    /* ---------- 全域設定（存 localStorage，見下面 Store） ---------- */
+    var Prefs = { gender: "f", showThai: true, speed: 0.75 };
+
+    /* ================================================================
+       學習進度 Store（全部存瀏覽器 localStorage，唔經任何伺服器）：
+       - lp 學咗嘅句子、lw 學咗嘅詞語、fp 收藏句子、fw 收藏詞語
+       - last 上次睇到邊頁（主頁「繼續學習」用）、quiz 測驗成績記錄
+       【進度 key 規則・維護必讀】key 係資料入面嘅「穩定 ID」，唔係位置、
+       唔係內容：句子 key = "ph:" + 條目 id（例如 ph:p-0001），詞語 key =
+       "wd:" + 條目 id（例如 wd:w-0001），見下面 phraseKey／wordKey。
+       每條句子／詞語／情景答案喺 assets/data 入面都有一個永久唔變嘅
+       id（p-／w-／a- 加號碼），由 tools/assign-ids.js 自動派發，唔好
+       人手改、唔好重用已刪條目嘅 id。因為 key 只認 id，改泰文、改
+       中文翻譯、改拼音、刪其他條目、調位、搬分類，進度全部唔郁；
+       淨係刪走嗰條本身，佢嘅進度先會變成無主記錄俾遷移靜靜清走。
+       舊格式會自動遷移（migrateProgress()，見第二段 script）：v1 係
+       位置序號 key（"p:分類id:序號" 等），v2 係內容 hash key
+       （"ph:" + hash(泰文＋中文)）；開站嗰陣兩種都會按現行資料對返
+       條目 id 轉做 v3，轉唔到（條目已刪）就靜靜忽略。data.v 係進度
+       結構版本號，而家係 3。日後喺 assets/data 加詞、刪詞、調位都
+       唔會整爛用戶進度，絕對唔使叫用戶清 localStorage。
+       localStorage 用唔到（被瀏覽器封鎖等）嗰陣，自動退返做今次開啟
+       期間有效，唔會出錯、唔會拖死成頁。讀到損壞／唔識嘅資料一律
+       忽略兼回復預設，唔會成頁死。
+       ================================================================ */
+    var Store = (function () {
+      var PKEY = "thai-progress-v1", SKEY = "thai-prefs-v1";
+      var PROGRESS_VERSION = 3;
+      var freshQuiz = function () { return { best: 0, total: 0, lastScore: null, lastDate: "", runs: 0 }; };
+      var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, last: null, quiz: freshQuiz() }; };
+      var data = freshData();
+      /* 防呆：逐個欄位驗證形狀，壞咗嗰個就回復預設，唔好成份資料唔要 */
+      function saneMap(x) {
+        if (!x || typeof x !== "object" || Object.prototype.toString.call(x) !== "[object Object]") return {};
+        var out = {};
+        for (var k in x) if (typeof k === "string" && x[k]) out[k] = 1;
+        return out;
+      }
+      function saneQuiz(x) {
+        var q = freshQuiz();
+        if (x && typeof x === "object") {
+          if (isFinite(+x.best)) q.best = +x.best;
+          if (isFinite(+x.total)) q.total = +x.total;
+          if (isFinite(+x.runs)) q.runs = +x.runs;
+          if (x.lastScore === null || isFinite(+x.lastScore)) q.lastScore = x.lastScore === null ? null : +x.lastScore;
+          if (typeof x.lastDate === "string") q.lastDate = x.lastDate;
+        }
+        return q;
+      }
+      try {
+        var raw = window.localStorage.getItem(PKEY);
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && typeof p === "object") {
+            data.lp = saneMap(p.lp); data.lw = saneMap(p.lw);
+            data.fp = saneMap(p.fp); data.fw = saneMap(p.fw);
+            data.quiz = saneQuiz(p.quiz);
+            if (p.last && typeof p.last === "object" && typeof p.last.hash === "string") {
+              data.last = { hash: p.last.hash, label: typeof p.last.label === "string" ? p.last.label : "" };
+            }
+            /* v 缺失／細過現行版本 = 舊格式，留返俾 migrateProgress 轉換，
+               呢度唔好搶先改 v，唔係遷移會唔知有舊 key 要轉 */
+            data.v = (typeof p.v === "number" && isFinite(p.v)) ? p.v : 1;
+          }
+        }
+        var sraw = window.localStorage.getItem(SKEY);
+        if (sraw) {
+          var sp = JSON.parse(sraw);
+          if (sp) {
+            if (sp.gender === "m" || sp.gender === "f") Prefs.gender = sp.gender;
+            if (typeof sp.showThai === "boolean") Prefs.showThai = sp.showThai;
+            if (sp.speed) Prefs.speed = parseFloat(sp.speed) || Prefs.speed;
+          }
+        }
+      } catch (e) { /* 讀唔到就用預設值 */ data = freshData(); }
+      function save() { try { window.localStorage.setItem(PKEY, JSON.stringify(data)); } catch (e) {} }
+      function savePrefs() { try { window.localStorage.setItem(SKEY, JSON.stringify(Prefs)); } catch (e) {} }
+      function has(kind, key) { return !!(key && data[kind] && data[kind][key]); }
+      function toggle(kind, key) {
+        if (!key) return false;
+        if (data[kind][key]) delete data[kind][key]; else data[kind][key] = 1;
+        save();
+        return !!data[kind][key];
+      }
+      function count(kind, prefix) {
+        var n = 0;
+        for (var k in data[kind]) if (!prefix || k.indexOf(prefix) === 0) n++;
+        return n;
+      }
+      function setLast(hash, label) { data.last = { hash: hash, label: label || "" }; save(); }
+      function recordQuiz(score, total) {
+        var q = data.quiz;
+        q.runs += 1; q.lastScore = score; q.total = total;
+        if (score > q.best) q.best = score;
+        var d = new Date();
+        q.lastDate = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+        save();
+      }
+      function clearAll() {
+        data = freshData();
+        save();
+      }
+      function clone(x) { return JSON.parse(JSON.stringify(x)); }
+      /* 備份用：攞一份同現時狀態完全分開嘅副本，唔好俾外面改到 Store 本體 */
+      function snapshot() { return { progress: clone(data), prefs: clone(Prefs) }; }
+      function quizDateValue(s) {
+        var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || ""));
+        return m ? (+m[1] * 10000 + +m[2] * 100 + +m[3]) : 0;
+      }
+      function mergeQuiz(current, incoming) {
+        var out = clone(current);
+        if (!incoming) return out;
+        if (incoming.best > out.best) { out.best = incoming.best; out.total = incoming.total; }
+        else if (incoming.best === out.best) out.total = Math.max(out.total, incoming.total);
+        out.runs = Math.max(out.runs, incoming.runs);
+        if (quizDateValue(incoming.lastDate) > quizDateValue(out.lastDate) ||
+            (quizDateValue(incoming.lastDate) === quizDateValue(out.lastDate) &&
+             incoming.lastScore !== null && (out.lastScore === null || incoming.lastScore > out.lastScore))) {
+          out.lastScore = incoming.lastScore;
+          out.lastDate = incoming.lastDate;
+          if (incoming.total) out.total = Math.max(out.total, incoming.total);
+        }
+        return out;
+      }
+      /* 還原備份（backup 已經喺外面驗證同正規化好）：
+         學咗／收藏用「合併」而唔係覆蓋，備份同現時任何一邊有嘅記錄都保留，
+         唔會因為撳錯舊備份就刪走新進度；測驗保留較好成績；設定跟備份。
+         兩份 localStorage 一齊寫，寫唔到就還原返原本內容兼報錯，
+         唔可以寫一半先 reload。舊版 v1/v2 key 原封不動合併入嚟，
+         data.v 取較舊嗰個，reload 後 migrateProgress 會照舊轉做 v3。 */
+      function importBackup(backup) {
+        var incoming = backup.progress;
+        var next = clone(data);
+        ["lp", "lw", "fp", "fw"].forEach(function (kind) {
+          var src = incoming[kind] || {};
+          Object.keys(src).forEach(function (k) { next[kind][k] = 1; });
+        });
+        next.v = Math.min(
+          (typeof data.v === "number" && isFinite(data.v)) ? data.v : PROGRESS_VERSION,
+          (typeof incoming.v === "number" && isFinite(incoming.v)) ? incoming.v : 1
+        );
+        next.quiz = mergeQuiz(next.quiz, incoming.quiz);
+        if (!next.last && incoming.last) next.last = clone(incoming.last);
+        var nextPrefs = clone(Prefs);
+        if (backup.prefs.gender === "m" || backup.prefs.gender === "f") nextPrefs.gender = backup.prefs.gender;
+        if (typeof backup.prefs.showThai === "boolean") nextPrefs.showThai = backup.prefs.showThai;
+        if (typeof backup.prefs.speed === "number" && isFinite(backup.prefs.speed)) nextPrefs.speed = backup.prefs.speed;
+        var oldProgress = null, oldPrefs = null, hadProgress = false, hadPrefs = false;
+        try {
+          oldProgress = window.localStorage.getItem(PKEY); hadProgress = oldProgress !== null;
+          oldPrefs = window.localStorage.getItem(SKEY); hadPrefs = oldPrefs !== null;
+          window.localStorage.setItem(PKEY, JSON.stringify(next));
+          window.localStorage.setItem(SKEY, JSON.stringify(nextPrefs));
+        } catch (e) {
+          try {
+            if (hadProgress) window.localStorage.setItem(PKEY, oldProgress); else window.localStorage.removeItem(PKEY);
+          } catch (ignore1) {}
+          try {
+            if (hadPrefs) window.localStorage.setItem(SKEY, oldPrefs); else window.localStorage.removeItem(SKEY);
+          } catch (ignore2) {}
+          throw new Error("瀏覽器唔俾寫入進度（可能係私密模式或者儲存空間已滿），現時進度冇被改動。");
+        }
+        data = next;
+        Prefs.gender = nextPrefs.gender;
+        Prefs.showThai = nextPrefs.showThai;
+        Prefs.speed = nextPrefs.speed;
+        return snapshot();
+      }
+      return {
+        data: function () { return data; },
+        has: has, toggle: toggle, count: count,
+        setLast: setLast, recordQuiz: recordQuiz, clearAll: clearAll,
+        savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
+        VERSION: PROGRESS_VERSION
+      };
+    })();
+
+    /* ---------- 進度 key：用資料入面嘅穩定 ID ----------
+       每條句子／詞語／情景答案喺 assets/data 都有一個永久 id
+       （p-0001／w-0001／a-0001），由 tools/assign-ids.js 自動派發。
+       key = 前綴 + id：改任何文字（泰文／中文／拼音）、刪其他條目、
+       調位、搬分類都唔影響 key，進度永遠跟得返條目。
+       唔可以用泰文或者泰文＋中文 hash 做 key 代替：全站有唔少條目
+       係「同泰文、唔同意思」，齋用內容認人會令唔同意思嘅條目共用
+       進度（學咗一個詞義標埋另一個），係錯嘅；而且改中文翻譯就會
+       令嗰條進度失聯（呢個正係 v2 嘅 trade-off，v3 已修）。
+       contentHash 而家淨係俾兩樣嘢用：(1) 遷移嗰陣認返 v2 舊記錄
+       屬於邊條內容；(2) 萬一有條目未派 id（未跑 assign-ids.js），
+       key 退返用 hash，唔好成頁死，跑完腳本下次開站會自動轉返 id。 */
+    function contentHash(str) {
+      var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (var i = 0, ch; i < str.length; i++) {
+        ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+    }
+    function hashPhraseKey(p) { return "ph:" + contentHash(String(p.th) + "" + String(p.zh || "")); }
+    function hashWordKey(w) { return "wd:" + contentHash(String(w.th) + "" + String(w.zh || "")); }
+    function phraseKey(p) {
+      if (!p || !p.th) return null;
+      return p.id ? "ph:" + p.id : hashPhraseKey(p);
+    }
+    function wordKey(w) {
+      if (!w || !w.th) return null;
+      return w.id ? "wd:" + w.id : hashWordKey(w);
+    }
+    function answerKey(a) {
+      if (!a || !a.th) return null;
+      return a.id ? "sa:" + a.id : "sa:" + contentHash(String(a.th) + "" + String(a.zh || ""));
+    }
+    /* v3 正式 key 嘅樣：前綴 + p-/w-/a- 號碼。遷移靠佢分得出邊啲
+       key 已經係 v3（留低）、邊啲係 v2 hash key（要轉）。 */
+    var ID_KEY_RE = /^(ph:p-\d+|wd:w-\d+|sa:a-\d+)$/;
+    function isIdKey(k) { return ID_KEY_RE.test(k); }
+
+    function phraseTh(p) { return Prefs.gender === "m" && p.th_m ? p.th_m : p.th; }
+    function phraseRom(p) { return Prefs.gender === "m" && p.rom_m ? p.rom_m : p.rom; }
+    function answerTh(a) { return Prefs.gender === "m" && a.th_m ? a.th_m : a.th; }
+
+    /* ---------- toast ---------- */
+    var toastTimer = null;
+    function toast(msg) {
+      var t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 6000);
+    }
+
+    /* ================================================================
+       朗讀引擎（照舊站 tts.js 寫法）：只用裝置本身嘅 speechSynthesis。
+       撳掣 → 即場重新攞聲線清單 → 有泰文聲線就直接 speak()，即撳即讀、
+       唔使網絡；冇引擎／冇泰文聲線／出聲卡住，就提示用戶加裝泰文語音，
+       唔會將任何文字（包括產生器入面用戶打嘅名）傳去任何伺服器或串流。
+       所有引擎呼叫都包住防護：語音起唔到最多冇聲，唔會拖死成頁。
+       ================================================================ */
+    var Speak = (function () {
+      var voiceList = [];
+      var voicesSettled = false;
+      var speakingId = null;
+      var speakingEls = [];
+      var session = 0;
+      var guardTimer = null;
+      var seqTimer = null;
+      var seqId = null;
+
+      function refreshVoices() {
+        if (!("speechSynthesis" in window)) return voiceList;
+        try {
+          var list = window.speechSynthesis.getVoices();
+          if (list && list.length > 0) voiceList = list;
+        } catch (e) { /* 保留上次清單 */ }
+        return voiceList;
+      }
+      function pickThaiVoice() {
+        var voices = refreshVoices();
+        for (var i = 0; i < voices.length; i++) {
+          if (((voices[i].lang || "").toLowerCase()).indexOf("th") === 0) return voices[i];
+        }
+        for (var j = 0; j < voices.length; j++) {
+          if (((voices[j].name || "").toLowerCase()).indexOf("thai") >= 0) return voices[j];
+        }
+        return null;
+      }
+      function thaiVoiceAvailable() {
+        if (!("speechSynthesis" in window)) return false;
+        if (pickThaiVoice()) return true;
+        return voicesSettled ? false : null;
+      }
+      function updateVoiceHint() {
+        var hint = $("#voiceHint");
+        if (!hint) return;
+        if (thaiVoiceAvailable() === false) {
+          hint.innerHTML = "你部裝置未有泰文語音，朗讀暫時用唔到（逐句、逐詞、分類慢速跟讀同自然對話都係用裝置語音讀出）。去裝置設定加裝泰文語音包之後，就會即撳即讀。";
+          hint.classList.add("show");
+        } else {
+          hint.classList.remove("show");
+        }
+      }
+      try {
+        refreshVoices();
+        if ("speechSynthesis" in window) {
+          var onVC = function () { refreshVoices(); voicesSettled = true; updateVoiceHint(); };
+          if (typeof window.speechSynthesis.addEventListener === "function") {
+            window.speechSynthesis.addEventListener("voiceschanged", onVC);
+          } else {
+            window.speechSynthesis.onvoiceschanged = onVC;
+          }
+          setTimeout(function () { voicesSettled = true; updateVoiceHint(); }, 2500);
+        }
+      } catch (e) { voicesSettled = true; }
+
+      function setSpeaking(id, el) {
+        speakingEls.forEach(function (b) { b.classList.remove("speaking"); });
+        speakingEls = [];
+        speakingId = id;
+        if (el) { el.classList.add("speaking"); speakingEls.push(el); }
+      }
+      function clearGuard() { if (guardTimer) { clearTimeout(guardTimer); guardTimer = null; } }
+      function clearSeq() { if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; } seqId = null; }
+      function silenceSynth() {
+        try {
+          var s = window.speechSynthesis;
+          if (s && (s.speaking || s.pending)) s.cancel();
+        } catch (e) {}
+      }
+      function giveUp(id, kind) {
+        if (speakingId === id) setSpeaking(null);
+        var msg = {
+          "no-engine": "語音播唔到：呢個瀏覽器冇內置語音引擎，逐句朗讀用唔到。試下用 Chrome 開呢版，或者喺裝置加裝泰文語音。",
+          "no-voice": "語音播唔到：裝置冇泰文語音。去裝置設定加裝泰文語音包，之後逐句朗讀就會即撳即讀。",
+          "voice-failed": "語音播唔到：泰文語音出唔到聲。檢查裝置音量，再撳多次；或者重新開過個瀏覽器再試。"
+        }[kind] || "語音播唔到，檢查裝置音量，再撳多次。";
+        toast(msg);
+      }
+
+      function speak(id, text, slow, el) {
+        var clean = String(text || "").trim();
+        if (!clean) return;
+        if (speakingId === id) { stop(); return; }
+        session += 1;
+        var mySession = session;
+        clearGuard();
+        clearSeq();
+        var rate = (slow ? 0.6 : 0.85) * Prefs.speed;
+        setSpeaking(id, el);
+
+        var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+        if (!synth) { giveUp(id, "no-engine"); return; }
+        try {
+          if (synth.speaking || synth.pending) synth.cancel();
+          if (synth.paused) synth.resume();
+        } catch (e) {}
+        var voice = null;
+        try { voice = pickThaiVoice(); } catch (e) {}
+        if (!voice) { giveUp(id, "no-voice"); return; }
+
+        var failed = false;
+        var utter;
+        try { utter = new SpeechSynthesisUtterance(clean); }
+        catch (e) { giveUp(id, "voice-failed"); return; }
+        utter.lang = "th-TH";
+        utter.voice = voice;
+        utter.rate = rate;
+        utter.pitch = 1;
+        utter.volume = 1;
+        var started = false;
+        guardTimer = setTimeout(function () {
+          guardTimer = null;
+          if (mySession !== session || started || failed) return;
+          failed = true;
+          silenceSynth();
+          giveUp(id, "voice-failed");
+        }, 1200);
+        utter.onstart = function () { started = true; clearGuard(); };
+        utter.onend = function () {
+          clearGuard();
+          if (mySession !== session || failed) return;
+          if (speakingId === id) setSpeaking(null);
+        };
+        utter.onerror = function () {
+          clearGuard();
+          if (mySession !== session || failed) return;
+          failed = true;
+          giveUp(id, "voice-failed");
+        };
+        try { synth.speak(utter); }
+        catch (e) {
+          clearGuard();
+          if (mySession === session && !failed) { failed = true; giveUp(id, "voice-failed"); }
+        }
+      }
+      function stop() {
+        session += 1;
+        clearGuard();
+        clearSeq();
+        if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+        setSpeaking(null);
+      }
+
+      /* 成段朗讀（取代舊時嘅預錄 MP3 播放器）：將一串泰文逐句排隊讀出。
+         mode="slow"：慢速（0.6 倍基速）逐句讀，句與句之間停耐啲，方便跟讀；
+         mode="natural"：自然速度逐行讀，停頓短啲。全程用裝置泰文語音，
+         冇任何 MP3 檔案。再撳多次同一個掣（或者轉頁）就會停。 */
+      function playSeq(id, texts, mode, el) {
+        var lines = [];
+        (texts || []).forEach(function (t) {
+          var s = String(t || "").trim();
+          if (s) lines.push(s);
+        });
+        if (!lines.length) return;
+        if (seqId === id) { stop(); return; }
+        session += 1;
+        var mySession = session;
+        clearGuard();
+        clearSeq();
+        var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+        if (!synth) { giveUp(id, "no-engine"); return; }
+        var voice = null;
+        try { voice = pickThaiVoice(); } catch (e) {}
+        if (!voice) { giveUp(id, "no-voice"); return; }
+        try {
+          if (synth.speaking || synth.pending) synth.cancel();
+          if (synth.paused) synth.resume();
+        } catch (e) {}
+        seqId = id;
+        setSpeaking(id, el);
+        var rate = (mode === "slow" ? 0.6 : 1.0) * Prefs.speed;
+        var pause = mode === "slow" ? 900 : 450;
+        var i = 0;
+        function fail() {
+          if (mySession !== session) return;
+          clearSeq();
+          silenceSynth();
+          giveUp(id, "voice-failed");
+        }
+        function next() {
+          if (mySession !== session) return;
+          if (i >= lines.length) {
+            clearSeq();
+            if (speakingId === id) setSpeaking(null);
+            return;
+          }
+          var utter;
+          try { utter = new SpeechSynthesisUtterance(lines[i]); }
+          catch (e) { fail(); return; }
+          utter.lang = "th-TH";
+          utter.voice = voice;
+          utter.rate = rate;
+          utter.pitch = 1;
+          utter.volume = 1;
+          var started = false;
+          var startGuard = setTimeout(function () {
+            if (mySession !== session || started) return;
+            fail();
+          }, 2500);
+          utter.onstart = function () { started = true; clearTimeout(startGuard); };
+          utter.onend = function () {
+            clearTimeout(startGuard);
+            if (mySession !== session) return;
+            i += 1;
+            seqTimer = setTimeout(next, pause);
+          };
+          utter.onerror = function () {
+            clearTimeout(startGuard);
+            if (mySession !== session) return;
+            fail();
+          };
+          try { synth.speak(utter); }
+          catch (e) { clearTimeout(startGuard); fail(); }
+        }
+        next();
+      }
+      return { speak: speak, stop: stop, playSeq: playSeq, updateVoiceHint: updateVoiceHint };
+    })();
+
+    /* 朗讀掣登記表：每次 render 重建，掣上面只放編號，避免泰文引號整爛 HTML。
+       pair（可選）= {f: 女版泰文, m: 男版泰文}：有登記嘅掣喺切換男女聲嗰陣
+       會俾 applyGender() 原地換走朗讀文本，唔使成頁重繪。 */
+    var SPK = [];
+    /* 登記一個朗讀目標，返佢嘅編號。spkBtn／wordsHtml／bdChipsHtml 共用，
+       唔好再各自 SPK.push（以前三處各寫一份，好易改漏）。 */
+    function regSpk(text, slow, pair) {
+      var id = "s" + SPK.length;
+      SPK.push({ id: id, text: text, slow: !!slow, textF: pair ? pair.f : null, textM: pair ? pair.m : null });
+      return id;
+    }
+    function spkBtn(text, slow, label, pair) {
+      var id = regSpk(text, slow, pair);
+      return '<button class="spk' + (slow ? " slow" : " speak") + '" data-spk="' + id + '">' + (slow ? ICON_SLOW : ICON_SPK) + esc(label || (slow ? "慢速" : "朗讀")) + "</button>";
+    }
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-spk]") : null;
+      if (!b) return;
+      var item = null;
+      for (var i = 0; i < SPK.length; i++) if (SPK[i].id === b.getAttribute("data-spk")) item = SPK[i];
+      if (item) Speak.speak(item.id, item.text, item.slow, b);
+    });
+
+    /* 成段朗讀掣登記表：同 SPK 一樣，掣上面只放編號，泰文存喺呢度。
+       SEQ 唔會重置，編號一路遞增，舊頁面嘅掣唔會撞到新頁面嘅編號。 */
+    var SEQ = {};
+    var seqN = 0;
+    function seqBtn(texts, mode, label, pair) {
+      var id = "q" + (seqN++);
+      SEQ[id] = { id: id, texts: texts || [], mode: mode || "natural", textsF: pair ? pair.f : null, textsM: pair ? pair.m : null };
+      return '<button class="spk' + (mode === "slow" ? " slow" : " speak") + '" data-seq="' + id + '">' +
+        (mode === "slow" ? ICON_SLOW : ICON_SPK) + esc(label || "播放") + "</button>";
+    }
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-seq]") : null;
+      if (!b) return;
+      var item = SEQ[b.getAttribute("data-seq")];
+      if (item) Speak.playSeq(item.id, item.texts, item.mode, b);
+    });
+    </script>
+    <script>
+    "use strict";
+    /* ---------- 資料載入 ----------
+       資料得一個來源：assets/data/*.json，開頁嗰陣用 fetch 載入。
+       日後加詞加句，淨係改 assets/data/ 入面嗰份 JSON 就得，唔使掂本頁。 */
+    var CACHE = {};
+    function loadJSON(name) {
+      if (CACHE[name]) return CACHE[name];
+      CACHE[name] = fetch("assets/data/" + name)
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .catch(function (e) { delete CACHE[name]; throw e; });
+      return CACHE[name];
+    }
+    function loadMeta() { return loadJSON("meta.json"); }
+    function loadData() { return loadJSON("data.json"); }
+    function loadVocab() { return loadJSON("vocab.json"); }
+    function loadScenarios() { return loadJSON("scenarios.json"); }
+    function loadGrammar() { return loadJSON("grammar.json"); }
+    function loadExtras() { return loadJSON("extras.json"); }
+
+    /* ================================================================
+       進度遷移（v1 序號 key／v2 內容 hash key → v3 穩定 ID key）＋進度索引
+       三代 key 格式：
+         v3（現行）："ph:p-0001"、"wd:w-0001" — 前綴＋資料入面嘅永久 id
+         v2："ph:" + hash(泰文＋中文)、"wd:" + hash(泰文＋中文)
+         v1："p:分類id:序號"（句子）、"w:組id:序號"（詞庫詞）、
+             "v:分類id:序號"（分類詞）
+       開站載入資料後行一次，兩種舊 key 都經同一條路轉做 v3：
+         v2 → 用 hash 對返現行資料每條嘅 hash，搵到嗰條就換做佢嘅
+              id key（內容重複、hash 撞到幾條嗰陣全部一齊換，保留
+              v2「學咗邊度都認得」嘅效果）；
+         v1 → 按序號去現行資料攞返嗰條，換做佢嘅 id key。
+       轉唔到（嗰條已經刪走／內容改到 hash 對唔返）就靜靜丟棄，唔會
+       出錯、唔會拖死頁；唔識嘅 key 一律丟棄（防呆）。已經係 v3 嘅
+       key 原封不動。轉完寫返 v=3。用戶全程唔使做任何嘢，更加唔使
+       清 localStorage。
+       PROGRESS_INDEX：預先計好每個分類嘅句子 key 清單同詞庫詞 key
+       清單，等「分類已學 X／Y 句」同主頁統計唔使靠 key 前綴數。
+       ================================================================ */
+    var LEGACY_KEY_RE = /^([pwv]):([^:]+):(\d+)$/;
+    var PROGRESS_INDEX = { catKeys: null, bankKeys: null };
+    function buildProgressIndex(data, bank) {
+      if (data && !PROGRESS_INDEX.catKeys) {
+        var ck = {};
+        data.categories.forEach(function (c) {
+          ck[c.id] = c.phrases.map(function (p) { return phraseKey(p); });
+        });
+        PROGRESS_INDEX.catKeys = ck;
+      }
+      if (bank && !PROGRESS_INDEX.bankKeys) {
+        var seen = {}, list = [];
+        bank.groups.forEach(function (g) {
+          g.words.forEach(function (w) {
+            var k = wordKey(w);
+            if (k && !seen[k]) { seen[k] = 1; list.push(k); }
+          });
+        });
+        PROGRESS_INDEX.bankKeys = list;
+      }
+    }
+    function migrateProgress(data, bank) {
+      try {
+        if (!data || !bank) return;
+        buildProgressIndex(data, bank);
+        var d = Store.data();
+        var catById = {}, groupById = {};
+        data.categories.forEach(function (c) { catById[c.id] = c; });
+        bank.groups.forEach(function (g) { groupById[g.id] = g; });
+        /* v2 hash key → 現行 id key 對照表（一個 hash 可以對幾條
+           內容完全相同嘅條目，所以值係陣列，遷移嗰陣全部標返） */
+        var hashToIds = {};
+        function regHash(hashKey, idKey) {
+          if (!hashKey || !idKey) return;
+          (hashToIds[hashKey] = hashToIds[hashKey] || []).push(idKey);
+        }
+        data.categories.forEach(function (c) {
+          c.phrases.forEach(function (p) { regHash(hashPhraseKey(p), phraseKey(p)); });
+          (c.vocab || []).forEach(function (w) { regHash(hashWordKey(w), wordKey(w)); });
+        });
+        bank.groups.forEach(function (g) {
+          g.words.forEach(function (w) { regHash(hashWordKey(w), wordKey(w)); });
+        });
+        var changed = false;
+        ["lp", "lw", "fp", "fw"].forEach(function (kind) {
+          var map = d[kind];
+          if (!map || typeof map !== "object") { d[kind] = {}; changed = true; return; }
+          Object.keys(map).forEach(function (k) {
+            if (isIdKey(k)) return; /* v3 key：原封不動 */
+            delete map[k];
+            changed = true;
+            var m = LEGACY_KEY_RE.exec(k);
+            if (m) {
+              /* v1 序號 key：按位置攞返條目，換做佢而家嘅 id key */
+              var idx = parseInt(m[3], 10), item = null, nk = null;
+              if (m[1] === "p") {
+                var c = catById[m[2]];
+                item = c && c.phrases ? c.phrases[idx] : null;
+                if (item) nk = phraseKey(item);
+              } else if (m[1] === "w") {
+                var g = groupById[m[2]];
+                item = g && g.words ? g.words[idx] : null;
+                if (item) nk = wordKey(item);
+              } else {
+                var c2 = catById[m[2]];
+                item = c2 && c2.vocab ? c2.vocab[idx] : null;
+                if (item) nk = wordKey(item);
+              }
+              if (nk) map[nk] = 1; /* 轉唔到（條目已刪）就靜靜忽略 */
+              return;
+            }
+            if (k.indexOf("ph:") === 0 || k.indexOf("wd:") === 0) {
+              /* v2 hash key：對返現行資料，換做 id key（可多於一條） */
+              var targets = hashToIds[k];
+              if (targets) targets.forEach(function (t) { map[t] = 1; });
+              return;
+            }
+            /* 唔識嘅 key：丟棄，唔好留低垃圾 */
+          });
+        });
+        if (d.v !== Store.VERSION) { d.v = Store.VERSION; changed = true; }
+        if (changed) Store.save();
+      } catch (e) { /* 遷移失敗唔可以拖死成頁：進度最多今次唔準，下次開站再試 */ }
+    }
+    /* 進度就緒保證：會顯示進度嘅頁面（分類／詞語／收藏／溫習／搜尋結果）
+       render 之前要等呢個 promise，確保舊 key 已經轉好、索引已經起好，
+       唔會出現「明明學咗但顯示未學」嘅一閃或者錯數。只會行一次。 */
+    var _progressPromise = null;
+    function ensureProgressReady() {
+      if (!_progressPromise) {
+        _progressPromise = Promise.all([
+          loadData().catch(function () { return null; }),
+          loadVocab().catch(function () { return null; })
+        ]).then(function (big) {
+          migrateProgress(big[0], big[1]);
+          refreshProgressBits();
+        });
+      }
+      return _progressPromise;
+    }
+
+    /* ================================================================
+       進度備份／還原（搬網址、換手機用）
+       備份檔格式（version 1）：
+         { app:"thai-learning", type:"progress-backup", version:1,
+           exportedAt:"ISO 時間", progress:{ thai-progress-v1 內容 },
+           prefs:{ thai-prefs-v1 內容 } }
+       匯出讀 Store.snapshot()（即現時進度同設定）；匯入先完整驗證，
+       驗證唔過就報錯，唔會寫入任何嘢。驗證過都要用戶喺確認框撳確認，
+       先經 Store.importBackup() 合併還原（唔刪現有記錄），再 reload。
+       舊版進度（progress.v 1／2）照收：v1 序號 key、v2 hash key
+       合併入嚟之後，reload 嗰陣 migrateProgress 會轉返做 v3 穩定 ID。
+       ================================================================ */
+    var BACKUP_APP = "thai-learning";
+    var BACKUP_TYPE = "progress-backup";
+    var BACKUP_VERSION = 1;
+    var BACKUP_MAX_CHARS = 2 * 1024 * 1024;
+    var BACKUP_MAX_ENTRIES = 20000;
+    function isPlainObject(x) {
+      return !!x && typeof x === "object" && Object.prototype.toString.call(x) === "[object Object]";
+    }
+    function backupFail(message) {
+      var e = new Error(message);
+      e.isBackupError = true;
+      throw e;
+    }
+    function createProgressBackup(now) {
+      var snap = Store.snapshot();
+      return {
+        app: BACKUP_APP,
+        type: BACKUP_TYPE,
+        version: BACKUP_VERSION,
+        exportedAt: (now || new Date()).toISOString(),
+        progress: snap.progress,
+        prefs: snap.prefs
+      };
+    }
+    function progressBackupFileName(now) {
+      var d = now || new Date();
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return "thai-progress-backup-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".json";
+    }
+    function validateBackupMap(value, kind, label, counter) {
+      if (value === undefined) return {};
+      if (!isPlainObject(value)) backupFail("備份格式唔啱：「" + label + "」應該係一個記錄清單。冇寫入任何進度。");
+      var keyRe = (kind === "lp" || kind === "fp")
+        ? /^(ph:(p-\d+|[a-z0-9]+)|p:[A-Za-z0-9_-]+:\d+)$/
+        : /^(wd:(w-\d+|[a-z0-9]+)|(w|v):[A-Za-z0-9_-]+:\d+)$/;
+      var out = {};
+      Object.keys(value).forEach(function (k) {
+        counter.total += 1;
+        if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+        if (k.length > 80 || !keyRe.test(k) || (value[k] !== 1 && value[k] !== true)) {
+          backupFail("備份格式唔啱：「" + label + "」入面有唔識認嘅記錄。冇寫入任何進度。");
+        }
+        out[k] = 1;
+      });
+      return out;
+    }
+    function validateBackupQuiz(value) {
+      var out = { best: 0, total: 0, lastScore: null, lastDate: "", runs: 0 };
+      if (value === undefined) return out;
+      if (!isPlainObject(value)) backupFail("備份格式唔啱：測驗成績應該係一個記錄。冇寫入任何進度。");
+      ["best", "total", "runs"].forEach(function (field) {
+        if (value[field] === undefined) return;
+        if (typeof value[field] !== "number" || !isFinite(value[field]) ||
+            Math.floor(value[field]) !== value[field] || value[field] < 0 || value[field] > 100000) {
+          backupFail("備份格式唔啱：測驗成績有唔合法數字。冇寫入任何進度。");
+        }
+        out[field] = value[field];
+      });
+      if (value.lastScore !== undefined && value.lastScore !== null) {
+        if (typeof value.lastScore !== "number" || !isFinite(value.lastScore) ||
+            Math.floor(value.lastScore) !== value.lastScore || value.lastScore < 0 || value.lastScore > 100000) {
+          backupFail("備份格式唔啱：測驗成績有唔合法數字。冇寫入任何進度。");
+        }
+        out.lastScore = value.lastScore;
+      }
+      if (value.lastDate !== undefined) {
+        if (typeof value.lastDate !== "string" || value.lastDate.length > 20 ||
+            (value.lastDate !== "" && !/^\d{4}-\d{1,2}-\d{1,2}$/.test(value.lastDate))) {
+          backupFail("備份格式唔啱：測驗日期唔合法。冇寫入任何進度。");
+        }
+        out.lastDate = value.lastDate;
+      }
+      return out;
+    }
+    function validateBackupLast(value) {
+      if (value === undefined || value === null) return null;
+      if (!isPlainObject(value) || typeof value.hash !== "string" || value.hash.length > 200 ||
+          value.hash.indexOf("#/") !== 0 ||
+          (value.label !== undefined && (typeof value.label !== "string" || value.label.length > 200))) {
+        backupFail("備份格式唔啱：「繼續學習」記錄唔合法。冇寫入任何進度。");
+      }
+      return { hash: value.hash, label: value.label || "" };
+    }
+    function validateProgressBackupObject(raw) {
+      if (!isPlainObject(raw)) backupFail("呢份唔係進度備份：內容應該係一個 JSON 物件。冇寫入任何進度。");
+      if (raw.app !== BACKUP_APP || raw.type !== BACKUP_TYPE) {
+        backupFail("呢份唔係泰文學習網站嘅進度備份，請揀返用「下載備份檔」或者「複製備份碼」整出嚟嗰份。冇寫入任何進度。");
+      }
+      if (typeof raw.version !== "number" || Math.floor(raw.version) !== raw.version || raw.version < 1) {
+        backupFail("備份版本唔合法。冇寫入任何進度。");
+      }
+      if (raw.version > BACKUP_VERSION) {
+        backupFail("呢份備份係較新版本（v" + raw.version + "），呢個網站未識讀。請先更新網站再還原。冇寫入任何進度。");
+      }
+      var exportedAt = null;
+      if (raw.exportedAt !== undefined && raw.exportedAt !== null) {
+        if (typeof raw.exportedAt !== "string" || !isFinite(Date.parse(raw.exportedAt))) {
+          backupFail("備份格式唔啱：備份時間唔合法。冇寫入任何進度。");
+        }
+        exportedAt = raw.exportedAt;
+      }
+      if (!isPlainObject(raw.progress)) backupFail("備份格式唔啱：缺少學習進度內容。冇寫入任何進度。");
+      if (!isPlainObject(raw.prefs)) backupFail("備份格式唔啱：缺少設定內容。冇寫入任何進度。");
+      var progressVersion = raw.progress.v === undefined ? 1 : raw.progress.v;
+      if (typeof progressVersion !== "number" || Math.floor(progressVersion) !== progressVersion || progressVersion < 1) {
+        backupFail("備份入面嘅進度版本唔合法。冇寫入任何進度。");
+      }
+      if (progressVersion > Store.VERSION) {
+        backupFail("備份入面嘅進度格式太新（v" + progressVersion + "），呢個網站未識讀。請先更新網站再還原。冇寫入任何進度。");
+      }
+      var counter = { total: 0 };
+      var progress = {
+        v: progressVersion,
+        lp: validateBackupMap(raw.progress.lp, "lp", "學咗嘅句子", counter),
+        lw: validateBackupMap(raw.progress.lw, "lw", "學咗嘅詞語", counter),
+        fp: validateBackupMap(raw.progress.fp, "fp", "收藏句子", counter),
+        fw: validateBackupMap(raw.progress.fw, "fw", "收藏詞語", counter),
+        last: validateBackupLast(raw.progress.last),
+        quiz: validateBackupQuiz(raw.progress.quiz)
+      };
+      var prefs = {};
+      if (raw.prefs.gender !== undefined) {
+        if (raw.prefs.gender !== "m" && raw.prefs.gender !== "f") backupFail("備份格式唔啱：男女聲設定唔合法。冇寫入任何進度。");
+        prefs.gender = raw.prefs.gender;
+      }
+      if (raw.prefs.showThai !== undefined) {
+        if (typeof raw.prefs.showThai !== "boolean") backupFail("備份格式唔啱：顯示泰文字設定唔合法。冇寫入任何進度。");
+        prefs.showThai = raw.prefs.showThai;
+      }
+      if (raw.prefs.speed !== undefined) {
+        if (typeof raw.prefs.speed !== "number" || !isFinite(raw.prefs.speed) || raw.prefs.speed < 0.5 || raw.prefs.speed > 1) {
+          backupFail("備份格式唔啱：朗讀語速設定唔合法。冇寫入任何進度。");
+        }
+        prefs.speed = raw.prefs.speed;
+      }
+      return {
+        app: BACKUP_APP,
+        type: BACKUP_TYPE,
+        version: BACKUP_VERSION,
+        exportedAt: exportedAt,
+        progress: progress,
+        prefs: prefs,
+        summary: {
+          learnedPhrases: Object.keys(progress.lp).length,
+          learnedWords: Object.keys(progress.lw).length,
+          favoritePhrases: Object.keys(progress.fp).length,
+          favoriteWords: Object.keys(progress.fw).length,
+          quizRuns: progress.quiz.runs,
+          quizBest: progress.quiz.best
+        }
+      };
+    }
+    function validateProgressBackupText(text) {
+      var clean = String(text == null ? "" : text).trim();
+      if (!clean) backupFail("未有備份內容：請揀備份檔，或者貼上完整備份碼。冇寫入任何進度。");
+      if (clean.length > BACKUP_MAX_CHARS) backupFail("備份內容太大，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+      var raw;
+      try { raw = JSON.parse(clean); }
+      catch (e) { backupFail("讀唔到呢份備份：內容唔係完整 JSON，可能貼少咗或者檔案損壞。冇寫入任何進度。"); }
+      return validateProgressBackupObject(raw);
+    }
+    /* 留俾維護／自動測試用嘅細介面；正常使用經「進度備份／還原」頁就得 */
+    window.ThaiProgressBackup = {
+      create: createProgressBackup,
+      fileName: progressBackupFileName,
+      validateText: validateProgressBackupText,
+      validateObject: validateProgressBackupObject
+    };
+
+    /* ---------- 路由 ---------- */
+    function parseHash() {
+      var path = (location.hash || "#/").replace(/^#\/?/, "");
+      var parts = path.split("/");
+      return { head: parts[0] || "", tail: parts[1] ? decodeURIComponent(parts[1]) : "" };
+    }
+    var TITLES = {
+      "": "泰文學習網站", sentences: "句子分類", vocab: "詞語", scenarios: "情景問答",
+      grammar: "文法教室", quiz: "詞彙測驗", slang: "俚語聽得明", songs: "歌曲學泰文",
+      generator: "產生器", appendix: "附錄速查",
+      guide: "發音指南", roadmap: "學習路線圖", dialogues: "全部對話", path: "學習路線",
+      favorites: "我嘅收藏", review: "今日溫習", backup: "進度備份／還原",
+      category: "句子分類", scenario: "情景問答"
+    };
+    var NAVMAP = { "": "home", sentences: "sentences", category: "sentences", vocab: "vocab", scenarios: "scenarios", scenario: "scenarios", grammar: "grammar" };
+    var BACKMAP = { category: "#/sentences", scenario: "#/scenarios" };
+
+    function setChrome(route) {
+      var title = TITLES[route.head] || "泰文學習網站";
+      if (route.head === "grammar" && route.tail === "patterns") title = "基本句型";
+      if (route.head === "grammar" && route.tail === "function-words") title = "實用功能詞";
+      $("#hdrTitle").textContent = title;
+      var back = $("#backBtn");
+      if (BACKMAP[route.head]) { back.style.display = ""; back.onclick = function () { location.hash = BACKMAP[route.head]; }; }
+      else if (route.head !== "") { back.style.display = ""; back.onclick = function () { location.hash = "#/"; }; }
+      else back.style.display = "none";
+      var nav = NAVMAP[route.head] || "";
+      $all("#bottomNav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === nav); });
+    }
+
+    /* ---------- 漢堡選單 ---------- */
+    function buildDrawer(meta) {
+      var d = $("#drawer");
+      var catLinks = meta.categories.map(function (c) {
+        return '<a class="ditem" href="#/category/' + esc(c.id) + '">' + esc(c.title_zh) + '<span class="n">' + c.phraseCount + ' 句</span></a>';
+      }).join("");
+      d.innerHTML =
+        '<div style="display:flex;align-items:center;gap:4px;height:42px">' +
+          '<div style="flex:1;font-weight:700;font-size:16px">選單</div>' +
+          '<button class="iconbtn" id="drawerClose" aria-label="關閉選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+        "</div>" +
+        "<h4>主要分頁</h4>" +
+        '<a class="ditem" href="#/">主頁</a>' +
+        '<a class="ditem" href="#/favorites">我嘅收藏<span class="n">' + (Store.count("fp") + Store.count("fw")) + ' 項</span></a>' +
+        '<a class="ditem" href="#/review">今日溫習<span class="n">每日抽 10 句</span></a>' +
+        '<a class="ditem" href="#/backup">進度備份／還原<span class="n">搬網址・換手機</span></a>' +
+        '<a class="ditem" href="#/sentences">句子<span class="n">' + meta.stats.phrases + ' 句</span></a>' +
+        '<a class="ditem" href="#/vocab">詞語<span class="n">' + meta.vocabStats.words + ' 詞</span></a>' +
+        '<a class="ditem" href="#/scenarios">情景問答<span class="n">' + meta.scenarios.length + ' 個</span></a>' +
+        '<a class="ditem" href="#/grammar">文法教室<span class="n">' + meta.grammarSectionCount + ' 節</span></a>' +
+        '<a class="ditem" href="#/grammar/patterns">基本句型<span class="n">' + meta.grammarPatternCount + ' 個</span></a>' +
+        '<a class="ditem" href="#/grammar/function-words">實用功能詞<span class="n">' + meta.grammarFunctionWordCount + ' 個砌句零件</span></a>' +
+        "<h4>專區同練習</h4>" +
+        '<a class="ditem" href="#/generator">產生器<span class="n">自我介紹・造句</span></a>' +
+        '<a class="ditem" href="#/quiz">詞彙測驗<span class="n">' + meta.quizCount + ' 題</span></a>' +
+        '<a class="ditem" href="#/slang">俚語聽得明<span class="n">' + meta.slangCount + ' 則</span></a>' +
+        '<a class="ditem" href="#/songs">歌曲學泰文<span class="n">' + meta.songCount + ' 首</span></a>' +
+        '<a class="ditem" href="#/appendix">附錄速查<span class="n">' + meta.appendixSectionCount + ' 節</span></a>' +
+        '<a class="ditem" href="#/dialogues">全部對話<span class="n">' + meta.stats.dialogues + ' 段</span></a>' +
+        '<a class="ditem" href="#/guide">發音指南</a>' +
+        '<a class="ditem" href="#/roadmap">學習路線圖</a>' +
+        '<a class="ditem" href="#/path">學習路線<span class="n">新手次序</span></a>' +
+        "<h4>句子分類（" + meta.categories.length + "）</h4>" + catLinks +
+        "<h4>講法同顯示</h4>" +
+        '<p class="small dim" style="margin:4px 0 6px">講法（ครับ 男／ค่ะ 女）</p>' +
+        '<div class="seg" id="segGender"><button data-g="f">女聲 ค่ะ</button><button data-g="m">男聲 ครับ</button></div>' +
+        '<p class="small dim" style="margin:12px 0 6px">顯示泰文字</p>' +
+        '<div class="seg" id="segThai"><button data-t="1">顯示</button><button data-t="0">隱藏（淨睇拼音）</button></div>' +
+        '<p class="small dim" style="margin:12px 0 6px">朗讀語速</p>' +
+        '<select class="sel" id="selSpeed">' +
+          '<option value="0.5">0.5× 好慢</option><option value="0.6">0.6×</option><option value="0.7">0.7×</option>' +
+          '<option value="0.75">0.75×（預設）</option><option value="0.8">0.8×</option><option value="1">1× 正常</option>' +
+        "</select>" +
+        '<p class="small dim" style="margin:14px 0 0">設定同學習進度（學咗／收藏／測驗成績）會存喺呢部裝置嘅瀏覽器入面，唔經任何伺服器。搬去新網址或者換手機之前，先喺舊網址備份，再喺新網址還原。</p>' +
+        '<a class="btn ghost" href="#/backup" style="margin-top:10px;width:100%">進度備份／還原</a>' +
+        '<button class="spk plain" id="clearProg" style="margin-top:10px">清除全部學習進度</button>' +
+        '<p class="small" id="clearProgMsg" style="margin:6px 0 0"></p>';
+      $("#drawerClose").addEventListener("click", closeDrawer);
+      syncDrawerSettings();
+      $("#segGender").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-g]"); if (!b) return;
+        Prefs.gender = b.getAttribute("data-g"); Store.savePrefs(); applyGender();
+      });
+      $("#segThai").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-t]"); if (!b) return;
+        Prefs.showThai = b.getAttribute("data-t") === "1"; Store.savePrefs(); syncDrawerSettings(); render();
+      });
+      $("#selSpeed").addEventListener("change", function (ev) { Prefs.speed = parseFloat(ev.target.value) || 0.75; Store.savePrefs(); });
+      $all("#drawer a").forEach(function (a) { a.addEventListener("click", closeDrawer); });
+      var cp = $("#clearProg");
+      if (cp) cp.addEventListener("click", function () {
+        if (cp.getAttribute("data-arm")) {
+          Store.clearAll();
+          cp.removeAttribute("data-arm");
+          cp.textContent = "清除全部學習進度";
+          var m = $("#clearProgMsg"); if (m) m.textContent = "已清除晒學咗、收藏同測驗記錄。";
+          refreshProgressBits();
+          render();
+        } else {
+          cp.setAttribute("data-arm", "1");
+          cp.textContent = "真係清除？再撳一次確認";
+        }
+      });
+    }
+    function syncDrawerSettings() {
+      $all("#segGender button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-g") === Prefs.gender); });
+      $all("#segThai button").forEach(function (b) { b.classList.toggle("on", (b.getAttribute("data-t") === "1") === Prefs.showThai); });
+      var sel = $("#selSpeed"); if (sel) sel.value = String(Prefs.speed);
+    }
+    function syncGenderBtn() { $("#genderBtn").textContent = Prefs.gender === "m" ? "男聲 ครับ" : "女聲 ค่ะ"; }
+    function openDrawer() { if (META) buildDrawer(META); $("#drawer").classList.add("show"); $("#scrim").classList.add("show"); }
+    function closeDrawer() { $("#drawer").classList.remove("show"); $("#scrim").classList.remove("show"); }
+    $("#menuBtn").addEventListener("click", openDrawer);
+    $("#scrim").addEventListener("click", closeDrawer);
+    $("#genderBtn").addEventListener("click", function () {
+      Prefs.gender = Prefs.gender === "m" ? "f" : "m";
+      Store.savePrefs();
+      applyGender();
+    });
+
+    /* ================================================================
+       男女聲切換：原地換字，唔成頁重繪。
+       唔可以嗌 render() — render() 會 scrollTo(0,0) 兼重寫成頁
+       innerHTML，用戶碌到邊、展開咗邊啲卡都會冇晒。
+       做法：句子卡／情景答案渲染嗰陣，將女版同男版泰文＋拼音一齊
+       寫入 data-gth-f/m、data-grom-f/m 屬性，朗讀掣同成段朗讀就喺
+       SPK／SEQ 登記表留低兩版文本；切換嗰陣淨係換 textContent 同
+       登記表文本，捲動位置、展開狀態、輸入緊嘅嘢全部原封不動。
+       產生器頁嘅句子係即場砌出嚟、冇得逐行標記，嗰頁改用佢自己嘅
+       soft 重繪（唔跳頂、保留輸入焦點）。 */
+    function gThHtml(o) {
+      if (!Prefs.showThai) return "";
+      return '<div class="thline th" data-gth-f="' + esc(o.th) + '" data-gth-m="' + esc(o.th_m || o.th) + '">' + esc(phraseTh(o)) + "</div>";
+    }
+    function gRomHtml(o) {
+      return '<div class="romline rom" data-grom-f="' + esc(o.rom) + '" data-grom-m="' + esc(o.rom_m || o.rom) + '">' + esc(phraseRom(o)) + "</div>";
+    }
+    function gPair(o) { return { f: o.th, m: o.th_m || o.th }; }
+    function applyGender() {
+      syncGenderBtn();
+      syncDrawerSettings();
+      var m = Prefs.gender === "m";
+      $all("[data-gth-f]").forEach(function (el) { el.textContent = m ? el.getAttribute("data-gth-m") : el.getAttribute("data-gth-f"); });
+      $all("[data-grom-f]").forEach(function (el) { el.textContent = m ? el.getAttribute("data-grom-m") : el.getAttribute("data-grom-f"); });
+      SPK.forEach(function (it) { if (it.textF != null) it.text = m ? it.textM : it.textF; });
+      for (var k in SEQ) { if (SEQ[k].textsF) SEQ[k].texts = m ? SEQ[k].textsM : SEQ[k].textsF; }
+      if (parseHash().head === "generator" && EXTRAS) renderGeneratorSoft(EXTRAS);
+    }
+
+    /* ---------- 返頂掣 ---------- */
+    window.addEventListener("scroll", function () {
+      $("#toTop").classList.toggle("show", window.scrollY > 600);
+    }, { passive: true });
+    $("#toTop").addEventListener("click", function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+
+    /* ---------- 通用 render 小工具 ---------- */
+    var viewEl = function () { return $("#view"); };
+    function loading() { viewEl().innerHTML = '<div class="skel"></div><div class="skel"></div><p class="dim small" style="text-align:center">載入緊…</p>'; }
+    function loadError(e) {
+      if (window.console && console.error) console.error(e);
+      viewEl().innerHTML = '<div class="errbox">內容載入失敗，可能係網絡問題。<br><span class="small">' + esc(e && e.message ? e.message : "") + '</span><br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+    }
+    function thHtml(th) { return Prefs.showThai ? '<div class="thline th">' + esc(th) + "</div>" : ""; }
+    function exampleHtml(ex) {
+      if (!ex) return "";
+      return '<div class="exbox"><div class="xs dim" style="font-weight:700">例句</div>' +
+        thHtml(ex.th) +
+        '<div class="romline rom">' + esc(ex.rom) + "</div>" +
+        '<div class="small">' + esc(ex.zh) + "</div>" +
+        '<div class="spkrow">' + spkBtn(ex.th, false) + spkBtn(ex.th, true) + "</div>" +
+        (ex.words && ex.words.length ? '<div style="margin-top:8px">' + wordsHtml(ex.words, "例句逐詞拆解") + "</div>" : "") +
+        "</div>";
+    }
+    /* 逐詞小卡片：每隻字一張卡（羅馬拼音＋中文解釋＋泰文），撳落去即刻讀嗰隻字。
+       label 傳 null 就唔出標題（對話句入面用，費事太嘈）。 */
+    function wordsHtml(words, label) {
+      if (!words || !words.length) return "";
+      var chips = words.map(function (w) {
+        var id = regSpk(w.th, false);
+        return '<button class="wcard" data-spk="' + id + '" aria-label="聽呢個詞：' + esc(w.zh) + '">' +
+          '<span class="wc-main"><span class="wc-rom rom">' + esc(w.rom) + '</span>' +
+          '<span class="wc-zh">' + esc(w.zh) + "</span>" +
+          (Prefs.showThai ? '<span class="wc-th th">' + esc(w.th) + "</span>" : "") +
+          '</span><span class="wc-ic">' + ICON_SPK + "</span></button>";
+      }).join("");
+      return (label ? '<div class="xs dim" style="font-weight:700;margin-bottom:5px">' + esc(label) + "</div>" : "") +
+        '<div class="wordcards">' + chips + "</div>";
+    }
+    /* ---------- 進度掣（學咗／收藏） ---------- */
+    function learnBtn(kind, key) {
+      var on = Store.has(kind, key);
+      return '<button class="spk act-learn' + (on ? " on" : "") + '" data-' + kind + '="' + esc(key) + '">' + (on ? "✓ 學咗" : "標記學咗") + "</button>";
+    }
+    function favBtn(kind, key) {
+      var on = Store.has(kind, key);
+      return '<button class="spk act-fav' + (on ? " on" : "") + '" data-' + kind + '="' + esc(key) + '">' + (on ? "★ 已收藏" : "☆ 收藏") + "</button>";
+    }
+    function catLearned(catId) {
+      var keys = PROGRESS_INDEX.catKeys && PROGRESS_INDEX.catKeys[catId];
+      if (!keys) return 0;
+      var n = 0;
+      for (var i = 0; i < keys.length; i++) if (Store.has("lp", keys[i])) n++;
+      return n;
+    }
+    function bankLearnedCount() {
+      var keys = PROGRESS_INDEX.bankKeys;
+      if (!keys) return Store.count("lw");
+      var n = 0;
+      for (var i = 0; i < keys.length; i++) if (Store.has("lw", keys[i])) n++;
+      return n;
+    }
+    function homeProgressHtml() {
+      if (!META) return "";
+      return "已學句子 <b>" + Store.count("lp") + "</b> / " + META.stats.phrases +
+        " ・ 已學詞語 <b>" + bankLearnedCount() + "</b> / " + META.vocabStats.words +
+        " ・ 收藏 <b>" + (Store.count("fp") + Store.count("fw")) + "</b> 項" +
+        ' ・ <a href="#/backup">備份／還原進度</a>';
+    }
+    function refreshProgressBits() {
+      $all("[data-prog-cat]").forEach(function (el) {
+        el.textContent = "已學 " + catLearned(el.getAttribute("data-prog-cat")) + " / " + el.getAttribute("data-prog-total") + " 句";
+      });
+      $all("[data-prog-home]").forEach(function (el) { el.innerHTML = homeProgressHtml(); });
+    }
+    function continueHtml() {
+      var last = Store.data().last;
+      if (!last || !last.hash || last.hash === "#/" || last.hash === "#") return "";
+      return '<a class="rowlink" href="' + esc(last.hash) + '"><span class="grow"><span class="t">繼續學習</span><br><span class="d">上次睇到：' + esc(last.label || "上次嗰頁") + '</span></span>' + ICON_CHEV + "</a>";
+    }
+    function catVocabCard(cat, v) {
+      var key = wordKey(v);
+      return '<article class="card"><div class="zh">' + esc(v.zh) + "</div>" + thHtml(v.th) +
+        '<div class="romline rom">' + esc(v.rom) + "</div>" +
+        (v.example_zh ? '<p class="note">' + esc(v.example_zh) + "</p>" : "") +
+        '<div class="spkrow">' + spkBtn(v.th, false) + spkBtn(v.th, true) + learnBtn("lw", key) + favBtn("fw", key) + "</div></article>";
+    }
+
+    var detailSeq = 0;
+    function phraseCard(p, catTitle, key) {
+      detailSeq += 1;
+      var did = "pd" + detailSeq;
+      var th = phraseTh(p), rom = phraseRom(p);
+      return '<article class="card">' +
+        (catTitle ? '<div class="xs dim" style="margin-bottom:2px">' + esc(catTitle) + "</div>" : "") +
+        '<div class="zh">' + esc(p.zh) + (key && Store.has("lp", key) ? ' <span class="badge gold">學咗</span>' : "") + "</div>" +
+        gThHtml(p) +
+        gRomHtml(p) +
+        '<div class="spkrow">' + spkBtn(th, false, null, gPair(p)) + spkBtn(th, true, null, gPair(p)) +
+          '<button class="toggle" data-toggle="' + did + '">拆詞＋例句 ▾</button>' +
+          (key ? learnBtn("lp", key) + favBtn("fp", key) : "") + "</div>" +
+        '<div class="detail" id="' + did + '" style="display:none">' +
+          wordsHtml(p.words, "逐詞拆解（撳卡聽嗰隻字點讀）") + exampleHtml(p.example) +
+          (p.note_zh ? '<p class="note">' + esc(p.note_zh) + "</p>" : "") +
+        "</div></article>";
+    }
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("[data-toggle]") : null;
+      if (!t) return;
+      var el = document.getElementById(t.getAttribute("data-toggle"));
+      if (!el) return;
+      var open = el.style.display !== "none";
+      el.style.display = open ? "none" : "";
+      t.textContent = t.textContent.replace(open ? "▴" : "▾", open ? "▾" : "▴");
+    });
+    /* 學咗／收藏掣：即場切換 Store 同掣嘅樣，唔成頁重繪（唔會跳返去頂） */
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-lp],[data-lw],[data-fp],[data-fw]") : null;
+      if (!b) return;
+      var kind = b.hasAttribute("data-lp") ? "lp" : b.hasAttribute("data-lw") ? "lw" : b.hasAttribute("data-fp") ? "fp" : "fw";
+      var key = b.getAttribute("data-" + kind);
+      var on = Store.toggle(kind, key);
+      $all('[data-' + kind + '="' + key + '"]').forEach(function (x) {
+        x.classList.toggle("on", on);
+        x.textContent = (kind === "lp" || kind === "lw") ? (on ? "✓ 學咗" : "標記學咗") : (on ? "★ 已收藏" : "☆ 收藏");
+      });
+      refreshProgressBits();
+    });
+    function dialogueHtml(dlg, withSpeak) {
+      var lines = dlg.lines.map(function (l) {
+        return '<div class="dline"><div class="who">' + esc(l.speaker) + '</div><div style="flex:1;min-width:0">' +
+          thHtml(l.th) +
+          '<div class="romline rom">' + esc(l.rom) + "</div>" +
+          '<div class="small">' + esc(l.zh) + "</div>" +
+          (withSpeak ? '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + "</div>" : "") +
+          (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") +
+          "</div></div>";
+      }).join("");
+      return '<h3 class="sec">' + esc(dlg.title_zh) + "</h3>" + lines;
+    }
+    /* 成段朗讀區塊（取代舊時嘅 MP3 播放器）：標籤 + 一個掣，撳落去用裝置
+       泰文語音逐句讀出 texts；mode="slow" 慢速跟讀，"natural" 自然對話。 */
+    function seqBlock(label, texts, mode, pair) {
+      return '<div class="audiolabel">' + esc(label) + '</div><div class="spkrow" style="margin-top:6px">' +
+        seqBtn(texts, mode, mode === "slow" ? "逐句慢讀" : "成段讀出", pair) + "</div>";
+    }
+
+    /* ================================================================
+       主頁 + 全站搜尋
+       ================================================================ */
+    function normQ(s) { return String(s || "").toLowerCase().trim(); }
+    function stripTones(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function looseForm(s) { return stripTones(s).replace(/[\s-]+/g, ""); }
+    function hayMatch(parts, q, bareQ) {
+      var raw = parts.join(" ").toLowerCase();
+      if (raw.indexOf(q) >= 0) return true;
+      return bareQ.length > 0 && looseForm(raw).indexOf(bareQ) >= 0;
+    }
+    /* 大集合（句子 993 條／詞語 1507 條）專用：比對字串第一次計好就
+       快取喺條目物件上（__h1 原文小寫、__h2 去聲調版；只喺記憶體，
+       唔會寫返入 JSON 檔），之後每次搜尋唔使逐條重新 normalize。 */
+    function hayMatchCached(obj, parts, q, bareQ) {
+      if (obj.__h1 === undefined) {
+        var raw = parts.join(" ").toLowerCase();
+        obj.__h1 = raw;
+        obj.__h2 = looseForm(raw);
+      }
+      if (obj.__h1.indexOf(q) >= 0) return true;
+      return bareQ.length > 0 && obj.__h2.indexOf(bareQ) >= 0;
+    }
+
+    function renderHome(meta) {
+      var st = meta.stats, vs = meta.vocabStats;
+      viewEl().innerHTML =
+        '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
+        '<form class="searchbox" id="searchForm"><input class="txt" id="searchInput" type="search" aria-label="搜尋句子、詞語、情景" placeholder="搜尋句子、詞語、情景…（中文／泰文／拼音都得）" autocomplete="off"><button class="btn" type="submit">搜尋</button></form>' +
+        '<div id="searchResults"></div>' +
+        '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span><span><b>" + meta.grammarExerciseCount + "</b> 題造句</span></div>" +
+        '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
+        continueHtml() +
+        "<h3 class='sec'>專區同練習</h3>" +
+        '<div class="grid2">' +
+          navCard("#/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
+          navCard("#/grammar/patterns", "基本句型", meta.grammarPatternCount + " 個新手最常用句型公式：想要、唔要、喺邊度、等陣，換個詞就砌到新句") +
+          navCard("#/grammar/function-words", "實用功能詞", meta.grammarFunctionWordCount + " 個砌句零件：แล้ว（咗）、ยัง（未）、เลย（真係）、นะ（啦），加喺句尾就自己變到新句") +
+          navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子同詞語，集中練最想講嗰啲") +
+          navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
+          navCard("#/quiz", "詞彙測驗", "睇中文揀泰文・" + meta.quizCount + " 題即時批改，另有 " + meta.grammarExerciseCount + " 題造句練習") +
+          navCard("#/slang", "俚語聽得明", meta.slangCount + " 則本地俚語同粗口，聽明唔亂講") +
+          navCard("#/songs", "歌曲學泰文", meta.songCount + " 首歌・" + meta.songVocabCount + " 個重點詞") +
+          navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
+          navCard("#/dialogues", "全部對話", st.dialogues + " 段分類對話，一次睇晒，撳掣成段讀出嚟") +
+          navCard("#/guide", "發音指南", "五個聲調同拼音點讀，一次講清") +
+        "</div>" +
+        "<h3 class='sec'>句子分類（" + st.categories + "）</h3>" +
+        '<div class="chiprowwrap"><div class="chiprow">' +
+          meta.categories.map(function (c) { return '<a class="chip" href="#/category/' + esc(c.id) + '">' + esc(c.title_zh) + "</a>"; }).join("") +
+        "</div></div>" +
+        meta.categories.map(function (c) {
+          return '<a class="rowlink" href="#/category/' + esc(c.id) + '"><span class="grow"><span class="t">' + esc(c.title_zh) + '</span><br><span class="d">' + esc(c.desc_zh) + "・" + c.phraseCount + " 句・" + c.vocabCount + ' 詞</span></span>' + ICON_CHEV + "</a>";
+        }).join("");
+      $("#searchForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        runSearch($("#searchInput").value, meta);
+      });
+    }
+    function navCard(href, t, d) {
+      return '<a class="card flat navcard" href="' + href + '"><div class="t">' + esc(t) + '</div><div class="d">' + esc(d) + "</div></a>";
+    }
+
+    function runSearch(qRaw, meta) {
+      var box = $("#searchResults");
+      var q = normQ(qRaw);
+      if (!q) { box.innerHTML = ""; return; }
+      box.innerHTML = '<p class="dim small">搜尋緊…</p>';
+      Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), ensureProgressReady()]).then(function (arr) {
+        var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3];
+        var bareQ = looseForm(q);
+        var out = "";
+        var phraseHits = [];
+        data.categories.forEach(function (c) {
+          c.phrases.forEach(function (p) {
+            if (hayMatchCached(p, [p.zh, p.rom, p.rom_m || "", p.th, p.th_m || "", p.note_zh], q, bareQ)) phraseHits.push({ c: c, p: p });
+          });
+        });
+        if (phraseHits.length) {
+          out += "<h3 class='sec'>句子（" + phraseHits.length + "）</h3>" + phraseHits.slice(0, 30).map(function (h) { return phraseCard(h.p, h.c.title_zh, phraseKey(h.p)); }).join("");
+          if (phraseHits.length > 30) out += '<p class="dim small">只顯示頭 30 句，試下打長少少個關鍵字。</p>';
+        }
+        var wordHits = [];
+        bank.groups.forEach(function (g) {
+          g.words.forEach(function (w) {
+            var ex = w.example || {};
+            if (hayMatchCached(w, [w.zh, w.rom, w.th, w.pos_zh, w.note_zh, ex.zh, ex.rom, ex.th], q, bareQ)) wordHits.push({ g: g, w: w });
+          });
+        });
+        if (wordHits.length) {
+          out += "<h3 class='sec'>詞語（" + wordHits.length + "）</h3>" + wordHits.slice(0, 30).map(function (h) { return bankWordCard(h.w, h.g.title_zh, wordKey(h.w)); }).join("");
+          if (wordHits.length > 30) out += '<p class="dim small">只顯示頭 30 個，試下打長少少個關鍵字。</p>';
+        }
+        var catVocabHits = [];
+        data.categories.forEach(function (c) {
+          (c.vocab || []).forEach(function (v) {
+            if (hayMatchCached(v, [v.zh, v.rom, v.th, v.example_zh || ""], q, bareQ)) catVocabHits.push({ c: c, v: v });
+          });
+        });
+        if (catVocabHits.length) {
+          out += "<h3 class='sec'>分類詞彙（" + catVocabHits.length + "）</h3>" + catVocabHits.slice(0, 30).map(function (h) { return catVocabCard(h.c, h.v); }).join("");
+          if (catVocabHits.length > 30) out += '<p class="dim small">只顯示頭 30 個，試下打長少少個關鍵字。</p>';
+        }
+        var scenHits = scen.scenarios.filter(function (s) {
+          var parts = [s.title_zh, s.setting_zh];
+          s.exchanges.forEach(function (e) {
+            parts.push(e.ask.zh, e.ask.rom, e.ask.th, e.note_zh);
+            e.answers.forEach(function (a) { parts.push(a.zh, a.rom, a.th); });
+          });
+          return hayMatch(parts, q, bareQ);
+        });
+        if (scenHits.length) {
+          out += "<h3 class='sec'>情景（" + scenHits.length + "）</h3>" + scenHits.map(function (s) {
+            return '<a class="rowlink" href="#/scenario/' + esc(s.id) + '"><span class="grow"><span class="t">' + esc(s.title_zh) + '</span><br><span class="d">' + esc(s.setting_zh) + "</span></span>" + ICON_CHEV + "</a>";
+          }).join("");
+        }
+        var gramHits = gram.sections.filter(function (s) {
+          var parts = [s.title_zh, s.pattern_zh, s.rule_zh, s.note_zh];
+          s.examples.forEach(function (e) { parts.push(e.zh, e.rom, e.th); });
+          return hayMatch(parts, q, bareQ);
+        });
+        if (gramHits.length) {
+          out += "<h3 class='sec'>文法（" + gramHits.length + "）</h3>" + gramHits.map(function (s) {
+            return '<a class="rowlink" href="#/grammar"><span class="grow"><span class="t">' + esc(s.title_zh) + '</span><br><span class="d">' + esc(s.pattern_zh) + "</span></span>" + ICON_CHEV + "</a>";
+          }).join("");
+        }
+        var patternHits = (gram.sentence_patterns || []).filter(function (sp) {
+          var parts = [sp.pattern_zh, sp.zh, sp.rom, sp.rom_m || "", sp.th, sp.th_m || "", sp.note_zh];
+          (sp.words || []).forEach(function (w) { parts.push(w.th, w.rom, w.zh); });
+          return hayMatch(parts, q, bareQ);
+        });
+        if (q.indexOf("句型") >= 0 || patternHits.length) {
+          out += "<h3 class='sec'>基本句型（" + (gram.sentence_patterns || []).length + "）</h3>" +
+            '<a class="rowlink" href="#/grammar/patterns"><span class="grow"><span class="t">基本句型</span><br><span class="d">喺文法頁最頂，' + (gram.sentence_patterns || []).length + ' 個句型公式連例句同逐詞拆解</span></span>' + ICON_CHEV + "</a>" +
+            patternHits.map(function (sp) { return sentencePatternCard(sp); }).join("");
+        }
+        var fwHits = [];
+        ((gram.function_words && gram.function_words.groups) || []).forEach(function (gr) {
+          gr.items.forEach(function (fw) {
+            var parts = [gram.function_words.title_zh, gr.title_zh, fw.th, fw.rom, fw.zh, fw.pos_zh, fw.usage_zh];
+            fw.examples.forEach(function (e) {
+              parts.push(e.th, e.rom, e.zh);
+              (e.words || []).forEach(function (w) { parts.push(w.th, w.rom, w.zh); });
+            });
+            if (hayMatch(parts, q, bareQ)) fwHits.push({ gr: gr, fw: fw });
+          });
+        });
+        if (fwHits.length) {
+          out += "<h3 class='sec'>實用功能詞（砌句零件）（" + fwHits.length + "）</h3>" +
+            '<a class="rowlink" href="#/grammar/function-words"><span class="grow"><span class="t">實用功能詞（砌句零件）</span><br><span class="d">喺文法頁最頂，' + meta.grammarFunctionWordCount + ' 個功能詞逐個教用法位置同例句</span></span>' + ICON_CHEV + "</a>" +
+            fwHits.map(function (h) { return functionWordCard(h.fw, h.gr.title_zh); }).join("");
+        }
+        box.innerHTML = out || '<p class="dim">搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</p>";
+        box.scrollIntoView({ block: "start" });
+      }).catch(loadError);
+    }
+
+    function bankWordCard(w, groupTitle, key) {
+      detailSeq += 1;
+      var did = "wd" + detailSeq;
+      return '<article class="card">' +
+        (groupTitle ? '<div class="xs dim" style="margin-bottom:2px">' + esc(groupTitle) + "</div>" : "") +
+        '<div class="zh">' + esc(w.zh) + ' <span class="badge">' + esc(w.pos_zh) + "</span>" + (key && Store.has("lw", key) ? ' <span class="badge gold">學咗</span>' : "") + "</div>" +
+        thHtml(w.th) +
+        '<div class="romline rom">' + esc(w.rom) + "</div>" +
+        '<div class="spkrow">' + spkBtn(w.th, false) + spkBtn(w.th, true) +
+          '<button class="toggle" data-toggle="' + did + '">例句＋備註 ▾</button>' +
+          (key ? learnBtn("lw", key) + favBtn("fw", key) : "") + "</div>" +
+        '<div class="detail" id="' + did + '" style="display:none">' + exampleHtml(w.example) +
+          (w.note_zh ? '<p class="note">' + esc(w.note_zh) + "</p>" : "") + "</div></article>";
+    }
+
+    /* ================================================================
+       句子：分類列表 + 分類頁（句子／分類詞彙／對話／分類朗讀）
+       ================================================================ */
+    function chipRow(meta, activeId) {
+      return '<div class="chiprowwrap"><div class="chiprow">' +
+        '<a class="chip' + (!activeId ? " on" : "") + '" href="#/sentences">全部</a>' +
+        meta.categories.map(function (c) {
+          return '<a class="chip' + (c.id === activeId ? " on" : "") + '" href="#/category/' + esc(c.id) + '">' + esc(c.title_zh) + "</a>";
+        }).join("") + "</div></div>";
+    }
+    function renderSentences(meta) {
+      viewEl().innerHTML = chipRow(meta, null) +
+        '<p class="lead">' + meta.stats.categories + " 個分類、" + meta.stats.phrases + ' 句日常對話句。每個分類入面撳「分類朗讀」，就可以成段跟讀（慢速逐句＋自然對話），用裝置語音即場讀出。撳分類入去學。</p>' +
+        meta.categories.map(function (c) {
+          return '<a class="rowlink" href="#/category/' + esc(c.id) + '"><span class="grow"><span class="t">' + esc(c.title_zh) + '</span><br><span class="d">' + esc(c.desc_zh) + "・" + c.phraseCount + " 句・" + c.vocabCount + ' 詞</span></span>' + ICON_CHEV + "</a>";
+        }).join("");
+    }
+    function renderCategory(meta, data, id) {
+      var cat = null;
+      data.categories.forEach(function (c) { if (c.id === id) cat = c; });
+      if (!cat) { viewEl().innerHTML = '<p class="dim">搵唔到呢個分類。</p>'; return; }
+      $("#hdrTitle").textContent = cat.title_zh;
+      var vocabHtml = cat.vocab.map(function (v) { return catVocabCard(cat, v); }).join("");
+      viewEl().innerHTML = chipRow(meta, id) +
+        '<p class="lead">' + esc(cat.desc_zh) + "</p>" +
+        '<p class="small dim" data-prog-cat="' + esc(cat.id) + '" data-prog-total="' + cat.phrases.length + '">已學 ' + catLearned(cat.id) + " / " + cat.phrases.length + " 句</p>" +
+        '<div class="card flat"><div style="font-weight:700">分類朗讀</div>' +
+          '<p class="small dim" style="margin:4px 0 2px">用裝置泰文語音即場讀出，唔使載入任何錄音檔。讀緊嗰陣撳多次個掣就會停。</p>' +
+          seqBlock("慢速跟讀（成個分類逐句慢讀）", cat.phrases.map(function (p) { return phraseTh(p); }), "slow",
+            { f: cat.phrases.map(function (p) { return p.th; }), m: cat.phrases.map(function (p) { return p.th_m || p.th; }) }) +
+          seqBlock("自然對話（成段對話讀出）", cat.dialogue.lines.map(function (l) { return l.th; }), "natural") +
+        "</div>" +
+        "<h3 class='sec'>句子（" + cat.phrases.length + "）</h3>" +
+        cat.phrases.map(function (p) { return phraseCard(p, null, phraseKey(p)); }).join("") +
+        "<h3 class='sec'>本分類詞彙（" + cat.vocab.length + "）</h3>" + vocabHtml +
+        dialogueHtml(cat.dialogue, true);
+      var chip = $('.chiprow .chip.on');
+      if (chip && chip.scrollIntoView) chip.scrollIntoView({ inline: "center", block: "nearest" });
+    }
+
+    /* ---------- 全部對話 ---------- */
+    /* 全部對話：64 段共 500+ 句，如果開頁就 render 晒全部句子＋詞卡，
+       DOM 會去到幾千個節點，手機開頁明顯窒。所以每段只起殼，第一次
+       展開嗰陣先起入面啲句子（lazy render），起過就唔再起。 */
+    function renderDialogues(data) {
+      viewEl().innerHTML = '<h2 class="page">全部對話</h2><p class="lead">' + data.categories.length + ' 個分類各一段情境對話。撳開一段，撳「成段讀出」就會用裝置泰文語音以自然語速成段讀出嚟。</p>' +
+        data.categories.map(function (c, i) {
+          return '<details class="card catd" data-dlg="' + i + '"><summary><span class="zh">' + esc(c.title_zh) + '</span> <span class="dim small">・ ' + c.dialogue.lines.length + ' 句對話</span></summary>' +
+            '<div class="dlg-body"><p class="dim small">載入緊…</p></div></details>';
+        }).join("");
+      $all("details[data-dlg]").forEach(function (det) {
+        det.addEventListener("toggle", function () {
+          if (!det.open || det.getAttribute("data-done")) return;
+          det.setAttribute("data-done", "1");
+          var c = data.categories[parseInt(det.getAttribute("data-dlg"), 10)];
+          if (!c) return;
+          det.querySelector(".dlg-body").innerHTML =
+            seqBlock("自然對話", c.dialogue.lines.map(function (l) { return l.th; }), "natural") +
+            c.dialogue.lines.map(function (l) {
+              return '<div class="dline"><div class="who">' + esc(l.speaker) + '</div><div style="flex:1;min-width:0">' + thHtml(l.th) +
+                '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + "</div>" +
+                '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + "</div>" +
+                (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") +
+                "</div></div>";
+            }).join("");
+        });
+      });
+    }
+
+    /* ---------- 發音指南 / 路線圖 / 學習路線 ---------- */
+    function renderGuide(data) {
+      var g = data.pronunciation_guide;
+      viewEl().innerHTML = '<h2 class="page">' + esc(g.title_zh) + "</h2>" +
+        g.sections.map(function (s) {
+          return '<div class="card flat prose"><h4 style="margin-top:0">' + esc(s.heading_zh) + "</h4><p>" + esc(s.body_zh) + "</p></div>";
+        }).join("");
+    }
+    function renderRoadmap(data) {
+      var r = data.roadmap;
+      viewEl().innerHTML = '<h2 class="page">' + esc(r.title_zh) + "</h2>" +
+        r.weeks.map(function (w) {
+          return '<div class="card flat"><div class="zh">第 ' + w.week + " 週：" + esc(w.focus_zh) + '</div>' +
+            "<ul style='margin:6px 0;padding-left:20px;font-size:14px'>" + w.goals_zh.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+            '<p class="note">每日練習：' + esc(w.daily_practice_zh) + "</p></div>";
+        }).join("");
+    }
+    function renderPath(data, meta) {
+      var catId = function (id, fallback) {
+        for (var i = 0; i < data.categories.length; i++) if (data.categories[i].id === id) return "#/category/" + id;
+        return fallback;
+      };
+      var steps = [
+        ["先學識聽同讀拼音", "睇發音指南：五個聲調、拼音點拼，之後所有句子都靠拼音嚟讀。", "#/guide", "去發音指南"],
+        ["打招呼同基本禮貌", "學識講你好、多謝、唔好意思，泰國人最睇重禮貌尾音。", catId("greetings", "#/sentences"), "去學打招呼"],
+        ["記熟骨架詞", "第一階段詞語：代詞、疑問詞、連接詞呢啲砌句必用嘅細詞。", "#/vocab", "去詞語第一階段"],
+        ["學識砌句", "先睇文法頁頂嘅 " + meta.grammarPatternCount + " 個基本句型公式，再學主詞＋動詞＋受詞嘅語序同中文有咩唔同。", "#/grammar/patterns", "去基本句型"],
+        ["食嘢點餐全套", "由叫嘢食、辣度甜度冰量，到埋單，一次學晒。", catId("food", "#/sentences"), "去食物分類"],
+        ["練情景問答", meta.scenarios.length + " 個真實情景：店員會問咩、你點答，逐個練熟。", "#/scenarios", "去情景問答"],
+        ["試下自己幾多分", "詞彙測驗＋造句練習，check 下自己學到邊。", "#/quiz", "去做測驗"]
+      ];
+      viewEl().innerHTML = '<h2 class="page">學習路線</h2><p class="lead">零基礎唔使諗學咩先，跟住呢條次序行：每一步都係細細步，學完一步先下一步。</p>' +
+        steps.map(function (s, i) {
+          return '<div class="card flat"><div class="zh"><span class="badge" style="margin-right:6px">第 ' + (i + 1) + " 步</span>" + esc(s[0]) + '</div><p class="note">' + esc(s[1]) + '</p><div style="margin-top:8px"><a class="btn ghost" href="' + s[2] + '">' + esc(s[3]) + "</a></div></div>";
+        }).join("");
+    }
+
+    /* ================================================================
+       詞語：三個階段詞庫（基本句型喺文法頁，見 renderGrammar）
+       ================================================================ */
+    var vocabState = { stage: 1, groupId: null };
+    function renderVocab(bank) {
+      if (!vocabState.groupId) {
+        var first = bank.groups.filter(function (g) { return g.stage === vocabState.stage; })[0];
+        if (first) vocabState.groupId = first.id;
+      }
+      var stageChips = bank.stages.map(function (s) {
+        return '<button class="chip' + (s.stage === vocabState.stage ? " on" : "") + '" data-stage="' + s.stage + '">' + esc(s.title_zh) + "</button>";
+      }).join("");
+      var groups = bank.groups.filter(function (g) { return g.stage === vocabState.stage; });
+      var groupChips = groups.map(function (g) {
+        return '<button class="chip' + (g.id === vocabState.groupId ? " on" : "") + '" data-group="' + esc(g.id) + '">' + esc(g.title_zh) + "（" + g.words.length + "）</button>";
+      }).join("");
+      var cur = null;
+      groups.forEach(function (g) { if (g.id === vocabState.groupId) cur = g; });
+      var stageInfo = bank.stages.filter(function (s) { return s.stage === vocabState.stage; })[0];
+      viewEl().innerHTML =
+        '<h2 class="page">' + esc(bank.title_zh) + "</h2>" +
+        '<p class="lead">' + bank.groups.reduce(function (n, g) { return n + g.words.length; }, 0) + ' 個詞，分三個階段學：先骨架詞，再動詞形容詞，最後主題名詞。</p>' +
+        '<div class="chiprowwrap"><div class="chiprow" id="stageRow">' + stageChips + "</div></div>" +
+        (stageInfo ? '<p class="note" style="margin:2px 0 8px">' + esc(stageInfo.desc_zh) + " 目標：" + esc(stageInfo.goal_zh) + "</p>" : "") +
+        '<div class="chiprowwrap"><div class="chiprow" id="groupRow">' + groupChips + "</div></div>" +
+        (cur ? '<h3 class="sec">' + esc(cur.title_zh) + '</h3><p class="lead">' + esc(cur.desc_zh) + "</p>" + cur.words.map(function (w) { return bankWordCard(w, null, wordKey(w)); }).join("") : "");
+      $("#stageRow").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-stage]"); if (!b) return;
+        vocabState.stage = parseInt(b.getAttribute("data-stage"), 10);
+        vocabState.groupId = null;
+        renderVocab(bank);
+        window.scrollTo(0, 0);
+      });
+      $("#groupRow").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-group]"); if (!b) return;
+        vocabState.groupId = b.getAttribute("data-group");
+        renderVocab(bank);
+      });
+    }
+
+    /* ================================================================
+       情景問答
+       ================================================================ */
+    function renderScenarios(pack) {
+      viewEl().innerHTML = '<h2 class="page">情景問答</h2><p class="lead">' + pack.scenarios.length + ' 個真實場景：當地人／店員會問咩，你可以點答。逐個情景入去練熟你嗰邊嘅對答。</p>' +
+        pack.scenarios.map(function (s) {
+          var answers = s.exchanges.reduce(function (n, e) { return n + e.answers.length; }, 0);
+          return '<a class="rowlink" href="#/scenario/' + esc(s.id) + '"><span class="grow"><span class="t">' + esc(s.title_zh) + '</span><br><span class="d">' + esc(s.setting_zh) + "・" + s.exchanges.length + " 問・" + answers + ' 答</span></span>' + ICON_CHEV + "</a>";
+        }).join("");
+    }
+    function renderScenario(pack, id) {
+      var sc = null;
+      pack.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
+      if (!sc) { viewEl().innerHTML = '<p class="dim">搵唔到呢個情景。</p>'; return; }
+      $("#hdrTitle").textContent = sc.title_zh;
+      var exHtml = sc.exchanges.map(function (e, i) {
+        var answers = e.answers.map(function (a) {
+          return '<div style="margin-top:8px"><div class="xs dim" style="font-weight:700">你答' + (a.when_zh ? "（" + esc(a.when_zh) + "）" : "") + "</div>" +
+            gThHtml(a) + gRomHtml(a) + '<div class="small">' + esc(a.zh) + "</div>" +
+            '<div class="spkrow">' + spkBtn(answerTh(a), false, null, gPair(a)) + spkBtn(answerTh(a), true, null, gPair(a)) + "</div>" +
+            (a.words && a.words.length ? '<div style="margin-top:6px">' + wordsHtml(a.words, null) + "</div>" : "") +
+            "</div>";
+        }).join("");
+        return '<article class="card"><div class="xs dim" style="font-weight:700">第 ' + (i + 1) + " 問・" + esc(e.ask.who_zh) + "會問</div>" +
+          thHtml(e.ask.th) + '<div class="romline rom">' + esc(e.ask.rom) + '</div><div class="small">' + esc(e.ask.zh) + "</div>" +
+          '<div class="spkrow">' + spkBtn(e.ask.th, false) + spkBtn(e.ask.th, true) + "</div>" +
+          (e.ask.words && e.ask.words.length ? '<div style="margin-top:6px">' + wordsHtml(e.ask.words, null) + "</div>" : "") +
+          answers +
+          (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</article>";
+      }).join("");
+      var dlg = { title_zh: "完整對話示範", lines: sc.full_dialogue };
+      viewEl().innerHTML = '<p class="lead">' + esc(sc.setting_zh) + "</p>" + exHtml + dialogueHtml(dlg, true);
+    }
+
+    /* ================================================================
+       文法教室 + 造句練習
+       ================================================================ */
+    /* 文法／附錄例句嘅角色拆解詞片（同逐詞小卡分開：呢啲多咗角色標籤） */
+    function bdChipsHtml(breakdown) {
+      if (!breakdown || !breakdown.length) return "";
+      return '<div class="wordchips" style="margin-top:6px">' + breakdown.map(function (b) {
+        var id = regSpk(b.th, false);
+        return '<button class="wchip" data-spk="' + id + '"><span class="badge" style="margin-right:4px">' + esc(b.role_zh) + "</span>" + (Prefs.showThai ? esc(b.th) + " · " : "") + '<span class="r rom">' + esc(b.rom) + "</span> " + esc(b.zh) + "</button>";
+      }).join("") + "</div>";
+    }
+    /* 基本句型卡（文法頁頂嗰節＋搜尋結果共用）：公式＋例句＋逐詞拆解。
+       有 th_m／rom_m 嘅句型跟男女聲切換原地換字換朗讀文本；
+       舊句型冇男女版，gThHtml／gPair 會退返用同一版，顯示不變。 */
+    function sentencePatternCard(sp) {
+      return '<article class="card"><div class="zh">' + esc(sp.pattern_zh) + "</div>" + gThHtml(sp) + gRomHtml(sp) +
+        '<div class="small">' + esc(sp.zh) + "</div>" +
+        '<p class="note">' + esc(sp.note_zh) + '</p><div class="spkrow">' +
+          spkBtn(phraseTh(sp), false, null, gPair(sp)) + spkBtn(phraseTh(sp), true, null, gPair(sp)) + "</div>" +
+        (sp.words && sp.words.length ? '<div style="margin-top:6px">' + wordsHtml(sp.words, null) + "</div>" : "") +
+        "</article>";
+    }
+    /* 實用功能詞卡（文法頁頂嗰節＋搜尋結果共用）：中文意思＋用法位置徽章
+       ＋泰文／拼音＋用法講解＋例句（連逐詞拆解）。資料喺 grammar.json
+       嘅 function_words，分時間狀態／加強語氣／日常實用三組。 */
+    function functionWordCard(fw, groupTitle) {
+      var exs = fw.examples.map(function (e) {
+        return '<div class="exbox">' + thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + '</div><div class="small">' + esc(e.zh) + "</div>" +
+          '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) + "</div>" +
+          (e.words && e.words.length ? '<div style="margin-top:8px">' + wordsHtml(e.words, "例句逐詞拆解") + "</div>" : "") + "</div>";
+      }).join("");
+      return '<article class="card">' +
+        (groupTitle ? '<div class="xs dim" style="margin-bottom:2px">' + esc(groupTitle) + "</div>" : "") +
+        '<div class="zh">' + esc(fw.zh) + ' <span class="badge">' + esc(fw.pos_zh) + "</span></div>" +
+        thHtml(fw.th) +
+        '<div class="romline rom">' + esc(fw.rom) + "</div>" +
+        '<p class="note">' + esc(fw.usage_zh) + '</p><div class="spkrow">' +
+          spkBtn(fw.th, false) + spkBtn(fw.th, true) + "</div>" + exs + "</article>";
+    }
+    function functionWordsHtml(pack) {
+      var fw = pack.function_words;
+      if (!fw || !fw.groups || !fw.groups.length) return "";
+      var count = fw.groups.reduce(function (n, gr) { return n + gr.items.length; }, 0);
+      return "<h3 class='sec' id='function-words'>" + esc(fw.title_zh) + "（" + count + "）</h3>" +
+        '<p class="lead">' + esc(fw.intro_zh) + "</p>" +
+        fw.groups.map(function (gr) {
+          return "<h4 style='margin:14px 0 4px;font-size:15px'>" + esc(gr.title_zh) + "</h4>" +
+            '<p class="small dim" style="margin:0 0 8px">' + esc(gr.desc_zh) + "</p>" +
+            gr.items.map(function (it) { return functionWordCard(it, null); }).join("");
+        }).join("");
+    }
+    function grammarSectionHtml(s) {
+      var exs = s.examples.map(function (e) {
+        var bd = bdChipsHtml(e.breakdown);
+        return '<div class="exbox">' + thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + '</div><div class="small">' + esc(e.zh) + "</div>" + bd +
+          '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) + "</div></div>";
+      }).join("");
+      return '<details class="card catd"><summary><span class="zh">' + esc(s.title_zh) + '</span><br><span class="dim small">' + esc(s.pattern_zh) + "</span></summary>" +
+        '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
+        (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
+        (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs + "</div></details>";
+    }
+    function normalizeThai(s) {
+      return String(s || "").replace(/\s+/g, "").replace(/(ค่ะ|ครับ)$/, "");
+    }
+    var exState = {};
+    /* 練習 id 喺資料入面有重複（兩批資料都用 ex1–ex10），所以狀態一律用題目序號做 key，唔用 id */
+    function exerciseHtml(ex, key) {
+      var st = exState[key];
+      if (!st) {
+        var order = ex.words.map(function (_, i) { return i; });
+        for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+        st = exState[key] = { order: order, picked: [], result: null };
+      }
+      var pickedHtml = st.picked.map(function (wi) {
+        var w = ex.words[wi];
+        return '<span class="wchip">' + (Prefs.showThai ? esc(w.th) + " · " : "") + '<span class="r rom">' + esc(w.rom) + "</span></span>";
+      }).join("");
+      var chipsHtml = st.order.filter(function (wi) { return st.picked.indexOf(wi) < 0; }).map(function (wi) {
+        var w = ex.words[wi];
+        return '<button class="wchip" data-pick="' + key + ":" + wi + '">' + (Prefs.showThai ? esc(w.th) + " · " : "") + '<span class="r rom">' + esc(w.rom) + "</span> " + esc(w.zh) + "</button>";
+      }).join("");
+      var resultHtml = "";
+      if (st.result === "right") resultHtml = '<p style="color:var(--accent);font-weight:700;margin:8px 0 0">啱晒！</p>';
+      if (st.result === "wrong") resultHtml = '<p style="color:var(--danger);font-weight:700;margin:8px 0 0">未啱，再試下。正解喺下面對照。</p>';
+      if (st.result) {
+        resultHtml += '<div class="exbox">' + thHtml(ex.answer_th) + '<div class="romline rom">' + esc(ex.answer_rom) + '</div><div class="small">' + esc(ex.answer_zh) + '</div><p class="note">' + esc(ex.explain_zh) + '</p><div class="spkrow">' + spkBtn(ex.answer_th, false) + spkBtn(ex.answer_th, true) + "</div></div>";
+      }
+      return '<article class="card"><div class="zh">砌句：' + esc(ex.prompt_zh) + "</div>" +
+        '<div class="buildarea" style="margin-top:8px">' + (pickedHtml || '<span class="dim small">撳下面啲詞，按語序砌返句句子出嚟</span>') + "</div>" +
+        '<div class="wordchips">' + chipsHtml + "</div>" +
+        '<div class="spkrow"><button class="spk" data-check="' + key + '">檢查答案</button><button class="spk plain" data-clear="' + key + '">清除重砌</button></div>' +
+        resultHtml + "</article>";
+    }
+    var grammarBound = false;
+    /* focus：由「基本句型」（#/grammar/patterns）或者「實用功能詞」
+       （#/grammar/function-words）入口入嚟嗰陣，render 完自動捲去嗰節，
+       唔使用戶自己碌搵。造句練習重繪嗰陣唔傳呢個參數，捲動位置唔會俾人拉走。 */
+    function renderGrammar(pack, focus) {
+      var patterns = pack.sentence_patterns || [];
+      var fwCount = ((pack.function_words && pack.function_words.groups) || []).reduce(function (n, gr) { return n + gr.items.length; }, 0);
+      viewEl().innerHTML = '<h2 class="page">文法教室</h2><p class="lead">先學 ' + fwCount + ' 個實用功能詞（砌句零件），識用就自己變到好多句；跟住 ' + patterns.length + ' 個基本句型公式，換個詞就砌到新句；再跟住 ' + pack.sections.length + ' 節文法講清泰文點砌句、語序同中文有咩唔同，逐節有拆解例句。最尾再有 ' + pack.exercises.length + ' 題造句練習，自己砌完即刻對答案。</p>' +
+        functionWordsHtml(pack) +
+        "<h3 class='sec' id='basic-patterns'>基本句型（" + patterns.length + "）</h3>" +
+        '<p class="lead">新手最常用嘅句型公式：記熟公式，換走入面嘅名詞／動詞／地方，就講到自己想講嘅嘢。每個句型都有例句、朗讀同逐詞拆解。</p>' +
+        patterns.map(sentencePatternCard).join("") +
+        "<h3 class='sec'>文法講解（" + pack.sections.length + " 節）</h3>" +
+        pack.sections.map(grammarSectionHtml).join("") +
+        "<h3 class='sec'>造句練習（" + pack.exercises.length + "）</h3>" +
+        pack.exercises.map(function (ex, i) { return exerciseHtml(ex, "exi" + i); }).join("");
+      if (!grammarBound) { grammarBound = true; viewEl().addEventListener("click", grammarClick); }
+      if (focus) {
+        var el = document.getElementById(focus === "function-words" ? "function-words" : "basic-patterns");
+        if (el) el.scrollIntoView({ block: "start" });
+      }
+    }
+    function grammarClick(ev) {
+      var pick = ev.target.closest ? ev.target.closest("[data-pick]") : null;
+      var check = ev.target.closest ? ev.target.closest("[data-check]") : null;
+      var clear = ev.target.closest ? ev.target.closest("[data-clear]") : null;
+      if (!pick && !check && !clear) return;
+      loadGrammar().then(function (pack) {
+        var find = function (key) {
+          var idx = parseInt(String(key).replace("exi", ""), 10);
+          return isNaN(idx) ? null : (pack.exercises[idx] || null);
+        };
+        if (pick) {
+          var parts = pick.getAttribute("data-pick").split(":");
+          var ex1 = find(parts[0]); if (!ex1) return;
+          exState[parts[0]].picked.push(parseInt(parts[1], 10));
+          exState[parts[0]].result = null;
+        } else if (clear) {
+          var ckey = clear.getAttribute("data-clear");
+          var ex2 = find(ckey); if (!ex2) return;
+          exState[ckey].picked = []; exState[ckey].result = null;
+        } else if (check) {
+          var kkey = check.getAttribute("data-check");
+          var ex3 = find(kkey); if (!ex3) return;
+          var st = exState[kkey];
+          var built = st.picked.map(function (wi) { return ex3.words[wi].th; }).join(" ");
+          st.result = normalizeThai(built) === normalizeThai(ex3.answer_th) ? "right" : "wrong";
+        }
+        renderGrammar(pack);
+      });
+    }
+
+    /* ================================================================
+       測驗（選擇題，即時批改；完成成績記錄存 localStorage）
+       ================================================================ */
+    var quizState = null;
+    function renderQuiz(extras) {
+      var qs = extras.quiz.questions;
+      if (!quizState) {
+        var order = qs.map(function (_, i) { return i; });
+        for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+        quizState = { order: order, idx: 0, score: 0, picked: -1, recorded: false };
+      }
+      var total = qs.length;
+      if (quizState.idx >= total) {
+        if (!quizState.recorded) { quizState.recorded = true; Store.recordQuiz(quizState.score, total); }
+        var qz = Store.data().quiz;
+        viewEl().innerHTML = '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
+          '<div class="card flat" style="text-align:center;padding:22px 12px"><div style="font-size:19px;font-weight:700">完成！你答啱 ' + quizState.score + " / " + total + ' 題</div>' +
+          '<p class="note">' + (quizState.score === total ? "全對，好勁！" : "返去句子同詞語頁溫多陣，再嚟過。") + '</p>' +
+          '<p class="note">最佳成績：' + qz.best + " / " + total + "・共做過 " + qz.runs + ' 次</p>' +
+          '<button class="btn" id="quizRestart">再嚟一次</button></div>';
+        $("#quizRestart").addEventListener("click", function () { quizState = null; renderQuiz(extras); window.scrollTo(0, 0); });
+        return;
+      }
+      var q = qs[quizState.order[quizState.idx]];
+      var answered = quizState.picked >= 0;
+      var opts = q.options.map(function (o, i) {
+        var cls = "optbtn";
+        if (answered) {
+          if (i === q.answer_index) cls += " right";
+          else if (i === quizState.picked) cls += " wrong";
+        }
+        return '<button class="' + cls + '" data-opt="' + i + '">' + thHtml(o.th) +
+          '<div class="romline rom">' + esc(o.rom) + '</div><div class="small dim">' + esc(o.zh) + "</div></button>";
+      }).join("");
+      var fb = "";
+      if (answered) {
+        var right = quizState.picked === q.answer_index;
+        fb = '<p style="font-weight:700;color:' + (right ? "var(--accent)" : "var(--danger)") + '">' + (right ? "啱！" : "唔啱，正解係第 " + (q.answer_index + 1) + " 個。") + "</p>" +
+          (q.explain_zh ? '<p class="note">' + esc(q.explain_zh) + "</p>" : "") +
+          '<div class="spkrow">' + spkBtn(q.options[q.answer_index].th, false) + '<button class="spk" id="quizNext">' + (quizState.idx + 1 >= total ? "睇成績" : "下一題") + "</button></div>";
+      }
+      viewEl().innerHTML = '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
+        '<p class="lead">' + esc(extras.quiz.desc_zh) + "</p>" +
+        '<p class="small dim">第 ' + (quizState.idx + 1) + " / " + total + " 題・目前答啱 " + quizState.score + " 題</p>" +
+        (quizState.idx === 0 && Store.data().quiz.runs ? '<p class="small dim">上次成績：' + Store.data().quiz.lastScore + " / " + Store.data().quiz.total + "（" + esc(Store.data().quiz.lastDate) + "）・最佳：" + Store.data().quiz.best + " / " + Store.data().quiz.total + "</p>" : "") +
+        '<article class="card flat"><div class="zh" style="margin-bottom:10px">' + esc(q.question_zh) + "</div>" + opts + fb + "</article>" +
+        '<p class="small dim">另外 ' + (META ? META.grammarExerciseCount : "") + ' 題造句練習喺「文法」頁下面，砌完即刻對答案。</p>';
+      $all("[data-opt]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (quizState.picked >= 0) return;
+          quizState.picked = parseInt(b.getAttribute("data-opt"), 10);
+          if (quizState.picked === q.answer_index) quizState.score += 1;
+          renderQuiz(extras);
+        });
+      });
+      var nx = $("#quizNext");
+      if (nx) nx.addEventListener("click", function () { quizState.idx += 1; quizState.picked = -1; renderQuiz(extras); window.scrollTo(0, 0); });
+    }
+
+    /* ================================================================
+       俚語 / 歌曲 / 附錄
+       ================================================================ */
+    function renderSlang(extras) {
+      var s = extras.slang;
+      viewEl().innerHTML = '<h2 class="page">' + esc(s.title_zh) + '</h2><p class="lead">' + esc(s.desc_zh) + "</p>" +
+        s.entries.map(function (e) {
+          var warn = e.severity && e.severity !== "俚語";
+          detailSeq += 1;
+          var did = "sl" + detailSeq;
+          return '<article class="card"><div class="zh">' + esc(e.zh) +
+            ' <span class="badge' + (warn ? " warn" : "") + '">' + esc(e.severity) + "</span></div>" +
+            thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + "</div>" +
+            '<p class="note"><b>字面／由來：</b>' + esc(e.literal_zh) + "</p>" +
+            '<p class="note"><b>幾時用：</b>' + esc(e.usage_zh) + "</p>" +
+            (e.warning_zh ? '<p class="note" style="color:var(--danger)">' + esc(e.warning_zh) + "</p>" : "") +
+            '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) +
+            '<button class="toggle" data-toggle="' + did + '">例句＋拆詞 ▾</button></div>' +
+            '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡聽嗰隻字點讀）") + exampleHtml(e.example) +
+            (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</div></article>";
+        }).join("");
+    }
+    function renderSongs(extras) {
+      var s = extras.songs;
+      viewEl().innerHTML = '<h2 class="page">' + esc(s.title_zh) + "</h2>" +
+        s.songs.map(function (song) {
+          var chorus = song.chorus_lines.map(function (l) {
+            return '<div class="exbox">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + "</div>" +
+              (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") + "</div>";
+          }).join("");
+          var lines = song.lines && song.lines.length ? "<h4 style='margin:12px 0 4px;font-size:15px'>歌詞逐句</h4>" + song.lines.map(function (l) {
+            return '<div style="padding:6px 0;border-bottom:1px dashed var(--border)">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + "</div>" +
+              (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") + "</div>";
+          }).join("") : "";
+          var vocab = '<table class="tbl"><tr><th>泰文</th><th>拼音</th><th>中文</th><th>出現</th></tr>' +
+            song.vocab.map(function (v) {
+              return "<tr><td>" + (Prefs.showThai ? esc(v.th) : "") + '</td><td class="rom">' + esc(v.rom) + "</td><td>" + esc(v.zh) + "</td><td>" + v.count_in_song + " 次</td></tr>";
+            }).join("") + "</table>";
+          return '<article class="card flat"><div class="zh" style="font-size:16px">' + esc(song.title) + '</div>' +
+            '<div class="small dim">' + esc(song.artist) + "</div>" +
+            '<p class="note">' + esc(song.intro_zh) + "</p>" +
+            '<p style="margin:8px 0"><a class="btn ghost" href="' + esc(song.url) + '" target="_blank" rel="noopener">去 YouTube 聽原曲</a></p>' +
+            "<h4 style='margin:12px 0 4px;font-size:15px'>副歌重點句</h4>" + chorus + lines +
+            "<h4 style='margin:12px 0 4px;font-size:15px'>重點詞（" + song.vocab.length + "）</h4>" + vocab +
+            '<p class="note">' + esc(song.note_zh) + "</p></article>";
+        }).join("");
+    }
+    function renderAppendix(extras) {
+      var a = extras.appendix;
+      viewEl().innerHTML = '<h2 class="page">' + esc(a.title_zh) + "</h2>" +
+        a.sections.map(function (s) {
+          var tables = (s.tables || []).map(function (t) {
+            return '<p class="small" style="font-weight:700;margin:10px 0 2px">' + esc(t.title_zh) + '</p><table class="tbl"><tr>' +
+              t.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr>" +
+              t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+          }).join("");
+          return '<details class="card catd"><summary><span class="zh">' + esc(s.title_zh) + '</span><br><span class="dim small">' + esc(s.pattern_zh) + "</span></summary>" +
+            '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
+            (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
+            (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") +
+            s.examples.map(function (e) {
+              return '<div class="exbox">' + thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + '</div><div class="small">' + esc(e.zh) + '</div><div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) + "</div>" + bdChipsHtml(e.breakdown) + "</div>";
+            }).join("") + tables + "</div></details>";
+        }).join("");
+    }
+
+    /* ================================================================
+       產生器：自我介紹 + 造句
+       ================================================================ */
+    var genState = { name: "", country: 0, job: 0, hobby: 0, food: 0, purpose: 0, stay: 0, subj: 0, verb: 0, obj: -1, particle: -1 };
+    function fillTemplate(tpl, si) {
+      var g = Prefs.gender;
+      var th = g === "m" ? tpl.th_male : tpl.th_female;
+      var rom = g === "m" ? tpl.rom_male : tpl.rom_female;
+      var zh = tpl.zh;
+      var pick = function (group, idx) { return si.options[group][idx] || si.options[group][0]; };
+      var reps = {
+        name: { th: genState.name || "（你個名）", rom: genState.name || "(name)", zh: genState.name || "（你的名字）" },
+        country: { th: pick("countries", genState.country).th, rom: pick("countries", genState.country).rom, zh: pick("countries", genState.country).cn },
+        nat: { th: pick("countries", genState.country).nat || pick("countries", genState.country).th, rom: pick("countries", genState.country).natRom || pick("countries", genState.country).rom, zh: pick("countries", genState.country).cn },
+        job: { th: pick("jobs", genState.job).th, rom: pick("jobs", genState.job).rom, zh: pick("jobs", genState.job).cn },
+        hobby: { th: pick("hobbies", genState.hobby).th, rom: pick("hobbies", genState.hobby).rom, zh: pick("hobbies", genState.hobby).cn },
+        food: { th: pick("foods", genState.food).th, rom: pick("foods", genState.food).rom, zh: pick("foods", genState.food).cn },
+        purpose: { th: pick("purposes", genState.purpose).th, rom: pick("purposes", genState.purpose).rom, zh: pick("purposes", genState.purpose).cn },
+        stay: { th: pick("stays", genState.stay).th, rom: pick("stays", genState.stay).rom, zh: pick("stays", genState.stay).cn }
+      };
+      /* 模板三種語言用唔同佔位符：泰文 {country}、拼音 {countryRom}、
+         中文 {countryCn}，三種都要換，唔係拼音同中文就會剩返 {…}。
+         另外「國籍」句中文係借用 {countryCn}（唔係 {natCn}），
+         所以 country 嗰輪替換會順手換埋佢，nat 本身亦有做別名處理。 */
+      Object.keys(reps).forEach(function (k) {
+        var r = reps[k];
+        th = th.split("{" + k + "}").join(r.th).split("{" + k + "Rom}").join(r.th).split("{" + k + "Cn}").join(r.th);
+        rom = rom.split("{" + k + "Rom}").join(r.rom).split("{" + k + "}").join(r.rom).split("{" + k + "Cn}").join(r.rom);
+        zh = zh.split("{" + k + "Cn}").join(r.zh).split("{" + k + "}").join(r.zh).split("{" + k + "Rom}").join(r.zh);
+      });
+      /* 保底：萬一將來加新模板漏咗對應選項，唔好俾 {…} 直接出街 */
+      th = th.replace(/\{[A-Za-z]+\}/g, "");
+      rom = rom.replace(/\{[A-Za-z]+\}/g, "").replace(/\s{2,}/g, " ").trim();
+      zh = zh.replace(/\{[A-Za-z]+\}/g, "");
+      return { th: th, rom: rom, zh: zh };
+    }
+    function optionSelect(label, group, items, cur, key) {
+      var opts = items.map(function (o, i) { return '<option value="' + i + '"' + (i === cur ? " selected" : "") + ">" + esc(o.cn) + "</option>"; }).join("");
+      return '<label class="small" style="display:block;margin-bottom:10px"><span class="dim">' + esc(label) + '</span><select class="sel" data-gen="' + key + '">' + opts + "</select></label>";
+    }
+    function renderGenerator(extras) {
+      var si = extras.selfIntro, b = extras.builder;
+      var lines = si.templates.map(function (tpl) {
+        var f = fillTemplate(tpl, si);
+        return '<article class="card"><div class="zh">' + esc(f.zh) + "</div>" + thHtml(f.th) +
+          '<div class="romline rom">' + esc(f.rom) + '</div><div class="spkrow">' + spkBtn(f.th, false) + spkBtn(f.th, true) + "</div></article>";
+      }).join("");
+      var bTh = "", bRom = "", bZh = "";
+      var subj = b.subjects[genState.subj], verb = b.verbs[genState.verb];
+      if (subj && verb) {
+        var parts = [subj, verb];
+        if (genState.obj >= 0) parts.push(b.objects[genState.obj]);
+        if (genState.particle >= 0) parts.push(b.particles[genState.particle]);
+        bTh = parts.map(function (w) { return w.th; }).join(" ");
+        bRom = parts.map(function (w) { return w.rom; }).join(" ");
+        bZh = parts.map(function (w) { return w.zh; }).join("");
+      }
+      var pickRow = function (label, items, key, cur, allowNone) {
+        var btns = items.map(function (w, i) {
+          return '<button class="wchip' + (i === cur ? '" style="border-color:var(--accent);background:var(--accent-soft)' : "") + '" data-build="' + key + ":" + i + '">' + (Prefs.showThai ? esc(w.th) + " · " : "") + '<span class="r rom">' + esc(w.rom) + "</span> " + esc(w.zh) + "</button>";
+        }).join("");
+        if (allowNone) btns = '<button class="wchip" data-build="' + key + ':-1">（唔用）</button>' + btns;
+        return '<p class="small dim" style="margin:10px 0 5px;font-weight:700">' + esc(label) + '</p><div class="wordchips">' + btns + "</div>";
+      };
+      viewEl().innerHTML =
+        '<h2 class="page">' + esc(si.title_zh) + '</h2><p class="lead">' + esc(si.desc_zh) + "</p>" +
+        '<div class="card flat"><label class="small" style="display:block;margin-bottom:10px"><span class="dim">你個名（英文拼音照打）</span>' +
+        '<input class="txt" id="genName" type="text" placeholder="例如 Peter" value="' + esc(genState.name) + '"></label>' +
+        optionSelect("來自邊度", "countries", si.options.countries, genState.country, "country") +
+        optionSelect("職業", "jobs", si.options.jobs, genState.job, "job") +
+        optionSelect("興趣", "hobbies", si.options.hobbies, genState.hobby, "hobby") +
+        optionSelect("鍾意食", "foods", si.options.foods, genState.food, "food") +
+        optionSelect("嚟泰國做咩", "purposes", si.options.purposes, genState.purpose, "purpose") +
+        optionSelect("會留幾耐", "stays", si.options.stays, genState.stay, "stay") +
+        '<p class="note">講法跟頁頂設定（而家係' + (Prefs.gender === "m" ? "男聲 ครับ" : "女聲 ค่ะ") + "），改咗會即刻重砌下面啲句。</p></div>" +
+        lines +
+        "<h3 class='sec'>造句產生器</h3><p class='lead'>揀主詞＋動詞＋受詞＋語氣尾，即刻砌出一句正確語序嘅泰文。</p>" +
+        '<div class="card flat">' + pickRow("主詞", b.subjects, "subj", genState.subj, false) +
+        pickRow("動詞", b.verbs, "verb", genState.verb, false) +
+        pickRow("受詞（可唔用）", b.objects, "obj", genState.obj, true) +
+        pickRow("語氣尾（可唔用）", b.particles, "particle", genState.particle, true) +
+        '<div class="exbox" style="margin-top:12px"><div class="zh">' + esc(bZh) + "</div>" + thHtml(bTh) +
+        '<div class="romline rom">' + esc(bRom) + '</div><div class="spkrow">' + spkBtn(bTh, false) + spkBtn(bTh, true) + "</div></div></div>";
+      $("#genName").addEventListener("input", function (ev) { genState.name = ev.target.value; renderGeneratorSoft(extras); });
+      $all("[data-gen]").forEach(function (sel) {
+        sel.addEventListener("change", function () { genState[sel.getAttribute("data-gen")] = parseInt(sel.value, 10); renderGenerator(extras); });
+      });
+      $all("[data-build]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var parts = btn.getAttribute("data-build").split(":");
+          genState[parts[0]] = parseInt(parts[1], 10);
+          renderGenerator(extras);
+        });
+      });
+    }
+    /* 打名嗰陣唔好成頁重繪（會唔見游標），淨係更新句子部分：簡單起見重繪但保留焦點 */
+    function renderGeneratorSoft(extras) {
+      var active = document.activeElement;
+      var wasName = active && active.id === "genName";
+      renderGenerator(extras);
+      if (wasName) { var n = $("#genName"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+    }
+
+    /* ================================================================
+       進度備份／還原頁
+       ================================================================ */
+    var ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>';
+    var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    var ICON_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 21h16"/></svg>';
+    function currentProgressSummary() {
+      var q = Store.data().quiz;
+      return {
+        learnedPhrases: Store.count("lp"),
+        learnedWords: Store.count("lw"),
+        favorites: Store.count("fp") + Store.count("fw"),
+        quizRuns: q.runs,
+        quizBest: q.best
+      };
+    }
+    function backupSummaryHtml(s) {
+      return '<div class="backup-summary">' +
+        "<span>已學句子 <b>" + s.learnedPhrases + "</b></span>" +
+        "<span>已學詞語 <b>" + s.learnedWords + "</b></span>" +
+        "<span>收藏 <b>" + s.favorites + "</b> 項</span>" +
+        "<span>測驗 <b>" + s.quizRuns + "</b> 次・最佳 <b>" + s.quizBest + "</b> 分</span>" +
+        "</div>";
+    }
+    function formatBackupDate(iso) {
+      if (!iso) return "冇記錄";
+      var d = new Date(iso);
+      if (!isFinite(d.getTime())) return "冇記錄";
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+    function waitForProgressMigration() {
+      /* 等舊進度轉好先備份，令備份盡量係現行 v3；等太耐就照備份舊格式，
+         還原嗰邊識得遷移，唔好因為網絡慢就備份唔到。 */
+      return Promise.race([
+        ensureProgressReady(),
+        new Promise(function (resolve) { setTimeout(resolve, 2500); })
+      ]).catch(function () {});
+    }
+    function makeProgressBackupText() {
+      return waitForProgressMigration().then(function () {
+        var now = new Date();
+        var backup = createProgressBackup(now);
+        return { backup: backup, text: JSON.stringify(backup), fileName: progressBackupFileName(now) };
+      });
+    }
+    function downloadTextFile(text, fileName) {
+      if (!window.Blob || !window.URL || !URL.createObjectURL) return false;
+      var url = null;
+      try {
+        url = URL.createObjectURL(new Blob([text], { type: "application/json;charset=utf-8" }));
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+        return true;
+      } catch (e) {
+        if (url) { try { URL.revokeObjectURL(url); } catch (ignore) {} }
+        return false;
+      }
+    }
+    function copyTextFallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; })
+          .catch(function () { return copyTextFallback(text); });
+      }
+      return Promise.resolve(copyTextFallback(text));
+    }
+    function renderBackup() {
+      var pendingBackup = null;
+      viewEl().innerHTML =
+        '<h2 class="page">進度備份／還原</h2>' +
+        '<p class="lead">搬去新網址或者換手機之前，先喺舊網址備份，再喺新網址還原。進度跟住網址分開存，所以唔備份就帶唔過去。</p>' +
+        '<div class="card flat"><div class="zh">而家呢個網址嘅進度</div>' +
+          '<div id="backupCurrentSummary">' + backupSummaryHtml(currentProgressSummary()) + "</div>" +
+          '<p class="note" style="margin-top:0">備份會包含學咗、收藏、測驗成績、「繼續學習」位置，同埋男女聲、顯示泰文字、朗讀語速設定。</p></div>' +
+        '<h3 class="sec">1. 備份進度（喺舊網址做）</h3>' +
+        '<div class="card flat"><p style="margin:0">下載一個 JSON 備份檔，或者複製備份碼，之後去新網址還原。手機唔想處理檔案，就用備份碼。</p>' +
+          '<div class="backup-actions">' +
+            '<button class="btn" id="backupDownloadBtn" type="button">' + ICON_DOWNLOAD + "下載備份檔</button>" +
+            '<button class="btn ghost" id="backupCopyBtn" type="button">' + ICON_COPY + "複製備份碼</button>" +
+          "</div>" +
+          '<div class="backup-status" id="backupExportStatus" role="status" aria-live="polite"></div>' +
+          '<div id="backupCodeWrap" style="display:none"><label class="small" for="backupCodeOut" style="display:block;margin-top:12px;font-weight:700">備份碼（長撳全選再複製）</label>' +
+          '<textarea class="backup-code" id="backupCodeOut" readonly spellcheck="false"></textarea></div></div>' +
+        '<h3 class="sec">2. 還原進度（喺新網址做）</h3>' +
+        '<div class="card flat"><p style="margin:0">揀返備份檔，或者貼上備份碼。系統會先檢查格式，啱先俾你確認；還原用合併方式，唔會刪走呢個網址現有嘅學咗同收藏。</p>' +
+          '<div class="backup-file-wrap" style="margin-top:10px">' +
+            '<input class="backup-file" id="backupFileInput" type="file" accept=".json,application/json,text/plain" aria-label="揀備份檔還原">' +
+            '<label class="btn ghost backup-file-label" for="backupFileInput" style="width:100%;min-height:42px">' + ICON_UPLOAD + "揀備份檔還原</label>" +
+          "</div>" +
+          '<p class="small dim" style="text-align:center;margin:10px 0 0">或者貼上備份碼</p>' +
+          '<label class="small" for="backupPasteInput" style="display:block;margin-top:8px;font-weight:700">備份碼</label>' +
+          '<textarea class="backup-code" id="backupPasteInput" placeholder="喺舊網址複製咗嘅備份碼，成段貼喺呢度" spellcheck="false" autocomplete="off"></textarea>' +
+          '<button class="btn" id="backupPasteBtn" type="button" style="width:100%;min-height:42px;margin-top:10px">檢查備份碼並還原</button>' +
+          '<div class="backup-status" id="backupImportStatus" role="status" aria-live="polite"></div>' +
+          '<div class="backup-confirm" id="backupConfirm" role="alertdialog" aria-labelledby="backupConfirmTitle" aria-describedby="backupConfirmDesc"></div>' +
+        "</div>" +
+        '<p class="note">還原完成後會自動重新載入，進度即刻生效。舊版進度備份都還原到，系統會自動轉做現行格式；唔使清除瀏覽器資料。</p>';
+
+      function showStatus(id, type, message) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.className = "backup-status show " + type;
+        el.textContent = message;
+      }
+      function setExportBusy(busy) {
+        ["backupDownloadBtn", "backupCopyBtn"].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (b) b.disabled = busy;
+        });
+      }
+      function revealBackupCode(text) {
+        var wrap = document.getElementById("backupCodeWrap");
+        var out = document.getElementById("backupCodeOut");
+        if (!wrap || !out) return;
+        wrap.style.display = "";
+        out.value = text;
+        out.focus();
+        out.select();
+        try { out.setSelectionRange(0, out.value.length); } catch (e) {}
+      }
+      function hideConfirm() {
+        pendingBackup = null;
+        var box = document.getElementById("backupConfirm");
+        if (box) { box.className = "backup-confirm"; box.innerHTML = ""; }
+      }
+      function prepareImport(text, sourceLabel) {
+        var backup;
+        try {
+          backup = validateProgressBackupText(text);
+        } catch (e) {
+          hideConfirm();
+          showStatus("backupImportStatus", "err", e && e.message ? e.message : "備份格式唔啱。冇寫入任何進度。");
+          return;
+        }
+        pendingBackup = backup;
+        var s = backup.summary;
+        var summary = {
+          learnedPhrases: s.learnedPhrases,
+          learnedWords: s.learnedWords,
+          favorites: s.favoritePhrases + s.favoriteWords,
+          quizRuns: s.quizRuns,
+          quizBest: s.quizBest
+        };
+        var box = document.getElementById("backupConfirm");
+        if (!box) return;
+        box.innerHTML =
+          '<h3 id="backupConfirmTitle" tabindex="-1">確認合併還原？</h3>' +
+          '<p id="backupConfirmDesc">呢份備份嚟自' + esc(sourceLabel) + "，備份時間：" + esc(formatBackupDate(backup.exportedAt)) + "。</p>" +
+          backupSummaryHtml(summary) +
+          "<p>撳確認後，備份入面嘅學咗同收藏會合併入現時進度，<b>唔會刪走現有記錄</b>；測驗保留較好成績；男女聲、顯示同語速設定會跟備份。完成後會自動重新載入。</p>" +
+          (backup.progress.v < Store.VERSION
+            ? "<p>呢份係舊版進度格式，還原後會自動轉做現行格式；已經刪走嘅內容記錄會自動略過。</p>"
+            : "") +
+          '<div class="backup-actions">' +
+            '<button class="btn ghost" id="backupCancelBtn" type="button">取消</button>' +
+            '<button class="btn" id="backupConfirmBtn" type="button">確認合併還原</button>' +
+          "</div>";
+        box.className = "backup-confirm show";
+        showStatus("backupImportStatus", "ok", "備份格式正確。請睇清楚下面內容，確認先會寫入進度。");
+        $("#backupCancelBtn").addEventListener("click", function () {
+          hideConfirm();
+          showStatus("backupImportStatus", "ok", "已取消還原，現時進度冇改動。");
+        });
+        $("#backupConfirmBtn").addEventListener("click", function () {
+          if (!pendingBackup) return;
+          var confirmBtn = document.getElementById("backupConfirmBtn");
+          var cancelBtn = document.getElementById("backupCancelBtn");
+          if (confirmBtn) confirmBtn.disabled = true;
+          if (cancelBtn) cancelBtn.disabled = true;
+          try {
+            Store.importBackup(pendingBackup);
+          } catch (e) {
+            if (confirmBtn) confirmBtn.disabled = false;
+            if (cancelBtn) cancelBtn.disabled = false;
+            showStatus("backupImportStatus", "err", e && e.message ? e.message : "還原失敗，現時進度冇改動。");
+            return;
+          }
+          pendingBackup = null;
+          box.className = "backup-confirm";
+          box.innerHTML = "";
+          showStatus("backupImportStatus", "ok", "還原成功，正在重新載入，進度即刻生效…");
+          setTimeout(function () { location.reload(); }, 700);
+        });
+        var title = document.getElementById("backupConfirmTitle");
+        if (title) title.focus();
+        if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
+      }
+
+      $("#backupDownloadBtn").addEventListener("click", function () {
+        setExportBusy(true);
+        showStatus("backupExportStatus", "ok", "整緊備份檔…");
+        makeProgressBackupText().then(function (made) {
+          if (downloadTextFile(made.text, made.fileName)) {
+            showStatus("backupExportStatus", "ok", "已下載 " + made.fileName + "。去新網址開「進度備份／還原」，揀呢個檔還原就得。");
+          } else {
+            revealBackupCode(made.text);
+            showStatus("backupExportStatus", "err", "呢個瀏覽器下載唔到檔案，已經顯示備份碼，長撳複製一樣用到。");
+          }
+        }).catch(function () {
+          showStatus("backupExportStatus", "err", "整備份失敗，請再試一次。現時進度冇改動。");
+        }).then(function () { setExportBusy(false); });
+      });
+      $("#backupCopyBtn").addEventListener("click", function () {
+        setExportBusy(true);
+        showStatus("backupExportStatus", "ok", "整緊備份碼…");
+        makeProgressBackupText().then(function (made) {
+          return copyTextToClipboard(made.text).then(function (ok) {
+            if (ok) {
+              showStatus("backupExportStatus", "ok", "備份碼已複製。去新網址開「進度備份／還原」，貼上還原就得。");
+            } else {
+              revealBackupCode(made.text);
+              showStatus("backupExportStatus", "err", "自動複製唔到，已經顯示備份碼，長撳全選再複製。");
+            }
+          });
+        }).catch(function () {
+          showStatus("backupExportStatus", "err", "整備份碼失敗，請再試一次。現時進度冇改動。");
+        }).then(function () { setExportBusy(false); });
+      });
+      $("#backupFileInput").addEventListener("change", function (ev) {
+        var input = ev.target;
+        var file = input.files && input.files[0];
+        input.value = "";
+        if (!file) return;
+        if (file.size > BACKUP_MAX_CHARS) {
+          hideConfirm();
+          showStatus("backupImportStatus", "err", "呢個檔案太大，唔似係進度備份檔。冇寫入任何進度。");
+          return;
+        }
+        showStatus("backupImportStatus", "ok", "讀緊備份檔「" + file.name + "」…");
+        var readPromise;
+        if (file.text) {
+          readPromise = file.text();
+        } else {
+          readPromise = new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () { resolve(String(reader.result || "")); };
+            reader.onerror = function () { reject(reader.error || new Error("read failed")); };
+            reader.readAsText(file);
+          });
+        }
+        readPromise.then(function (text) {
+          prepareImport(text, "備份檔「" + file.name + "」");
+        }).catch(function () {
+          hideConfirm();
+          showStatus("backupImportStatus", "err", "讀唔到呢個檔案，請再揀一次，或者改用備份碼。冇寫入任何進度。");
+        });
+      });
+      $("#backupPasteBtn").addEventListener("click", function () {
+        prepareImport($("#backupPasteInput").value, "貼上嘅備份碼");
+      });
+      ensureProgressReady().then(function () {
+        var el = document.getElementById("backupCurrentSummary");
+        if (el && parseHash().head === "backup") el.innerHTML = backupSummaryHtml(currentProgressSummary());
+      }).catch(function () {});
+    }
+
+    /* ================================================================
+       我嘅收藏 + 今日溫習
+       ================================================================ */
+    function renderFavorites() {
+      Promise.all([loadData(), loadVocab(), ensureProgressReady()]).then(function (arr) {
+        if (parseHash().head !== "favorites") return;
+        var data = arr[0], bank = arr[1];
+        SPK = [];
+        var fp = Store.data().fp, fw = Store.data().fw;
+        var phraseHtml = "";
+        data.categories.forEach(function (c) {
+          c.phrases.forEach(function (p) {
+            var key = phraseKey(p);
+            if (key && fp[key]) phraseHtml += phraseCard(p, c.title_zh, key);
+          });
+        });
+        var wordHtml = "";
+        bank.groups.forEach(function (g) {
+          g.words.forEach(function (w) {
+            var key = wordKey(w);
+            if (key && fw[key]) wordHtml += bankWordCard(w, g.title_zh, key);
+          });
+        });
+        data.categories.forEach(function (c) {
+          c.vocab.forEach(function (v) {
+            var key = wordKey(v);
+            if (key && fw[key]) wordHtml += catVocabCard(c, v);
+          });
+        });
+        viewEl().innerHTML = '<h2 class="page">我嘅收藏</h2>' +
+          '<p class="lead">收藏咗嘅句子同詞語集中喺呢度，隨時返嚟練。撳多次「★ 已收藏」就會取消收藏。</p>' +
+          "<h3 class='sec'>收藏句子（" + Store.count("fp") + "）</h3>" +
+          (phraseHtml || '<p class="dim">未有收藏句子。喺句子卡撳「☆ 收藏」就會出現喺呢度。</p>') +
+          "<h3 class='sec'>收藏詞語（" + Store.count("fw") + "）</h3>" +
+          (wordHtml || '<p class="dim">未有收藏詞語。喺詞語卡撳「☆ 收藏」就會出現喺呢度。</p>');
+      }).catch(loadError);
+    }
+    function renderReview() {
+      Promise.all([loadData(), ensureProgressReady()]).then(function (arr) {
+        var data = arr[0];
+        if (parseHash().head !== "review") return;
+        SPK = [];
+        var d = new Date();
+        var s = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+        /* 每日固定種子：同一日抽到同一批，聽日先換新一批 */
+        var rnd = function () { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+        var unlearned = [], learned = [];
+        data.categories.forEach(function (c) {
+          c.phrases.forEach(function (p) {
+            var item = { c: c, p: p, key: phraseKey(p) };
+            (Store.has("lp", item.key) ? learned : unlearned).push(item);
+          });
+        });
+        var shuffle = function (arr) {
+          for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+          return arr;
+        };
+        shuffle(unlearned); shuffle(learned);
+        var picks = unlearned.slice(0, 10);
+        if (picks.length < 10) picks = picks.concat(learned.slice(0, 10 - picks.length));
+        var dateStr = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+        viewEl().innerHTML = '<h2 class="page">今日溫習</h2>' +
+          '<p class="lead">' + dateStr + "：抽咗 " + picks.length + " 句出嚟溫（優先抽未學嘅）。全站仲有 " + unlearned.length + " 句未標記學咗；學識邊句就撳嗰張卡嘅「標記學咗」，聽日會再抽過。</p>" +
+          (picks.length ? picks.map(function (it) { return phraseCard(it.p, it.c.title_zh, it.key); }).join("") : '<p class="dim">冇句子可抽。</p>');
+      }).catch(loadError);
+    }
+
+    /* ================================================================
+       主路由
+       ================================================================ */
+    var META = null;
+    var EXTRAS = null;
+    var prevHash = location.hash || "#/";
+    function render() {
+      var route = parseHash();
+      /* 記低離開嗰頁做「繼續學習」：hash + 當時頁頂標題（分類名等） */
+      if (prevHash && prevHash !== location.hash && prevHash !== "#/" && prevHash !== "#") {
+        Store.setLast(prevHash, $("#hdrTitle").textContent);
+      }
+      prevHash = location.hash || "#/";
+      setChrome(route);
+      Speak.stop();
+      window.scrollTo(0, 0);
+      SPK = [];
+      detailSeq = 0;
+      if (!META) { loading(); return; }
+      var head = route.head;
+      if (head === "" ) { renderHome(META); return; }
+      if (head === "sentences") { renderSentences(META); return; }
+      if (head === "category") { loading(); Promise.all([loadData(), ensureProgressReady()]).then(function (a) { if (parseHash().tail === route.tail) { SPK = []; renderCategory(META, a[0], route.tail); } }).catch(loadError); return; }
+      if (head === "dialogues") { loading(); loadData().then(function (d) { SPK = []; renderDialogues(d); }).catch(loadError); return; }
+      if (head === "guide") { loading(); loadData().then(function (d) { renderGuide(d); }).catch(loadError); return; }
+      if (head === "roadmap") { loading(); loadData().then(function (d) { renderRoadmap(d); }).catch(loadError); return; }
+      if (head === "path") { loading(); loadData().then(function (d) { renderPath(d, META); }).catch(loadError); return; }
+      if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { SPK = []; renderVocab(a[0]); }).catch(loadError); return; }
+      if (head === "scenarios") { loading(); loadScenarios().then(function (p) { renderScenarios(p); }).catch(loadError); return; }
+      if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (parseHash().tail === route.tail) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
+      if (head === "grammar") { loading(); loadGrammar().then(function (p) { SPK = []; renderGrammar(p, route.tail === "patterns" || route.tail === "function-words" ? route.tail : null); }).catch(loadError); return; }
+      if (head === "favorites") { loading(); renderFavorites(); return; }
+      if (head === "review") { loading(); renderReview(); return; }
+      if (head === "backup") { renderBackup(); return; }
+      if (head === "quiz") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderQuiz(x); }).catch(loadError); return; }
+      if (head === "slang") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderSlang(x); }).catch(loadError); return; }
+      if (head === "songs") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderSongs(x); }).catch(loadError); return; }
+      if (head === "appendix") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderAppendix(x); }).catch(loadError); return; }
+      if (head === "generator") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderGenerator(x); }).catch(loadError); return; }
+      renderHome(META);
+    }
+    window.addEventListener("hashchange", render);
+
+    /* ---------- 啟動 ----------
+       首屏關鍵路徑淨係載 meta.json（約 20KB）：主頁、選單、統計全部靠佢
+       就 render 到。extras／data／vocab 全部改做背景預熱或者入到嗰頁
+       先按需載入，唔阻塞首屏。進度遷移喺背景行（ensureProgressReady），
+       而會顯示進度嘅頁面 render 前會等埋佢，保證唔會顯示錯進度。 */
+    syncGenderBtn();
+    loadMeta().then(function (meta) {
+      META = meta;
+      buildDrawer(META);
+      __booted = true;
+      render();
+      Speak.updateVoiceHint();
+      /* 背景預熱：extras 返到嚟就存低俾產生器頁用；進度遷移同時進行 */
+      loadExtras().then(function (x) { EXTRAS = x; }).catch(function () {});
+      ensureProgressReady();
+    }).catch(function () {
+      viewEl().innerHTML = '<div class="errbox">內容載入失敗，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+    });
+    </script>
+  </body>
+</html>

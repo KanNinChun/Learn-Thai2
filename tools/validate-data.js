@@ -1,0 +1,322 @@
+#!/usr/bin/env node
+/* ================================================================
+   資料驗證腳本（維護工具，唔係網站本體，唔使 deploy 佢嚟行網站）
+   ----------------------------------------------------------------
+   做咩：改完 assets/data/*.json 之後（加詞、加句、改內容），
+   deploy 之前跑一次，檢查有冇整爛資料：
+
+     1. 六份 JSON 全部 parse 到（冇打漏逗號之類）
+     2. 每條句子／詞語／情景答案齊 id、泰文 th、拼音 rom、中文 zh；
+        詞庫詞要有詞性 pos_zh；測驗題 answer_index 唔越界、有講解
+     3. id 格式正確（p-/w-/a- 加數字）、全站唯一；
+        tools/id-counters.json 嘅下一個號碼唔細過已用最大值
+        （細過就會派到重複 id）
+     4. 逐詞拆解卡：每張卡嘅泰文要喺返所屬句子（或者佢嘅男版句）
+        入面出現 — 呢一步係捉「同音錯字卡」嘅（例如句入面係
+        หน่อย 軟化詞，張卡寫咗 น้อย；句入面係 ถ่าย 影相，張卡
+        寫咗 ไทย 泰國 — 拼音一樣但字唔同，撳卡朗讀會讀錯字）。
+        男女版共用同一份拆解，所以卡喺 th 或者 th_m 任何一句
+        出現都算合格；「/」分隔嘅變體卡，任何一個變體出現都得。
+     5. 同一份拆解入面唔可以有重複卡（同 th+rom 出現次數
+        多過句子入面嗰個詞出現嘅次數）
+     6. 內容字串唔可以有 {xxx} 模板佔位符殘留（產生器模板除外，
+        嗰啲係俾 index.html 嘅 fillTemplate 換嘅）
+     7. meta.json 嘅數字（分類數、每分類句數／詞數、全站統計）
+        要同 data/vocab/scenarios/grammar/extras 嘅實際數量對得返
+
+   用法：
+     node tools/validate-data.js
+
+   冇問題會印一行總結兼 exit 0；有問題會逐條列出兼 exit 1。
+   同 tools/assign-ids.js 分工：嗰支管 id 派發＋唯一性，
+   呢支管內容完整性。加完新內容嘅固定流程：
+     node tools/assign-ids.js && node tools/validate-data.js
+   ================================================================ */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..");
+const DATA_DIR = path.join(ROOT, "assets", "data");
+const problems = [];
+const bad = (msg) => problems.push(msg);
+const isStr = (x) => typeof x === "string" && x.trim().length > 0;
+const flat = (s) => String(s || "").replace(/ /g, "");
+
+function readJSON(name) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(DATA_DIR, name), "utf8"));
+  } catch (e) {
+    bad(name + " parse 失敗：" + e.message);
+    return null;
+  }
+}
+const D = readJSON("data.json"), V = readJSON("vocab.json"), S = readJSON("scenarios.json"),
+      G = readJSON("grammar.json"), E = readJSON("extras.json"), M = readJSON("meta.json");
+if (!D || !V || !S || !G || !E || !M) {
+  console.error("有 JSON 讀唔到，先修好再驗證：\n" + problems.join("\n"));
+  process.exit(1);
+}
+
+/* ---------- id 登記 ---------- */
+const ids = new Map();
+function regId(id, ctx) {
+  if (!id) { bad(ctx + "：冇 id（跑 node tools/assign-ids.js 派返）"); return; }
+  if (!/^[pwa]-\d+$/.test(id)) bad(ctx + "：id 格式異常「" + id + "」");
+  if (ids.has(id)) bad(ctx + "：id 重複「" + id + "」（首次出現喺 " + ids.get(id) + "）");
+  else ids.set(id, ctx);
+}
+
+/* ---------- 拆解卡檢查 ---------- */
+const DIGIT_WORDS = ["ศูนย์", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า", "สิบ", "ร้อย", "พัน", "หมื่น", "แสน", "ล้าน"];
+function isDigitCard(th) {
+  let rest = flat(th);
+  for (const d of DIGIT_WORDS) rest = rest.split(d).join("");
+  return rest === "";
+}
+function checkCards(words, ctxTh, ctxThM, ctx) {
+  if (!Array.isArray(words)) return;
+  /* ฯ 係泰文縮略符號（กรุงเทพฯ = กรุงเทพ），比對嗰陣兩邊都剝走佢 */
+  const targets = [flat(ctxTh), flat(ctxThM)].filter(Boolean).map((t) => t.replace(/ฯ/g, ""));
+  if (!targets.length) return;
+  const counts = {};
+  for (const w of words) {
+    if (!w || !isStr(w.th) || !isStr(w.rom) || !isStr(w.zh)) {
+      bad(ctx + "：拆解卡缺 th/rom/zh：" + JSON.stringify(w).slice(0, 60));
+      continue;
+    }
+    /* 句型卡（含「...」嘅唔連續句型，例如 ไม่...เลย）唔係逐字卡，跳過 */
+    if (w.th.includes("...") || w.th.includes("…")) continue;
+    /* 電話號碼類：句入面係阿拉伯數字（โทร 191），張卡係泰文數字讀法，合法 */
+    if (isDigitCard(w.th) && targets.some((t) => /[0-9]/.test(t))) continue;
+    const variants = w.th.includes("/") ? w.th.split("/").map((s) => s.trim()) : [w.th];
+    const inSentence = variants.some((v) => targets.some((t) => t.includes(flat(v).replace(/ฯ/g, ""))));
+    if (!inSentence) bad(ctx + "：卡「" + w.th + "」（" + w.rom + "／" + w.zh + "）唔喺句中出現，可能係同音錯字卡");
+    if (!w.th.includes("/")) {
+      const k = w.th + "|" + w.rom;
+      counts[k] = (counts[k] || 0) + 1;
+      if (counts[k] > 1) {
+        let occ = 0;
+        for (const t of targets) {
+          let n = 0, i = 0; const fv = flat(w.th);
+          while ((i = t.indexOf(fv, i)) >= 0) { n++; i += fv.length; }
+          occ = Math.max(occ, n);
+        }
+        if (counts[k] > Math.max(occ, 1)) bad(ctx + "：重複卡「" + k + "」出現 " + counts[k] + " 次，句子只出現 " + occ + " 次");
+      }
+    }
+  }
+}
+function checkExample(ex, ctxThM, ctx) {
+  if (!ex) return;
+  if (!isStr(ex.th) || !isStr(ex.rom) || !isStr(ex.zh)) bad(ctx + "：例句缺 th/rom/zh");
+  checkCards(ex.words, ex.th, null, ctx + " 例句");
+}
+
+/* ---------- data.json：分類句子／分類詞／對話 ---------- */
+let phraseCount = 0, catVocabCount = 0, dialogueLines = 0;
+for (const c of D.categories) {
+  if (!isStr(c.id) || !isStr(c.title_zh)) bad("data.json：有分類缺 id/title_zh");
+  if (!Array.isArray(c.phrases) || !c.phrases.length) bad("分類 " + c.id + "：冇句子");
+  for (const p of c.phrases || []) {
+    phraseCount++;
+    const ctx = "分類 " + c.id + "/" + (p.id || "?");
+    regId(p.id, ctx);
+    if (p.id && !/^p-\d+$/.test(p.id)) bad(ctx + "：句子 id 應該係 p- 開頭");
+    if (!isStr(p.th) || !isStr(p.rom) || !isStr(p.zh)) bad(ctx + "：句子缺 th/rom/zh");
+    if ((p.th_m && !p.rom_m) || (!p.th_m && p.rom_m)) bad(ctx + "：th_m/rom_m 唔成對");
+    checkCards(p.words, p.th, p.th_m, ctx);
+    checkExample(p.example, null, ctx);
+  }
+  for (const w of c.vocab || []) {
+    catVocabCount++;
+    const ctx = "分類 " + c.id + " 詞彙/" + (w.id || "?");
+    regId(w.id, ctx);
+    if (!isStr(w.th) || !isStr(w.rom) || !isStr(w.zh)) bad(ctx + "：分類詞缺 th/rom/zh");
+    checkExample(w.example, null, ctx);
+  }
+  const lines = (c.dialogue && c.dialogue.lines) || [];
+  if (!lines.length) bad("分類 " + c.id + "：冇對話 dialogue.lines");
+  dialogueLines += lines.length;
+  lines.forEach((l, i) => {
+    if (!isStr(l.th) || !isStr(l.rom) || !isStr(l.zh)) bad("分類 " + c.id + " 對話[" + i + "]：缺 th/rom/zh");
+    checkCards(l.words, l.th, null, "分類 " + c.id + " 對話[" + i + "]");
+  });
+}
+
+/* ---------- vocab.json ---------- */
+let vocabCount = 0;
+for (const g of V.groups) {
+  for (const w of g.words || []) {
+    vocabCount++;
+    const ctx = "詞庫 " + g.id + "/" + (w.id || "?");
+    regId(w.id, ctx);
+    if (w.id && !/^w-\d+$/.test(w.id)) bad(ctx + "：詞語 id 應該係 w- 開頭");
+    if (!isStr(w.th) || !isStr(w.rom) || !isStr(w.zh)) bad(ctx + "：詞語缺 th/rom/zh");
+    if (!isStr(w.pos_zh)) bad(ctx + "：詞語缺 pos_zh（詞性）");
+    checkExample(w.example, null, ctx);
+  }
+}
+
+/* ---------- scenarios.json ---------- */
+let answerCount = 0;
+for (const sc of S.scenarios) {
+  if (!Array.isArray(sc.exchanges) || !sc.exchanges.length) bad("情景 " + sc.id + "：冇 exchanges");
+  if (!Array.isArray(sc.full_dialogue) || !sc.full_dialogue.length) bad("情景 " + sc.id + "：冇 full_dialogue");
+  (sc.full_dialogue || []).forEach((l, i) => {
+    if (!isStr(l.th) || !isStr(l.rom) || !isStr(l.zh)) bad("情景 " + sc.id + " 完整對話[" + i + "]：缺 th/rom/zh");
+    checkCards(l.words, l.th, null, "情景 " + sc.id + " 完整對話[" + i + "]");
+  });
+  for (const ex of sc.exchanges || []) {
+    if (!ex.ask || !isStr(ex.ask.th) || !isStr(ex.ask.rom) || !isStr(ex.ask.zh)) bad("情景 " + sc.id + "：ask 缺 th/rom/zh");
+    else checkCards(ex.ask.words, ex.ask.th, null, "情景 " + sc.id + " ask");
+    if (!Array.isArray(ex.answers) || !ex.answers.length) bad("情景 " + sc.id + "：exchange 冇 answers");
+    for (const a of ex.answers || []) {
+      answerCount++;
+      const ctx = "情景 " + sc.id + "/" + (a.id || "?");
+      regId(a.id, ctx);
+      if (a.id && !/^a-\d+$/.test(a.id)) bad(ctx + "：答案 id 應該係 a- 開頭");
+      if (!isStr(a.th) || !isStr(a.rom) || !isStr(a.zh)) bad(ctx + "：答案缺 th/rom/zh");
+      checkCards(a.words, a.th, a.th_m, ctx);
+    }
+  }
+}
+
+/* ---------- grammar.json ---------- */
+/* 基本句型（文法頁頂嗰節）：公式＋例句＋逐詞拆解，男女版要成對 */
+if (!Array.isArray(G.sentence_patterns) || !G.sentence_patterns.length) bad("grammar.json：冇 sentence_patterns（基本句型）");
+for (const sp of G.sentence_patterns || []) {
+  const ctx = "基本句型「" + (sp.pattern_zh || "?") + "」";
+  for (const k of ["pattern_zh", "th", "rom", "zh", "note_zh"]) {
+    if (!isStr(sp[k])) bad(ctx + "：缺 " + k);
+  }
+  if ((sp.th_m && !sp.rom_m) || (!sp.th_m && sp.rom_m)) bad(ctx + "：th_m/rom_m 唔成對");
+  if (!Array.isArray(sp.words) || !sp.words.length) bad(ctx + "：冇逐詞拆解 words");
+  checkCards(sp.words, sp.th, sp.th_m, ctx);
+}
+/* 實用功能詞（文法頁頂嗰節）：每詞齊 th/rom/zh/用法位置/用法講解，
+   例句要有逐詞拆解卡 */
+let functionWordCount = 0;
+if (!G.function_words || !Array.isArray(G.function_words.groups) || !G.function_words.groups.length) {
+  bad("grammar.json：冇 function_words（實用功能詞）");
+}
+for (const gr of (G.function_words && G.function_words.groups) || []) {
+  if (!isStr(gr.title_zh)) bad("實用功能詞：有組缺 title_zh");
+  for (const fw of gr.items || []) {
+    functionWordCount++;
+    const ctx = "實用功能詞「" + (fw.th || "?") + "」";
+    for (const k of ["th", "rom", "zh", "pos_zh", "usage_zh"]) {
+      if (!isStr(fw[k])) bad(ctx + "：缺 " + k);
+    }
+    if (!Array.isArray(fw.examples) || !fw.examples.length) bad(ctx + "：冇例句 examples");
+    for (const ex of fw.examples || []) {
+      if (!isStr(ex.th) || !isStr(ex.rom) || !isStr(ex.zh)) bad(ctx + " 例句缺 th/rom/zh");
+      if (!Array.isArray(ex.words) || !ex.words.length) bad(ctx + " 例句冇逐詞拆解 words");
+      checkCards(ex.words, ex.th, null, ctx + " 例句");
+    }
+  }
+}
+for (const sec of G.sections) {
+  for (const ex of sec.examples || []) {
+    if (!isStr(ex.th) || !isStr(ex.rom) || !isStr(ex.zh)) bad("文法 " + sec.title_zh + "：例句缺 th/rom/zh");
+    checkCards(ex.breakdown, ex.th, null, "文法 " + sec.title_zh + " 例句");
+  }
+}
+for (const ex of G.exercises || []) {
+  for (const k of ["prompt_zh", "answer_th", "answer_rom", "answer_zh", "explain_zh"]) {
+    if (!isStr(ex[k])) bad("造句練習 " + ex.id + "：缺 " + k);
+  }
+  checkCards(ex.words, ex.answer_th, null, "造句練習 " + ex.id);
+}
+
+/* ---------- extras.json ---------- */
+(E.quiz.questions || []).forEach((q, i) => {
+  const ctx = "測驗題[" + i + "]";
+  if (!isStr(q.question_zh)) bad(ctx + "：缺 question_zh");
+  if (!Array.isArray(q.options) || q.options.length < 2) bad(ctx + "：選項少於 2 個");
+  if (typeof q.answer_index !== "number" || q.answer_index < 0 || q.answer_index >= (q.options || []).length) {
+    bad(ctx + "：answer_index 越界（" + q.answer_index + "）");
+  }
+  if (!isStr(q.explain_zh)) bad(ctx + "：缺 explain_zh");
+});
+for (const e of E.slang.entries || []) {
+  if (!isStr(e.th) || !isStr(e.rom) || !isStr(e.zh)) bad("俚語 " + e.id + "：缺 th/rom/zh");
+  checkCards(e.words, e.th, null, "俚語 " + e.id);
+  checkExample(e.example, null, "俚語 " + e.id);
+}
+for (const song of E.songs.songs || []) {
+  for (const l of (song.chorus_lines || []).concat(song.lines || [])) {
+    if (!isStr(l.th) || !isStr(l.rom) || !isStr(l.zh)) bad("歌曲 " + song.id + "：歌詞行缺 th/rom/zh");
+    checkCards(l.words, l.th, null, "歌曲 " + song.id);
+  }
+  for (const v of song.vocab || []) {
+    if (!isStr(v.th) || !isStr(v.rom) || !isStr(v.zh)) bad("歌曲 " + song.id + "：重點詞缺 th/rom/zh");
+  }
+}
+
+/* ---------- 佔位符殘留（產生器模板除外） ---------- */
+function scanPlaceholders(obj, where) {
+  if (typeof obj === "string") {
+    if (/\{[a-zA-Z]+\}/.test(obj)) bad(where + "：殘留佔位符：" + obj.slice(0, 60));
+    return;
+  }
+  if (Array.isArray(obj)) obj.forEach((v, i) => scanPlaceholders(v, where + "[" + i + "]"));
+  else if (obj && typeof obj === "object") for (const k of Object.keys(obj)) scanPlaceholders(obj[k], where + "." + k);
+}
+scanPlaceholders(D.categories, "data.categories");
+scanPlaceholders(V.groups, "vocab.groups");
+scanPlaceholders(S.scenarios, "scenarios");
+scanPlaceholders(G.sentence_patterns, "grammar.sentence_patterns");
+scanPlaceholders(G.function_words, "grammar.function_words");
+scanPlaceholders(E.quiz, "extras.quiz");
+scanPlaceholders(E.slang, "extras.slang");
+
+/* ---------- id counters ---------- */
+try {
+  const counters = JSON.parse(fs.readFileSync(path.join(__dirname, "id-counters.json"), "utf8"));
+  const max = { p: 0, w: 0, a: 0 };
+  for (const id of ids.keys()) {
+    const m = /^([pwa])-(\d+)$/.exec(id);
+    if (m) max[m[1]] = Math.max(max[m[1]], +m[2]);
+  }
+  for (const k of ["p", "w", "a"]) {
+    if (!(counters[k] > max[k])) bad("id-counters.json：" + k + " 嘅下一個號碼 " + counters[k] + " 細過已用最大值 " + max[k] + "，會派到重複 id");
+  }
+} catch (e) {
+  bad("id-counters.json 讀唔到：" + e.message);
+}
+
+/* ---------- meta.json 對數 ---------- */
+if (M.categories.length !== D.categories.length) bad("meta：分類數 " + M.categories.length + " != data.json " + D.categories.length);
+M.categories.forEach((mc, i) => {
+  const dc = D.categories[i];
+  if (!dc) return;
+  if (mc.id !== dc.id) bad("meta：分類[" + i + "] id " + mc.id + " != data.json " + dc.id);
+  if (mc.phraseCount !== dc.phrases.length) bad("meta：" + mc.id + " phraseCount " + mc.phraseCount + " != 實際 " + dc.phrases.length);
+  if (mc.vocabCount !== (dc.vocab || []).length) bad("meta：" + mc.id + " vocabCount " + mc.vocabCount + " != 實際 " + (dc.vocab || []).length);
+});
+const expect = [
+  ["stats.phrases", M.stats.phrases, phraseCount],
+  ["stats.categories", M.stats.categories, D.categories.length],
+  ["stats.dialogue_lines", M.stats.dialogue_lines, dialogueLines],
+  ["vocabStats.words", M.vocabStats.words, vocabCount],
+  ["quizCount", M.quizCount, (E.quiz.questions || []).length],
+  ["slangCount", M.slangCount, (E.slang.entries || []).length],
+  ["songVocabCount", M.songVocabCount, (E.songs.songs || []).reduce((n, s) => n + (s.vocab || []).length, 0)],
+  ["grammarSectionCount", M.grammarSectionCount, G.sections.length],
+  ["grammarPatternCount", M.grammarPatternCount, (G.sentence_patterns || []).length],
+  ["grammarFunctionWordCount", M.grammarFunctionWordCount, functionWordCount],
+  ["grammarExerciseCount", M.grammarExerciseCount, G.exercises.length],
+];
+for (const [label, got, want] of expect) {
+  if (got !== want) bad("meta：" + label + " 寫 " + got + "，實際 " + want);
+}
+
+/* ---------- 總結 ---------- */
+console.log("驗證範圍：句子 " + phraseCount + "、詞庫詞 " + vocabCount + "、分類詞 " + catVocabCount + "、情景答案 " + answerCount + "、id 共 " + ids.size + " 個");
+if (problems.length) {
+  console.error("\n發現 " + problems.length + " 個問題：");
+  for (const p of problems) console.error("  ✗ " + p);
+  process.exit(1);
+}
+console.log("✓ 全部通過：欄位齊全、id 唯一、拆解卡對得返句子、meta 數字一致。");

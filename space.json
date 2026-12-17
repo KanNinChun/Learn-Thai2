@@ -1,0 +1,8 @@
+{
+  "description": "A Thai language learning website for a Hong Kong beginner learning daily Thai conversation, with categorized phrases, vocabulary, dialogues and audio.",
+  "entry": "index.html",
+  "name": "泰文學習網站 Chrome 版",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "tai-wen-xue-xi-wang-zhan-chrome-ban"
+}
