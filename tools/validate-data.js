@@ -23,6 +23,20 @@
         嗰啲係俾 index.html 嘅 fillTemplate 換嘅）
      7. meta.json 嘅數字（分類數、每分類句數／詞數、全站統計）
         要同 data/vocab/scenarios/grammar/extras 嘅實際數量對得返
+     8. 男女聲男女版齊全：跟切換嘅句子／例句（主句子、句子例句、
+        詞庫例句、基本句型、文法例句、造句練習答案、情景用戶答案）
+        th/rom 一律係女版（ค่ะ／คะ、ฉัน），有禮貌尾或者ฉัน就必須
+        有 th_m/rom_m 男版（ครับ、ผม），唔可以將ครับ版寫入 th
+        扮女版（2026-12-17 文法例句漏男版、男聲模式仲顯示ค่ะ
+        就係咁嚟）。唔跟切換嘅固定講者內容（對話、情景對方問句、
+        對方答句、歌詞、測驗選項、詞庫教緊男女詞本身嗰幾條例句）
+        唔受呢條管。
+     9. 逐詞拆解卡唔可以抄成句／複合詞意思：同一句入面唔同泰文詞
+        唔可以有相同嘅中文核心解釋（例如 เป็น／ยังไง／บ้าง 三張卡
+        全部寫「點」）。每張卡要講返隻字自己嘅語境意思，複合詞成句
+        意思放括號補充。例外：ฉัน／ผม 代詞對、語氣詞卡（นะ／นะคะ／
+        สิ 等本身都係「啦／呀」，靠括號分角色）、複合詞卡＋組成部分卡
+        並列（例如 ขอโทษ／ขอโทษค่ะ）。
 
    用法：
      node tools/validate-data.js
@@ -85,6 +99,7 @@ function checkCards(words, ctxTh, ctxThM, ctx) {
       bad(ctx + "：拆解卡缺 th/rom/zh：" + JSON.stringify(w).slice(0, 60));
       continue;
     }
+    if ((w.th_m && !w.rom_m) || (!w.th_m && w.rom_m)) bad(ctx + "：拆解卡「" + w.th + "」th_m/rom_m 唔成對");
     /* 句型卡（含「...」嘅唔連續句型，例如 ไม่...เลย）唔係逐字卡，跳過 */
     if (w.th.includes("...") || w.th.includes("…")) continue;
     /* 電話號碼類：句入面係阿拉伯數字（โทร 191），張卡係泰文數字讀法，合法 */
@@ -106,11 +121,61 @@ function checkCards(words, ctxTh, ctxThM, ctx) {
       }
     }
   }
+  checkDuplicateGloss(words, ctx);
 }
-function checkExample(ex, ctxThM, ctx) {
+/* 同一句拆解卡重複解釋檢查（見檔頭第 9 點） */
+function checkDuplicateGloss(words, ctx) {
+  if (!Array.isArray(words)) return;
+  const core = (zh) => String(zh || "").replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").trim();
+  const groups = {};
+  for (const w of words) {
+    if (!w || !isStr(w.th) || !isStr(w.zh)) continue;
+    const c = core(w.zh);
+    if (!c) continue;
+    (groups[c] = groups[c] || []).push(w);
+  }
+  for (const c of Object.keys(groups)) {
+    const ws = groups[c];
+    const ths = [...new Set(ws.map((w) => w.th))];
+    if (ws.length < 2 || ths.length < 2) continue;
+    if (ths.every((t) => t === "ฉัน" || t === "ผม" || t.includes("/"))) continue;
+    if ((c === "啦" || c === "呀") && ths.every((t) => ["นะ", "นะคะ", "สิ", "เถอะ"].includes(t) || t.includes("/"))) continue;
+    if (ths.some((a) => ths.some((b) => a !== b && a.includes(b)))) continue;
+    bad(ctx + "：拆解卡重複解釋「" + c + "」（" + ths.join("／") +
+      " 唔同詞同一解釋，疑似抄成句意思；每張卡要講返隻字自己嘅意思）");
+  }
+}
+
+/* ---------- 男女版檢查 ----------
+   約定：th/rom = 女版，th_m/rom_m = 男版（逐詞卡可另有 zh_m）。
+   required=true：有ค่ะ/คะ/ฉัน就必須有男版，th 唔可以係ครับ版。
+   allowMaleBase：情景答案入面對方講嘅句子可以成句係ครับ版、冇男版，
+   但女版答案就一定要有男版。 */
+const FEM_PARTICLE = /(ค่ะ|คะ($|\s))/;
+function checkGender(o, ctx, required, allowMaleBase) {
+  if (!o || !isStr(o.th)) return;
+  if ((o.th_m && !o.rom_m) || (!o.th_m && o.rom_m)) bad(ctx + "：th_m/rom_m 唔成對");
+  if (o.zh_m && !o.th_m) bad(ctx + "：有 zh_m 但冇 th_m");
+  if (o.th_m) {
+    if (/ครับ/.test(o.th)) bad(ctx + "：th 係ครับ版，應該女版寫 th、男版寫 th_m：「" + o.th + "」");
+    if (/(^|\s)khráp(,|\s|$)/.test(o.rom || "")) bad(ctx + "：rom 有 khráp，女版拼音唔應該有：「" + o.rom + "」");
+    if (/ค่ะ/.test(o.th_m) || /คะ($|\s)/.test(o.th_m)) bad(ctx + "：th_m 仲有ค่ะ/คะ：「" + o.th_m + "」");
+    if (/(ฉัน|ดิฉัน)/.test(o.th_m)) bad(ctx + "：th_m 仲有ฉัน/ดิฉัน，男版應該係ผม：「" + o.th_m + "」");
+    if (/(^|\s)kh[áâ](,|\s|$)/.test(o.rom_m || "")) bad(ctx + "：rom_m 仲有 khâ/khá：「" + o.rom_m + "」");
+    if (/(^|\s)(dì-)?chǎn(,|\s|$)/.test(o.rom_m || "")) bad(ctx + "：rom_m 仲有 chǎn：「" + o.rom_m + "」");
+  } else if (required) {
+    if (FEM_PARTICLE.test(o.th) || /(ฉัน|ดิฉัน)/.test(o.th)) {
+      bad(ctx + "：有ค่ะ/คะ/ฉัน但冇 th_m 男版，男聲模式會顯示女版：「" + o.th + "」");
+    } else if (/ครับ/.test(o.th) && !allowMaleBase) {
+      bad(ctx + "：th 係ครับ版又冇 th_m，女聲模式會顯示男版；女版寫 th、男版寫 th_m：「" + o.th + "」");
+    }
+  }
+}
+function checkExample(ex, ctx, required) {
   if (!ex) return;
   if (!isStr(ex.th) || !isStr(ex.rom) || !isStr(ex.zh)) bad(ctx + "：例句缺 th/rom/zh");
-  checkCards(ex.words, ex.th, null, ctx + " 例句");
+  checkGender(ex, ctx + " 例句", required);
+  checkCards(ex.words, ex.th, ex.th_m, ctx + " 例句");
 }
 
 /* ---------- data.json：分類句子／分類詞／對話 ---------- */
@@ -124,16 +189,16 @@ for (const c of D.categories) {
     regId(p.id, ctx);
     if (p.id && !/^p-\d+$/.test(p.id)) bad(ctx + "：句子 id 應該係 p- 開頭");
     if (!isStr(p.th) || !isStr(p.rom) || !isStr(p.zh)) bad(ctx + "：句子缺 th/rom/zh");
-    if ((p.th_m && !p.rom_m) || (!p.th_m && p.rom_m)) bad(ctx + "：th_m/rom_m 唔成對");
+    checkGender(p, ctx, true);
     checkCards(p.words, p.th, p.th_m, ctx);
-    checkExample(p.example, null, ctx);
+    checkExample(p.example, ctx, true);
   }
   for (const w of c.vocab || []) {
     catVocabCount++;
     const ctx = "分類 " + c.id + " 詞彙/" + (w.id || "?");
     regId(w.id, ctx);
     if (!isStr(w.th) || !isStr(w.rom) || !isStr(w.zh)) bad(ctx + "：分類詞缺 th/rom/zh");
-    checkExample(w.example, null, ctx);
+    checkExample(w.example, ctx, false);
   }
   const lines = (c.dialogue && c.dialogue.lines) || [];
   if (!lines.length) bad("分類 " + c.id + "：冇對話 dialogue.lines");
@@ -154,7 +219,10 @@ for (const g of V.groups) {
     if (w.id && !/^w-\d+$/.test(w.id)) bad(ctx + "：詞語 id 應該係 w- 開頭");
     if (!isStr(w.th) || !isStr(w.rom) || !isStr(w.zh)) bad(ctx + "：詞語缺 th/rom/zh");
     if (!isStr(w.pos_zh)) bad(ctx + "：詞語缺 pos_zh（詞性）");
-    checkExample(w.example, null, ctx);
+    /* 教緊男女詞本身嗰幾條例句（ผม/ฉัน/ดิฉัน/หนู/ครับ/ค่ะ）固定唔跟切換，
+       轉咗就教唔到嗰隻字；其餘例句必須男女版齊全。 */
+    const genderedHeadword = ["ผม", "ฉัน", "ดิฉัน", "หนู", "ครับ", "ค่ะ"].includes(w.th) && !/頭髮/.test(w.zh || "");
+    checkExample(w.example, ctx, !genderedHeadword);
   }
 }
 
@@ -177,6 +245,7 @@ for (const sc of S.scenarios) {
       regId(a.id, ctx);
       if (a.id && !/^a-\d+$/.test(a.id)) bad(ctx + "：答案 id 應該係 a- 開頭");
       if (!isStr(a.th) || !isStr(a.rom) || !isStr(a.zh)) bad(ctx + "：答案缺 th/rom/zh");
+      checkGender(a, ctx, true, true);
       checkCards(a.words, a.th, a.th_m, ctx);
     }
   }
@@ -190,7 +259,7 @@ for (const sp of G.sentence_patterns || []) {
   for (const k of ["pattern_zh", "th", "rom", "zh", "note_zh"]) {
     if (!isStr(sp[k])) bad(ctx + "：缺 " + k);
   }
-  if ((sp.th_m && !sp.rom_m) || (!sp.th_m && sp.rom_m)) bad(ctx + "：th_m/rom_m 唔成對");
+  checkGender(sp, ctx, true);
   if (!Array.isArray(sp.words) || !sp.words.length) bad(ctx + "：冇逐詞拆解 words");
   checkCards(sp.words, sp.th, sp.th_m, ctx);
 }
@@ -212,21 +281,25 @@ for (const gr of (G.function_words && G.function_words.groups) || []) {
     for (const ex of fw.examples || []) {
       if (!isStr(ex.th) || !isStr(ex.rom) || !isStr(ex.zh)) bad(ctx + " 例句缺 th/rom/zh");
       if (!Array.isArray(ex.words) || !ex.words.length) bad(ctx + " 例句冇逐詞拆解 words");
-      checkCards(ex.words, ex.th, null, ctx + " 例句");
+      checkGender(ex, ctx + " 例句", true);
+      checkCards(ex.words, ex.th, ex.th_m, ctx + " 例句");
     }
   }
 }
 for (const sec of G.sections) {
   for (const ex of sec.examples || []) {
     if (!isStr(ex.th) || !isStr(ex.rom) || !isStr(ex.zh)) bad("文法 " + sec.title_zh + "：例句缺 th/rom/zh");
-    checkCards(ex.breakdown, ex.th, null, "文法 " + sec.title_zh + " 例句");
+    checkGender(ex, "文法 " + sec.title_zh + " 例句", true);
+    checkCards(ex.breakdown, ex.th, ex.th_m, "文法 " + sec.title_zh + " 例句");
   }
 }
 for (const ex of G.exercises || []) {
   for (const k of ["prompt_zh", "answer_th", "answer_rom", "answer_zh", "explain_zh"]) {
     if (!isStr(ex[k])) bad("造句練習 " + ex.id + "：缺 " + k);
   }
-  checkCards(ex.words, ex.answer_th, null, "造句練習 " + ex.id);
+  checkGender({ th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m },
+    "造句練習 " + ex.id + " 答案", true);
+  checkCards(ex.words, ex.answer_th, ex.answer_th_m, "造句練習 " + ex.id);
 }
 
 /* ---------- extras.json ---------- */
@@ -242,7 +315,7 @@ for (const ex of G.exercises || []) {
 for (const e of E.slang.entries || []) {
   if (!isStr(e.th) || !isStr(e.rom) || !isStr(e.zh)) bad("俚語 " + e.id + "：缺 th/rom/zh");
   checkCards(e.words, e.th, null, "俚語 " + e.id);
-  checkExample(e.example, null, "俚語 " + e.id);
+  checkExample(e.example, "俚語 " + e.id, true);
 }
 for (const song of E.songs.songs || []) {
   for (const l of (song.chorus_lines || []).concat(song.lines || [])) {

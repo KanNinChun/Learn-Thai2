@@ -1344,8 +1344,10 @@
        男女聲切換：原地換字，唔成頁重繪。
        唔可以嗌 render() — render() 會 scrollTo(0,0) 兼重寫成頁
        innerHTML，用戶碌到邊、展開咗邊啲卡都會冇晒。
-       做法：句子卡／情景答案渲染嗰陣，將女版同男版泰文＋拼音一齊
-       寫入 data-gth-f/m、data-grom-f/m 屬性，朗讀掣同成段朗讀就喺
+       做法：句子卡／情景答案／例句（句子例句、詞庫例句、文法例句、
+       造句練習答案）渲染嗰陣，將女版同男版泰文＋拼音一齊
+       寫入 data-gth-f/m、data-grom-f/m 屬性（逐詞卡入面嘅禮貌尾／
+       代詞卡就用 data-gf/gm 標記泰文、拼音同中文解釋），朗讀掣同成段朗讀就喺
        SPK／SEQ 登記表留低兩版文本；切換嗰陣淨係換 textContent 同
        登記表文本，捲動位置、展開狀態、輸入緊嘅嘢全部原封不動。
        產生器頁嘅句子係即場砌出嚟、冇得逐行標記，嗰頁改用佢自己嘅
@@ -1358,12 +1360,20 @@
       return '<div class="romline rom" data-grom-f="' + esc(o.rom) + '" data-grom-m="' + esc(o.rom_m || o.rom) + '">' + esc(phraseRom(o)) + "</div>";
     }
     function gPair(o) { return { f: o.th, m: o.th_m || o.th }; }
+    /* 逐詞卡入面細 span 嘅男女版標記（泰文／拼音／中文解釋共用）：
+       冇男版或者兩版一樣就出普通 span，唔加屬性。 */
+    function gText(cls, f, m) {
+      if (!m || m === f) return '<span class="' + cls + '">' + esc(f) + "</span>";
+      return '<span class="' + cls + '" data-gf="' + esc(f) + '" data-gm="' + esc(m) + '">' +
+        esc(Prefs.gender === "m" ? m : f) + "</span>";
+    }
     function applyGender() {
       syncGenderBtn();
       syncDrawerSettings();
       var m = Prefs.gender === "m";
       $all("[data-gth-f]").forEach(function (el) { el.textContent = m ? el.getAttribute("data-gth-m") : el.getAttribute("data-gth-f"); });
       $all("[data-grom-f]").forEach(function (el) { el.textContent = m ? el.getAttribute("data-grom-m") : el.getAttribute("data-grom-f"); });
+      $all("[data-gf]").forEach(function (el) { el.textContent = m ? el.getAttribute("data-gm") : el.getAttribute("data-gf"); });
       SPK.forEach(function (it) { if (it.textF != null) it.text = m ? it.textM : it.textF; });
       for (var k in SEQ) { if (SEQ[k].textsF) SEQ[k].texts = m ? SEQ[k].textsM : SEQ[k].textsF; }
       if (parseHash().head === "generator" && EXTRAS) renderGeneratorSoft(EXTRAS);
@@ -1386,26 +1396,31 @@
       viewEl().innerHTML = '<div class="errbox">內容載入失敗，可能係網絡問題。<br><span class="small">' + esc(e && e.message ? e.message : "") + '</span><br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
     }
     function thHtml(th) { return Prefs.showThai ? '<div class="thline th">' + esc(th) + "</div>" : ""; }
+    /* 例句（句子／詞庫／俚語共用）：有 th_m／rom_m 就跟男女聲切換
+       泰文、拼音、朗讀文本同逐詞卡；冇男版嘅例句（中性句、俚語例句、
+       詞庫入面教緊男女詞本身嗰幾條）兩種模式顯示同一版。 */
     function exampleHtml(ex) {
       if (!ex) return "";
       return '<div class="exbox"><div class="xs dim" style="font-weight:700">例句</div>' +
-        thHtml(ex.th) +
-        '<div class="romline rom">' + esc(ex.rom) + "</div>" +
+        gThHtml(ex) + gRomHtml(ex) +
         '<div class="small">' + esc(ex.zh) + "</div>" +
-        '<div class="spkrow">' + spkBtn(ex.th, false) + spkBtn(ex.th, true) + "</div>" +
-        (ex.words && ex.words.length ? '<div style="margin-top:8px">' + wordsHtml(ex.words, "例句逐詞拆解") + "</div>" : "") +
+        '<div class="spkrow">' + spkBtn(phraseTh(ex), false, null, gPair(ex)) + spkBtn(phraseTh(ex), true, null, gPair(ex)) + "</div>" +
+        (ex.words && ex.words.length ? '<div style="margin-top:8px">' + wordsHtml(ex.words, "例句逐詞拆解", true) + "</div>" : "") +
         "</div>";
     }
     /* 逐詞小卡片：每隻字一張卡（羅馬拼音＋中文解釋＋泰文），撳落去即刻讀嗰隻字。
-       label 傳 null 就唔出標題（對話句入面用，費事太嘈）。 */
-    function wordsHtml(words, label) {
+       label 傳 null 就唔出標題（對話句入面用，費事太嘈）。
+       genderSwitch=true 嗰陣，有 th_m／rom_m／zh_m 嘅卡（禮貌尾、代詞）
+       跟男女聲原地換字換朗讀；對話／對方講嘅句子唔傳，卡跟返講者本身。 */
+    function wordsHtml(words, label, genderSwitch) {
       if (!words || !words.length) return "";
       var chips = words.map(function (w) {
-        var id = regSpk(w.th, false);
+        var sw = genderSwitch && w.th_m;
+        var id = regSpk(sw ? phraseTh(w) : w.th, false, sw ? gPair(w) : null);
         return '<button class="wcard" data-spk="' + id + '" aria-label="聽呢個詞：' + esc(w.zh) + '">' +
-          '<span class="wc-main"><span class="wc-rom rom">' + esc(w.rom) + '</span>' +
-          '<span class="wc-zh">' + esc(w.zh) + "</span>" +
-          (Prefs.showThai ? '<span class="wc-th th">' + esc(w.th) + "</span>" : "") +
+          '<span class="wc-main">' + gText("wc-rom rom", w.rom, sw ? w.rom_m : null) +
+          gText("wc-zh", w.zh, sw ? w.zh_m : null) +
+          (Prefs.showThai ? gText("wc-th th", w.th, sw ? w.th_m : null) : "") +
           '</span><span class="wc-ic">' + ICON_SPK + "</span></button>";
       }).join("");
       return (label ? '<div class="xs dim" style="font-weight:700;margin-bottom:5px">' + esc(label) + "</div>" : "") +
@@ -1471,12 +1486,42 @@
         gThHtml(p) +
         gRomHtml(p) +
         '<div class="spkrow">' + spkBtn(th, false, null, gPair(p)) + spkBtn(th, true, null, gPair(p)) +
-          '<button class="toggle" data-toggle="' + did + '">拆詞＋例句 ▾</button>' +
+          '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">拆詞＋例句 ▾</button>' +
           (key ? learnBtn("lp", key) + favBtn("fp", key) : "") + "</div>" +
         '<div class="detail" id="' + did + '" style="display:none">' +
-          wordsHtml(p.words, "逐詞拆解（撳卡聽嗰隻字點讀）") + exampleHtml(p.example) +
+          wordsHtml(p.words, "逐詞拆解（撳卡聽嗰隻字點讀）", true) + exampleHtml(p.example) +
           (p.note_zh ? '<p class="note">' + esc(p.note_zh) + "</p>" : "") +
         "</div></article>";
+    }
+    /* 展開區（拆詞＋例句／例句＋備註／例句＋拆詞）自動收合：
+       展開嗰陣用 IntersectionObserver 觀察住嗰區；用戶向下滑到成區
+       完全離開畫面（底邊都過咗畫面頂）就自動收合，唔好一路佔住版面。
+       仲睇緊（有任何部分喺畫面入面）或者未滑到（喺畫面下方）都唔收。
+       收合嗰陣成區喺畫面上方，收起會令下面內容向上移，所以即刻將
+       捲動位置減返成區高度補償，用戶眼前嘅內容唔會彈位。
+       Observer 只觀察展開緊嘅區，收合／轉頁就唔再觀察，唔影響捲動。 */
+    function setToggleBtn(el, open) {
+      var t = document.querySelector('[data-toggle="' + el.id + '"]');
+      if (!t) return;
+      t.textContent = t.textContent.replace(open ? "▾" : "▴", open ? "▴" : "▾");
+      t.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    var detailObserver = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var el = entry.target;
+        if (!el.isConnected) { detailObserver.unobserve(el); return; }
+        if (entry.isIntersecting) return;
+        if (entry.boundingClientRect.bottom > 0) return;
+        collapseDetail(el);
+      });
+    }, { threshold: 0 }) : null;
+    function collapseDetail(el) {
+      if (el.style.display === "none") return;
+      var h = el.getBoundingClientRect().height + 8;
+      el.style.display = "none";
+      setToggleBtn(el, false);
+      if (detailObserver) detailObserver.unobserve(el);
+      if (h > 0 && window.scrollY > 0) window.scrollBy(0, -h);
     }
     document.addEventListener("click", function (ev) {
       var t = ev.target.closest ? ev.target.closest("[data-toggle]") : null;
@@ -1484,8 +1529,15 @@
       var el = document.getElementById(t.getAttribute("data-toggle"));
       if (!el) return;
       var open = el.style.display !== "none";
-      el.style.display = open ? "none" : "";
-      t.textContent = t.textContent.replace(open ? "▴" : "▾", open ? "▾" : "▴");
+      if (open) {
+        el.style.display = "none";
+        setToggleBtn(el, false);
+        if (detailObserver) detailObserver.unobserve(el);
+      } else {
+        el.style.display = "";
+        setToggleBtn(el, true);
+        if (detailObserver) detailObserver.observe(el);
+      }
     });
     /* 學咗／收藏掣：即場切換 Store 同掣嘅樣，唔成頁重繪（唔會跳返去頂） */
     document.addEventListener("click", function (ev) {
@@ -1605,7 +1657,7 @@
         bank.groups.forEach(function (g) {
           g.words.forEach(function (w) {
             var ex = w.example || {};
-            if (hayMatchCached(w, [w.zh, w.rom, w.th, w.pos_zh, w.note_zh, ex.zh, ex.rom, ex.th], q, bareQ)) wordHits.push({ g: g, w: w });
+            if (hayMatchCached(w, [w.zh, w.rom, w.th, w.pos_zh, w.note_zh, ex.zh, ex.rom, ex.rom_m || "", ex.th, ex.th_m || ""], q, bareQ)) wordHits.push({ g: g, w: w });
           });
         });
         if (wordHits.length) {
@@ -1637,7 +1689,7 @@
         }
         var gramHits = gram.sections.filter(function (s) {
           var parts = [s.title_zh, s.pattern_zh, s.rule_zh, s.note_zh];
-          s.examples.forEach(function (e) { parts.push(e.zh, e.rom, e.th); });
+          s.examples.forEach(function (e) { parts.push(e.zh, e.rom, e.rom_m || "", e.th, e.th_m || ""); });
           return hayMatch(parts, q, bareQ);
         });
         if (gramHits.length) {
@@ -1660,7 +1712,7 @@
           gr.items.forEach(function (fw) {
             var parts = [gram.function_words.title_zh, gr.title_zh, fw.th, fw.rom, fw.zh, fw.pos_zh, fw.usage_zh];
             fw.examples.forEach(function (e) {
-              parts.push(e.th, e.rom, e.zh);
+              parts.push(e.th, e.th_m || "", e.rom, e.rom_m || "", e.zh);
               (e.words || []).forEach(function (w) { parts.push(w.th, w.rom, w.zh); });
             });
             if (hayMatch(parts, q, bareQ)) fwHits.push({ gr: gr, fw: fw });
@@ -1685,7 +1737,7 @@
         thHtml(w.th) +
         '<div class="romline rom">' + esc(w.rom) + "</div>" +
         '<div class="spkrow">' + spkBtn(w.th, false) + spkBtn(w.th, true) +
-          '<button class="toggle" data-toggle="' + did + '">例句＋備註 ▾</button>' +
+          '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句＋備註 ▾</button>' +
           (key ? learnBtn("lw", key) + favBtn("fw", key) : "") + "</div>" +
         '<div class="detail" id="' + did + '" style="display:none">' + exampleHtml(w.example) +
           (w.note_zh ? '<p class="note">' + esc(w.note_zh) + "</p>" : "") + "</div></article>";
@@ -1857,7 +1909,7 @@
           return '<div style="margin-top:8px"><div class="xs dim" style="font-weight:700">你答' + (a.when_zh ? "（" + esc(a.when_zh) + "）" : "") + "</div>" +
             gThHtml(a) + gRomHtml(a) + '<div class="small">' + esc(a.zh) + "</div>" +
             '<div class="spkrow">' + spkBtn(answerTh(a), false, null, gPair(a)) + spkBtn(answerTh(a), true, null, gPair(a)) + "</div>" +
-            (a.words && a.words.length ? '<div style="margin-top:6px">' + wordsHtml(a.words, null) + "</div>" : "") +
+            (a.words && a.words.length ? '<div style="margin-top:6px">' + wordsHtml(a.words, null, true) + "</div>" : "") +
             "</div>";
         }).join("");
         return '<article class="card"><div class="xs dim" style="font-weight:700">第 ' + (i + 1) + " 問・" + esc(e.ask.who_zh) + "會問</div>" +
@@ -1875,22 +1927,25 @@
        文法教室 + 造句練習
        ================================================================ */
     /* 文法／附錄例句嘅角色拆解詞片（同逐詞小卡分開：呢啲多咗角色標籤） */
-    function bdChipsHtml(breakdown) {
+    function bdChipsHtml(breakdown, genderSwitch) {
       if (!breakdown || !breakdown.length) return "";
       return '<div class="wordchips" style="margin-top:6px">' + breakdown.map(function (b) {
-        var id = regSpk(b.th, false);
-        return '<button class="wchip" data-spk="' + id + '"><span class="badge" style="margin-right:4px">' + esc(b.role_zh) + "</span>" + (Prefs.showThai ? esc(b.th) + " · " : "") + '<span class="r rom">' + esc(b.rom) + "</span> " + esc(b.zh) + "</button>";
+        var sw = genderSwitch && b.th_m;
+        var id = regSpk(sw ? phraseTh(b) : b.th, false, sw ? gPair(b) : null);
+        return '<button class="wchip" data-spk="' + id + '"><span class="badge" style="margin-right:4px">' + esc(b.role_zh) + "</span>" +
+          (Prefs.showThai ? gText("", b.th, sw ? b.th_m : null) + " · " : "") +
+          gText("r rom", b.rom, sw ? b.rom_m : null) + " " + gText("", b.zh, sw ? b.zh_m : null) + "</button>";
       }).join("") + "</div>";
     }
     /* 基本句型卡（文法頁頂嗰節＋搜尋結果共用）：公式＋例句＋逐詞拆解。
-       有 th_m／rom_m 嘅句型跟男女聲切換原地換字換朗讀文本；
-       舊句型冇男女版，gThHtml／gPair 會退返用同一版，顯示不變。 */
+       有禮貌尾／代詞嘅句型全部有 th_m／rom_m，跟男女聲切換原地換字
+       換朗讀文本；中性句型冇男女版，gThHtml／gPair 退返用同一版。 */
     function sentencePatternCard(sp) {
       return '<article class="card"><div class="zh">' + esc(sp.pattern_zh) + "</div>" + gThHtml(sp) + gRomHtml(sp) +
         '<div class="small">' + esc(sp.zh) + "</div>" +
         '<p class="note">' + esc(sp.note_zh) + '</p><div class="spkrow">' +
           spkBtn(phraseTh(sp), false, null, gPair(sp)) + spkBtn(phraseTh(sp), true, null, gPair(sp)) + "</div>" +
-        (sp.words && sp.words.length ? '<div style="margin-top:6px">' + wordsHtml(sp.words, null) + "</div>" : "") +
+        (sp.words && sp.words.length ? '<div style="margin-top:6px">' + wordsHtml(sp.words, null, true) + "</div>" : "") +
         "</article>";
     }
     /* 實用功能詞卡（文法頁頂嗰節＋搜尋結果共用）：中文意思＋用法位置徽章
@@ -1898,9 +1953,9 @@
        嘅 function_words，分時間狀態／加強語氣／日常實用三組。 */
     function functionWordCard(fw, groupTitle) {
       var exs = fw.examples.map(function (e) {
-        return '<div class="exbox">' + thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + '</div><div class="small">' + esc(e.zh) + "</div>" +
-          '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) + "</div>" +
-          (e.words && e.words.length ? '<div style="margin-top:8px">' + wordsHtml(e.words, "例句逐詞拆解") + "</div>" : "") + "</div>";
+        return '<div class="exbox">' + gThHtml(e) + gRomHtml(e) + '<div class="small">' + esc(e.zh) + "</div>" +
+          '<div class="spkrow">' + spkBtn(phraseTh(e), false, null, gPair(e)) + spkBtn(phraseTh(e), true, null, gPair(e)) + "</div>" +
+          (e.words && e.words.length ? '<div style="margin-top:8px">' + wordsHtml(e.words, "例句逐詞拆解", true) + "</div>" : "") + "</div>";
       }).join("");
       return '<article class="card">' +
         (groupTitle ? '<div class="xs dim" style="margin-bottom:2px">' + esc(groupTitle) + "</div>" : "") +
@@ -1924,9 +1979,9 @@
     }
     function grammarSectionHtml(s) {
       var exs = s.examples.map(function (e) {
-        var bd = bdChipsHtml(e.breakdown);
-        return '<div class="exbox">' + thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + '</div><div class="small">' + esc(e.zh) + "</div>" + bd +
-          '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) + "</div></div>";
+        var bd = bdChipsHtml(e.breakdown, true);
+        return '<div class="exbox">' + gThHtml(e) + gRomHtml(e) + '<div class="small">' + esc(e.zh) + "</div>" + bd +
+          '<div class="spkrow">' + spkBtn(phraseTh(e), false, null, gPair(e)) + spkBtn(phraseTh(e), true, null, gPair(e)) + "</div></div>";
       }).join("");
       return '<details class="card catd"><summary><span class="zh">' + esc(s.title_zh) + '</span><br><span class="dim small">' + esc(s.pattern_zh) + "</span></summary>" +
         '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
@@ -1934,7 +1989,7 @@
         (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs + "</div></details>";
     }
     function normalizeThai(s) {
-      return String(s || "").replace(/\s+/g, "").replace(/(ค่ะ|ครับ)$/, "");
+      return String(s || "").replace(/\s+/g, "").replace(/(ค่ะ|คะ|ครับ)$/, "");
     }
     var exState = {};
     /* 練習 id 喺資料入面有重複（兩批資料都用 ex1–ex10），所以狀態一律用題目序號做 key，唔用 id */
@@ -1945,19 +2000,22 @@
         for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
         st = exState[key] = { order: order, picked: [], result: null };
       }
+      /* 砌句詞片同答案跟男女聲：有 th_m 嘅詞片（ค่ะ／ครับ、ฉัน／ผม）
+         原地換字，檢查答案嗰陣用返當時模式嘅版本嚟對。 */
       var pickedHtml = st.picked.map(function (wi) {
         var w = ex.words[wi];
-        return '<span class="wchip">' + (Prefs.showThai ? esc(w.th) + " · " : "") + '<span class="r rom">' + esc(w.rom) + "</span></span>";
+        return '<span class="wchip">' + (Prefs.showThai ? gText("", w.th, w.th_m) + " · " : "") + gText("r rom", w.rom, w.rom_m) + "</span>";
       }).join("");
       var chipsHtml = st.order.filter(function (wi) { return st.picked.indexOf(wi) < 0; }).map(function (wi) {
         var w = ex.words[wi];
-        return '<button class="wchip" data-pick="' + key + ":" + wi + '">' + (Prefs.showThai ? esc(w.th) + " · " : "") + '<span class="r rom">' + esc(w.rom) + "</span> " + esc(w.zh) + "</button>";
+        return '<button class="wchip" data-pick="' + key + ":" + wi + '">' + (Prefs.showThai ? gText("", w.th, w.th_m) + " · " : "") + gText("r rom", w.rom, w.rom_m) + " " + gText("", w.zh, w.zh_m) + "</button>";
       }).join("");
       var resultHtml = "";
       if (st.result === "right") resultHtml = '<p style="color:var(--accent);font-weight:700;margin:8px 0 0">啱晒！</p>';
       if (st.result === "wrong") resultHtml = '<p style="color:var(--danger);font-weight:700;margin:8px 0 0">未啱，再試下。正解喺下面對照。</p>';
       if (st.result) {
-        resultHtml += '<div class="exbox">' + thHtml(ex.answer_th) + '<div class="romline rom">' + esc(ex.answer_rom) + '</div><div class="small">' + esc(ex.answer_zh) + '</div><p class="note">' + esc(ex.explain_zh) + '</p><div class="spkrow">' + spkBtn(ex.answer_th, false) + spkBtn(ex.answer_th, true) + "</div></div>";
+        var ans = { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m };
+        resultHtml += '<div class="exbox">' + gThHtml(ans) + gRomHtml(ans) + '<div class="small">' + esc(ex.answer_zh) + '</div><p class="note">' + esc(ex.explain_zh) + '</p><div class="spkrow">' + spkBtn(phraseTh(ans), false, null, gPair(ans)) + spkBtn(phraseTh(ans), true, null, gPair(ans)) + "</div></div>";
       }
       return '<article class="card"><div class="zh">砌句：' + esc(ex.prompt_zh) + "</div>" +
         '<div class="buildarea" style="margin-top:8px">' + (pickedHtml || '<span class="dim small">撳下面啲詞，按語序砌返句句子出嚟</span>') + "</div>" +
@@ -2010,8 +2068,9 @@
           var kkey = check.getAttribute("data-check");
           var ex3 = find(kkey); if (!ex3) return;
           var st = exState[kkey];
-          var built = st.picked.map(function (wi) { return ex3.words[wi].th; }).join(" ");
-          st.result = normalizeThai(built) === normalizeThai(ex3.answer_th) ? "right" : "wrong";
+          var built = st.picked.map(function (wi) { return phraseTh(ex3.words[wi]); }).join(" ");
+          var answerTh = Prefs.gender === "m" && ex3.answer_th_m ? ex3.answer_th_m : ex3.answer_th;
+          st.result = normalizeThai(built) === normalizeThai(answerTh) ? "right" : "wrong";
         }
         renderGrammar(pack);
       });
@@ -2093,7 +2152,7 @@
             '<p class="note"><b>幾時用：</b>' + esc(e.usage_zh) + "</p>" +
             (e.warning_zh ? '<p class="note" style="color:var(--danger)">' + esc(e.warning_zh) + "</p>" : "") +
             '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) +
-            '<button class="toggle" data-toggle="' + did + '">例句＋拆詞 ▾</button></div>' +
+            '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句＋拆詞 ▾</button></div>' +
             '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡聽嗰隻字點讀）") + exampleHtml(e.example) +
             (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</div></article>";
         }).join("");
