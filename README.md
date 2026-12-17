@@ -1,5 +1,7 @@
 # 泰文學習網站（Chrome 靜態版）— 維護說明
 
+網站：https://learnthai2.ccwu.cc/ （正式網址）
+
 純 HTML + CSS + JavaScript 單頁網站，冇後端、冇 build 工具。
 開 `index.html` 就行；成個資料夾可以直接 deploy 上 Cloudflare Pages 等靜態主機（全部相對路徑）。
 
