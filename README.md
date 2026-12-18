@@ -14,7 +14,7 @@
 | `assets/data/data.json` | 64 個分類嘅句子、分類詞彙、對話、發音指南、學習路線 |
 | `assets/data/vocab.json` | 詞庫：59 組共 1543 詞（分三階段） |
 | `assets/data/scenarios.json` | 40 個情景問答 |
-| `assets/data/grammar.json` | 實用功能詞 12 個（文法頁最頂嗰節，`function_words`，分時間狀態／加強語氣／日常實用三組）+ 基本句型 21 個（`sentence_patterns`）+ 文法教室 21 節 + 造句練習 30 題 |
+| `assets/data/grammar.json` | 實用功能詞 12 個（文法頁第一個收合區塊，`function_words`，分時間狀態／加強語氣／日常實用三組）+ 基本句型 21 個（`sentence_patterns`）+ 文法講解 21 節（逐節收合）+ 造句練習 30 題；文法頁四個大區塊預設全部收合，由 `#/grammar/patterns`／`#/grammar/function-words` 入嚟會自動展開對應區塊 |
 | `assets/data/extras.json` | 測驗、俚語、歌曲、附錄、自我介紹產生器＋造句產生器嘅選項 |
 | `tools/assign-ids.js` | 維護工具：自動幫新句子／詞語／情景答案派穩定 ID 兼驗證唯一（用法見下面「進度 key 規則」一節）。唔係網站本體，唔使理佢嚟行網站 |
 | `tools/validate-data.js` | 維護工具：驗證六份 JSON 嘅欄位完整性、拆解卡係咪對得返句子、meta 數字係咪一致。改完內容 deploy 前跑一次（見下面「其他維護須知」） |
@@ -181,9 +181,12 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   意思抄俾每個部分）；`tools/validate-data.js` 會捉同一句唔同詞
   相同核心解釋。
 - **展開區自動收合**：拆詞＋例句／例句＋備註／例句＋拆詞展開之後，
-  用戶向下滑到成區完全離開畫面會自動收合（`detailObserver`，
-  IntersectionObserver 只觀察展開緊嘅區），收合時補償捲動位置，
-  眼前內容唔會彈。改 toggle 邏輯嗰陣唔好整走佢。
+  用戶無論向下滑定向上滑，只要成區完全離開畫面就會自動收合
+  （`detailObserver`，IntersectionObserver 只觀察展開緊嘅區；
+  展開後未入過畫面嘅唔收，`detailSeen`）。補償捲動位置要分方向：
+  成區喺畫面上方收合先至減返成區高度補償（眼前內容唔彈位，
+  滾輪緩動目標要一齊平移 `adjustPageScrollAnim`）；成區喺畫面
+  下方收合唔好補償，補咗反而彈位。改 toggle 邏輯嗰陣唔好整走佢。
 - **改完內容嘅固定流程**：`node tools/assign-ids.js`（派新 id）→
   `node tools/validate-data.js`（驗證）→ 兩支都過先 deploy。
   驗證會捉埋「同音錯字卡」：拆解卡嘅泰文一定要喺返所屬句子入面出現 —
@@ -209,13 +212,21 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   新手學完要講得出完整句子。真正日常固定講法（กินข้าวยัง、เป็นยังไงบ้าง
   本身）同口語語氣詞組教緊嗰啲詞（ป่ะ／อ่ะ 等，俾用戶聽得明）保留，
   但佢哋嘅例句一樣要係完整句子。
-- **捲動手感同 scrollbar**（2026-12-18）：chip 行滾輪係累積目標位置再
-  rAF 緩動（`chipAnimOf`／`runChipAnim`），拖拉 1:1 跟手、放手有慣性；
-  唔好改返做 `row.scrollLeft += delta` 一格格跳。唔好喺 `html` 加
-  `scroll-behavior: smooth`，會令 `render()` 換頁 `scrollTo(0,0)` 同
-  自動收合補償變成慢慢碌；要平滑嘅位用 `smoothBehavior()` 逐個指定，
-  佢會尊重 `prefers-reduced-motion`。Scrollbar 係主題色（teal→amber
-  漸變，變數 `--scroll-*`）：Chromium 用 `::-webkit-scrollbar`，Firefox
+- **捲動手感同 scrollbar**（2026-12-18）：頁面直捲同 chip 行橫捲都係
+  滾輪累積目標位置再 rAF 指數緩動（頁面 `runPageScrollAnim` 時間常數
+  約 90ms、chip 行 `chipAnimOf`／`runChipAnim` 約 110ms），chip 行拖拉
+  1:1 跟手、放手用最近 120ms 樣本速度慣性滑行（衰減約 420ms）；
+  唔好改返做即時加 delta 一格格跳。頁面緩動只接管滾輪，觸控／鍵盤／
+  拖 scrollbar 交返原生，換頁跳頂同撳掣會即刻停緩動
+  （`stopPageScrollAnim`），`prefers-reduced-motion` 嗰陣完全唔接管。
+  唔好喺 `html` 加 `scroll-behavior: smooth`，會令 `render()` 換頁
+  `scrollTo(0,0)` 同自動收合補償變成慢慢碌；要平滑嘅位用
+  `smoothBehavior()` 逐個指定。`.card` 唔好加返
+  `content-visibility: auto`，離屏估計高度會令捲動一格格跳；
+  `html` 嘅 `overflow-anchor: none` 亦唔好拎走，唔係瀏覽器會同
+  自動收合嘅人手補償打架彈位。Scrollbar 係單一沉實灰綠色
+  （變數 `--scroll-thumb`，唔漸變、唔加 hover 效果）：Chromium 用
+  `::-webkit-scrollbar`，Firefox
   標準屬性包喺 `@supports not selector(::-webkit-scrollbar)` 入面，
   唔好拆出嚟，唔係 Chromium 會忽略成套 webkit 樣式。chip 行橫
   scrollbar 只喺有滑鼠裝置顯示，手機保持隱藏唔佔位。

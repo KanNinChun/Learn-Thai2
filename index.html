@@ -354,6 +354,45 @@
       .skel { height: 110px; border-radius: var(--radius); background: var(--surface-alt); margin-bottom: 10px; }
       details.catd > summary { list-style: none; cursor: pointer; }
       details.catd > summary::-webkit-details-marker { display: none; }
+      /* ---------- 文法頁收合區塊 ----------
+         四個大區塊（功能詞／句型／講解／練習）預設全部收合，入頁一眼
+         睇晒有咩學，撳標題先展開；教學章節本身再逐節收合。
+         展開／收合即時切換，唔做高度動畫，免捲動跳位。 */
+      .gleadrow { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+      .gleadrow p.lead { flex: 1; margin: 0; }
+      .gleadrow .toggle { flex: none; padding: 0 2px; }
+      .gblock { margin-bottom: 8px; scroll-margin-top: 60px; }
+      .gblock-head {
+        width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 10px 12px; color: var(--text); font-family: inherit;
+      }
+      .gblock-head:active { background: var(--surface-alt); }
+      .gblock-head:focus-visible, details.gsec > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .gblock.open .gblock-head { background: var(--accent-soft); border-color: var(--chip-border); }
+      .gstep {
+        flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent);
+        font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .gblock.open .gstep { background: var(--accent); color: var(--on-accent); }
+      .gblock-head .grow { flex: 1; min-width: 0; }
+      .gblock-t { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
+      .gblock-d { display: block; font-size: 13px; color: var(--dim); line-height: 1.45; margin-top: 1px; }
+      .gchev { flex: none; color: var(--dim); display: inline-flex; margin-top: 2px; transition: transform .18s ease; }
+      .gchev svg { width: 18px; height: 18px; }
+      .gblock.open .gchev, details.gsec[open] > summary .gchev { transform: rotate(90deg); }
+      .gblock-body { padding-top: 10px; }
+      .gblock-body[hidden] { display: none; }
+      .gblock-body > p.lead { font-size: 13.5px; margin-bottom: 8px; }
+      .ggroup { font-size: 15px; margin: 14px 0 2px; }
+      .ggroup:first-of-type { margin-top: 2px; }
+      .ggroup-desc { margin: 0 0 8px; }
+      .card.gcard, details.card.gsec { padding: 10px 12px; margin-bottom: 8px; }
+      .gcard .detail .exbox:first-child { margin-top: 0; }
+      details.gsec > summary { display: flex; align-items: flex-start; gap: 10px; }
+      details.gsec > summary .grow { flex: 1; min-width: 0; }
+      @media (prefers-reduced-motion: reduce) { .gchev { transition: none; } }
       .prose p { margin: 6px 0; font-size: 14px; }
       .prose h4 { font-size: 15px; margin: 12px 0 4px; }
       .prose ul, .prose ol { margin: 6px 0; padding-left: 22px; font-size: 14px; }
@@ -2215,7 +2254,7 @@
         });
         if (q.indexOf("句型") >= 0 || patternHits.length) {
           out += "<h3 class='sec'>基本句型（" + (gram.sentence_patterns || []).length + "）</h3>" +
-            '<a class="rowlink" href="#/grammar/patterns"><span class="grow"><span class="t">基本句型</span><br><span class="d">喺文法頁最頂，' + (gram.sentence_patterns || []).length + ' 個句型公式連例句同逐詞拆解</span></span>' + ICON_CHEV + "</a>" +
+            '<a class="rowlink" href="#/grammar/patterns"><span class="grow"><span class="t">基本句型</span><br><span class="d">喺文法頁第二個區塊，' + (gram.sentence_patterns || []).length + ' 個句型公式連例句同逐詞拆解</span></span>' + ICON_CHEV + "</a>" +
             patternHits.map(function (sp) { return sentencePatternCard(sp); }).join("");
         }
         var fwHits = [];
@@ -2231,7 +2270,7 @@
         });
         if (fwHits.length) {
           out += "<h3 class='sec'>實用功能詞（砌句零件）（" + fwHits.length + "）</h3>" +
-            '<a class="rowlink" href="#/grammar/function-words"><span class="grow"><span class="t">實用功能詞（砌句零件）</span><br><span class="d">喺文法頁最頂，' + meta.grammarFunctionWordCount + ' 個功能詞逐個教用法位置同例句</span></span>' + ICON_CHEV + "</a>" +
+            '<a class="rowlink" href="#/grammar/function-words"><span class="grow"><span class="t">實用功能詞（砌句零件）</span><br><span class="d">喺文法頁第一個區塊，' + meta.grammarFunctionWordCount + ' 個功能詞逐個教用法位置同例句</span></span>' + ICON_CHEV + "</a>" +
             fwHits.map(function (h) { return functionWordCard(h.fw, h.gr.title_zh); }).join("");
         }
         box.innerHTML = out || '<p class="dim">搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</p>";
@@ -2349,7 +2388,7 @@
         ["先學識聽同讀拼音", "睇發音指南：五個聲調、拼音點拼，之後所有句子都靠拼音嚟讀。", "#/guide", "去發音指南"],
         ["打招呼同基本禮貌", "學識講你好、多謝、唔好意思，泰國人最睇重禮貌尾音。", catId("greetings", "#/sentences"), "去學打招呼"],
         ["記熟骨架詞", "第一階段詞語：代詞、疑問詞、連接詞呢啲砌句必用嘅細詞。", "#/vocab", "去詞語第一階段"],
-        ["學識砌句", "先睇文法頁頂嘅 " + meta.grammarPatternCount + " 個基本句型公式，再學主詞＋動詞＋受詞嘅語序同中文有咩唔同。", "#/grammar/patterns", "去基本句型"],
+        ["學識砌句", "先睇文法頁嘅 " + meta.grammarPatternCount + " 個基本句型公式，再學主詞＋動詞＋受詞嘅語序同中文有咩唔同。", "#/grammar/patterns", "去基本句型"],
         ["食嘢點餐全套", "由叫嘢食、辣度甜度冰量，到埋單，一次學晒。", catId("food", "#/sentences"), "去食物分類"],
         ["練情景問答", meta.scenarios.length + " 個真實情景：店員會問咩、你點答，逐個練熟。", "#/scenarios", "去情景問答"],
         ["試下自己幾多分", "詞彙測驗＋造句練習，check 下自己學到邊。", "#/quiz", "去做測驗"]
@@ -2448,18 +2487,29 @@
           gText("r rom", b.rom, sw ? b.rom_m : null) + " " + gText("", b.zh, sw ? b.zh_m : null) + "</button>";
       }).join("") + "</div>";
     }
-    /* 基本句型卡（文法頁頂嗰節＋搜尋結果共用）：公式＋例句＋逐詞拆解。
+    /* 基本句型卡（文法頁基本句型區塊＋搜尋結果共用）：公式＋例句＋逐詞拆解。
        有禮貌尾／代詞嘅句型全部有 th_m／rom_m，跟男女聲切換原地換字
        換朗讀文本；中性句型冇男女版，gThHtml／gPair 退返用同一版。 */
     function sentencePatternCard(sp) {
-      return '<article class="card"><div class="zh">' + esc(sp.pattern_zh) + "</div>" + gThHtml(sp) + gRomHtml(sp) +
+      /* 公式＋例句＋朗讀常駐，逐詞拆解收埋喺「逐詞拆解」掣後面，
+         同句子卡一樣用 data-toggle／.detail，捲離畫面自動收合。 */
+      var detail = "";
+      if (sp.words && sp.words.length) {
+        detailSeq += 1;
+        var did = "gp" + detailSeq;
+        detail = '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">逐詞拆解 ▾</button>' +
+          '</div><div class="detail" id="' + did + '" style="display:none">' +
+          wordsHtml(sp.words, "逐詞拆解（撳卡聽嗰隻字點讀）", true) + "</div>";
+      } else {
+        detail = "</div>";
+      }
+      return '<article class="card gcard"><div class="zh">' + esc(sp.pattern_zh) + "</div>" + gThHtml(sp) + gRomHtml(sp) +
         '<div class="small">' + esc(sp.zh) + "</div>" +
         '<p class="note">' + esc(sp.note_zh) + '</p><div class="spkrow">' +
-          spkBtn(phraseTh(sp), false, null, gPair(sp)) + spkBtn(phraseTh(sp), true, null, gPair(sp)) + "</div>" +
-        (sp.words && sp.words.length ? '<div style="margin-top:6px">' + wordsHtml(sp.words, null, true) + "</div>" : "") +
+          spkBtn(phraseTh(sp), false, null, gPair(sp)) + spkBtn(phraseTh(sp), true, null, gPair(sp)) + detail +
         "</article>";
     }
-    /* 實用功能詞卡（文法頁頂嗰節＋搜尋結果共用）：中文意思＋用法位置徽章
+    /* 實用功能詞卡（文法頁功能詞區塊＋搜尋結果共用）：中文意思＋用法位置徽章
        ＋泰文／拼音＋用法講解＋例句（連逐詞拆解）。資料喺 grammar.json
        嘅 function_words，分時間狀態／加強語氣／日常實用三組。 */
     function functionWordCard(fw, groupTitle) {
@@ -2468,23 +2518,34 @@
           '<div class="spkrow">' + spkBtn(phraseTh(e), false, null, gPair(e)) + spkBtn(phraseTh(e), true, null, gPair(e)) + "</div>" +
           (e.words && e.words.length ? '<div style="margin-top:8px">' + wordsHtml(e.words, "例句逐詞拆解", true) + "</div>" : "") + "</div>";
       }).join("");
-      return '<article class="card">' +
+      /* 意思＋用法＋朗讀常駐，例句（連拆詞）收埋喺掣後面，
+         同句子卡一樣用 data-toggle／.detail，捲離畫面自動收合。 */
+      var detail = "";
+      if (fw.examples && fw.examples.length) {
+        detailSeq += 1;
+        var did = "gf" + detailSeq;
+        detail = '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句' +
+          (fw.examples.length > 1 ? "（" + fw.examples.length + "）" : "") + "＋拆詞 ▾</button>" +
+          '</div><div class="detail" id="' + did + '" style="display:none">' + exs + "</div>";
+      } else {
+        detail = "</div>";
+      }
+      return '<article class="card gcard">' +
         (groupTitle ? '<div class="xs dim" style="margin-bottom:2px">' + esc(groupTitle) + "</div>" : "") +
         '<div class="zh">' + esc(fw.zh) + ' <span class="badge">' + esc(fw.pos_zh) + "</span></div>" +
         thHtml(fw.th) +
         '<div class="romline rom">' + esc(fw.rom) + "</div>" +
         '<p class="note">' + esc(fw.usage_zh) + '</p><div class="spkrow">' +
-          spkBtn(fw.th, false) + spkBtn(fw.th, true) + "</div>" + exs + "</article>";
+          spkBtn(fw.th, false) + spkBtn(fw.th, true) + detail + "</article>";
     }
+    /* 功能詞區塊嘅內容（唔包大標題，標題由 renderGrammar 嘅收合區塊出） */
     function functionWordsHtml(pack) {
       var fw = pack.function_words;
       if (!fw || !fw.groups || !fw.groups.length) return "";
-      var count = fw.groups.reduce(function (n, gr) { return n + gr.items.length; }, 0);
-      return "<h3 class='sec' id='function-words'>" + esc(fw.title_zh) + "（" + count + "）</h3>" +
-        '<p class="lead">' + esc(fw.intro_zh) + "</p>" +
+      return '<p class="lead">' + esc(fw.intro_zh) + "</p>" +
         fw.groups.map(function (gr) {
-          return "<h4 style='margin:14px 0 4px;font-size:15px'>" + esc(gr.title_zh) + "</h4>" +
-            '<p class="small dim" style="margin:0 0 8px">' + esc(gr.desc_zh) + "</p>" +
+          return '<h4 class="ggroup">' + esc(gr.title_zh) + "（" + gr.items.length + "）</h4>" +
+            '<p class="small dim ggroup-desc">' + esc(gr.desc_zh) + "</p>" +
             gr.items.map(function (it) { return functionWordCard(it, null); }).join("");
         }).join("");
     }
@@ -2494,7 +2555,9 @@
         return '<div class="exbox">' + gThHtml(e) + gRomHtml(e) + '<div class="small">' + esc(e.zh) + "</div>" + bd +
           '<div class="spkrow">' + spkBtn(phraseTh(e), false, null, gPair(e)) + spkBtn(phraseTh(e), true, null, gPair(e)) + "</div></div>";
       }).join("");
-      return '<details class="card catd"><summary><span class="zh">' + esc(s.title_zh) + '</span><br><span class="dim small">' + esc(s.pattern_zh) + "</span></summary>" +
+      return '<details class="card catd gsec"><summary><span class="grow"><span class="zh">' + esc(s.title_zh) +
+        '</span> <span class="badge">' + s.examples.length + ' 例句</span><br><span class="dim small">' + esc(s.pattern_zh) +
+        '</span></span><span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
         '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
         (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
         (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs + "</div></details>";
@@ -2528,28 +2591,81 @@
         var ans = { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m };
         resultHtml += '<div class="exbox">' + gThHtml(ans) + gRomHtml(ans) + '<div class="small">' + esc(ex.answer_zh) + '</div><p class="note">' + esc(ex.explain_zh) + '</p><div class="spkrow">' + spkBtn(phraseTh(ans), false, null, gPair(ans)) + spkBtn(phraseTh(ans), true, null, gPair(ans)) + "</div></div>";
       }
-      return '<article class="card"><div class="zh">砌句：' + esc(ex.prompt_zh) + "</div>" +
+      return '<article class="card gcard" data-ex-card="' + key + '"><div class="zh">砌句：' + esc(ex.prompt_zh) + "</div>" +
         '<div class="buildarea" style="margin-top:8px">' + (pickedHtml || '<span class="dim small">撳下面啲詞，按語序砌返句句子出嚟</span>') + "</div>" +
         '<div class="wordchips">' + chipsHtml + "</div>" +
         '<div class="spkrow"><button class="spk" data-check="' + key + '">檢查答案</button><button class="spk plain" data-clear="' + key + '">清除重砌</button></div>' +
         resultHtml + "</article>";
     }
     var grammarBound = false;
+    /* 文法頁四個大區塊嘅開合狀態。每次入文法頁預設全部收合，
+       入頁一眼睇晒有咩學；由「基本句型」／「實用功能詞」入口入嚟
+       就自動展開嗰個區塊。開合淨係切換 hidden，唔成頁重繪，
+       捲動位置、已展開嘅卡、男女聲原地換字全部唔受影響。 */
+    var grammarOpen = { fw: false, patterns: false, sections: false, exercises: false };
+    function gblockHtml(key, id, step, title, count, desc, bodyHtml) {
+      var open = !!grammarOpen[key];
+      return '<section class="gblock' + (open ? " open" : "") + '" id="' + id + '" data-gblock-wrap="' + key + '">' +
+        '<button class="gblock-head" data-gblock="' + key + '" aria-expanded="' + open + '" aria-controls="gbody-' + key + '">' +
+          '<span class="gstep" aria-hidden="true">' + step + "</span>" +
+          '<span class="grow"><span class="gblock-t">' + esc(title) + ' <span class="badge">' + esc(count) + "</span></span>" +
+          '<span class="gblock-d">' + esc(desc) + "</span></span>" +
+          '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></button>" +
+        '<div class="gblock-body" id="gbody-' + key + '"' + (open ? "" : " hidden") + ">" + bodyHtml + "</div></section>";
+    }
+    function syncGallBtn() {
+      var btn = viewEl().querySelector("[data-gall]");
+      if (!btn) return;
+      var anyClosed = Object.keys(grammarOpen).some(function (k) { return !grammarOpen[k]; });
+      btn.textContent = anyClosed ? "全部展開" : "全部收合";
+    }
+    function setGblock(key, open) {
+      grammarOpen[key] = open;
+      var wrap = viewEl().querySelector('[data-gblock-wrap="' + key + '"]');
+      if (!wrap) return;
+      if (!open) {
+        /* 收合大區塊之前，先靜靜收埋入面已展開嘅卡片詳情：
+           唔好等 IntersectionObserver 見到佢哋突然消失，
+           誤判做捲離畫面而補償捲動位置搞到彈位。 */
+        wrap.querySelectorAll(".detail").forEach(function (el) {
+          if (el.style.display === "none") return;
+          el.style.display = "none";
+          setToggleBtn(el, false);
+          if (detailObserver) detailObserver.unobserve(el);
+          clearDetailSeen(el);
+        });
+      }
+      wrap.classList.toggle("open", open);
+      wrap.querySelector("[data-gblock]").setAttribute("aria-expanded", open ? "true" : "false");
+      var body = wrap.querySelector(".gblock-body");
+      if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", "");
+      syncGallBtn();
+    }
     /* focus：由「基本句型」（#/grammar/patterns）或者「實用功能詞」
-       （#/grammar/function-words）入口入嚟嗰陣，render 完自動捲去嗰節，
-       唔使用戶自己碌搵。造句練習重繪嗰陣唔傳呢個參數，捲動位置唔會俾人拉走。 */
+       （#/grammar/function-words）入口入嚟嗰陣，自動展開嗰個區塊
+       兼捲去嗰度，唔使用戶自己碌搵。 */
     function renderGrammar(pack, focus) {
       var patterns = pack.sentence_patterns || [];
       var fwCount = ((pack.function_words && pack.function_words.groups) || []).reduce(function (n, gr) { return n + gr.items.length; }, 0);
-      viewEl().innerHTML = '<h2 class="page">文法教室</h2><p class="lead">先學 ' + fwCount + ' 個實用功能詞（砌句零件），識用就自己變到好多句；跟住 ' + patterns.length + ' 個基本句型公式，換個詞就砌到新句；再跟住 ' + pack.sections.length + ' 節文法講清泰文點砌句、語序同中文有咩唔同，逐節有拆解例句。最尾再有 ' + pack.exercises.length + ' 題造句練習，自己砌完即刻對答案。</p>' +
-        functionWordsHtml(pack) +
-        "<h3 class='sec' id='basic-patterns'>基本句型（" + patterns.length + "）</h3>" +
-        '<p class="lead">新手最常用嘅句型公式：記熟公式，換走入面嘅名詞／動詞／地方，就講到自己想講嘅嘢。每個句型都有例句、朗讀同逐詞拆解。</p>' +
-        patterns.map(sentencePatternCard).join("") +
-        "<h3 class='sec'>文法講解（" + pack.sections.length + " 節）</h3>" +
-        pack.sections.map(grammarSectionHtml).join("") +
-        "<h3 class='sec'>造句練習（" + pack.exercises.length + "）</h3>" +
-        pack.exercises.map(function (ex, i) { return exerciseHtml(ex, "exi" + i); }).join("");
+      grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false, exercises: false };
+      viewEl().innerHTML = '<h2 class="page">文法教室</h2>' +
+        '<div class="gleadrow"><p class="lead">順住四個區塊學：砌句零件 → 基本句型 → 文法講解 → 造句練習。撳標題展開／收合。</p>' +
+        '<button class="toggle" data-gall>全部展開</button></div>' +
+        gblockHtml("fw", "function-words", 1,
+          (pack.function_words && pack.function_words.title_zh) || "實用功能詞（砌句零件）", fwCount + " 個",
+          "時間狀態・加強語氣・日常實用三組 — 加喺動詞前後或者句尾，成句意思即刻唔同，識用就自己變到好多句",
+          functionWordsHtml(pack)) +
+        gblockHtml("patterns", "basic-patterns", 2, "基本句型", patterns.length + " 個",
+          "新手最常用嘅句型公式，換個詞就砌到新句，逐個有例句、朗讀同逐詞拆解",
+          '<p class="lead">記熟公式，換走入面嘅名詞／動詞／地方，就講到自己想講嘅嘢。</p>' +
+          patterns.map(sentencePatternCard).join("")) +
+        gblockHtml("sections", "grammar-sections", 3, "文法講解", pack.sections.length + " 節",
+          "語序、問句、時態、量詞…講清泰文點砌句、同中文有咩唔同，逐節有拆解例句",
+          pack.sections.map(grammarSectionHtml).join("")) +
+        gblockHtml("exercises", "grammar-exercises", 4, "造句練習", pack.exercises.length + " 題",
+          "自己砌完即刻對答案，砌啱先至真係識用",
+          pack.exercises.map(function (ex, i) { return exerciseHtml(ex, "exi" + i); }).join(""));
+      syncGallBtn();
       if (!grammarBound) { grammarBound = true; viewEl().addEventListener("click", grammarClick); }
       if (focus) {
         var el = document.getElementById(focus === "function-words" ? "function-words" : "basic-patterns");
@@ -2557,33 +2673,52 @@
       }
     }
     function grammarClick(ev) {
-      var pick = ev.target.closest ? ev.target.closest("[data-pick]") : null;
-      var check = ev.target.closest ? ev.target.closest("[data-check]") : null;
-      var clear = ev.target.closest ? ev.target.closest("[data-clear]") : null;
+      if (!ev.target.closest) return;
+      var gall = ev.target.closest("[data-gall]");
+      if (gall) {
+        var anyClosed = Object.keys(grammarOpen).some(function (k) { return !grammarOpen[k]; });
+        Object.keys(grammarOpen).forEach(function (k) { setGblock(k, anyClosed); });
+        return;
+      }
+      var ghead = ev.target.closest("[data-gblock]");
+      if (ghead) {
+        var gkey = ghead.getAttribute("data-gblock");
+        setGblock(gkey, !grammarOpen[gkey]);
+        return;
+      }
+      var pick = ev.target.closest("[data-pick]");
+      var check = ev.target.closest("[data-check]");
+      var clear = ev.target.closest("[data-clear]");
       if (!pick && !check && !clear) return;
       loadGrammar().then(function (pack) {
         var find = function (key) {
           var idx = parseInt(String(key).replace("exi", ""), 10);
           return isNaN(idx) ? null : (pack.exercises[idx] || null);
         };
+        var key = null;
         if (pick) {
           var parts = pick.getAttribute("data-pick").split(":");
-          var ex1 = find(parts[0]); if (!ex1) return;
-          exState[parts[0]].picked.push(parseInt(parts[1], 10));
-          exState[parts[0]].result = null;
+          key = parts[0];
+          if (!find(key)) return;
+          exState[key].picked.push(parseInt(parts[1], 10));
+          exState[key].result = null;
         } else if (clear) {
-          var ckey = clear.getAttribute("data-clear");
-          var ex2 = find(ckey); if (!ex2) return;
-          exState[ckey].picked = []; exState[ckey].result = null;
+          key = clear.getAttribute("data-clear");
+          if (!find(key)) return;
+          exState[key].picked = []; exState[key].result = null;
         } else if (check) {
-          var kkey = check.getAttribute("data-check");
-          var ex3 = find(kkey); if (!ex3) return;
-          var st = exState[kkey];
+          key = check.getAttribute("data-check");
+          var ex3 = find(key); if (!ex3) return;
+          var st = exState[key];
           var built = st.picked.map(function (wi) { return phraseTh(ex3.words[wi]); }).join(" ");
           var answerTh = Prefs.gender === "m" && ex3.answer_th_m ? ex3.answer_th_m : ex3.answer_th;
           st.result = normalizeThai(built) === normalizeThai(answerTh) ? "right" : "wrong";
         }
-        renderGrammar(pack);
+        /* 淨係重繪嗰一題，唔好成頁重繪：區塊開合、其他卡嘅展開
+           狀態同捲動位置全部保留。搵唔到張卡先退返成頁重繪。 */
+        var cardEl = viewEl().querySelector('[data-ex-card="' + key + '"]');
+        if (cardEl) cardEl.outerHTML = exerciseHtml(find(key), key);
+        else renderGrammar(pack);
       });
     }
 
