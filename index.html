@@ -24,11 +24,8 @@
         --chip-bg: #edf3ef;
         --chip-border: #c4dacf;
         --danger: #b3352b;
-        /* scrollbar 主題色：teal（拼音色）漸變去 amber（泰文色），平時淡、hover 先明顯 */
-        --scroll-thumb: rgba(11, 93, 80, .30);
-        --scroll-thumb-hover: rgba(11, 93, 80, .55);
-        --scroll-gold: rgba(143, 98, 20, .38);
-        --scroll-gold-hover: rgba(143, 98, 20, .62);
+        /* scrollbar：單一沉實灰綠，低調唔搶眼，唔漸變、唔 hover 變色 */
+        --scroll-thumb: rgba(70, 84, 79, .38);
         --header-bg: rgba(251, 251, 249, .72); /* 毛玻璃 header 底色（--bg 嘅半透明版） */
         --radius: 10px;
         --font: "PingFang TC", "PingFang SC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
@@ -51,10 +48,7 @@
           --chip-bg: #15211c;
           --chip-border: #2b4a3e;
           --danger: #e08a80;
-          --scroll-thumb: rgba(62, 194, 164, .32);
-          --scroll-thumb-hover: rgba(62, 194, 164, .60);
-          --scroll-gold: rgba(217, 168, 78, .42);
-          --scroll-gold-hover: rgba(217, 168, 78, .66);
+          --scroll-thumb: rgba(139, 154, 147, .40);
           --header-bg: rgba(18, 21, 20, .72);
         }
       }
@@ -358,9 +352,9 @@
       .prose h4 { font-size: 15px; margin: 12px 0 4px; }
       .prose ul, .prose ol { margin: 6px 0; padding-left: 22px; font-size: 14px; }
       .prose blockquote { margin: 8px 0; padding: 8px 12px; background: var(--surface-alt); border-radius: 8px; font-size: 14px; }
-      /* ---------- 主題 scrollbar ----------
-         幼身圓角、透明軌道，thumb 用 teal→amber 漸變（拼音色→泰文色），
-         平時淡色，hover 先變實兼粗少少，撳住拖嗰陣用返 accent 實色。
+      /* ---------- scrollbar ----------
+         幼身圓角、透明軌道，thumb 單一沉實灰綠色，低調唔搶眼。
+         唔加 hover／active 效果：平時、hover、撳住拖都一模一樣。
          border 透明邊框係用嚟將 thumb 視覺收幼（10px 槽、4px 實體），
          同時保留夠大嘅拖拉命中範圍。 */
       ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -369,24 +363,14 @@
       ::-webkit-scrollbar-thumb {
         border-radius: 999px;
         border: 3px solid transparent;
-        background: linear-gradient(135deg, var(--scroll-thumb), var(--scroll-gold)) padding-box;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        border-width: 2px;
-        background: linear-gradient(135deg, var(--scroll-thumb-hover), var(--scroll-gold-hover)) padding-box;
-      }
-      ::-webkit-scrollbar-thumb:active {
-        border-width: 2px;
-        background: linear-gradient(135deg, var(--accent), var(--gold)) padding-box;
+        background: var(--scroll-thumb) padding-box;
       }
       /* chip 行橫 scrollbar：手機觸控保持隱藏（原生橫掃＋邊緣淡出已經夠提示，
-         唔好佔位搞到版面移）；有滑鼠嘅裝置先出條 6px 幼 bar，跟返主題色。 */
+         唔好佔位搞到版面移）；有滑鼠嘅裝置先出條 6px 幼 bar，同主 scrollbar 一樣色。 */
       @media (hover: hover) and (pointer: fine) {
         .chiprow { padding-bottom: 5px; }
         .chiprow::-webkit-scrollbar { display: block; height: 6px; }
         .chiprow::-webkit-scrollbar-thumb { border-width: 2px; }
-        .chiprow::-webkit-scrollbar-thumb:hover,
-        .chiprow::-webkit-scrollbar-thumb:active { border-width: 1px; }
       }
       /* Firefox 冇 ::-webkit-scrollbar，用標準屬性俾返幼身主題色。
          要包喺 @supports 入面：Chromium 一旦見到 scrollbar-width/color
