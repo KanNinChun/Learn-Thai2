@@ -31,6 +31,11 @@
         就係咁嚟）。唔跟切換嘅固定講者內容（對話、情景對方問句、
         對方答句、歌詞、測驗選項、詞庫教緊男女詞本身嗰幾條例句）
         唔受呢條管。
+    10. 同一泰文詞全站拼音一致：詞條、拆解卡、例句卡入面同一個
+        泰文詞（冇空格、拼音冇空格嗰啲）唔可以有兩個拼音
+        （2026-12-18 ก่อน 詞條寫 gòon、例句卡寫 gòn 就係咁嚟；
+        全站掃出 357 個詞有呢個問題）。真異讀例外要喺下面
+        ROM_EXCEPTIONS 明確列明，唔好靠「差唔多」放行。
      9. 逐詞拆解卡唔可以抄成句／複合詞意思：同一句入面唔同泰文詞
         唔可以有相同嘅中文核心解釋（例如 เป็น／ยังไง／บ้าง 三張卡
         全部寫「點」）。每張卡要講返隻字自己嘅語境意思，複合詞成句
@@ -383,6 +388,48 @@ const expect = [
 ];
 for (const [label, got, want] of expect) {
   if (got !== want) bad("meta：" + label + " 寫 " + got + "，實際 " + want);
+}
+
+/* ---------- 拼音一致性（見檔頭第 10 點） ----------
+   掃全部 data 入面 th/rom、th_m/rom_m、answer_th/answer_rom、
+   answer_th_m/answer_rom_m、th_female/rom_female、th_male/rom_male、
+   nat/natRom 配對；泰文冇空格／斜線／省略號、拼音冇空格嘅
+   「一個詞」唔可以有兩個拼音。句子拼音入面嘅 token 唔喺呢條
+   管（嗰度靠加內容嗰陣跟返詞條拼音），但詞條同卡一致，
+   句子跟卡抄就唔會再出現 gòon/gòn 嗰種自相矛盾。 */
+const ROM_EXCEPTIONS = {
+  /* น้ำ：一般 náam；麵檔講湯嗰陣縮讀 nám（เส้นเล็กน้ำ＝細麵湯），
+     卡嘅 zh 會寫明「湯（麵檔講法）」，係真異讀，唔係寫錯。 */
+  "น้ำ": ["náam", "nám"],
+};
+{
+  const seen = new Map(); // th -> Map(rom -> count)
+  const PAIRS = [["th", "rom"], ["th_m", "rom_m"], ["answer_th", "answer_rom"],
+    ["answer_th_m", "answer_rom_m"], ["th_female", "rom_female"], ["th_male", "rom_male"],
+    ["nat", "natRom"]];
+  const collect = (x) => {
+    if (Array.isArray(x)) return x.forEach(collect);
+    if (!x || typeof x !== "object") return;
+    for (const [tk, rk] of PAIRS) {
+      const th = x[tk], rom = x[rk];
+      if (!isStr(th) || !isStr(rom)) continue;
+      if (/[\s/…]/.test(th) || th.includes("...")) continue;
+      if (/\s/.test(rom)) continue;
+      if (!seen.has(th)) seen.set(th, new Map());
+      const m = seen.get(th);
+      m.set(rom, (m.get(rom) || 0) + 1);
+    }
+    for (const v of Object.values(x)) collect(v);
+  };
+  collect([D, V, S, G, E]);
+  for (const [th, m] of seen) {
+    if (m.size < 2) continue;
+    const allowed = ROM_EXCEPTIONS[th];
+    const roms = [...m.keys()];
+    if (allowed && roms.every((r) => allowed.includes(r))) continue;
+    bad("拼音不一致：「" + th + "」有 " + roms.map((r) => r + "×" + m.get(r)).join("、") +
+      "，同一個詞全站要同一個拼音（真異讀先加去 ROM_EXCEPTIONS 並寫明原因）");
+  }
 }
 
 /* ---------- 總結 ---------- */

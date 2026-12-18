@@ -748,16 +748,21 @@
         toast(msg);
       }
 
-      /* 送去 TTS 之前嘅文本填充（顯示文字唔郁，淨改朗讀文本）：
+      /* 送去 TTS 之前嘅文本處理（顯示文字唔郁，淨改朗讀文本）：
          部分裝置泰文語音（例如 Windows Chrome）會吞咗好短嘅單字
-         （ดี／แต่／แพง 撳落去冇聲）同成句句尾嘅短音節
-         （เจอกันตอนไหนดี 尾字ดี冇讀出嚟）。做法一律唔重複任何字
-         （用戶實測重複讀變「ตก ตก」唔接受）：成句尾加句號俾引擎
-         一個停頓收尾，唔好俾尾字俾音訊尾截走；四個字元以內嘅
-         短詞尾加「. . .」拉長停頓填充，令成段長到引擎肯出聲，
-         隻字本身淨係讀一次。原本以？／！結尾嘅保留返嗰個標點。
-         短詞另外喺 speak／playSeq 將語速壓到 0.72 以下，音節長啲
-         冇咁易俾吞；慢速模式本身已經慢過呢個數，行為一致。 */
+         （ดี／แต่／แพง 撳落去冇聲）同成句句尾實詞
+         （หนังสืออยู่บนโต๊ะครับ 直接 skip 咗โต๊ะ、เจอกันตอนไหนดี
+         尾字ดี冇讀；2026-12-18 用戶實測，淨係句尾加句號唔夠）。
+         做法一律唔重複任何字（用戶實測重複讀變「ตก ตก」唔接受）：
+         成句拆段逐段讀——先按空格／逗號分小句，每小句再將句尾
+         禮貌詞／語氣詞（ครับ／ค่ะ／คะ／นะครับ／นะ／สิ／เหรอ 等）
+         拆做獨立一段，實詞嗰段尾加「...」停頓填充，令實詞變成
+         段尾、唔會俾後面個禮貌尾連住吞走；冇禮貌尾嘅句子，
+         最後實詞段一樣有「...」收尾。四個字元以內嘅短詞／短段
+         另外喺 speak／playSeq 將語速壓到 0.72 以下，音節長啲
+         冇咁易俾吞。原本以？／！結尾嘅，嗰個標點保留喺最後一段。
+         ชนะครับ 呢類唔可以拆做 ช＋นะครับ：นะครับ／นะคะ 前面
+         實詞段少過四個字元就退而拆ครับ／ค่ะ／คะ。 */
       function ttsCore(text) {
         return String(text || "").trim().replace(/[\s.。…?？!！]+$/, "");
       }
@@ -774,6 +779,37 @@
         if (isShortText(clean)) return core + ". . .";
         return core + ending;
       }
+      var TTS_PARTICLES = ["นะครับ", "นะคะ", "ครับ", "ค่ะ", "คะ", "นะ", "สิ",
+        "เถอะ", "เหรอ", "หรอ", "ล่ะ", "เนอะ", "มั้ง", "แหละ", "จ้า", "อ่ะ"];
+      /* 成句拆段：返一個朗讀文本陣列，逐段排隊讀（見上面說明）。
+         每段尾都有停頓填充或者原句嘅？／！，實詞唔會俾吞。 */
+      function ttsChunks(text) {
+        var clean = String(text || "").trim();
+        if (!clean) return [];
+        var ending = /[?？!！]$/.test(clean) ? clean.slice(-1) : "";
+        var core = ttsCore(clean);
+        if (!core) return [clean];
+        var clauses = core.split(/[\s,，·]+/).filter(Boolean);
+        var chunks = [];
+        clauses.forEach(function (clause, ci) {
+          var last = ci === clauses.length - 1;
+          var main = clause, particle = "";
+          for (var i = 0; i < TTS_PARTICLES.length; i++) {
+            var p = TTS_PARTICLES[i];
+            if (clause.length > p.length + 1 && clause.slice(-p.length) === p) {
+              var m = clause.slice(0, -p.length);
+              if ((p === "นะครับ" || p === "นะคะ") && m.length < 4) continue;
+              main = m; particle = p; break;
+            }
+          }
+          chunks.push(main + "...");
+          if (particle) chunks.push(particle + (last && ending ? ending : "..."));
+          else if (last && ending) chunks[chunks.length - 1] = main + ending + "..";
+        });
+        return chunks;
+      }
+      /* 維護／驗證用：喺 console 檢查拆段結果，唔影響頁面功能。 */
+      window.ThaiTTS = { chunks: ttsChunks, text: ttsText };
 
       function speak(id, text, slow, el) {
         var clean = String(text || "").trim();
@@ -788,8 +824,9 @@
         var mySession = session;
         clearGuard();
         clearSeq();
-        var rate = (slow ? 0.6 : 0.85) * Prefs.speed;
-        if (isShortText(clean)) rate = Math.min(rate, 0.72);
+        /* 預設基速（2026-12-18 用戶要求讀慢啲）：正常 0.85→0.73、
+           慢速 0.6→0.52；Prefs.speed 係用戶自己調嘅倍率，唔覆蓋。 */
+        var rate = (slow ? 0.52 : 0.73) * Prefs.speed;
         setSpeaking(id, el);
 
         var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
@@ -805,14 +842,21 @@
         if (!voice) { giveUp(id, "no-voice"); return; }
 
         var failed = false;
+        var chunks = ttsChunks(clean);
+        var chunkIdx = 0;
         function startUtterance() {
           if (mySession !== session) return;
+          if (chunkIdx >= chunks.length) {
+            if (speakingId === id) setSpeaking(null);
+            return;
+          }
+          var chunk = chunks[chunkIdx];
           var utter;
-          try { utter = new SpeechSynthesisUtterance(ttsText(clean)); }
+          try { utter = new SpeechSynthesisUtterance(chunk); }
           catch (e) { giveUp(id, "voice-failed"); return; }
           utter.lang = "th-TH";
           utter.voice = voice;
-          utter.rate = rate;
+          utter.rate = isShortText(chunk) ? Math.min(rate, 0.72) : rate;
           utter.pitch = 1;
           utter.volume = 1;
           var started = false;
@@ -836,15 +880,21 @@
             endTimer = setTimeout(function () {
               if (done || mySession !== session) return;
               done = true;
-              if (speakingId === id) setSpeaking(null);
-            }, Math.min(30000, 2500 + clean.length * 160 / Math.max(rate, 0.3)));
+              chunkIdx += 1;
+              if (chunkIdx < chunks.length) startUtterance();
+              else if (speakingId === id) setSpeaking(null);
+            }, Math.min(30000, 2500 + chunk.length * 160 / Math.max(utter.rate, 0.3)));
           };
           utter.onend = function () {
             done = true;
             if (endTimer) clearTimeout(endTimer);
             clearGuard();
             if (mySession !== session || failed) return;
-            if (speakingId === id) setSpeaking(null);
+            chunkIdx += 1;
+            if (chunkIdx < chunks.length) {
+              /* 段與段之間停一停，實詞段同禮貌尾分得開，唔好連住吞。 */
+              seqTimer = setTimeout(startUtterance, 150);
+            } else if (speakingId === id) setSpeaking(null);
           };
           utter.onerror = function (ev) {
             done = true;
@@ -881,8 +931,9 @@
       }
 
       /* 成段朗讀（取代舊時嘅預錄 MP3 播放器）：將一串泰文逐句排隊讀出。
-         mode="slow"：慢速（0.6 倍基速）逐句讀，句與句之間停耐啲，方便跟讀；
-         mode="natural"：自然速度逐行讀，停頓短啲。全程用裝置泰文語音，
+         mode="slow"：慢速（0.52 倍基速）逐句讀，句與句之間停耐啲，方便跟讀；
+         mode="natural"：自然速度（0.85 倍基速）逐行讀，停頓短啲。
+         每行再用 ttsChunks 拆段，句尾實詞唔俾禮貌尾吞走。全程用裝置泰文語音，
          冇任何 MP3 檔案。再撳多次同一個掣（或者轉頁）就會停。 */
       function playSeq(id, texts, mode, el) {
         var lines = [];
@@ -910,7 +961,16 @@
         } catch (e) {}
         seqId = id;
         setSpeaking(id, el);
-        var rate = (mode === "slow" ? 0.6 : 1.0) * Prefs.speed;
+        /* 每行拆段排隊：段間停 150ms，行與行之間停 pause。 */
+        var queue = [];
+        lines.forEach(function (line, li) {
+          var cs = ttsChunks(line);
+          cs.forEach(function (c, ci) {
+            queue.push({ text: c, lastOfLine: ci === cs.length - 1 });
+          });
+        });
+        lines = queue;
+        var rate = (mode === "slow" ? 0.52 : 0.85) * Prefs.speed;
         var pause = mode === "slow" ? 900 : 450;
         var i = 0;
         function fail() {
@@ -927,11 +987,11 @@
             return;
           }
           var utter;
-          try { utter = new SpeechSynthesisUtterance(ttsText(lines[i])); }
+          try { utter = new SpeechSynthesisUtterance(lines[i].text); }
           catch (e) { fail(); return; }
           utter.lang = "th-TH";
           utter.voice = voice;
-          utter.rate = isShortText(lines[i]) ? Math.min(rate, 0.72) : rate;
+          utter.rate = isShortText(lines[i].text) ? Math.min(rate, 0.72) : rate;
           utter.pitch = 1;
           utter.volume = 1;
           var started = false;
@@ -947,15 +1007,16 @@
             clearTimeout(startGuard);
             if (endTimer) clearTimeout(endTimer);
             if (mySession !== session) return;
+            var wasLastOfLine = lines[i].lastOfLine;
             i += 1;
-            seqTimer = setTimeout(next, pause);
+            seqTimer = setTimeout(next, wasLastOfLine ? pause : 150);
           }
           utter.onstart = function () {
             started = true;
             clearTimeout(startGuard);
             /* onend 唔嚟都唔好成段卡死喺一句：估個上限就跳下一句。 */
             endTimer = setTimeout(advance,
-              Math.min(30000, 2500 + lines[i].length * 160 / Math.max(utter.rate, 0.3)));
+              Math.min(30000, 2500 + lines[i].text.length * 160 / Math.max(utter.rate, 0.3)));
           };
           utter.onend = advance;
           utter.onerror = function (ev) {

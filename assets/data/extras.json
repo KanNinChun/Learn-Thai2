@@ -14,7 +14,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "วันนี้ชิลๆ ไม่ต้องรีบ",
-     "rom": "wan níi chin-chin mâi tâwng rîip",
+     "rom": "wan-níi chin-chin mâi dtông rîip",
      "zh": "今日輕鬆啲，唔使急。",
      "words": [
       {
@@ -48,7 +48,7 @@
        "pos_zh": "語氣詞",
        "example": {
         "th": "วันหยุดนี้ขอชิลๆ อยู่บ้าน",
-        "rom": "wan-yùt-níi khǎw chin-chin yùu bâan",
+        "rom": "wan-yùt-níi khǒo chin-chin yùu bâan",
         "zh": "呢個假期想喺屋企hea下。"
        },
        "note_zh": "英文chill嚟；วันหยุดขอชิลๆ อยู่บ้าน＝假期想喺屋企hea下。年輕人口語。"
@@ -67,7 +67,7 @@
       },
       {
        "th": "ต้อง",
-       "rom": "tâwng",
+       "rom": "dtông",
        "zh": "要",
        "example_zh": "我發高燒呀，使唔使睇醫生呀？"
       },
@@ -238,12 +238,12 @@
     "warning_zh": "🟠 粗俗強化詞：朋友之間講冇乜嘢，但對長輩、陌生人、正式場合唔好用，會顯得粗魯。想禮貌啲用 มาก（好）代替。",
     "example": {
      "th": "อร่อยโคตร",
-     "rom": "à-ràwy khôot",
+     "rom": "à-ròi khôot",
      "zh": "超好食。",
      "words": [
       {
        "th": "อร่อย",
-       "rom": "à-ràwy",
+       "rom": "à-ròi",
        "zh": "好食",
        "example_zh": "今日有咩好食呀？"
       },
@@ -254,7 +254,7 @@
        "pos_zh": "語氣詞",
        "example": {
         "th": "วันนี้งานเยอะโคตร",
-        "rom": "wan-níi ngaan yá khôot",
+        "rom": "wan-níi ngaan yóe khôot",
         "zh": "今日啲嘢多到爆（粗俗講法，唔好學）。"
        },
        "note_zh": "โคตร係粗口邊緣嘅加強詞，好粗俗；聽得明就好，唔好學講，尤其唔好對陌生人講。"
@@ -281,7 +281,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "บรรยากาศดีมาก ฟินสุดๆ",
-     "rom": "ban-yaa-gàat dee mâak fin sùt-sùt",
+     "rom": "ban-yaa-gàat dii mâak fin sùt-sùt",
      "zh": "氣氛好好，享受都爆。",
      "words": [
       {
@@ -291,7 +291,7 @@
       },
       {
        "th": "ดี",
-       "rom": "dee",
+       "rom": "dii",
        "zh": "好"
       },
       {
@@ -318,7 +318,7 @@
        "pos_zh": "語氣詞",
        "example": {
         "th": "ร้านนี้อร่อยสุดๆ ไปเลย",
-        "rom": "ráan-níi à-ròi sùt-sùt pai loei",
+        "rom": "ráan-níi à-ròi sùt-sùt bpai loei",
         "zh": "呢間舖超級好食。"
        },
        "note_zh": "อร่อยสุดๆ＝超級好食；放形容詞後面加強，口語好常用。"
@@ -336,7 +336,7 @@
    {
     "id": "slang-6",
     "th": "แซ่บ",
-    "rom": "sɛ̂ɛp",
+    "rom": "sâaep",
     "zh": "夠味、火辣、好帶勁",
     "literal_zh": "伊善（東北）話：酸辣夠味",
     "usage_zh": "講食物：夠味、惹味；講人：火辣、有魅力。讚女仔身材嗰陣要小心，唔熟嘅人會覺得被冒犯。",
@@ -344,7 +344,7 @@
     "warning_zh": "口語俚語：講食物冇問題；用嚟形容人有少少曖昧，唔好隨便讚陌生人。",
     "example": {
      "th": "ส้มตำร้านนี้แซ่บมาก",
-     "rom": "sôm-dtam ráan níi sɛ̂ɛp mâak",
+     "rom": "sôm-dtam ráan níi sâaep mâak",
      "zh": "呢間舖嘅青木瓜沙律好夠味。",
      "words": [
       {
@@ -372,7 +372,7 @@
       },
       {
        "th": "แซ่บ",
-       "rom": "sɛ̂ɛp",
+       "rom": "sâaep",
        "zh": "夠味、火辣、好帶勁"
       },
       {
@@ -392,7 +392,7 @@
     "words": [
      {
       "th": "แซ่บ",
-      "rom": "sɛ̂ɛp",
+      "rom": "sâaep",
       "zh": "夠味、火辣（俚語）"
      }
     ]
@@ -400,7 +400,7 @@
    {
     "id": "slang-7",
     "th": "จึ้ง",
-    "rom": "jʉ̂ng",
+    "rom": "jûeng",
     "zh": "勁震撼、絕了、不得了",
     "literal_zh": "จึ้ง = 心入面「登」一聲被震到",
     "usage_zh": "見到好震撼、好誇張、好勁嘅事嗰陣用，後生仔同網上成日見。",
@@ -408,7 +408,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "ข่าวนี้จึ้งมาก",
-     "rom": "khàao níi jʉ̂ng mâak",
+     "rom": "khàao níi jûeng mâak",
      "zh": "呢單新聞勁震撼。",
      "words": [
       {
@@ -437,7 +437,7 @@
       },
       {
        "th": "จึ้ง",
-       "rom": "jʉ̂ng",
+       "rom": "jûeng",
        "zh": "勁震撼、絕了、不得了"
       },
       {
@@ -457,7 +457,7 @@
     "words": [
      {
       "th": "จึ้ง",
-      "rom": "jʉ̂ng",
+      "rom": "jûeng",
       "zh": "太震撼、絕了（俚語）"
      }
     ]
@@ -538,7 +538,7 @@
    {
     "id": "slang-9",
     "th": "นอยด์",
-    "rom": "nɔɔi",
+    "rom": "nooi",
     "zh": "低落、唔開心、有啲焦慮",
     "literal_zh": "嚟自英文 paranoid 簡稱 noid",
     "usage_zh": "後生仔講自己心情低落、掃興、有啲唔安樂嗰陣用。",
@@ -546,7 +546,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "วันนี้นอยด์นิดหน่อย",
-     "rom": "wan níi nɔɔi nít-nòi",
+     "rom": "wan-níi nooi nít-nòi",
      "zh": "今日有啲低落。",
      "words": [
       {
@@ -575,7 +575,7 @@
       },
       {
        "th": "นอยด์",
-       "rom": "nɔɔi",
+       "rom": "nooi",
        "zh": "低落、唔開心、有啲焦慮"
       },
       {
@@ -595,7 +595,7 @@
     "words": [
      {
       "th": "นอยด์",
-      "rom": "nɔ́i",
+      "rom": "nooi",
       "zh": "低落（俚語）"
      }
     ]
@@ -611,11 +611,11 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "สอบไม่ผ่าน รู้สึกเฟล",
-     "rom": "sàwp mâi phàan rúu-sʉ̀k fêen",
+     "rom": "sòop mâi phàan rúu-sùek fêen",
      "zh": "考試唔合格，覺得好失敗。",
      "words": [
       {
-       "rom": "sàwp",
+       "rom": "sòop",
        "th": "สอบ",
        "zh": "考試"
       },
@@ -638,7 +638,7 @@
       },
       {
        "th": "รู้สึก",
-       "rom": "rúu-sʉ̀k",
+       "rom": "rúu-sùek",
        "zh": "覺得、感覺"
       },
       {
@@ -667,7 +667,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "เขาชอบเปย์ของให้แฟน",
-     "rom": "khǎo châwp pee khǎwng hâi fɛɛn",
+     "rom": "khǎo chôop pee khǒong hâi faen",
      "zh": "佢鍾意買嘢寵另一半。",
      "words": [
       {
@@ -684,7 +684,7 @@
       },
       {
        "th": "ชอบ",
-       "rom": "châwp",
+       "rom": "chôop",
        "zh": "鍾意"
       },
       {
@@ -694,7 +694,7 @@
       },
       {
        "th": "ของ",
-       "rom": "khǎwng",
+       "rom": "khǒong",
        "zh": "嘢／物品"
       },
       {
@@ -710,7 +710,7 @@
        "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
       },
       {
-       "rom": "fɛɛn",
+       "rom": "faen",
        "th": "แฟน",
        "zh": "男女朋友／另一半"
       }
@@ -735,7 +735,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "อินกับหนังเรื่องนี้มาก",
-     "rom": "in gàp nǎng rʉ̂ʉang níi mâak",
+     "rom": "in gàp nǎng rûueang níi mâak",
      "zh": "好投入呢套戲。",
      "words": [
       {
@@ -769,7 +769,7 @@
       },
       {
        "th": "เรื่อง",
-       "rom": "rʉ̂ʉang",
+       "rom": "rûueang",
        "zh": "事"
       },
       {
@@ -809,7 +809,7 @@
    {
     "id": "slang-13",
     "th": "หลอน",
-    "rom": "lɔ̌n",
+    "rom": "lǒon",
     "zh": "毛管戙、好詭異、恐怖",
     "literal_zh": "หลอน = 幻覺、俾嘢嚇親",
     "usage_zh": "形容氣氛恐怖、件事好詭異，或者個人疑神疑鬼。",
@@ -817,7 +817,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "บรรยากาศหลอนมาก",
-     "rom": "ban-yaa-gàat lɔ̌n mâak",
+     "rom": "ban-yaa-gàat lǒon mâak",
      "zh": "氣氛好毛管戙。",
      "words": [
       {
@@ -827,7 +827,7 @@
       },
       {
        "th": "หลอน",
-       "rom": "lɔ̌n",
+       "rom": "lǒon",
        "zh": "毛管戙、好詭異、恐怖"
       },
       {
@@ -847,7 +847,7 @@
     "words": [
      {
       "th": "หลอน",
-      "rom": "lɔ̌n",
+      "rom": "lǒon",
       "zh": "毛骨悚然（俚語）"
      }
     ]
@@ -933,7 +933,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "คำพูดของเขาแรงมาก ใจบางเลย",
-     "rom": "kham-phûut khǎwng khǎo raeng mâak jai baang loei",
+     "rom": "kham-phûut khǒong khǎo raeng mâak jai baang loei",
      "zh": "佢啲說話好傷人，聽完心都碎。",
      "words": [
       {
@@ -943,7 +943,7 @@
       },
       {
        "th": "ของ",
-       "rom": "khǎwng",
+       "rom": "khǒong",
        "zh": "嘅（所屬）"
       },
       {
@@ -1024,7 +1024,7 @@
    {
     "id": "slang-16",
     "th": "ตัวตึง",
-    "rom": "dtua dtʉng",
+    "rom": "dtua dtueng",
     "zh": "好猛、好強、氣場好勁嘅人",
     "literal_zh": "ตัว = 身/人，ตึง = 繃緊；成個人繃到好有氣勢",
     "usage_zh": "讚某人好勁、好有氣場、係嗰行嘅猛人。",
@@ -1032,7 +1032,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "เขาคนนี้ตัวตึงมาก",
-     "rom": "khǎo khon níi dtua dtʉng mâak",
+     "rom": "khǎo khon níi dtua dtueng mâak",
      "zh": "佢呢個人好猛。",
      "words": [
       {
@@ -1073,12 +1073,12 @@
       },
       {
        "th": "ตัว",
-       "rom": "tuua",
+       "rom": "dtua",
        "zh": "人（ตัวแม่／ตัวตึง＝嗰種人）"
       },
       {
        "th": "ตึง",
-       "rom": "dtʉng",
+       "rom": "dtueng",
        "zh": "繃緊、拉緊"
       },
       {
@@ -1103,7 +1103,7 @@
      },
      {
       "th": "ตึง",
-      "rom": "dtʉng",
+      "rom": "dtueng",
       "zh": "繃緊、拉緊"
      }
     ]
@@ -1111,7 +1111,7 @@
    {
     "id": "slang-17",
     "th": "ตัวแม่",
-    "rom": "dtua mɛ̂ɛ",
+    "rom": "dtua mâae",
     "zh": "女王、嗰行最勁嘅女人",
     "literal_zh": "ตัวแม่ = 「阿媽級」人物，即係頂尖、最有地位嗰個",
     "usage_zh": "讚某個範疇好強、好有氣場嘅女性。",
@@ -1119,40 +1119,40 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "เธอคือตัวแม่ของวงการ",
-     "rom": "thoer khue dtua mɛ̂ɛ khǎwng wong-gaan",
+     "rom": "thoe khuue dtua mâae khǒong wong-gaan",
      "zh": "佢係呢行嘅女王。",
      "words": [
       {
        "th": "เธอ",
-       "rom": "thoer",
+       "rom": "thoe",
        "zh": "佢（呢度係佢，唔係你）",
        "example_zh": "有你真係好幸運。"
       },
       {
        "th": "คือ",
-       "rom": "khue",
+       "rom": "khuue",
        "zh": "係",
        "pos_zh": "功能詞",
        "example": {
         "th": "นี่คืออะไรคะ",
-        "rom": "nîi khue à-rai khá",
+        "rom": "nîi khuue à-rai khá",
         "zh": "呢個係咩呀？"
        },
        "note_zh": "用嚟解釋定義；問「呢個係咩」常用。"
       },
       {
        "th": "ตัว",
-       "rom": "tuua",
+       "rom": "dtua",
        "zh": "人（ตัวแม่／ตัวตึง＝嗰種人）"
       },
       {
-       "rom": "mɛ̂ɛ",
+       "rom": "mâae",
        "th": "แม่",
        "zh": "媽／女王（ตัวแม่＝行內女王）"
       },
       {
        "th": "ของ",
-       "rom": "khǎwng",
+       "rom": "khǒong",
        "zh": "嘅（所屬）"
       },
       {
@@ -1170,7 +1170,7 @@
      },
      {
       "th": "แม่",
-      "rom": "mɛ̂ɛ",
+      "rom": "mâae",
       "zh": "媽媽"
      }
     ]
@@ -1178,7 +1178,7 @@
    {
     "id": "slang-18",
     "th": "งานดี",
-    "rom": "ngaan dee",
+    "rom": "ngaan dii",
     "zh": "狀態好好、好靚、好出色",
     "literal_zh": "งาน 本義係「工作」，俚語入面指外表、狀態、表現",
     "usage_zh": "讚人打扮、狀態、表現好好。單講 งานดีมาก 有時會俾人誤會做「工作做得好」，最好加埋打扮/相片嘅上下文。",
@@ -1186,7 +1186,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "วันนี้แต่งตัวงานดีมาก",
-     "rom": "wan níi dtàeng-dtua ngaan dee mâak",
+     "rom": "wan-níi dtàeng-dtua ngaan dii mâak",
      "zh": "今日打扮得好好睇。",
      "words": [
       {
@@ -1232,7 +1232,7 @@
       },
       {
        "th": "ดี",
-       "rom": "dee",
+       "rom": "dii",
        "zh": "好"
       },
       {
@@ -1257,7 +1257,7 @@
      },
      {
       "th": "ดี",
-      "rom": "dee",
+      "rom": "dii",
       "zh": "好"
      }
     ]
@@ -1273,7 +1273,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "เขาเป็นสายฮาของกลุ่ม",
-     "rom": "khǎo pen sǎai haa khǎwng glùm",
+     "rom": "khǎo bpen sǎai haa khǒong glùm",
      "zh": "佢係成班人入面嘅搞笑擔當。",
      "words": [
       {
@@ -1290,12 +1290,12 @@
       },
       {
        "th": "เป็น",
-       "rom": "pen",
+       "rom": "bpen",
        "zh": "是",
        "pos_zh": "動詞",
        "example": {
         "th": "เป็นคนไทยค่ะ",
-        "rom": "pen khon-thai khâ",
+        "rom": "bpen khon-thai khâ",
         "zh": "係泰國人。"
        },
        "note_zh": "เป็น+身份/職業；講自己係邊度人、做咩職業用เป็น，唔好同อยู่撈亂。"
@@ -1307,7 +1307,7 @@
        "pos_zh": "名詞",
        "example": {
         "th": "สายแล้ว ไปกันเถอะ",
-        "rom": "sǎai láew pai gan thòe",
+        "rom": "sǎai láew bpai gan thòe",
         "zh": "遲啦，走啦。"
        },
        "note_zh": "สาย 有兩個意思：上晝，同埋遲到，睇上文下理。"
@@ -1319,7 +1319,7 @@
       },
       {
        "th": "ของ",
-       "rom": "khǎwng",
+       "rom": "khǒong",
        "zh": "嘅（所屬）"
       },
       {
@@ -1353,7 +1353,7 @@
    {
     "id": "slang-20",
     "th": "เอาไงดี",
-    "rom": "ao ngai dee",
+    "rom": "ao ngai dii",
     "zh": "點算好、點搞好",
     "literal_zh": "เอาไง = เอาอย่างไร（點樣）嘅口語縮寫，ดี = 好",
     "usage_zh": "遇到選擇或者麻煩嗰陣，自問或者問人「點算好」。",
@@ -1361,7 +1361,7 @@
     "warning_zh": "日常口語，唔算粗俗；朋友之間最自然，對長輩可以講 ทำอย่างไรดี（點做先好）莊重啲。",
     "example": {
      "th": "รถติดขนาดนี้ เอาไงดี",
-     "rom": "rót tìt khà-nàat níi ao ngai dee",
+     "rom": "rót dtìt khà-nàat níi ao ngai dii",
      "zh": "塞車塞到咁，點算好？",
      "words": [
       {
@@ -1377,7 +1377,7 @@
        "note_zh": "รถ 泛指車輛，塞車講 รถติด。"
       },
       {
-       "rom": "tìt",
+       "rom": "dtìt",
        "th": "ติด",
        "zh": "塞（รถติด＝塞車）"
       },
@@ -1425,7 +1425,7 @@
       },
       {
        "th": "ดี",
-       "rom": "dee",
+       "rom": "dii",
        "zh": "好"
       }
      ]
@@ -1433,7 +1433,7 @@
     "words": [
      {
       "th": "เอาไงดี",
-      "rom": "ao ngai dee",
+      "rom": "ao ngai dii",
       "zh": "怎麼辦、要怎樣好"
      }
     ]
@@ -1441,7 +1441,7 @@
    {
     "id": "slang-21",
     "th": "จัดไป",
-    "rom": "jàt pai",
+    "rom": "jàt bpai",
     "zh": "去啦、上啦、就咁決定",
     "literal_zh": "จัด = 安排、จัดไป = 安排落去啦",
     "usage_zh": "朋友之間爽快應承、或者慫恿人去做嗰陣用。",
@@ -1449,7 +1449,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "อยากกินหมูกระทะใช่ไหม จัดไป",
-     "rom": "yàak gin mǔu-grà-thá châi mǎi jàt pai",
+     "rom": "yàak gin mǔu-grà-thá châi mǎi jàt bpai",
      "zh": "想食泰式烤肉係咪？去啦。",
      "words": [
       {
@@ -1513,12 +1513,12 @@
       },
       {
        "th": "ไป",
-       "rom": "pai",
+       "rom": "bpai",
        "zh": "去",
        "pos_zh": "動詞",
        "example": {
         "th": "ไปไหนคะ",
-        "rom": "pai nǎi khá",
+        "rom": "bpai nǎi khá",
         "zh": "去邊呀？"
        },
        "note_zh": "去+地方；問人去邊就係ไปไหน，本地人成日省略主語直接問。"
@@ -1528,7 +1528,7 @@
     "words": [
      {
       "th": "จัดไป",
-      "rom": "jàt pai",
+      "rom": "jàt bpai",
       "zh": "走吧、上吧、給它催下去"
      }
     ]
@@ -1544,7 +1544,7 @@
     "warning_zh": "後生仔口語：同年紀相近、熟嘅朋友傾偈先用；對長輩、老師同正式場合唔好用，會顯得唔莊重。",
     "example": {
      "th": "พูดเว่อร์เกินไปแล้ว",
-     "rom": "phûut wôe goen pai láew",
+     "rom": "phûut wôe goen bpai láew",
      "zh": "講得太誇張喇。",
      "words": [
       {
@@ -1557,7 +1557,7 @@
         "rom": "phûut cháa-cháa nòi dâi mǎi khá",
         "zh": "講慢少少得唔得？"
        },
-       "note_zh": "พูด+語言/ช้าๆ；พูดไทย=講泰文，พูดอีกที=再講一次。"
+       "note_zh": "พูด+語言/ช้าๆ；พูดภาษาไทย=講泰文，พูดอีกที=再講一次。"
       },
       {
        "th": "เว่อร์",
@@ -1571,12 +1571,12 @@
       },
       {
        "th": "ไป",
-       "rom": "pai",
+       "rom": "bpai",
        "zh": "去",
        "pos_zh": "動詞",
        "example": {
         "th": "ไปไหนคะ",
-        "rom": "pai nǎi khá",
+        "rom": "bpai nǎi khá",
         "zh": "去邊呀？"
        },
        "note_zh": "去+地方；問人去邊就係ไปไหน，本地人成日省略主語直接問。"
@@ -1670,7 +1670,7 @@
    {
     "id": "slang-24",
     "th": "แป๊บเดียว",
-    "rom": "pǽp diao",
+    "rom": "bpáep diao",
     "zh": "一下下、好快、等陣",
     "literal_zh": "แป๊บ = 一瞬間，เดียว = 一個",
     "usage_zh": "叫人等一陣、表示好快就得。係日常口語，唔算新潮俚語。",
@@ -1678,17 +1678,17 @@
     "warning_zh": "日常口語，禮貌加 ค่ะ/ครับ 就得：รอแป๊บเดียวนะคะ（等一下下呀）。",
     "example": {
      "th": "รอแป๊บเดียวนะ",
-     "rom": "raw pǽp diao ná",
+     "rom": "roo bpáep diao ná",
      "zh": "等一下下啦。",
      "words": [
       {
        "th": "รอ",
-       "rom": "raw",
+       "rom": "roo",
        "zh": "等"
       },
       {
        "th": "แป๊บ",
-       "rom": "pǽp",
+       "rom": "bpáep",
        "zh": "一下、片刻"
       },
       {
@@ -1708,7 +1708,7 @@
     "words": [
      {
       "th": "แป๊บ",
-      "rom": "pǽp",
+      "rom": "bpáep",
       "zh": "一下、片刻"
      },
      {
@@ -1730,12 +1730,12 @@
     "warning_zh": "日常口語，唔粗俗；咩場合都用得，加 ค่ะ/ครับ 就禮貌。",
     "example": {
      "th": "เหนื่อยจนไม่ไหวแล้ว",
-     "rom": "nùeai jon mâi wǎi láew",
+     "rom": "nùueai jon mâi wǎi láew",
      "zh": "攰到頂唔順喇。",
      "words": [
       {
        "th": "เหนื่อย",
-       "rom": "nùeai",
+       "rom": "nùueai",
        "zh": "攰"
       },
       {
@@ -1777,7 +1777,7 @@
     "warning_zh": "🔴 強烈冒犯：淨係俾你聽得明人哋講咩，千祈唔好對人講。對陌生人、長輩講好易起衝突，公共場合更加唔好出聲。",
     "example": {
      "th": "เหี้ยเอ๊ย! ลืมกระเป๋าไว้ที่บ้าน",
-     "rom": "hîia ə́əi luem grà-bpǎo wái thîi bâan",
+     "rom": "hîia óei luuem grà-bpǎo wái thîi bâan",
      "zh": "仆街！唔記得個袋喺屋企。",
      "words": [
       {
@@ -1786,13 +1786,13 @@
        "zh": "仆街、混蛋（粗口）"
       },
       {
-       "rom": "ə́əi",
+       "rom": "óei",
        "th": "เอ๊ย",
        "zh": "哎呀（驚訝語氣；呢句係粗口句，唔好亂用）"
       },
       {
        "example_zh": "ลืมของไว้係漏咗嘢。",
-       "rom": "luem",
+       "rom": "luuem",
        "th": "ลืม",
        "zh": "漏咗（呢度係漏低咗啲嘢）"
       },
@@ -1827,7 +1827,7 @@
        "pos_zh": "名詞",
        "example": {
         "th": "บ้านอยู่ใกล้ตลาดค่ะ",
-        "rom": "bâan yùu glâi tà-làat khâ",
+        "rom": "bâan yùu glâi dtà-làat khâ",
         "zh": "屋企近街市。"
        },
        "note_zh": "กลับบ้าน＝返屋企，อยู่บ้าน＝喺屋企。"
@@ -1853,7 +1853,7 @@
     "warning_zh": "🔴 強烈冒犯：淨係俾你聽得明人哋講咩，千祈唔好對人講。對陌生人、長輩講好易起衝突，公共場合更加唔好出聲。",
     "example": {
      "th": "สัสเอ๊ย! วันนี้รถติดมาก",
-     "rom": "sát ə́əi wan níi rót tìt mâak",
+     "rom": "sát óei wan-níi rót dtìt mâak",
      "zh": "仆街！今日塞車塞到爆。",
      "words": [
       {
@@ -1862,7 +1862,7 @@
        "zh": "仆街、該死（粗口）"
       },
       {
-       "rom": "ə́əi",
+       "rom": "óei",
        "th": "เอ๊ย",
        "zh": "哎呀（驚訝語氣；呢句係粗口句，唔好亂用）"
       },
@@ -1903,7 +1903,7 @@
        "note_zh": "รถ 泛指車輛，塞車講 รถติด。"
       },
       {
-       "rom": "tìt",
+       "rom": "dtìt",
        "th": "ติด",
        "zh": "塞（รถติด＝塞車）"
       },
@@ -1932,7 +1932,7 @@
    {
     "id": "slang-28",
     "th": "แม่ง",
-    "rom": "mɛ̂ng",
+    "rom": "mâeng",
     "zh": "仆街、該死（粗口）",
     "literal_zh": "แม่ง 係 แม่มึง（你老母）嘅縮寫",
     "usage_zh": "好常見嘅發洩詞，後生仔朋友之間成日講，但本質係鬧人老母，唔好跟住講。",
@@ -1940,12 +1940,12 @@
     "warning_zh": "🔴 強烈冒犯：淨係俾你聽得明人哋講咩，千祈唔好對人講。對陌生人、長輩講好易起衝突，公共場合更加唔好出聲。",
     "example": {
      "th": "แม่ง งานเยอะจนไม่ไหว",
-     "rom": "mɛ̂ng ngaan yóe jon mâi wǎi",
+     "rom": "mâeng ngaan yóe jon mâi wǎi",
      "zh": "仆街，啲嘢多到頂唔順。",
      "words": [
       {
        "th": "แม่ง",
-       "rom": "mɛ̂ng",
+       "rom": "mâeng",
        "zh": "仆街、該死（粗口）"
       },
       {
@@ -1991,7 +1991,7 @@
        "pos_zh": "否定詞",
        "example": {
         "th": "วันนี้เดินเยอะ ไม่ไหวแล้วครับ",
-        "rom": "wan-níi doen yá mâi wǎi láew khráp",
+        "rom": "wan-níi doen yóe mâi wǎi láew khráp",
         "zh": "今日行咗好多，頂唔順喇。"
        },
        "note_zh": "เดินเยอะ ไม่ไหวแล้ว＝行咗好多，頂唔順喇。"
@@ -2001,7 +2001,7 @@
     "words": [
      {
       "th": "แม่ง",
-      "rom": "mɛ̂ng",
+      "rom": "mâeng",
       "zh": "該死、靠（粗口）"
      }
     ]
@@ -2017,12 +2017,12 @@
     "warning_zh": "🟠 粗魯用語：只會喺極熟嘅朋友之間或者鬧交嗰陣聽到。就算朋友之間，語氣唔啱都好易出事；對長輩、陌生人、店員絕對唔好講。",
     "example": {
      "th": "มึงจะไปไหนวะ",
-     "rom": "mʉng jà pai nǎi wá",
+     "rom": "mueng jà bpai nǎi wá",
      "zh": "你去邊啊？（好粗魯）",
      "words": [
       {
        "th": "มึง",
-       "rom": "mʉng",
+       "rom": "mueng",
        "zh": "你（極粗魯稱呼）"
       },
       {
@@ -2039,12 +2039,12 @@
       },
       {
        "th": "ไป",
-       "rom": "pai",
+       "rom": "bpai",
        "zh": "去",
        "pos_zh": "動詞",
        "example": {
         "th": "ไปไหนคะ",
-        "rom": "pai nǎi khá",
+        "rom": "bpai nǎi khá",
         "zh": "去邊呀？"
        },
        "note_zh": "去+地方；問人去邊就係ไปไหน，本地人成日省略主語直接問。"
@@ -2068,7 +2068,7 @@
        "pos_zh": "語氣詞",
        "example": {
         "th": "ไปว่ะ",
-        "rom": "pai wâ",
+        "rom": "bpai wâ",
         "zh": "走啦（粗魯，唔好學）。"
        },
        "note_zh": "ว่ะ好粗魯，只對死黨講；唔好對店員、長輩講，會俾人覺得冇禮貌。聽得明就好，唔使學講。"
@@ -2153,7 +2153,7 @@
    {
     "id": "slang-31",
     "th": "มึง",
-    "rom": "mʉng",
+    "rom": "mueng",
     "zh": "你（極粗魯稱呼）",
     "literal_zh": "มึง 古時係普通「你」，而家變成粗魯講法",
     "usage_zh": "同 กู 成對。對唔熟嘅人講等於挑釁，好易俾人打。",
@@ -2161,17 +2161,17 @@
     "warning_zh": "🟠 粗魯用語：只會喺極熟嘅朋友之間或者鬧交嗰陣聽到。就算朋友之間，語氣唔啱都好易出事；對長輩、陌生人、店員絕對唔好講。",
     "example": {
      "th": "มึงรอหน่อยได้ไหม",
-     "rom": "mʉng raw nòi dâi mǎi",
+     "rom": "mueng roo nòi dâi mǎi",
      "zh": "你等陣得唔得？（好粗魯）",
      "words": [
       {
        "th": "มึง",
-       "rom": "mʉng",
+       "rom": "mueng",
        "zh": "你（極粗魯稱呼）"
       },
       {
        "th": "รอ",
-       "rom": "raw",
+       "rom": "roo",
        "zh": "等"
       },
       {
@@ -2181,7 +2181,7 @@
        "pos_zh": "形容詞",
        "example": {
         "th": "หวานน้อยค่ะ",
-        "rom": "wǎan nòi khâ",
+        "rom": "wǎan nói khâ",
         "zh": "少甜。"
        },
        "note_zh": "放味道詞後面表少量。"
@@ -2192,8 +2192,8 @@
        "zh": "得唔得／可唔可以（…ได้ไหม＝可唔可以…）",
        "pos_zh": "功能詞",
        "example": {
-        "th": "พูดไทยได้นิดหน่อยค่ะ",
-        "rom": "phûut thai dâi nít-nòi khâ",
+        "th": "พูดภาษาไทยได้นิดหน่อยค่ะ",
+        "rom": "phûut phaa-sǎa thai dâi nít-nòi khâ",
         "zh": "識講少少泰文。"
        },
        "note_zh": "放動詞後 = 可以/識；放前面 = 得到。"
@@ -2215,7 +2215,7 @@
     "words": [
      {
       "th": "มึง",
-      "rom": "mʉng",
+      "rom": "mueng",
       "zh": "你（極粗魯稱呼）"
      }
     ],
@@ -2224,7 +2224,7 @@
    {
     "id": "slang-32",
     "th": "ไอ้",
-    "rom": "âi",
+    "rom": "ai",
     "zh": "呢條友、死……（貶義前綴）",
     "literal_zh": "ไอ้ 放喺男人名或者名詞前面，帶輕蔑",
     "usage_zh": "例如 ไอ้พวกนี้（呢班友）。朋友之間玩笑都會用，但對唔熟嘅人講好挑釁。",
@@ -2232,17 +2232,17 @@
     "warning_zh": "🟠 粗魯用語：只會喺極熟嘅朋友之間或者鬧交嗰陣聽到。就算朋友之間，語氣唔啱都好易出事；對長輩、陌生人、店員絕對唔好講。",
     "example": {
      "th": "ไอ้พวกนี้มาสายทุกวัน",
-     "rom": "âi phûak níi maa sǎai thúk wan",
+     "rom": "ai phûak níi maa sǎai thúk wan",
      "zh": "呢班友日日遲到。（貶義）",
      "words": [
       {
        "th": "ไอ",
-       "rom": "âi",
+       "rom": "ai",
        "zh": "咳",
        "pos_zh": "動詞",
        "example": {
         "th": "ไอทั้งคืน",
-        "rom": "ai tháng khueen",
+        "rom": "ai tháng khuuen",
         "zh": "咳成晚。"
        },
        "note_zh": "ไอเยอะ 係咳得好勁。"
@@ -2283,7 +2283,7 @@
        "pos_zh": "名詞",
        "example": {
         "th": "สายแล้ว ไปกันเถอะ",
-        "rom": "sǎai láew pai gan thòe",
+        "rom": "sǎai láew bpai gan thòe",
         "zh": "遲啦，走啦。"
        },
        "note_zh": "สาย 有兩個意思：上晝，同埋遲到，睇上文下理。"
@@ -2317,7 +2317,7 @@
     "words": [
      {
       "th": "ไอ้",
-      "rom": "âi",
+      "rom": "ai",
       "zh": "混蛋（貶義前綴）"
      }
     ]
@@ -2375,7 +2375,7 @@
         "rom": "phûut cháa-cháa nòi dâi mǎi khá",
         "zh": "講慢少少得唔得？"
        },
-       "note_zh": "พูด+語言/ช้าๆ；พูดไทย=講泰文，พูดอีกที=再講一次。"
+       "note_zh": "พูด+語言/ช้าๆ；พูดภาษาไทย=講泰文，พูดอีกที=再講一次。"
       },
       {
        "th": "มาก",
@@ -2422,7 +2422,7 @@
     "warning_zh": "🔴 強烈冒犯：淨係俾你聽得明人哋講咩，千祈唔好對人講。對陌生人、長輩講好易起衝突，公共場合更加唔好出聲。",
     "example": {
      "th": "ควย! ลืมกุญแจอีกแล้ว",
-     "rom": "khuay luem gun-jɛɛ ìik láew",
+     "rom": "khuay luuem gun-jae ìik láew",
      "zh": "屌！又唔記得帶鎖匙。",
      "words": [
       {
@@ -2432,12 +2432,12 @@
       },
       {
        "example_zh": "ลืมของไว้係漏咗嘢。",
-       "rom": "luem",
+       "rom": "luuem",
        "th": "ลืม",
        "zh": "漏咗（呢度係漏低咗啲嘢）"
       },
       {
-       "rom": "gun-jɛɛ",
+       "rom": "gun-jae",
        "th": "กุญแจ",
        "zh": "鎖匙"
       },
@@ -2542,7 +2542,7 @@
     "warning_zh": "🔴 強烈冒犯：淨係俾你聽得明人哋講咩，千祈唔好對人講。對陌生人、長輩講好易起衝突，公共場合更加唔好出聲。",
     "example": {
      "th": "เย็ดเข้! รถไฟออกไปแล้ว",
-     "rom": "yét khêe rót-fai àwk pai láew",
+     "rom": "yét khêe rót-fai òok bpai láew",
      "zh": "屌！火車開走咗喇。",
      "words": [
       {
@@ -2569,17 +2569,17 @@
       },
       {
        "th": "ออก",
-       "rom": "àwk",
+       "rom": "òok",
        "zh": "開／出發（呢度係班次開出）"
       },
       {
        "th": "ไป",
-       "rom": "pai",
+       "rom": "bpai",
        "zh": "去",
        "pos_zh": "動詞",
        "example": {
         "th": "ไปไหนคะ",
-        "rom": "pai nǎi khá",
+        "rom": "bpai nǎi khá",
         "zh": "去邊呀？"
        },
        "note_zh": "去+地方；問人去邊就係ไปไหน，本地人成日省略主語直接問。"
@@ -2617,7 +2617,7 @@
     "warning_zh": "🟡 罵人詞：唔係最粗嗰種粗口，但係直接鬧人，好傷人，朋友之間開玩笑都可能嬲。唔好對唔熟嘅人講。",
     "example": {
      "th": "เขาพูดเงี่ยนๆ ตอนเมา",
-     "rom": "khǎo phûut ngîan-ngîan tawn mao",
+     "rom": "khǎo phûut ngîan-ngîan dtoon mao",
      "zh": "佢飲醉嗰陣講啲好色嘅嘢。",
      "words": [
       {
@@ -2642,7 +2642,7 @@
         "rom": "phûut cháa-cháa nòi dâi mǎi khá",
         "zh": "講慢少少得唔得？"
        },
-       "note_zh": "พูด+語言/ช้าๆ；พูดไทย=講泰文，พูดอีกที=再講一次。"
+       "note_zh": "พูด+語言/ช้าๆ；พูดภาษาไทย=講泰文，พูดอีกที=再講一次。"
       },
       {
        "rom": "ngîan-ngîan",
@@ -2651,7 +2651,7 @@
       },
       {
        "th": "ตอน",
-       "rom": "tawn",
+       "rom": "dtoon",
        "zh": "嗰陣／時候"
       },
       {
@@ -2680,7 +2680,7 @@
     "warning_zh": "🟠 粗俗強化詞：朋友之間成日聽到，但對長輩、陌生人、正式場合唔好用。禮貌版用 มาก（好）或者 สุดๆ（到爆）。",
     "example": {
      "th": "วันนี้เหนื่อยชิบหาย",
-     "rom": "wan níi nùeai chíp hǎai",
+     "rom": "wan-níi nùueai chíp hǎai",
      "zh": "今日攰到爆。",
      "words": [
       {
@@ -2709,7 +2709,7 @@
       },
       {
        "th": "เหนื่อย",
-       "rom": "nùeai",
+       "rom": "nùueai",
        "zh": "攰"
       },
       {
@@ -2724,7 +2724,7 @@
        "pos_zh": "動詞",
        "example": {
         "th": "กระเป๋าตังค์หายครับ",
-        "rom": "grà-pǎw dtang hǎai khráp",
+        "rom": "grà-bpǎo dtang hǎai khráp",
         "zh": "銀包唔見咗。"
        },
        "note_zh": "หาย係口語講法：กระเป๋าตังค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
@@ -2751,12 +2751,12 @@
     "warning_zh": "🟡 罵人詞：唔係最粗嗰種粗口，但係直接鬧人，好傷人，朋友之間開玩笑都可能嬲。唔好對唔熟嘅人講。",
     "example": {
      "th": "อย่าทำตัวโง่แบบนี้",
-     "rom": "yà tham tua ngôo bàep níi",
+     "rom": "yàa tham dtua ngôo bàaep níi",
      "zh": "唔好做啲咁蠢嘅嘢。",
      "words": [
       {
        "th": "อย่า",
-       "rom": "yà",
+       "rom": "yàa",
        "zh": "唔好",
        "example_zh": "唔好唔記得食藥呀。"
       },
@@ -2774,12 +2774,12 @@
       },
       {
        "th": "ตัว",
-       "rom": "tua",
+       "rom": "dtua",
        "zh": "自己／表現（ทำตัว＝表現成咁）",
        "pos_zh": "量詞",
        "example": {
         "th": "แมวสองตัวค่ะ",
-        "rom": "maaeo sǒong tua khâ",
+        "rom": "maaeo sǒong dtua khâ",
         "zh": "兩隻貓。"
        },
        "note_zh": "動物、衫褲、枱凳都用 ตัว。"
@@ -2791,7 +2791,7 @@
       },
       {
        "th": "แบบ",
-       "rom": "bàep",
+       "rom": "bàaep",
        "zh": "款／樣（แบบนี้＝咁樣）"
       },
       {
@@ -2827,7 +2827,7 @@
     "warning_zh": "🟡 罵人詞：唔係最粗嗰種粗口，但係直接鬧人，好傷人，朋友之間開玩笑都可能嬲。唔好對唔熟嘅人講。",
     "example": {
      "th": "บ้าหรือเปล่า พูดอะไรอยู่",
-     "rom": "bâa rʉ̌ʉ plàao phûut à-rai yùu",
+     "rom": "bâa rǔue rǔue-bplàao phûut à-rai yùu",
      "zh": "你癲㗎？講緊乜嘢呀？",
      "words": [
       {
@@ -2837,19 +2837,19 @@
        "pos_zh": "身體部位",
        "example": {
         "th": "บ่าแข็งไปหมดเลยครับ นั่งนานเกินไป",
-        "rom": "bàa khǎeng pai mòt loei khráp nâng naan goen pai",
+        "rom": "bàa khǎeng bpai mòt loei khráp nâng naan goen bpai",
         "zh": "膊頭硬晒，坐得太耐。"
        },
        "note_zh": "บ่า係肩膊上面嗰part；ไหล่係肩關節，兩個都指膊頭，บ่าแข็ง＝膊頭硬晒。"
       },
       {
-       "rom": "rʉ̌ʉ",
+       "rom": "rǔue",
        "th": "หรือ",
        "zh": "或者／定係"
       },
       {
        "th": "หรือเปล่า",
-       "rom": "plàao",
+       "rom": "rǔue-bplàao",
        "zh": "…定冇（หรือเปล่า = 係唔係／有冇）"
       },
       {
@@ -2862,7 +2862,7 @@
         "rom": "phûut cháa-cháa nòi dâi mǎi khá",
         "zh": "講慢少少得唔得？"
        },
-       "note_zh": "พูด+語言/ช้าๆ；พูดไทย=講泰文，พูดอีกที=再講一次。"
+       "note_zh": "พูด+語言/ช้าๆ；พูดภาษาไทย=講泰文，พูดอีกที=再講一次。"
       },
       {
        "th": "อะไร",
@@ -2901,7 +2901,7 @@
    {
     "id": "slang-41",
     "th": "เสือก",
-    "rom": "sʉ̀eak",
+    "rom": "sùueak",
     "zh": "多管閒事、唔關你事（粗魯）",
     "literal_zh": "เสือก 本義係插手、探頭入去",
     "usage_zh": "叫人唔好多管閒事，語氣好衝。禮貌版講 ไม่ต้องยุ่ง（唔使理）都已經好直接。",
@@ -2909,28 +2909,28 @@
     "warning_zh": "🟠 粗魯用語：只會喺極熟嘅朋友之間或者鬧交嗰陣聽到。就算朋友之間，語氣唔啱都好易出事；對長輩、陌生人、店員絕對唔好講。",
     "example": {
      "th": "อย่าเสือกเรื่องของคนอื่น",
-     "rom": "yà sʉ̀eak rʉ̂ʉang khǎwng khon ʉ̀en",
+     "rom": "yàa sùueak rûueang khǒong khon ùuen",
      "zh": "唔好多管閒事。",
      "words": [
       {
        "th": "อย่า",
-       "rom": "yà",
+       "rom": "yàa",
        "zh": "唔好",
        "example_zh": "唔好唔記得食藥呀。"
       },
       {
        "th": "เสือก",
-       "rom": "sʉ̀eak",
+       "rom": "sùueak",
        "zh": "多管閒事、唔關你事（粗魯）"
       },
       {
        "th": "เรื่อง",
-       "rom": "rʉ̂ʉang",
+       "rom": "rûueang",
        "zh": "事（เรื่องของคนอื่น＝人哋嘅事）"
       },
       {
        "th": "ของ",
-       "rom": "khǎwng",
+       "rom": "khǒong",
        "zh": "嘅（所屬）"
       },
       {
@@ -2946,7 +2946,7 @@
        "note_zh": "數人用量詞 คน，同「人」本身同字。"
       },
       {
-       "rom": "ʉ̀en",
+       "rom": "ùuen",
        "th": "อื่น",
        "zh": "其他"
       }
@@ -2955,7 +2955,7 @@
     "words": [
      {
       "th": "เสือก",
-      "rom": "sʉ̀eak",
+      "rom": "sùueak",
       "zh": "多管閒事（粗魯）"
      }
     ]
@@ -2963,7 +2963,7 @@
    {
     "id": "slang-42",
     "th": "ตอแหล",
-    "rom": "dtaw-lɛ̌ɛ",
+    "rom": "dtoo-lǎae",
     "zh": "講大話、作嘢、扮嘢（鬧人）",
     "literal_zh": "ตอแหล = 講大話、扮可憐、作嘢",
     "usage_zh": "鬧人講大話或者扮嘢。朋友之間吐槽都常見，但認真講會傷人。",
@@ -2971,12 +2971,12 @@
     "warning_zh": "🟡 罵人詞：唔係最粗嗰種粗口，但係直接鬧人，好傷人，朋友之間開玩笑都可能嬲。唔好對唔熟嘅人講。",
     "example": {
      "th": "อย่ามาตอแหล แถวนี้ใครๆ ก็รู้",
-     "rom": "yà maa dtaw-lɛ̌ɛ thǎew níi khrai-khrai gâw rúu",
+     "rom": "yàa maa dtoo-lǎae thǎew níi khrai-khrai gôo rúu",
      "zh": "唔好作嘢啦，呢度人人都知。",
      "words": [
       {
        "th": "อย่า",
-       "rom": "yà",
+       "rom": "yàa",
        "zh": "唔好",
        "example_zh": "唔好唔記得食藥呀。"
       },
@@ -2994,7 +2994,7 @@
       },
       {
        "th": "ตอแหล",
-       "rom": "dtaw-lɛ̌ɛ",
+       "rom": "dtoo-lǎae",
        "zh": "講大話、作嘢、扮嘢（鬧人）"
       },
       {
@@ -3021,7 +3021,7 @@
       },
       {
        "th": "ก็",
-       "rom": "gâw",
+       "rom": "gôo",
        "zh": "就（咁就……）"
       },
       {
@@ -3041,7 +3041,7 @@
     "words": [
      {
       "th": "ตอแหล",
-      "rom": "dtaw-lɛ̌ɛ",
+      "rom": "dtoo-lǎae",
       "zh": "鬼扯、裝蒜、唬爛"
      }
     ]
@@ -3049,7 +3049,7 @@
    {
     "id": "slang-43",
     "th": "หน้ามึน",
-    "rom": "nâa mʉn",
+    "rom": "nâa muen",
     "zh": "厚面皮、做錯都唔羞愧（鬧人）",
     "literal_zh": "หน้า = 面，มึน = 麻木；塊面麻木到唔識羞",
     "usage_zh": "鬧人做錯事都唔知羞、死唔認錯。",
@@ -3057,7 +3057,7 @@
     "warning_zh": "🟡 罵人詞：唔係最粗嗰種粗口，但係直接鬧人，好傷人，朋友之間開玩笑都可能嬲。唔好對唔熟嘅人講。",
     "example": {
      "th": "ทำผิดแล้วยังหน้ามึนอีก",
-     "rom": "tham phìt láew yang nâa mʉn ìik",
+     "rom": "tham phìt láew yang nâa muen ìik",
      "zh": "做錯咗仲厚面皮唔認。",
      "words": [
       {
@@ -3115,7 +3115,7 @@
       },
       {
        "th": "มึน",
-       "rom": "mʉn",
+       "rom": "muen",
        "zh": "麻木、頭暈"
       },
       {
@@ -3140,7 +3140,7 @@
      },
      {
       "th": "มึน",
-      "rom": "mʉn",
+      "rom": "muen",
       "zh": "麻木、頭暈"
      }
     ]
@@ -3209,17 +3209,17 @@
     "warning_zh": "🔴 強烈冒犯：淨係俾你聽得明人哋講咩，千祈唔好對人講。對陌生人、長輩講好易起衝突，公共場合更加唔好出聲。",
     "example": {
      "th": "ไอ้ส้นตีน! อย่ามายุ่ง",
-     "rom": "âi sôn-dtiin yà maa yûng",
+     "rom": "ai sôn-dtiin yàa maa yûng",
      "zh": "死混蛋！唔好嚟煩我。",
      "words": [
       {
        "th": "ไอ",
-       "rom": "âi",
+       "rom": "ai",
        "zh": "咳",
        "pos_zh": "動詞",
        "example": {
         "th": "ไอทั้งคืน",
-        "rom": "ai tháng khueen",
+        "rom": "ai tháng khuuen",
         "zh": "咳成晚。"
        },
        "note_zh": "ไอเยอะ 係咳得好勁。"
@@ -3231,7 +3231,7 @@
       },
       {
        "th": "อย่า",
-       "rom": "yà",
+       "rom": "yàa",
        "zh": "唔好",
        "example_zh": "唔好唔記得食藥呀。"
       },
@@ -3288,7 +3288,7 @@
       "count_in_song": 12,
       "example": {
        "th": "คิดถึงเพื่อนมากค่ะ",
-       "rom": "khít-thʉ̌ng phʉ̂an mâak khâ",
+       "rom": "khít-thǔeng phûuean mâak khâ",
        "zh": "我好掛住朋友。"
       }
      },
@@ -3299,18 +3299,18 @@
       "count_in_song": 8,
       "example": {
        "th": "รอแป๊บนึงนะครับ",
-       "rom": "rɔɔ pɛ́p nʉ̀ng ná khráp",
+       "rom": "roo bpáep nueng ná khráp",
        "zh": "等我一陣啦。"
       }
      },
      {
       "th": "ดอกไม้",
-      "rom": "dòk-máai",
+      "rom": "dòok-máai",
       "zh": "花",
       "count_in_song": 7,
       "example": {
        "th": "ดอกไม้นี้สวยจัง",
-       "rom": "dɔ̀ɔk-máai níi sǔai jang",
+       "rom": "dòok-máai níi sǔai jang",
        "zh": "呢啲花好靚呀。"
       }
      },
@@ -3321,7 +3321,7 @@
       "count_in_song": 7,
       "example": {
        "th": "มันอร่อยมาก",
-       "rom": "man à-rɔ̀i mâak",
+       "rom": "man à-ròi mâak",
        "zh": "佢（呢樣嘢）好好食。"
       }
      },
@@ -3332,7 +3332,7 @@
       "count_in_song": 5,
       "example": {
        "th": "เมื่อคืนฝันดีมาก",
-       "rom": "mʉ̂a-khʉʉn fǎn dii mâak",
+       "rom": "mûuea-khuuen fǎn dii mâak",
        "zh": "琴晚發咗個好夢。"
       }
      },
@@ -3349,12 +3349,12 @@
      },
      {
       "th": "หรือเปล่า",
-      "rom": "rǔue-plàao",
+      "rom": "rǔue-bplàao",
       "zh": "係唔係……？（問句尾）",
       "count_in_song": 4,
       "example": {
        "th": "วันนี้ว่างหรือเปล่าคะ",
-       "rom": "wan-níi wâang rʉ̌ʉ plào khá",
+       "rom": "wan-níi wâang rǔue rǔue-bplàao khá",
        "zh": "今日得唔得閒呀？"
       }
      },
@@ -3365,18 +3365,18 @@
       "count_in_song": 4,
       "example": {
        "th": "ฉันดื่มกาแฟทุกวัน",
-       "rom": "chǎn dʉ̀ʉm gaa-fɛɛ thúk wan",
+       "rom": "chǎn dùem gaa-faae thúk wan",
        "zh": "我每日都飲咖啡。"
       }
      },
      {
       "th": "ทรมาน",
-      "rom": "thɔɔ-rá-maan",
+      "rom": "thoo-rá-maan",
       "zh": "煎熬、痛苦",
       "count_in_song": 4,
       "example": {
        "th": "รอผลสอบทรมานมาก",
-       "rom": "rɔɔ phǒn sɔ̀ɔp thɔɔ-rá-maan mâak",
+       "rom": "roo phǒn sòop thoo-rá-maan mâak",
        "zh": "等考試結果真係好煎熬。"
       }
      },
@@ -3387,40 +3387,40 @@
       "count_in_song": 4,
       "example": {
        "th": "ทางไปสนามบินไกลไหม",
-       "rom": "thaang pai sà-nǎam-bin glai mǎi",
+       "rom": "thaang bpai sà-nǎam-bin glai mǎi",
        "zh": "去機場條路遠唔遠？"
       }
      },
      {
       "th": "เหลือเกิน",
-      "rom": "lʉ̌a-gəən",
+      "rom": "lǔuea-goen",
       "zh": "太過、非常（書面少少）",
       "count_in_song": 3,
       "example": {
        "th": "วันนี้ร้อนเหลือเกิน",
-       "rom": "wan-níi rɔ́ɔn lʉ̌a-gəən",
+       "rom": "wan-níi róon lǔuea-goen",
        "zh": "今日熱得太過分啦。（偏書面，日常講 ร้อนมาก）"
       }
      },
      {
       "th": "เมื่อไร",
-      "rom": "mʉ̂a-rài",
+      "rom": "mûuea-rài",
       "zh": "幾時、幾點（書面寫法）",
       "count_in_song": 3,
       "example": {
        "th": "รถจะมาเมื่อไร",
-       "rom": "rót jà maa mʉ̂a-rài",
+       "rom": "rót jà maa mûuea-rài",
        "zh": "架車幾時先到？"
       }
      },
      {
       "th": "รู้สึก",
-      "rom": "rúu-sʉ̀k",
+      "rom": "rúu-sùek",
       "zh": "覺得、感覺",
       "count_in_song": 3,
       "example": {
        "th": "รู้สึกเหนื่อยนิดหน่อย",
-       "rom": "rúu-sʉ̀k nʉ̀ai nít-nɔ̀i",
+       "rom": "rúu-sùek nùueai nít-nòi",
        "zh": "覺得有少少攰。"
       }
      },
@@ -3431,7 +3431,7 @@
       "count_in_song": 3,
       "example": {
        "th": "การเดินทางยาวนานมาก",
-       "rom": "gaan dəən-thaang yaao-naan mâak",
+       "rom": "gaan doen-thaang yaao-naan mâak",
        "zh": "段旅程好漫長。"
       }
      },
@@ -3442,18 +3442,18 @@
       "count_in_song": 3,
       "example": {
        "th": "กลับมาแล้วค่ะ",
-       "rom": "klàp maa lɛ́ɛo khâ",
+       "rom": "klàp maa láew khâ",
        "zh": "我返嚟啦。"
       }
      },
      {
       "th": "เหมือน",
-      "rom": "mʉ̌an",
+      "rom": "mǔuean",
       "zh": "好似、一樣",
       "count_in_song": 3,
       "example": {
        "th": "สองคนนี้เหมือนกันมาก",
-       "rom": "sɔ̌ɔng khon níi mʉ̌an gan mâak",
+       "rom": "sǒong khon níi mǔuean gan mâak",
        "zh": "呢兩個人好似樣。"
       }
      },
@@ -3470,12 +3470,12 @@
      },
      {
       "th": "แต่ละ",
-      "rom": "tɛ̀ɛ-lá",
+      "rom": "dtàae-lá",
       "zh": "每個",
       "count_in_song": 3,
       "example": {
        "th": "แต่ละวันไม่เหมือนกัน",
-       "rom": "tɛ̀ɛ-lá wan mâi mʉ̌an gan",
+       "rom": "dtàae-lá wan mâi mǔuean gan",
        "zh": "每一日都唔同。"
       }
      },
@@ -3486,7 +3486,7 @@
       "count_in_song": 3,
       "example": {
        "th": "นั่งตรงนี้ได้ไหมคะ",
-       "rom": "nâng trong-níi dâai mǎi khá",
+       "rom": "nâng dtrong-níi dâi mǎi khá",
        "zh": "可唔可以坐呢度？"
       }
      },
@@ -3497,7 +3497,7 @@
       "count_in_song": 3,
       "example": {
        "th": "บ้านหลังนี้เก่าแล้ว",
-       "rom": "bâan lǎng níi gào lɛ́ɛo",
+       "rom": "bâan lǎng níi gào láew",
        "zh": "呢間屋已經好舊。"
       }
      },
@@ -3508,7 +3508,7 @@
       "count_in_song": 3,
       "example": {
        "th": "เดินผ่านตลาดทุกวัน",
-       "rom": "dəən phàan tà-làat thúk wan",
+       "rom": "doen phàan dtà-làat thúk wan",
        "zh": "每日行過街市。"
       }
      },
@@ -3530,7 +3530,7 @@
       "count_in_song": 3,
       "example": {
        "th": "รอห้านาทีนะครับ",
-       "rom": "rɔɔ hâa naa-thii ná khráp",
+       "rom": "roo hâa naa-thii ná khráp",
        "zh": "等五分鐘啦。"
       }
      },
@@ -3547,45 +3547,45 @@
      },
      {
       "th": "ตื่น",
-      "rom": "tùuen",
+      "rom": "dtùuen",
       "zh": "醒、起身",
       "count_in_song": 3,
       "example": {
        "th": "ตื่นกี่โมงคะ",
-       "rom": "tʉ̀ʉn gìi moong khá",
+       "rom": "dtùuen gìi moong khá",
        "zh": "你幾點起身呀？"
       }
      },
      {
       "th": "รอฝน",
-      "rom": "rɔɔ fǒn",
+      "rom": "roo fǒn",
       "zh": "等雨（歌名意象）",
       "count_in_song": 3,
       "example": {
        "th": "ชาวนารอฝนทุกปี",
-       "rom": "chaao-naa rɔɔ fǒn thúk bpii",
+       "rom": "chaao-naa roo fǒn thúk bpii",
        "zh": "農民每年都等雨。"
       }
      },
      {
       "th": "แบบ",
-      "rom": "bɛ̀ɛp",
+      "rom": "bàaep",
       "zh": "款式、方式、類型",
       "count_in_song": 3,
       "example": {
        "th": "เอาแบบนี้ครับ",
-       "rom": "ao bɛ̀ɛp níi khráp",
+       "rom": "ao bàaep níi khráp",
        "zh": "要呢款啦。"
       }
      },
      {
       "th": "มอง",
-      "rom": "mɔɔng",
+      "rom": "moong",
       "zh": "望、睇住",
       "count_in_song": 3,
       "example": {
        "th": "มองไปข้างหน้าสิ",
-       "rom": "mɔɔng pai khâang-nâa sì",
+       "rom": "moong bpai khâang-nâa sì",
        "zh": "望前面啦。"
       }
      },
@@ -3618,7 +3618,7 @@
       "count_in_song": 3,
       "example": {
        "th": "รอนานไหมครับ",
-       "rom": "rɔɔ naan mǎi khráp",
+       "rom": "roo naan mǎi khráp",
        "zh": "等咗好耐嗎？"
       }
      },
@@ -3629,7 +3629,7 @@
       "count_in_song": 3,
       "example": {
        "th": "ยามเช้าอากาศดี",
-       "rom": "yaam cháo aa-gàat dii",
+       "rom": "yaam cháao aa-gàat dii",
        "zh": "朝早天氣好。（書面）"
       }
      },
@@ -3640,7 +3640,7 @@
       "count_in_song": 3,
       "example": {
        "th": "เขาบอกว่าพรุ่งนี้จะมา",
-       "rom": "khǎo bɔ̀ɔk wâa phrûng-níi jà maa",
+       "rom": "khǎo bòok wâa phrûng-níi jà maa",
        "zh": "佢話聽日會嚟。"
       }
      },
@@ -3651,7 +3651,7 @@
       "count_in_song": 2,
       "example": {
        "th": "พูดอีกครั้งได้ไหมคะ",
-       "rom": "phûut ìik khráng dâai mǎi khá",
+       "rom": "phûut ìik khráng dâi mǎi khá",
        "zh": "可唔可以再講一次？"
       }
      },
@@ -3722,7 +3722,7 @@
         "pos_zh": "形容詞",
         "example": {
          "th": "ดังไปค่ะ",
-         "rom": "dang pai khâ",
+         "rom": "dang bpai khâ",
          "zh": "太大聲。"
         },
         "note_zh": "ดัง+ไป=太大聲；ดัง亦可解出名，คนดัง=名人。"
@@ -3736,21 +3736,21 @@
      },
      {
       "th": "ทรมานเหลือเกินเมื่อไรจะวันนั้น",
-      "rom": "tháw-rá-maan lʉ̌a-goen mʉ̂ʉa-rài jà wan nán",
+      "rom": "thoo-rá-maan lǔuea-goen mûuea-rài jà wan nân",
       "zh": "真是太煎熬了，那一天究竟什麼時候才會到來？",
       "words": [
        {
-        "rom": "tháw-rá-maan",
+        "rom": "thoo-rá-maan",
         "th": "ทรมาน",
         "zh": "煎熬／痛苦"
        },
        {
-        "rom": "lʉ̌a-goen",
+        "rom": "lǔuea-goen",
         "th": "เหลือเกิน",
         "zh": "太過／非常"
        },
        {
-        "rom": "mʉ̂ʉa-rài",
+        "rom": "mûuea-rài",
         "th": "เมื่อไร",
         "zh": "幾時"
        },
@@ -3809,7 +3809,7 @@
       "count_in_song": 15,
       "example": {
        "th": "รักแม่มากค่ะ",
-       "rom": "rák mɛ̂ɛ mâak khâ",
+       "rom": "rák mâae mâak khâ",
        "zh": "我好愛媽媽。"
       }
      },
@@ -3820,7 +3820,7 @@
       "count_in_song": 10,
       "example": {
        "th": "เขาบอกว่าพรุ่งนี้จะมา",
-       "rom": "khǎo bɔ̀ɔk wâa phrûng-níi jà maa",
+       "rom": "khǎo bòok wâa phrûng-níi jà maa",
        "zh": "佢話聽日會嚟。"
       }
      },
@@ -3831,7 +3831,7 @@
       "count_in_song": 5,
       "example": {
        "th": "ไม่รู้เหมือนกันครับ",
-       "rom": "mâi rúu mʉ̌an gan khráp",
+       "rom": "mâi rúu mǔuean gan khráp",
        "zh": "我都唔知。"
       }
      },
@@ -3842,7 +3842,7 @@
       "count_in_song": 5,
       "example": {
        "th": "หนูขอโทษค่ะพี่",
-       "rom": "nǔu khɔ̌ɔ-thôot khâ phîi",
+       "rom": "nǔu khǒo-thôot khâ phîi",
        "zh": "（後輩女仔對長輩）對唔住呀，姐姐。"
       }
      },
@@ -3853,7 +3853,7 @@
       "count_in_song": 5,
       "example": {
        "th": "พี่ครับ เก็บเงินด้วย",
-       "rom": "phîi khráp, gèp ngəən dûai",
+       "rom": "phîi khráp, gèp ngoen dûai",
        "zh": "唔該，埋單。（對店員講）"
       }
      },
@@ -3864,7 +3864,7 @@
       "count_in_song": 4,
       "example": {
        "th": "วันนี้ไปไม่ได้ครับ",
-       "rom": "wan-níi pai mâi dâai khráp",
+       "rom": "wan-níi bpai mâi dâi khráp",
        "zh": "今日去唔到。"
       }
      },
@@ -3875,7 +3875,7 @@
       "count_in_song": 4,
       "example": {
        "th": "พลาดรถไฟเที่ยวสุดท้าย",
-       "rom": "phlâat rót-fai thîao sùt-tháai",
+       "rom": "phlâat rót-fai thîiao sùt-tháai",
        "zh": "錯過咗尾班火車。"
       }
      },
@@ -3903,23 +3903,23 @@
      },
      {
       "th": "แบบ",
-      "rom": "bɛ̀ɛp",
+      "rom": "bàaep",
       "zh": "款式、方式、類型",
       "count_in_song": 3,
       "example": {
        "th": "เอาแบบนี้ครับ",
-       "rom": "ao bɛ̀ɛp níi khráp",
+       "rom": "ao bàaep níi khráp",
        "zh": "要呢款啦。"
       }
      },
      {
       "th": "ตัว",
-      "rom": "tua",
+      "rom": "dtua",
       "zh": "身、自己；量詞（動物／衫）",
       "count_in_song": 3,
       "example": {
        "th": "แมวตัวนี้น่ารักจัง",
-       "rom": "mɛɛo tua níi nâa-rák jang",
+       "rom": "maaeo dtua níi nâa-rák jang",
        "zh": "呢隻貓好可愛。"
       }
      },
@@ -3930,7 +3930,7 @@
       "count_in_song": 3,
       "example": {
        "th": "ดันประตูแรงๆ สิ",
-       "rom": "dan prà-tuu rɛɛng-rɛɛng sì",
+       "rom": "dan bprà-dtuu raeng-raeng sì",
        "zh": "用力推度門啦。"
       }
      },
@@ -3941,7 +3941,7 @@
       "count_in_song": 3,
       "example": {
        "th": "เพื่อนเรียกเขาว่าตี๋",
-       "rom": "phʉ̂an rîak khǎo wâa tǐi",
+       "rom": "phûuean rîiak khǎo wâa tǐi",
        "zh": "朋友叫佢做阿弟。（華裔男仔嘅口語稱呼）"
       }
      },
@@ -3963,7 +3963,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ความสัมพันธ์ของเราดีมาก",
-       "rom": "khwaam-sǎm-phan khɔ̌ɔng rao dii mâak",
+       "rom": "khwaam-sǎm-phan khǒong rao dii mâak",
        "zh": "我哋嘅關係好好。"
       }
      },
@@ -3974,7 +3974,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ผมสีนี้เป็นกรรมพันธุ์",
-       "rom": "phǒm sǐi níi pen gam-má-phan",
+       "rom": "phǒm sǐi níi bpen gam-má-phan",
        "zh": "呢種髮色係遺傳嘅。"
       }
      },
@@ -3985,18 +3985,18 @@
       "count_in_song": 2,
       "example": {
        "th": "ชอบฟังเพลงตอนขับรถ",
-       "rom": "chɔ̂ɔp fang phleeng tɔɔn khàp rót",
+       "rom": "chôop fang phleeng dtoon khàp rót",
        "zh": "鍾意揸車嗰陣聽歌。"
       }
      },
      {
       "th": "รอยยิ้ม",
-      "rom": "rɔɔi-yím",
+      "rom": "rooi-yím",
       "zh": "笑容",
       "count_in_song": 2,
       "example": {
        "th": "รอยยิ้มของเธอน่ารักมาก",
-       "rom": "rɔɔi-yím khɔ̌ɔng thəə nâa-rák mâak",
+       "rom": "rooi-yím khǒong thoe nâa-rák mâak",
        "zh": "佢個笑容好可愛。"
       }
      },
@@ -4013,12 +4013,12 @@
      },
      {
       "th": "กลางคืน",
-      "rom": "glaang-khʉʉn",
+      "rom": "glaang-khuuen",
       "zh": "夜晚、半夜",
       "count_in_song": 2,
       "example": {
        "th": "กลางคืนอากาศเย็นสบาย",
-       "rom": "glaang-khʉʉn aa-gàat yen sà-baai",
+       "rom": "glaang-khuuen aa-gàat yen sà-baai",
        "zh": "夜晚天氣涼爽舒服。"
       }
      },
@@ -4029,7 +4029,7 @@
       "count_in_song": 2,
       "example": {
        "th": "มีเรื่องจะบอกค่ะ",
-       "rom": "mii rʉ̂ang jà bɔ̀ɔk khâ",
+       "rom": "mii rûueang jà bòok khâ",
        "zh": "有件事想同你講。"
       }
      },
@@ -4040,7 +4040,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ไปไม่ทันแล้วครับ",
-       "rom": "pai mâi than lɛ́ɛo khráp",
+       "rom": "bpai mâi than láew khráp",
        "zh": "趕唔切啦。"
       }
      },
@@ -4062,7 +4062,7 @@
       "count_in_song": 2,
       "example": {
        "th": "เข้าใจแล้วค่ะ",
-       "rom": "khâo-jai lɛ́ɛo khâ",
+       "rom": "khâo-jai láew khâ",
        "zh": "明白啦。"
       }
      },
@@ -4073,7 +4073,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ไม่เคยไปเชียงใหม่เลย",
-       "rom": "mâi khəəi pai chiiang-mài loei",
+       "rom": "mâi khoei bpai chiiang-mài loei",
        "zh": "從來未去過清邁。"
       }
      },
@@ -4084,7 +4084,7 @@
       "count_in_song": 2,
       "example": {
        "th": "มาจากฮ่องกงครับ",
-       "rom": "maa jàak hɔ̂ɔng-gong khráp",
+       "rom": "maa jàak hôong-gong khráp",
        "zh": "我嚟自香港。"
       }
      },
@@ -4095,7 +4095,7 @@
       "count_in_song": 2,
       "example": {
        "th": "น้ำแข็งละลายหมดแล้ว",
-       "rom": "nám-khɛ̌ng lá-laai mòt lɛ́ɛo",
+       "rom": "náam-khǎeng lá-laai mòt láew",
        "zh": "啲冰溶晒啦。"
       }
      },
@@ -4112,12 +4112,12 @@
      },
      {
       "th": "ละเมอ",
-      "rom": "lá-məə",
+      "rom": "lá-moe",
       "zh": "講夢話",
       "count_in_song": 2,
       "example": {
        "th": "เมื่อคืนละเมอเสียงดัง",
-       "rom": "mʉ̂a-khʉʉn lá-məə sǐang dang",
+       "rom": "mûuea-khuuen lá-moe sǐiang dang",
        "zh": "琴晚講夢話好大聲。"
       }
      },
@@ -4128,7 +4128,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ฝนทำให้ถนนลื่น",
-       "rom": "fǒn tham hâi thà-nǒn lʉ̂ʉn",
+       "rom": "fǒn tham hâi thà-nǒn lûuen",
        "zh": "落雨令到條路好滑。"
       }
      },
@@ -4150,7 +4150,7 @@
       "count_in_song": 2,
       "example": {
        "th": "อร่อยจริงๆ ค่ะ",
-       "rom": "à-rɔ̀i jing-jing khâ",
+       "rom": "à-ròi jing-jing khâ",
        "zh": "真係好好食。"
       }
      },
@@ -4161,7 +4161,7 @@
       "count_in_song": 2,
       "example": {
        "th": "เพลงนี้เพราะจัง",
-       "rom": "phleeng níi phrɔ́ jang",
+       "rom": "phleeng níi phró jang",
        "zh": "呢首歌好好聽。"
       }
      },
@@ -4172,7 +4172,7 @@
       "count_in_song": 2,
       "example": {
        "th": "วันนี้เฉยๆ ไม่ได้ทำอะไร",
-       "rom": "wan-níi chə̌əi-chə̌əi, mâi dâai tham a-rai",
+       "rom": "wan-níi chǒei-chǒei, mâi dâi tham a-rai",
        "zh": "今日普普通通，冇做咩特別嘢。"
       }
      },
@@ -4183,7 +4183,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ช่วยหน่อยได้ไหมคะ",
-       "rom": "chûai nɔ̀i dâai mǎi khá",
+       "rom": "chûai nòi dâi mǎi khá",
        "zh": "可唔可以幫幫手？"
       }
      }
@@ -4191,12 +4191,12 @@
     "chorus_lines": [
      {
       "th": "ถึงคราวซวยแล้วสิเรา",
-      "rom": "thʉ̌ng khraao suai lɛ́ɛo sì rao",
+      "rom": "thǔeng khraao suai láew sì rao",
       "zh": "呢下輪到我哋唔好彩啦。",
       "words": [
        {
         "th": "ถึง",
-        "rom": "thʉ̌ng",
+        "rom": "thǔeng",
         "zh": "到／去到"
        },
        {
@@ -4217,7 +4217,7 @@
         "note_zh": "ซวย suai 係「唔好彩」，同 สวย sǔai「靚」差一個聲調，唔好撈亂。"
        },
        {
-        "rom": "lɛ́ɛo",
+        "rom": "láew",
         "th": "แล้ว",
         "zh": "咗／啦"
        },
@@ -4243,7 +4243,7 @@
      },
      {
       "th": "ฉันไม่เคยเป็นแบบนี้เลย",
-      "rom": "chǎn mâi khəəi pen bɛ̀ɛp níi loei",
+      "rom": "chǎn mâi khoei bpen bàaep níi loei",
       "zh": "我從來未試過咁樣。",
       "words": [
        {
@@ -4253,7 +4253,7 @@
         "pos_zh": "代詞",
         "example": {
          "th": "ฉันชื่อออมค่ะ",
-         "rom": "chǎn chûue Aom khâ",
+         "rom": "chǎn chûue oom khâ",
          "zh": "我叫 Aom。"
         },
         "note_zh": "女講者日常最常用，親切自然；正式場合可用 ดิฉัน。"
@@ -4272,24 +4272,24 @@
        },
        {
         "th": "เคย",
-        "rom": "khəəi",
+        "rom": "khoei",
         "zh": "曾經（ไม่เคย = 從來冇）"
        },
        {
         "th": "เป็น",
-        "rom": "pen",
+        "rom": "bpen",
         "zh": "咁樣（เป็นแบบนี้＝變成咁／係咁）",
         "pos_zh": "動詞",
         "example": {
          "th": "เป็นคนไทยค่ะ",
-         "rom": "pen khon-thai khâ",
+         "rom": "bpen khon-thai khâ",
          "zh": "係泰國人。"
         },
         "note_zh": "เป็น+身份/職業；講自己係邊度人、做咩職業用เป็น，唔好同อยู่撈亂。"
        },
        {
         "th": "แบบ",
-        "rom": "bɛ̀ɛp",
+        "rom": "bàaep",
         "zh": "款／樣（แบบนี้＝咁樣）"
        },
        {
@@ -4335,7 +4335,7 @@
       "count_in_song": 21,
       "example": {
        "th": "รอแป๊บนึงนะครับ",
-       "rom": "rɔɔ pɛ́p nʉ̀ng ná khráp",
+       "rom": "roo bpáep nueng ná khráp",
        "zh": "等我一陣啦。"
       }
      },
@@ -4346,7 +4346,7 @@
       "count_in_song": 8,
       "example": {
        "th": "ทางไปสนามบินไกลไหม",
-       "rom": "thaang pai sà-nǎam-bin glai mǎi",
+       "rom": "thaang bpai sà-nǎam-bin glai mǎi",
        "zh": "去機場條路遠唔遠？"
       }
      },
@@ -4357,7 +4357,7 @@
       "count_in_song": 6,
       "example": {
        "th": "ตะวันขึ้นแล้ว",
-       "rom": "tà-wan khʉ̂n lɛ́ɛo",
+       "rom": "tà-wan khûen láew",
        "zh": "太陽升起啦。（詩意講法）"
       }
      },
@@ -4368,40 +4368,40 @@
       "count_in_song": 6,
       "example": {
        "th": "โปรดระวังประตู",
-       "rom": "pròot rá-wang prà-tuu",
+       "rom": "pròot rá-wang bprà-dtuu",
        "zh": "請小心車門。（廣播用語）"
       }
      },
      {
       "th": "ส่อง",
-      "rom": "sɔ̀ɔng",
+      "rom": "sòong",
       "zh": "照、照亮",
       "count_in_song": 6,
       "example": {
        "th": "ไฟส่องทางให้หน่อย",
-       "rom": "fai sɔ̀ɔng thaang hâi nɔ̀i",
+       "rom": "fai sòong thaang hâi nòi",
        "zh": "用燈照住條路啦。"
       }
      },
      {
       "th": "ฤดูกาล",
-      "rom": "rʉ́-dùu-gaan",
+      "rom": "rú-dùu-gaan",
       "zh": "季節",
       "count_in_song": 5,
       "example": {
        "th": "ฤดูฝนเริ่มแล้ว",
-       "rom": "rʉ́-dùu fǒn rə̂əm lɛ́ɛo",
+       "rom": "rú-dùu fǒn rôem láew",
        "zh": "雨季開始啦。"
       }
      },
      {
       "th": "ดอกไม้",
-      "rom": "dòk-máai",
+      "rom": "dòok-máai",
       "zh": "花",
       "count_in_song": 5,
       "example": {
        "th": "ดอกไม้นี้สวยจัง",
-       "rom": "dɔ̀ɔk-máai níi sǔai jang",
+       "rom": "dòok-máai níi sǔai jang",
        "zh": "呢啲花好靚呀。"
       }
      },
@@ -4412,7 +4412,7 @@
       "count_in_song": 5,
       "example": {
        "th": "เธอคือดวงใจของฉัน",
-       "rom": "thəə khʉʉ duang-jai khɔ̌ɔng chǎn",
+       "rom": "thoe khuue duang-jai khǒong chǎn",
        "zh": "你係我嘅心。（歌詞式講法）"
       }
      },
@@ -4434,7 +4434,7 @@
       "count_in_song": 5,
       "example": {
        "th": "หากมีเวลา จะไปหา",
-       "rom": "hàak mii wee-laa, jà pai hǎa",
+       "rom": "hàak mii wee-laa, jà bpai hǎa",
        "zh": "如果有時間，我會去搵你。（書面）"
       }
      },
@@ -4445,7 +4445,7 @@
       "count_in_song": 5,
       "example": {
        "th": "นกบินไปไกลมาก",
-       "rom": "nók bin pai glai mâak",
+       "rom": "nók bin bpai glai mâak",
        "zh": "隻雀飛到好遠。"
       }
      },
@@ -4456,7 +4456,7 @@
       "count_in_song": 5,
       "example": {
        "th": "ดอกไม้บานแล้วค่ะ",
-       "rom": "dɔ̀ɔk-máai baan lɛ́ɛo khâ",
+       "rom": "dòok-máai baan láew khâ",
        "zh": "啲花開咗啦。"
       }
      },
@@ -4467,7 +4467,7 @@
       "count_in_song": 5,
       "example": {
        "th": "มันอร่อยมาก",
-       "rom": "man à-rɔ̀i mâak",
+       "rom": "man à-ròi mâak",
        "zh": "佢（呢樣嘢）好好食。"
       }
      },
@@ -4478,7 +4478,7 @@
       "count_in_song": 4,
       "example": {
        "th": "จะกลับเมื่อไหร่คะ",
-       "rom": "jà glàp mʉ̂a-rài khá",
+       "rom": "jà glàp mûuea-rài khá",
        "zh": "幾時返嚟呀？"
       }
      },
@@ -4500,7 +4500,7 @@
       "count_in_song": 4,
       "example": {
        "th": "เดินผ่านตลาดทุกวัน",
-       "rom": "dəən phàan tà-làat thúk wan",
+       "rom": "doen phàan dtà-làat thúk wan",
        "zh": "每日行過街市。"
       }
      },
@@ -4511,18 +4511,18 @@
       "count_in_song": 4,
       "example": {
        "th": "ลมพัดแรงมากวันนี้",
-       "rom": "lom phát rɛɛng mâak wan-níi",
+       "rom": "lom phát raeng mâak wan-níi",
        "zh": "今日風好大。"
       }
      },
      {
       "th": "สัก",
-      "rom": "sàk",
+      "rom": "sák",
       "zh": "一下、某（例如 สักครั้ง 一次）",
       "count_in_song": 4,
       "example": {
        "th": "ขอเวลาสักนิดนะครับ",
-       "rom": "khɔ̌ɔ wee-laa sàk nít ná khráp",
+       "rom": "khǒo wee-laa sák nít ná khráp",
        "zh": "俾少少時間我啦。"
       }
      },
@@ -4544,7 +4544,7 @@
       "count_in_song": 4,
       "example": {
        "th": "นกตัวนี้ร้องเพราะจัง",
-       "rom": "nók tua níi rɔ́ɔng phrɔ́ jang",
+       "rom": "nók dtua níi róong phró jang",
        "zh": "呢隻雀叫得好好聽。"
       }
      },
@@ -4566,7 +4566,7 @@
       "count_in_song": 3,
       "example": {
        "th": "ยามเช้าอากาศดี",
-       "rom": "yaam cháo aa-gàat dii",
+       "rom": "yaam cháao aa-gàat dii",
        "zh": "朝早天氣好。（書面）"
       }
      },
@@ -4583,12 +4583,12 @@
      },
      {
       "th": "ไม่เป็นไร",
-      "rom": "mâi-pen-rai",
+      "rom": "mâi-bpen-rai",
       "zh": "沒關係",
       "count_in_song": 2,
       "example": {
        "th": "ไม่เป็นไรครับ ขอบคุณ",
-       "rom": "mâi pen rai khráp, khɔ̀ɔp-khun",
+       "rom": "mâi bpen rai khráp, khòop-khun",
        "zh": "唔緊要，多謝。"
       }
      },
@@ -4599,7 +4599,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ไม่รู้เหมือนกันครับ",
-       "rom": "mâi rúu mʉ̌an gan khráp",
+       "rom": "mâi rúu mǔuean gan khráp",
        "zh": "我都唔知。"
       }
      },
@@ -4610,7 +4610,7 @@
       "count_in_song": 2,
       "example": {
        "th": "คืนนี้เห็นดวงดาวชัดมาก",
-       "rom": "khʉʉn-níi hěn duang-daao chát mâak",
+       "rom": "khuuen-níi hěn duang-daao chát mâak",
        "zh": "今晚啲星星好清楚。"
       }
      },
@@ -4621,7 +4621,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ห้องนี้สว่างดีจัง",
-       "rom": "hɔ̂ɔng níi sà-wàang dii jang",
+       "rom": "hôong níi sà-wàang dii jang",
        "zh": "呢間房好光猛。"
       }
      },
@@ -4632,7 +4632,7 @@
       "count_in_song": 2,
       "example": {
        "th": "วันนี้ร้อนกว่าเมื่อวาน",
-       "rom": "wan-níi rɔ́ɔn gwàa mʉ̂a-waan",
+       "rom": "wan-níi róon gwàa mûuea-waan",
        "zh": "今日熱過琴日。"
       }
      },
@@ -4643,18 +4643,18 @@
       "count_in_song": 2,
       "example": {
        "th": "เห็นเขาเมื่อเช้านี้",
-       "rom": "hěn khǎo mʉ̂a-cháo níi",
+       "rom": "hěn khǎo mûuea-cháao níi",
        "zh": "今朝見到佢。"
       }
      },
      {
       "th": "บอก",
-      "rom": "bàwk",
+      "rom": "bòok",
       "zh": "話俾……知、講",
       "count_in_song": 2,
       "example": {
        "th": "บอกเขาให้หน่อยนะ",
-       "rom": "bɔ̀ɔk khǎo hâi nɔ̀i ná",
+       "rom": "bòok khǎo hâi nòi ná",
        "zh": "幫我話俾佢知啦。"
       }
      },
@@ -4676,18 +4676,18 @@
       "count_in_song": 2,
       "example": {
        "th": "เขาบอกว่าพรุ่งนี้จะมา",
-       "rom": "khǎo bɔ̀ɔk wâa phrûng-níi jà maa",
+       "rom": "khǎo bòok wâa phrûng-níi jà maa",
        "zh": "佢話聽日會嚟。"
       }
      },
      {
       "th": "แม้",
-      "rom": "mɛ́ɛ",
+      "rom": "máae",
       "zh": "就算、即使",
       "count_in_song": 2,
       "example": {
        "th": "แม้ฝนตกก็จะไป",
-       "rom": "mɛ́ɛ fǒn dtòk gɔ̂ɔ jà pai",
+       "rom": "máae fǒn dtòk gôo jà bpai",
        "zh": "就算落雨都會去。"
       }
      },
@@ -4709,7 +4709,7 @@
       "count_in_song": 2,
       "example": {
        "th": "ไม่ว่าที่ใดก็คิดถึงบ้าน",
-       "rom": "mâi wâa thîi dai gɔ̂ɔ khít-thʉ̌ng bâan",
+       "rom": "mâi wâa thîi dai gôo khít-thǔeng bâan",
        "zh": "無論去到邊都掛住屋企。（書面）"
       }
      }
@@ -4717,7 +4717,7 @@
     "chorus_lines": [
      {
       "th": "จะรอให้พายุพัดผ่านไป",
-      "rom": "jà rɔɔ hâi phaa-yú phát phàan pai",
+      "rom": "jà roo hâi phaa-yú phát phàan bpai",
       "zh": "我會等到風雨散去。",
       "words": [
        {
@@ -4734,7 +4734,7 @@
        },
        {
         "th": "รอ",
-        "rom": "rɔɔ",
+        "rom": "roo",
         "zh": "等"
        },
        {
@@ -4780,12 +4780,12 @@
        },
        {
         "th": "ไป",
-        "rom": "pai",
+        "rom": "bpai",
         "zh": "去",
         "pos_zh": "動詞",
         "example": {
          "th": "ไปไหนคะ",
-         "rom": "pai nǎi khá",
+         "rom": "bpai nǎi khá",
          "zh": "去邊呀？"
         },
         "note_zh": "去+地方；問人去邊就係ไปไหน，本地人成日省略主語直接問。"
@@ -4794,7 +4794,7 @@
      },
      {
       "th": "จะรอดวงใจเราได้โบยบินไป",
-      "rom": "jà rɔɔ duang-jai rao dâai booi-bin pai",
+      "rom": "jà roo duang-jai rao dâi booi-bin bpai",
       "zh": "等到呢顆心終能展翅飛翔。",
       "words": [
        {
@@ -4811,7 +4811,7 @@
        },
        {
         "th": "รอ",
-        "rom": "rɔɔ",
+        "rom": "roo",
         "zh": "等"
        },
        {
@@ -4833,7 +4833,7 @@
        },
        {
         "th": "ได้",
-        "rom": "dâai",
+        "rom": "dâi",
         "zh": "可以／得（呢度係做到／得）"
        },
        {
@@ -4843,12 +4843,12 @@
        },
        {
         "th": "ไป",
-        "rom": "pai",
+        "rom": "bpai",
         "zh": "去",
         "pos_zh": "動詞",
         "example": {
          "th": "ไปไหนคะ",
-         "rom": "pai nǎi khá",
+         "rom": "bpai nǎi khá",
          "zh": "去邊呀？"
         },
         "note_zh": "去+地方；問人去邊就係ไปไหน，本地人成日省略主語直接問。"
@@ -4886,12 +4886,12 @@
      },
      {
       "th": "ป่า",
-      "rom": "pàa",
+      "rom": "bpàa",
       "zh": "低調：森林",
       "breakdown": [
        {
         "th": "ป่า",
-        "rom": "pàa",
+        "rom": "bpàa",
         "zh": "森林",
         "role_zh": "低調"
        }
@@ -4984,10 +4984,10 @@
    {
     "id": "vowels",
     "title_zh": "元音長短",
-    "rule_zh": "泰文元音有長短之分，長短唔同，意思可以完全唔同（例如 กะ gà 同 กา gaa）。拼音入面長元音會寫做雙字母（aa、ii、uu、ee、ɔɔ），讀嗰陣記得拖長少少，本地人先聽得明。",
-    "pattern_zh": "短／長對照：a／aa、i／ii、ʉ／ʉʉ、u／uu、e／ee、ɛ／ɛɛ、o／oo、ɔ／ɔɔ。見到雙字母就拖長，見到單字母就讀短促。",
+    "rule_zh": "泰文元音有長短之分，長短唔同，意思可以完全唔同（例如 กะ gà 同 กา gaa）。拼音入面長元音會寫做雙字母（aa、ii、uu、ee、oo），讀嗰陣記得拖長少少，本地人先聽得明。",
+    "pattern_zh": "短／長對照：a／aa、i／ii、ue／uee、u／uu、e／ee、ae／aae、o／oo。ออ 讀 oo（例如 ก่อน gòon），เออ 讀 oe（例如 เจอ joe）。見到雙字母就拖長，見到單字母就讀短促。",
     "vs_chinese_zh": "中文冇元音長短之分，所以華語母語者最易將長元音讀短。記住：拼音見到雙字母就拖長，呢個習慣要刻意練。",
-    "note_zh": "另外有啲複合元音：ia（เอีย）、ʉa（เอือ）、ua（อัว）、ai（ไอ／ใอ）、ao（เอา）、am（อำ）。唔使背，跟錄音模仿就得。",
+    "note_zh": "另外有啲複合元音：iia（เอีย，例如 เรียน riian）、uuea（เอือ，例如 เพื่อน phûuean）、ua（อัว，例如 ตัว dtua）、ai（ไอ／ใอ）、ao（เอา）、am（อำ）。唔使背，跟錄音模仿就得。",
     "examples": [],
     "tables": [
      {
@@ -5014,8 +5014,8 @@
        [
         "อึ",
         "อือ",
-        "ʉ / ʉʉ",
-        "ฝึก fʉ̀k（練習）／ มือ mʉʉ（手）"
+        "ue / uee",
+        "ฝึก fùek（練習）／ มือ muue（手）"
        ],
        [
         "อุ",
@@ -5027,25 +5027,25 @@
         "เอะ",
         "เอ",
         "e / ee",
-        "เตะ tè（踢）／ เกเร gee-ree（曳／頑皮）"
+        "เตะ dtè（踢）／ เกเร gee-ree（曳／頑皮）"
        ],
        [
         "แอะ",
         "แอ",
-        "ɛ / ɛɛ",
-        "แพะ phɛ́（山羊）／ แพ phɛɛ（木筏）"
+        "ae / aae",
+        "แพะ pháe（山羊）／ แพ phae（木筏）"
        ],
        [
         "โอะ",
         "โอ",
         "o / oo",
-        "โต๊ะ tó（枱）／ โต too（大個／長大）"
+        "โต๊ะ dtó（枱）／ โต dtoo（大個／長大）"
        ],
        [
         "เอาะ",
         "ออ",
-        "ɔ / ɔɔ",
-        "เกาะ gɔ̀（島）／ กอ gɔɔ（叢）"
+        "o / oo",
+        "เกาะ gò（島）／ กอ goo（叢）"
        ]
       ]
      }
@@ -5057,7 +5057,7 @@
     "rule_zh": "呢 10 個係新手最易犯嘅錯誤。逐個避開，講泰文即刻自然好多。",
     "pattern_zh": "睇法：左邊係常見錯誤，右邊係正確做法。",
     "vs_chinese_zh": "好多錯誤都係用中文思維直譯造成：泰文鍾意省略主詞、形容詞放名詞後面、否定要分 ไม่ 同 ไม่ได้，呢啲同中文唔同，要刻意練習。",
-    "note_zh": "最緊要記住兩樣：唔熟嘅人一律加 ครับ／ค่ะ；唔好每句都直譯「你」，對店員用 พี่（phîi）、對後輩用 น้อง（nɔ́ɔng）更自然。",
+    "note_zh": "最緊要記住兩樣：唔熟嘅人一律加 ครับ／ค่ะ；唔好每句都直譯「你」，對店員用 พี่（phîi）、對後輩用 น้อง（nóong）更自然。",
     "examples": [],
     "tables": [
      {
@@ -5069,7 +5069,7 @@
       "rows": [
        [
         "唔分男女都用 ครับ",
-        "男講 ครับ khráp、女講 ค่ะ khâ；女仔問問題嗰陣用 คะ khá（例如 ไปไหนคะ pai nǎi khá）。"
+        "男講 ครับ khráp、女講 ค่ะ khâ；女仔問問題嗰陣用 คะ khá（例如 ไปไหนคะ bpai nǎi khá）。"
        ],
        [
         "將 ไม่ 同 ไม่ได้ 撈亂",
@@ -5077,11 +5077,11 @@
        ],
        [
         "用 มาก 去形容名詞數量",
-        "「好多嘢」講 ของเยอะ khɔ̌ɔng yə́；มาก mâak 放喺動詞／形容詞後面（อร่อยมาก 好好食）。"
+        "「好多嘢」講 ของเยอะ khǒong yə́；มาก mâak 放喺動詞／形容詞後面（อร่อยมาก 好好食）。"
        ],
        [
         "唔記得加量詞",
-        "「一本書」講 หนังสือหนึ่งเล่ม nǎng-sʉ̌ʉ nʉ̀ng lêm，唔可以淨係講 หนังสือหนึ่ง。量詞點用見文法教學「量詞語序」嗰節。"
+        "「一本書」講 หนังสือหนึ่งเล่ม nǎng-sǔue nùeng lêm，唔可以淨係講 หนังสือหนึ่ง。量詞點用見文法教學「量詞語序」嗰節。"
        ],
        [
         "ไป／มา 方向搞反",
@@ -5114,8 +5114,8 @@
    {
     "id": "core-classifiers-particles",
     "title_zh": "常用分類詞與核心語氣詞",
-    "rule_zh": "泰文數嘢要加量詞（分類詞）：คน khon（人）、ตัว tua（動物／衫）、อัน an（一般物件）、ใบ bai（袋／葉狀物）、คัน khan（車）、ชิ้น chín（件）、แก้ว gɛ̂ɛo（杯）、จาน jaan（碟／盤）、ขวด khùat（樽）、เล่ม lêm（書）、ครั้ง khráng（次）。講「一本書」要講 หนังสือหนึ่งเล่ม，唔可以淨係講 หนังสือหนึ่ง。",
-    "pattern_zh": "次序：名詞＋數字＋量詞。例如 น้ำหนึ่งแก้ว nám nʉ̀ng gɛ̂ɛo（一杯水）、หนังสือสองเล่ม nǎng-sʉ̌ʉ sɔ̌ɔng lêm（兩本書）",
+    "rule_zh": "泰文數嘢要加量詞（分類詞）：คน khon（人）、ตัว dtua（動物／衫）、อัน an（一般物件）、ใบ bai（袋／葉狀物）、คัน khan（車）、ชิ้น chín（件）、แก้ว gâaew（杯）、จาน jaan（碟／盤）、ขวด khùat（樽）、เล่ม lêm（書）、ครั้ง khráng（次）。講「一本書」要講 หนังสือหนึ่งเล่ม，唔可以淨係講 หนังสือหนึ่ง。",
+    "pattern_zh": "次序：名詞＋數字＋量詞。例如 น้ำหนึ่งแก้ว nám nùeng gâaew（一杯水）、หนังสือสองเล่ม nǎng-sǔue sǒong lêm（兩本書）",
     "vs_chinese_zh": "同中文量詞好似（一杯水、一本書），但泰文次序掉轉：中文係「數字＋量詞＋名詞」，泰文係「名詞＋數字＋量詞」。呢點記住就唔會錯。量詞嘅完整教學見文法頁「量詞語序」嗰節，呢度唔重複。",
     "note_zh": "句尾語氣詞（ครับ／ค่ะ、นะ、สิ、ป่ะ、เนอะ、ไหม 等）係本地人講法嘅靈魂。為免重複，呢度唔再逐個教——請睇文法頁「語氣詞深入」同口語實戰資源第 4 章，嗰度有齊用法同例子。",
     "examples": [],
@@ -5133,23 +5133,23 @@
     "options": [
      {
       "th": "ขอบคุณครับ",
-      "rom": "khɔ̀ɔp-khun khráp",
+      "rom": "khòop-khun khráp",
       "zh": "謝謝（男講）"
      },
      {
       "th": "ขอบคุณค่ะ",
-      "rom": "khɔ̀ɔp-khun khâ",
+      "rom": "khòop-khun khâ",
       "zh": "謝謝（女講）"
      },
      {
       "th": "ไม่เป็นไร",
-      "rom": "mâi pen rai",
+      "rom": "mâi bpen rai",
       "zh": "冇關係"
      }
     ],
     "answer_index": 0,
     "source": "old-course-unit12",
-    "explain_zh": "ขอบคุณ khɔ̀ɔp-khun 係謝謝；男仔加 ครับ khráp，女仔加 ค่ะ khâ。"
+    "explain_zh": "ขอบคุณ khòop-khun 係謝謝；男仔加 ครับ khráp，女仔加 ค่ะ khâ。"
    },
    {
     "id": "quiz-old-2",
@@ -5157,12 +5157,12 @@
     "options": [
      {
       "th": "ชื่ออะไร",
-      "rom": "chʉ̂ʉ a-rai",
+      "rom": "chûue a-rai",
       "zh": "你叫咩名"
      },
      {
       "th": "ไปไหน",
-      "rom": "pai nǎi",
+      "rom": "bpai nǎi",
       "zh": "去邊度"
      },
      {
@@ -5173,7 +5173,7 @@
     ],
     "answer_index": 2,
     "source": "old-course-unit12",
-    "explain_zh": "สบายดีไหม sà-baai dii mǎi 係禮貌問候「你好嗎」。朋友之間仲可以講 เป็นไงบ้าง pen ngai bâang（近排點呀）。"
+    "explain_zh": "สบายดีไหม sà-baai dii mǎi 係禮貌問候「你好嗎」。朋友之間仲可以講 เป็นไงบ้าง bpen ngai bâang（近排點呀）。"
    },
    {
     "id": "quiz-old-3",
@@ -5181,7 +5181,7 @@
     "options": [
      {
       "th": "ห้องว่างไหม",
-      "rom": "hɔ̂ɔng wâang mǎi",
+      "rom": "hôong wâang mǎi",
       "zh": "有冇空房"
      },
      {
@@ -5191,7 +5191,7 @@
      },
      {
       "th": "ไปยังไง",
-      "rom": "pai yang-ngai",
+      "rom": "bpai yang-ngai",
       "zh": "點去"
      }
     ],
@@ -5205,12 +5205,12 @@
     "options": [
      {
       "th": "เผ็ดน้อย",
-      "rom": "phèt nɔ́i",
+      "rom": "phèt nói",
       "zh": "少辣"
      },
      {
       "th": "หวานน้อย",
-      "rom": "wǎan nɔ́i",
+      "rom": "wǎan nói",
       "zh": "少甜"
      },
      {
@@ -5229,7 +5229,7 @@
     "options": [
      {
       "th": "เปิดมิเตอร์ด้วยครับ",
-      "rom": "pə̀ət mí-tə̂ə dûai khráp",
+      "rom": "bpòet mí-dtoe dûai khráp",
       "zh": "麻煩跳錶（男講）"
      },
      {
@@ -5239,13 +5239,13 @@
      },
      {
       "th": "จอดตรงนี้",
-      "rom": "jɔ̀ɔt trong níi",
+      "rom": "jòot dtrong níi",
       "zh": "停喺呢度"
      }
     ],
     "answer_index": 0,
     "source": "old-course-unit12",
-    "explain_zh": "เปิดมิเตอร์ pə̀ət mí-tə̂ə＝開錶；加 ด้วย dûai 同 ครับ／ค่ะ 會禮貌啲。女仔講 เปิดมิเตอร์ด้วยค่ะ。"
+    "explain_zh": "เปิดมิเตอร์ bpòet mí-dtoe＝開錶；加 ด้วย dûai 同 ครับ／ค่ะ 會禮貌啲。女仔講 เปิดมิเตอร์ด้วยค่ะ。"
    },
    {
     "id": "quiz-old-6",
@@ -5253,7 +5253,7 @@
     "options": [
      {
       "th": "ฉันไปกรุงเทพ",
-      "rom": "chǎn pai grung-thêep",
+      "rom": "chǎn bpai grung-thêep",
       "zh": "我去曼谷"
      },
      {
@@ -5277,12 +5277,12 @@
     "options": [
      {
       "th": "เมื่อวานว่างไหม",
-      "rom": "mʉ̂a-waan wâang mǎi",
+      "rom": "mûuea-waan wâang mǎi",
       "zh": "琴日得唔得閒"
      },
      {
       "th": "วันนี้ไปไหน",
-      "rom": "wan-níi pai nǎi",
+      "rom": "wan-níi bpai nǎi",
       "zh": "今日去邊"
      },
      {
@@ -5301,23 +5301,23 @@
     "options": [
      {
       "th": "กำลังเรียนภาษาไทย",
-      "rom": "gam-lang rian phaa-sǎa thai",
+      "rom": "gam-lang riian phaa-sǎa thai",
       "zh": "學緊泰文"
      },
      {
       "th": "เคยเรียนภาษาไทย",
-      "rom": "khəəi rian phaa-sǎa thai",
+      "rom": "khoei riian phaa-sǎa thai",
       "zh": "學過泰文"
      },
      {
       "th": "จะเรียนภาษาไทย",
-      "rom": "jà rian phaa-sǎa thai",
+      "rom": "jà riian phaa-sǎa thai",
       "zh": "將會學泰文"
      }
     ],
     "answer_index": 0,
     "source": "old-course-unit12",
-    "explain_zh": "กำลัง gam-lang＝進行緊；เคย khəəi＝曾經；จะ jà＝將會。三個小詞分清時間。"
+    "explain_zh": "กำลัง gam-lang＝進行緊；เคย khoei＝曾經；จะ jà＝將會。三個小詞分清時間。"
    },
    {
     "id": "quiz-old-9",
@@ -5330,7 +5330,7 @@
      },
      {
       "th": "พูดช้าๆ หน่อยได้ไหม",
-      "rom": "phûut cháa-cháa nɔ̀i dâi mǎi",
+      "rom": "phûut cháa-cháa nòi dâi mǎi",
       "zh": "可唔可以講慢少少"
      },
      {
@@ -5341,7 +5341,7 @@
     ],
     "answer_index": 1,
     "source": "old-course-unit12",
-    "explain_zh": "พูดช้าๆ phûut cháa-cháa＝講慢啲；加 หน่อยได้ไหม nɔ̀i dâi mǎi 變成禮貌請求。"
+    "explain_zh": "พูดช้าๆ phûut cháa-cháa＝講慢啲；加 หน่อยได้ไหม nòi dâi mǎi 變成禮貌請求。"
    },
    {
     "id": "quiz-old-10",
@@ -5349,17 +5349,17 @@
     "options": [
      {
       "th": "กระเป๋าอยู่ไหน",
-      "rom": "grà-pǎo yùu nǎi",
+      "rom": "grà-bpǎo yùu nǎi",
       "zh": "行李喺邊"
      },
      {
       "th": "กระเป๋าเท่าไหร่",
-      "rom": "grà-pǎo thâo-rài",
+      "rom": "grà-bpǎo thâo-rài",
       "zh": "行李幾多錢"
      },
      {
       "th": "กระเป๋าของฉันหาย",
-      "rom": "grà-pǎo khɔ̌ɔng chǎn hǎai",
+      "rom": "grà-bpǎo khǒong chǎn hǎai",
       "zh": "我個行李唔見咗"
      }
     ],
@@ -5378,7 +5378,7 @@
      },
      {
       "th": "แล้วแต่",
-      "rom": "lɛ́ɛo-tɛ̀ɛ",
+      "rom": "láew-dtàae",
       "zh": "隨便、睇情況"
      },
      {
@@ -5389,7 +5389,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:colloquial-particles",
-    "explain_zh": "แล้วแต่（lɛ́ɛo-tɛ̀ɛ）即係「隨便、看情況」。"
+    "explain_zh": "แล้วแต่（láew-dtàae）即係「隨便、看情況」。"
    },
    {
     "id": "quiz-gen-2",
@@ -5413,7 +5413,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:colloquial-particles",
-    "explain_zh": "ป่ะ pà 係朋友間超口語句尾，等於「……唔……？／要唔要？」，例如 ไปป่ะ pai pà（去唔去？）。一般場合用 ไหม mǎi 或 หรือเปล่า rʉ̌ʉ plào。"
+    "explain_zh": "ป่ะ pà 係朋友間超口語句尾，等於「……唔……？／要唔要？」，例如 ไปป่ะ bpai pà（去唔去？）。一般場合用 ไหม mǎi 或 หรือเปล่า rǔue plào。"
    },
    {
     "id": "quiz-gen-3",
@@ -5421,12 +5421,12 @@
     "options": [
      {
       "th": "ไม่ลืม",
-      "rom": "mâi lʉʉm",
+      "rom": "mâi luuem",
       "zh": "唔會忘記"
      },
      {
       "th": "ไม่เหมือนเดิม",
-      "rom": "mâi mʉ̌an dəəm",
+      "rom": "mâi mǔuean doem",
       "zh": "同以前唔同咗"
      },
      {
@@ -5437,7 +5437,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:negation-words",
-    "explain_zh": "ไม่เหมือนเดิม mâi mʉ̌an dəəm＝同以前唔同咗。เหมือนเดิม＝同以前一樣，加 ไม่ 就變唔同。"
+    "explain_zh": "ไม่เหมือนเดิม mâi mǔuean doem＝同以前唔同咗。เหมือนเดิม＝同以前一樣，加 ไม่ 就變唔同。"
    },
    {
     "id": "quiz-gen-4",
@@ -5445,12 +5445,12 @@
     "options": [
      {
       "th": "ไม่แน่ใจ",
-      "rom": "mâi nɛ̂ɛ-jai",
+      "rom": "mâi nâae-jai",
       "zh": "唔肯定"
      },
      {
       "th": "ไม่ลืม",
-      "rom": "mâi lʉʉm",
+      "rom": "mâi luuem",
       "zh": "唔會忘記"
      },
      {
@@ -5461,7 +5461,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:negation-words",
-    "explain_zh": "ไม่ลืม mâi lʉʉm＝唔會忘記。ลืม lʉʉm＝忘記。"
+    "explain_zh": "ไม่ลืม mâi luuem＝唔會忘記。ลืม luuem＝忘記。"
    },
    {
     "id": "quiz-gen-5",
@@ -5469,12 +5469,12 @@
     "options": [
      {
       "th": "ซอง",
-      "rom": "sɔɔng",
+      "rom": "soong",
       "zh": "包、封（量詞）"
      },
      {
       "th": "แท่ง",
-      "rom": "thɛ̂ng",
+      "rom": "thâeng",
       "zh": "條、支（量詞）"
      },
      {
@@ -5485,7 +5485,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:classifiers",
-    "explain_zh": "แท่ง thɛ̂ng 係條狀物嘅量詞，例如蠟燭、唇膏。"
+    "explain_zh": "แท่ง thâeng 係條狀物嘅量詞，例如蠟燭、唇膏。"
    },
    {
     "id": "quiz-gen-6",
@@ -5493,23 +5493,23 @@
     "options": [
      {
       "th": "ดอก",
-      "rom": "dɔ̀ɔk",
+      "rom": "dòok",
       "zh": "朵（量詞）"
      },
      {
       "th": "แผ่น",
-      "rom": "phɛ̀n",
+      "rom": "phàen",
       "zh": "片、張（量詞）"
      },
      {
       "th": "ม้วน",
-      "rom": "múan",
+      "rom": "mûan",
       "zh": "卷（量詞）"
      }
     ],
     "answer_index": 1,
     "source": "vocab-new:classifiers",
-    "explain_zh": "แผ่น（phɛ̀n）即係「片、張」。"
+    "explain_zh": "แผ่น（phàen）即係「片、張」。"
    },
    {
     "id": "quiz-gen-7",
@@ -5522,7 +5522,7 @@
      },
      {
       "th": "เมื่อยมาก",
-      "rom": "mʉ̂ai mâak",
+      "rom": "mûueai mâak",
       "zh": "好攰、肌肉痠痛"
      },
      {
@@ -5533,7 +5533,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:massage-words",
-    "explain_zh": "เมื่อย mʉ̂ai＝肌肉痠攰；เมื่อยมาก＝好痠。按摩嗰陣講俾師傅聽最有用。"
+    "explain_zh": "เมื่อย mûueai＝肌肉痠攰；เมื่อยมาก＝好痠。按摩嗰陣講俾師傅聽最有用。"
    },
    {
     "id": "quiz-gen-8",
@@ -5546,12 +5546,12 @@
      },
      {
       "th": "น้ำหนักมือ",
-      "rom": "nám-nàk mʉʉ",
+      "rom": "nám-nàk muue",
       "zh": "手勁、力道"
      },
      {
       "th": "แรงไป",
-      "rom": "rɛɛng pai",
+      "rom": "raeng bpai",
       "zh": "太大力"
      }
     ],
@@ -5575,7 +5575,7 @@
      },
      {
       "th": "ไปเดทกัน",
-      "rom": "pai dèet gan",
+      "rom": "bpai dèet gan",
       "zh": "去約會"
      }
     ],
@@ -5589,23 +5589,23 @@
     "options": [
      {
       "th": "ขอโทษนะ",
-      "rom": "khɔ̌ɔ-thôot ná",
+      "rom": "khǒo-thôot ná",
       "zh": "對唔住呀"
      },
      {
       "th": "หึง",
-      "rom": "hʉ̌ng",
+      "rom": "hǔeng",
       "zh": "呷醋"
      },
      {
       "th": "หอมแก้ม",
-      "rom": "hɔ̌ɔm gɛ̂ɛm",
+      "rom": "hǒom gâem",
       "zh": "錫面珠"
      }
     ],
     "answer_index": 0,
     "source": "vocab-new:couple-words",
-    "explain_zh": "ขอโทษ khɔ̌ɔ-thôot＝對唔住；加 นะ ná 會柔和啲、親近啲。"
+    "explain_zh": "ขอโทษ khǒo-thôot＝對唔住；加 นะ ná 會柔和啲、親近啲。"
    },
    {
     "id": "quiz-gen-11",
@@ -5613,7 +5613,7 @@
     "options": [
      {
       "th": "คนสิงคโปร์",
-      "rom": "khon sǐng-gà-poo",
+      "rom": "khon sǐng-gà-bpoo",
       "zh": "新加坡人"
      },
      {
@@ -5647,7 +5647,7 @@
      },
      {
       "th": "คนออสเตรเลีย",
-      "rom": "khon ɔ̀ɔt-tre-liia",
+      "rom": "khon òot-dtree-liia",
       "zh": "澳洲人"
      }
     ],
@@ -5709,7 +5709,7 @@
     "options": [
      {
       "th": "ห้องพัก",
-      "rom": "hɔ̂ɔng phák",
+      "rom": "hôong phák",
       "zh": "房間"
      },
      {
@@ -5719,13 +5719,13 @@
      },
      {
       "th": "อย่างน้อย",
-      "rom": "yàang-nɔ́i",
+      "rom": "yàang-nói",
       "zh": "至少"
      }
     ],
     "answer_index": 2,
     "source": "vocab-new:colloquial-slang-words",
-    "explain_zh": "อย่างน้อย（yàang-nɔ́i）即係「至少」。舊站子分類：程度語氣。"
+    "explain_zh": "อย่างน้อย（yâang-nói）即係「至少」。舊站子分類：程度語氣。"
    },
    {
     "id": "quiz-gen-16",
@@ -5743,7 +5743,7 @@
      },
      {
       "th": "นั่นแหละ",
-      "rom": "nân-lɛ̀",
+      "rom": "nân-làe",
       "zh": "就係嗰樣"
      }
     ],
@@ -5767,13 +5767,13 @@
      },
      {
       "th": "อร่อย",
-      "rom": "à-rɔ̀i",
+      "rom": "à-ròi",
       "zh": "好食"
      }
     ],
     "answer_index": 2,
     "source": "vocab-new:colloquial-daily",
-    "explain_zh": "อร่อย à-rɔ̀i 係全泰通用嘅「好食」。南部人會講 หรอย rɔ̌i，意思一樣，但曼谷日常用 อร่อย。"
+    "explain_zh": "อร่อย à-ròi 係全泰通用嘅「好食」。南部人會講 หรอย rǒi，意思一樣，但曼谷日常用 อร่อย。"
    },
    {
     "id": "quiz-gen-18",
@@ -5805,23 +5805,23 @@
     "options": [
      {
       "th": "ตอนดึก",
-      "rom": "tɔɔn dʉ̀k",
+      "rom": "dtoon dùek",
       "zh": "深夜"
      },
      {
       "th": "ตอนเช้า",
-      "rom": "tɔɔn cháo",
+      "rom": "ton-cháao",
       "zh": "朝早、上午"
      },
      {
       "th": "ตอนเย็น",
-      "rom": "tɔɔn yen",
+      "rom": "ton-yen",
       "zh": "黃昏、傍晚"
      }
     ],
     "answer_index": 1,
     "source": "vocab-new:time-nouns",
-    "explain_zh": "ตอนเช้า tɔɔn cháo＝朝早時段。講鐘點就用 โมงเช้า，例如 เก้าโมงเช้า gâo moong cháo（朝早九點）。"
+    "explain_zh": "ตอนเช้า dtoon cháo＝朝早時段。講鐘點就用 โมงเช้า，例如 เก้าโมงเช้า gâao moong cháao（朝早九點）。"
    },
    {
     "id": "quiz-gen-20",
@@ -5863,7 +5863,7 @@
      },
      {
       "th": "ปอเปี๊ยะทอด",
-      "rom": "bpɔ̀ɔ-bpía thɔ̂ɔt",
+      "rom": "bpòo-bpíia thôot",
       "zh": "炸春卷"
      }
     ],
@@ -5877,7 +5877,7 @@
     "options": [
      {
       "th": "ข้าวหมูกรอบ",
-      "rom": "khâao mǔu grɔ̀ɔp",
+      "rom": "khâao mǔu gròop",
       "zh": "脆皮燒肉飯"
      },
      {
@@ -5901,17 +5901,17 @@
     "options": [
      {
       "th": "รอบรถ",
-      "rom": "rɔ̂ɔp rót",
+      "rom": "rôop rót",
       "zh": "班次、車次"
      },
      {
       "th": "จอดตรงนี้ได้ไหม",
-      "rom": "jɔ̀ɔt trong-níi dâi mǎi",
+      "rom": "jòot dtrong-níi dâi mǎi",
       "zh": "可唔可以停喺呢度"
      },
      {
       "th": "ที่เที่ยว",
-      "rom": "thîi thîao",
+      "rom": "thîi thîiao",
       "zh": "景點、去玩嘅地方"
      }
     ],
@@ -5925,23 +5925,23 @@
     "options": [
      {
       "th": "ที่เที่ยว",
-      "rom": "thîi thîao",
+      "rom": "thîi thîiao",
       "zh": "景點"
      },
      {
       "th": "จอดตรงนี้ได้ไหม",
-      "rom": "jɔ̀ɔt trong-níi dâi mǎi",
+      "rom": "jòot dtrong-níi dâi mǎi",
       "zh": "可唔可以停喺呢度"
      },
      {
       "th": "ถึงหรือยัง",
-      "rom": "thʉ̌ng rʉ̌ʉ yang",
+      "rom": "thǔeng rǔue yang",
       "zh": "到咗未"
      }
     ],
     "answer_index": 2,
     "source": "vocab-new:transport",
-    "explain_zh": "ถึงหรือยัง thʉ̌ng rʉ̌ʉ yang＝到咗未。禮貌啲加 ครับ／คะ：ถึงหรือยังครับ／คะ。"
+    "explain_zh": "ถึงหรือยัง thǔeng rǔue yang＝到咗未。禮貌啲加 ครับ／คะ：ถึงหรือยังครับ／คะ。"
    }
   ]
  },
@@ -5952,10 +5952,10 @@
    "countries": [
     {
      "th": "ฮ่องกง",
-     "rom": "hɔ̂ɔng-gong",
+     "rom": "hôong-gong",
      "cn": "香港",
      "nat": "ฮ่องกง",
-     "natRom": "hɔ̂ɔng-gong"
+     "natRom": "hôong-gong"
     },
     {
      "th": "ไต้หวัน",
@@ -5987,10 +5987,10 @@
     },
     {
      "th": "สิงคโปร์",
-     "rom": "sǐng-gà-poo",
+     "rom": "sǐng-gà-bpoo",
      "cn": "新加坡",
      "nat": "สิงคโปร์",
-     "natRom": "sǐng-gà-poo"
+     "natRom": "sǐng-gà-bpoo"
     },
     {
      "th": "มาเลเซีย",
@@ -6022,10 +6022,10 @@
     },
     {
      "th": "ออสเตรเลีย",
-     "rom": "ɔ̀ɔt-tre-liia",
+     "rom": "òot-dtree-liia",
      "cn": "澳洲",
      "nat": "ออสเตรเลีย",
-     "natRom": "ɔ̀ɔt-tre-liia"
+     "natRom": "òot-dtree-liia"
     }
    ],
    "hobbies": [
@@ -6056,7 +6056,7 @@
     },
     {
      "th": "เที่ยว",
-     "rom": "thîao",
+     "rom": "thîiao",
      "cn": "去旅行"
     },
     {
@@ -6103,7 +6103,7 @@
     },
     {
      "th": "ก๋วยเตี๋ยว",
-     "rom": "gǔai-tǐao",
+     "rom": "gǔai-dtǐiao",
      "cn": "湯粉麵"
     },
     {
@@ -6125,7 +6125,7 @@
     },
     {
      "th": "นักเรียน",
-     "rom": "nák-rian",
+     "rom": "nák-riian",
      "cn": "學生"
     },
     {
@@ -6135,12 +6135,12 @@
     },
     {
      "th": "หมอ",
-     "rom": "mǎw",
+     "rom": "mǒo",
      "cn": "醫生"
     },
     {
      "th": "วิศวกร",
-     "rom": "wít-sà-wá-gawn",
+     "rom": "wít-sà-wá-goon",
      "cn": "工程師"
     },
     {
@@ -6150,24 +6150,24 @@
     },
     {
      "th": "ฟรีแลนซ์",
-     "rom": "frii-lɛɛn",
+     "rom": "frii-laen",
      "cn": "自由工作者"
     },
     {
      "th": "เจ้าของร้าน",
-     "rom": "jâo-khǎwng ráan",
+     "rom": "jâo-khǒong ráan",
      "cn": "店主"
     },
     {
      "th": "พนักงานบริษัท",
-     "rom": "phá-nák-ngaan bɔɔ-rí-sàt",
+     "rom": "phá-nák-ngaan boo-rí-sàt",
      "cn": "公司職員"
     }
    ],
    "purposes": [
     {
      "th": "มาเที่ยว",
-     "rom": "maa thîao",
+     "rom": "maa thîiao",
      "cn": "嚟旅行"
     },
     {
@@ -6177,7 +6177,7 @@
     },
     {
      "th": "มาเรียนภาษาไทย",
-     "rom": "maa rian phaa-sǎa thai",
+     "rom": "maa riian phaa-sǎa thai",
      "cn": "嚟學泰文"
     },
     {
@@ -6209,7 +6209,7 @@
     },
     {
      "th": "สองสัปดาห์",
-     "rom": "sǎawng sàp-daa",
+     "rom": "sǒong sàp-daa",
      "cn": "兩個星期"
     },
     {
@@ -6219,12 +6219,12 @@
     },
     {
      "th": "สองเดือน",
-     "rom": "sǎawng duuean",
+     "rom": "sǒong duuean",
      "cn": "兩個月"
     },
     {
      "th": "สองสามเดือน",
-     "rom": "sǎawng-sǎam duuean",
+     "rom": "sǒong-sǎam duuean",
      "cn": "幾個月"
     },
     {
@@ -6265,9 +6265,9 @@
    {
     "id": "nationality",
     "th_female": "ฉันเป็นคน{nat}ค่ะ",
-    "rom_female": "chǎn pen khon {natRom} khâ",
+    "rom_female": "chǎn bpen khon {natRom} khâ",
     "th_male": "ผมเป็นคน{nat}ครับ",
-    "rom_male": "phǒm pen khon {natRom} khráp",
+    "rom_male": "phǒm bpen khon {natRom} khráp",
     "zh": "我係{countryCn}人。",
     "slots": [
      "nat"
@@ -6276,9 +6276,9 @@
    {
     "id": "job",
     "th_female": "ฉันเป็น{job}ค่ะ",
-    "rom_female": "chǎn pen {jobRom} khâ",
+    "rom_female": "chǎn bpen {jobRom} khâ",
     "th_male": "ผมเป็น{job}ครับ",
-    "rom_male": "phǒm pen {jobRom} khráp",
+    "rom_male": "phǒm bpen {jobRom} khráp",
     "zh": "我係{jobCn}。",
     "slots": [
      "job"
@@ -6309,9 +6309,9 @@
    {
     "id": "hobby",
     "th_female": "ฉันชอบ{hobby}ค่ะ",
-    "rom_female": "chǎn chɔ̂ɔp {hobbyRom} khâ",
+    "rom_female": "chǎn chôop {hobbyRom} khâ",
     "th_male": "ผมชอบ{hobby}ครับ",
-    "rom_male": "phǒm chɔ̂ɔp {hobbyRom} khráp",
+    "rom_male": "phǒm chôop {hobbyRom} khráp",
     "zh": "我鍾意{hobbyCn}。",
     "slots": [
      "hobby"
@@ -6320,9 +6320,9 @@
    {
     "id": "food",
     "th_female": "ฉันชอบ{food}ค่ะ",
-    "rom_female": "chǎn chɔ̂ɔp {foodRom} khâ",
+    "rom_female": "chǎn chôop {foodRom} khâ",
     "th_male": "ผมชอบ{food}ครับ",
-    "rom_male": "phǒm chɔ̂ɔp {foodRom} khráp",
+    "rom_male": "phǒm chôop {foodRom} khráp",
     "zh": "我鍾意{foodCn}。",
     "slots": [
      "food"
@@ -6331,9 +6331,9 @@
    {
     "id": "learning",
     "th_female": "ฉันเพิ่งเริ่มเรียนภาษาไทยค่ะ พูดช้าๆ หน่อยได้ไหมคะ",
-    "rom_female": "chǎn phə̂əng rə̂əm rian phaa-sǎa thai khâ · phûut cháa-cháa nɔ̀i dâi mǎi khá",
+    "rom_female": "chǎn phôeng rôem riian phaa-sǎa thai khâ · phûut cháa-cháa nòi dâi mǎi khá",
     "th_male": "ผมเพิ่งเริ่มเรียนภาษาไทยครับ พูดช้าๆ หน่อยได้ไหมครับ",
-    "rom_male": "phǒm phə̂əng rə̂əm rian phaa-sǎa thai khráp · phûut cháa-cháa nɔ̀i dâi mǎi khráp",
+    "rom_male": "phǒm phôeng rôem riian phaa-sǎa thai khráp · phûut cháa-cháa nòi dâi mǎi khráp",
     "zh": "我啱啱開始學泰文，可唔可以講慢少少？",
     "slots": []
    },
@@ -6385,7 +6385,7 @@
   "verbs": [
    {
     "th": "ไป",
-    "rom": "pai",
+    "rom": "bpai",
     "zh": "去"
    },
    {
@@ -6482,7 +6482,7 @@
    },
    {
     "th": "ตลาด",
-    "rom": "tà-làat",
+    "rom": "dtà-làat",
     "zh": "市場"
    },
    {
