@@ -4,7 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <!-- PWA：加到主畫面／安裝做 app 之後全屏開，冇網址列同瀏覽器介面。
+         manifest 同 icon 放 assets/（跟 data 一齊 deploy，全部相對路徑）；
+         冇 service worker，內容永遠即時載最新版，唔會俾快取食住舊內容。 -->
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="泰文學習" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121514" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <title>泰文學習</title>
     <style>
       :root {
@@ -55,10 +66,12 @@
         }
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; } /* 全屏／安裝掣唔支援嗰陣真係收埋，唔好俾 display 規則頂返出嚟 */
       html {
         -webkit-text-size-adjust: 100%;
         scrollbar-gutter: stable; /* 長短頁切換唔好因為 scrollbar 出現／消失而移位 */
-        scroll-padding-top: 60px;
+        /* 全屏／安裝做 app 之後內容會伸入瀏海／狀態列位，錨點定位要留返安全區 */
+        scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
         /* 唔好俾瀏覽器 scroll anchoring 自己補償版面高度變化：
            展開區自動收合嗰陣 JS 會精確補償，兩邊一齊補會彈位；
            捲動途中 anchoring 介入亦會令手感一格格。 */
@@ -85,9 +98,10 @@
       /* ---------- header (compact ~52px) ---------- */
       header {
         position: sticky; top: 0; z-index: 40;
-        height: 52px;
+        /* 全屏／app 模式冇狀態列墊底，header 自己留返瀏海安全區（普通瀏覽器入面係 0，唔變樣） */
+        height: calc(52px + env(safe-area-inset-top, 0px));
         display: flex; align-items: center; gap: 4px;
-        padding: 0 8px;
+        padding: env(safe-area-inset-top, 0px) 8px 0;
         background: var(--bg); /* fallback：唔支援 backdrop-filter 嘅瀏覽器用實色 */
         border-bottom: 1px solid var(--border);
       }
@@ -116,7 +130,7 @@
       main { max-width: 720px; margin: 0 auto; padding: 12px 12px 110px; }
       h2.page { font-size: 19px; margin: 2px 0 4px; line-height: 1.35; }
       h3.sec { font-size: 16px; margin: 18px 0 8px; color: var(--accent); border-bottom: 2px solid var(--accent-soft); padding-bottom: 4px; }
-      h3.sec[id] { scroll-margin-top: 60px; }
+      h3.sec[id] { scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
       p.lead { margin: 0 0 10px; color: var(--dim); font-size: 14px; }
       .card {
         background: var(--surface); border: 1px solid var(--border);
@@ -157,7 +171,7 @@
         display: inline-flex; align-items: center; text-decoration: none;
       }
       .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-      .chiprowwrap { position: sticky; top: 52px; z-index: 30; background: var(--bg); }
+      .chiprowwrap { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 30; background: var(--bg); }
 
       /* ---------- phrase / word rows ---------- */
       .zh { font-weight: 600; font-size: 15px; }
@@ -321,7 +335,7 @@
       #drawer {
         position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 51;
         background: var(--surface); display: none;
-        overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        overflow-y: auto; overscroll-behavior: contain; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       #drawer.show { display: block; animation: drawer-in .18s ease-out; }
       @keyframes drawer-in { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
@@ -420,7 +434,7 @@
       .gleadrow { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
       .gleadrow p.lead { flex: 1; margin: 0; }
       .gleadrow .toggle { flex: none; padding: 0 2px; }
-      .gblock { margin-bottom: 8px; scroll-margin-top: 60px; }
+      .gblock { margin-bottom: 8px; scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
       .gblock-head {
         width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left;
         background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -506,6 +520,10 @@
       </button>
       <div class="ttl" id="hdrTitle">泰文學習</div>
       <button class="genderbtn" id="genderBtn" aria-label="切換男女聲講法">女聲 ค่ะ</button>
+      <!-- 全屏掣：JS 確認瀏覽器支援（同未安裝做 app）先顯示，唔支援就一直收埋，唔出死掣 -->
+      <button class="iconbtn" id="fsBtn" aria-label="進入全屏" title="全屏" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
       <button class="iconbtn" id="menuBtn" aria-label="選單">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -1770,6 +1788,10 @@
         '<a class="ditem" href="#/roadmap">學習路線圖</a>' +
         '<a class="ditem" href="#/path">學習路線<span class="n">新手次序</span></a>' +
         "<h4>句子分類（" + meta.categories.length + "）</h4>" + catLinks +
+        "<h4>全屏同安裝</h4>" +
+        '<button class="btn" id="drawerFsBtn" style="width:100%" hidden>全屏模式（收埋網址列）</button>' +
+        '<button class="btn" id="drawerInstallBtn" style="width:100%;margin-top:8px" hidden>安裝做 App（之後全屏開）</button>' +
+        '<p class="small dim" id="installHint" style="margin:8px 0 0">想長期冇網址列：手機 Chrome 撳右上角 ⋮ →「加到主畫面／安裝應用程式」，之後由主畫面嘅「泰文學習」圖示開；電腦 Chrome 撳地址列右邊嘅安裝圖示（或者 ⋮ →「安裝泰文學習」）。安裝之後開出嚟就係全屏 app，唔使再撳全屏掣。</p>' +
         "<h4>講法同顯示</h4>" +
         '<p class="small dim" style="margin:4px 0 6px">講法（ครับ 男／ค่ะ 女）</p>' +
         '<div class="seg" id="segGender"><button data-g="f">女聲 ค่ะ</button><button data-g="m">男聲 ครับ</button></div>' +
@@ -1786,6 +1808,10 @@
         '<p class="small" id="clearProgMsg" style="margin:6px 0 0"></p>';
       $("#drawerClose").addEventListener("click", closeDrawer);
       syncDrawerSettings();
+      /* 全屏／安裝掣每次重建選單都要重新綁＋同步顯示狀態 */
+      var dfs = $("#drawerFsBtn"); if (dfs) dfs.addEventListener("click", function () { closeDrawer(); toggleFullscreen(); });
+      var din = $("#drawerInstallBtn"); if (din) din.addEventListener("click", promptInstall);
+      syncFullscreenUI();
       $("#segGender").addEventListener("click", function (ev) {
         var b = ev.target.closest("[data-g]"); if (!b) return;
         Prefs.gender = b.getAttribute("data-g"); Store.savePrefs(); applyGender();
@@ -1826,6 +1852,117 @@
       Store.savePrefs();
       applyGender();
     });
+
+    /* ================================================================
+       全屏＋安裝做 app（PWA）
+       兩條路收埋網址列同瀏覽器介面：
+       1. 全屏掣（header＋選單）：requestFullscreen 即刻全屏，
+          Esc／再撳一次退出。唔支援嘅環境（例如 iPhone Safari、
+          嵌入式 webview）成粒掣收埋，唔出死掣。
+       2. 安裝做 app：assets/manifest.webmanifest（display fullscreen）
+          ＋ icon，手機「加到主畫面」／電腦 Chrome 安裝之後，
+          由圖示開就係全屏，冇網址列。Chrome 俾安裝提示嗰陣
+          選單會多粒「安裝做 App」一撳就裝。
+       已經用 app 模式開緊（standalone／fullscreen）就唔使再出
+       全屏同安裝掣，選單淨係講返而家已經全屏。
+       冇 service worker：內容永遠即時載最新版，唔怕快取食住舊版。
+       ================================================================ */
+    var FS_ICON_EXPAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+    var FS_ICON_COMPRESS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
+    var deferredInstallPrompt = null;
+
+    function isInstalledApp() {
+      if (window.navigator && navigator.standalone) return true; /* iOS 主畫面開 */
+      if (!window.matchMedia) return false;
+      return window.matchMedia("(display-mode: fullscreen)").matches ||
+             window.matchMedia("(display-mode: standalone)").matches ||
+             window.matchMedia("(display-mode: minimal-ui)").matches;
+    }
+    function fullscreenSupported() {
+      var el = document.documentElement;
+      return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+                (el.requestFullscreen || el.webkitRequestFullscreen));
+    }
+    function fullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+    function toggleFullscreen() {
+      if (fullscreenElement()) {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) { var p = exit.call(document); if (p && p.catch) p.catch(function () {}); }
+        return;
+      }
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) return;
+      try {
+        /* navigationUI hide：支援嘅瀏覽器連導覽列都收埋，投入感再多啲；
+           唔支援 options 嘅舊瀏覽器會 throw，退返無參數再試 */
+        var r = el.requestFullscreen ? req.call(el, { navigationUI: "hide" }) : req.call(el);
+        if (r && r.catch) r.catch(function () {
+          try { var r2 = req.call(el); if (r2 && r2.catch) r2.catch(fsFailed); } catch (e) { fsFailed(); }
+        });
+      } catch (e) {
+        try { var r3 = req.call(el); if (r3 && r3.catch) r3.catch(fsFailed); } catch (e2) { fsFailed(); }
+      }
+    }
+    function fsFailed() {
+      toast("呢個瀏覽器唔俾全屏。可以喺選單睇「全屏同安裝」，加到主畫面／安裝做 App 之後開就係全屏。");
+    }
+    function syncFullscreenUI() {
+      var installed = isInstalledApp();
+      var canFs = fullscreenSupported() && !installed;
+      var inFs = !!fullscreenElement();
+      var hb = $("#fsBtn");
+      if (hb) {
+        hb.hidden = !canFs;
+        hb.innerHTML = inFs ? FS_ICON_COMPRESS : FS_ICON_EXPAND;
+        hb.setAttribute("aria-label", inFs ? "退出全屏" : "進入全屏");
+        hb.title = inFs ? "退出全屏（Esc）" : "全屏";
+      }
+      var db = $("#drawerFsBtn");
+      if (db) { db.hidden = !canFs; db.textContent = inFs ? "退出全屏" : "全屏模式（收埋網址列）"; }
+      var ib = $("#drawerInstallBtn");
+      if (ib) ib.hidden = !(deferredInstallPrompt && !installed);
+      var hint = $("#installHint");
+      if (hint && installed) hint.textContent = "而家已經係全屏 app 模式開緊，冇網址列。想退出就用系統嘅返回／主畫面手勢。";
+    }
+    function promptInstall() {
+      if (!deferredInstallPrompt) return;
+      var ev = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      closeDrawer();
+      /* 彈 Chrome 嘅安裝確認（BeforeInstallPromptEvent 嘅方法，唔係 window 嗰個） */
+      var showInstallPrompt = ev.prompt.bind(ev);
+      showInstallPrompt();
+      if (ev.userChoice && ev.userChoice.then) {
+        ev.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") {
+            toast("安裝好喇。之後撳主畫面／桌面嘅「泰文學習」圖示開，就係全屏，冇網址列。");
+          }
+          syncFullscreenUI();
+        }).catch(function () { syncFullscreenUI(); });
+      } else syncFullscreenUI();
+    }
+    $("#fsBtn").addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", syncFullscreenUI);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+    window.addEventListener("beforeinstallprompt", function (ev) {
+      ev.preventDefault(); /* 唔好彈瀏覽器自己嗰個提示，改喺選單出「安裝做 App」掣 */
+      deferredInstallPrompt = ev;
+      syncFullscreenUI();
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      syncFullscreenUI();
+    });
+    if (window.matchMedia) {
+      ["fullscreen", "standalone"].forEach(function (mode) {
+        var mq = window.matchMedia("(display-mode: " + mode + ")");
+        if (mq.addEventListener) mq.addEventListener("change", syncFullscreenUI);
+      });
+    }
+    syncFullscreenUI();
 
     /* ================================================================
        男女聲切換：原地換字，唔成頁重繪。

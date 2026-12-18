@@ -16,6 +16,8 @@
 | `assets/data/scenarios.json` | 40 個情景問答 |
 | `assets/data/grammar.json` | 實用功能詞 12 個（文法頁第一個收合區塊，`function_words`，分時間狀態／加強語氣／日常實用三組）+ 基本句型 21 個（`sentence_patterns`）+ 文法講解 21 節（逐節收合）+ 造句練習 30 題；文法頁四個大區塊預設全部收合，由 `#/grammar/patterns`／`#/grammar/function-words` 入嚟會自動展開對應區塊 |
 | `assets/data/extras.json` | 測驗、俚語、歌曲、附錄、自我介紹產生器＋造句產生器嘅選項 |
+| `assets/manifest.webmanifest` | PWA 安裝清單（名「泰文學習」、`display: fullscreen`、深色主題色）：手機「加到主畫面」／電腦 Chrome 安裝之後，由圖示開就係全屏 app，冇網址列。`start_url`／`scope` 用相對路徑 `../`（manifest 喺 `assets/` 入面，指返網站根目錄），換網域唔使改。**冇 service worker**，內容永遠即時載最新版 |
+| `assets/icon-192.png`／`assets/icon-512.png`／`assets/icon-maskable-512.png`／`assets/apple-touch-icon.png` | 安裝用 app icon（深綠底金色泰文字 ก）：192／512 係 Chrome 安裝要求，maskable 俾 Android 圓形／圓角裁切，apple-touch-icon（180）俾 iOS 主畫面 |
 | `tools/assign-ids.js` | 維護工具：自動幫全部可收藏內容（句子／詞語／情景問答／對話句／功能詞／句型／造句練習／歌曲詞句）派穩定 ID 兼驗證唯一（用法見下面「進度 key 規則」一節）。唔係網站本體，唔使理佢嚟行網站 |
 | `tools/validate-data.js` | 維護工具：驗證六份 JSON 嘅欄位完整性、拆解卡係咪對得返句子、meta 數字係咪一致。改完內容 deploy 前跑一次（見下面「其他維護須知」） |
 | `tools/id-counters.json` | 每類 ID 嘅「下一個可用號碼」，俾派 ID 腳本用。⚠️ 唔好刪、唔好手改調低 |
