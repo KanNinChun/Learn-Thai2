@@ -113,8 +113,15 @@
         display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
         padding: 2px 0 8px; scrollbar-width: none; -ms-overflow-style: none;
         margin: 0 -12px; padding-left: 12px; padding-right: 12px;
+        /* 桌面滑鼠拖拉橫移（JS 見「分類 chip 行」嗰段）：拖嗰陣唔好選字 */
+        -webkit-user-select: none; user-select: none;
       }
       .chiprow::-webkit-scrollbar { display: none; }
+      .chiprow .chip { -webkit-user-drag: none; }
+      @media (hover: hover) and (pointer: fine) {
+        .chiprow { cursor: grab; }
+        .chiprow.dragging, .chiprow.dragging .chip { cursor: grabbing; }
+      }
       .chip {
         flex: none; height: 32px; padding: 0 12px; border-radius: 999px;
         border: 1px solid var(--border); background: var(--surface);
@@ -1571,6 +1578,75 @@
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     });
+
+    /* ---------- 分類 chip 行：桌面拖拉＋滾輪橫移 ----------
+       chip 行本身 overflow-x:auto，手機觸控橫掃原生支援；但桌面
+       滑鼠冇得拖、滾輪又只識直移，所以補返兩樣。用事件委派
+       （document 層）一次過覆蓋所有頁嘅 .chiprow（主頁、句子／
+       分類頁、詞語頁 stage／group 行），之後 render 出嚟嘅新行
+       唔使再綁。觸控（pointerType touch）完全唔掂，交返俾
+       瀏覽器原生橫掃，chip 點擊照舊。 */
+    var chipDrag = null;         /* 進行中嘅滑鼠拖拉狀態 */
+    var chipClickBlockUntil = 0; /* 拖完放手嗰下 click 要吞咗，唔好誤觸 chip */
+    function chipRowOf(ev) {
+      var t = ev.target;
+      return t && t.closest ? t.closest(".chiprow") : null;
+    }
+    document.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType !== "mouse" || ev.button !== 0) return;
+      var row = chipRowOf(ev);
+      if (!row || row.scrollWidth <= row.clientWidth) return;
+      chipDrag = { row: row, id: ev.pointerId, startX: ev.clientX, startLeft: row.scrollLeft, moved: false };
+    });
+    document.addEventListener("pointermove", function (ev) {
+      if (!chipDrag || ev.pointerId !== chipDrag.id) return;
+      var dx = ev.clientX - chipDrag.startX;
+      if (!chipDrag.moved) {
+        if (Math.abs(dx) < 5) return; /* 未過門檻當普通點擊，唔好郁 */
+        chipDrag.moved = true;
+        chipDrag.row.classList.add("dragging");
+        try { chipDrag.row.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      ev.preventDefault();
+      chipDrag.row.scrollLeft = chipDrag.startLeft - dx;
+    });
+    function endChipDrag(ev) {
+      if (!chipDrag || ev.pointerId !== chipDrag.id) return;
+      if (chipDrag.moved) chipClickBlockUntil = Date.now() + 350;
+      chipDrag.row.classList.remove("dragging");
+      chipDrag = null;
+    }
+    document.addEventListener("pointerup", endChipDrag);
+    document.addEventListener("pointercancel", endChipDrag);
+    /* 拖完放手瀏覽器會補發 click：capture 階段吞咗佢，
+       唔俾佢觸發 chip 連結／詞語頁 stage、group 掣。 */
+    document.addEventListener("click", function (ev) {
+      if (Date.now() < chipClickBlockUntil && chipRowOf(ev)) {
+        chipClickBlockUntil = 0;
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+    }, true);
+    /* chip 多數係 <a>，唔阻止嘅話拖拉會變成拖連結（ghost 圖）。 */
+    document.addEventListener("dragstart", function (ev) {
+      if (chipRowOf(ev)) ev.preventDefault();
+    });
+    /* 滾輪喺 chip 行上面：直碌轉橫移。已經捲到盡頭嗰個方向就
+       放返俾頁面直捲，唔好困住滾輪；Ctrl+滾輪（縮放）唔掂。 */
+    document.addEventListener("wheel", function (ev) {
+      if (ev.ctrlKey) return;
+      var row = chipRowOf(ev);
+      if (!row) return;
+      var max = row.scrollWidth - row.clientWidth;
+      if (max <= 0) return;
+      var delta = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : ev.deltaY;
+      if (ev.deltaMode === 1) delta *= 16;                    /* 行數模式（Firefox 滾輪） */
+      else if (ev.deltaMode === 2) delta *= row.clientWidth;  /* 頁數模式 */
+      if (!delta) return;
+      if ((delta < 0 && row.scrollLeft <= 0) || (delta > 0 && row.scrollLeft >= max)) return;
+      ev.preventDefault();
+      row.scrollLeft += delta;
+    }, { passive: false });
 
     /* ---------- 通用 render 小工具 ---------- */
     var viewEl = function () { return $("#view"); };
