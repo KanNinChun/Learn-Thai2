@@ -2135,14 +2135,7 @@
           navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
           navCard("#/dialogues", "全部對話", st.dialogues + " 段分類對話，一次睇晒，撳掣成段讀出嚟") +
           navCard("#/guide", "發音指南", "五個聲調同拼音點讀，一次講清") +
-        "</div>" +
-        "<h3 class='sec'>句子分類（" + st.categories + "）</h3>" +
-        '<div class="chiprowwrap"><div class="chiprow">' +
-          meta.categories.map(function (c) { return '<a class="chip" href="#/category/' + esc(c.id) + '">' + esc(c.title_zh) + "</a>"; }).join("") +
-        "</div></div>" +
-        meta.categories.map(function (c) {
-          return '<a class="rowlink" href="#/category/' + esc(c.id) + '"><span class="grow"><span class="t">' + esc(c.title_zh) + '</span><br><span class="d">' + esc(c.desc_zh) + "・" + c.phraseCount + " 句・" + c.vocabCount + ' 詞</span></span>' + ICON_CHEV + "</a>";
-        }).join("");
+        "</div>";
       $("#searchForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
         runSearch($("#searchInput").value, meta);
