@@ -57,6 +57,10 @@
         -webkit-text-size-adjust: 100%;
         scrollbar-gutter: stable; /* 長短頁切換唔好因為 scrollbar 出現／消失而移位 */
         scroll-padding-top: 60px;
+        /* 唔好俾瀏覽器 scroll anchoring 自己補償版面高度變化：
+           展開區自動收合嗰陣 JS 會精確補償，兩邊一齊補會彈位；
+           捲動途中 anchoring 介入亦會令手感一格格。 */
+        overflow-anchor: none;
       }
       body {
         margin: 0;
@@ -115,9 +119,11 @@
       .card {
         background: var(--surface); border: 1px solid var(--border);
         border-radius: var(--radius); padding: 12px; margin-bottom: 10px;
-        content-visibility: auto; contain-intrinsic-size: auto 150px;
+        /* 唔用 content-visibility:auto——離屏卡用估計高度（150px）頂住，
+           捲入畫面先至知真高度，版面高度不斷修正，捲動就一格格跳、
+           scrollbar 都跟住伸縮。每頁最多約一百張卡，全渲染都好輕，
+           換嚟捲動純合成、高度穩定，先至真係順。 */
       }
-      .card.flat { content-visibility: visible; }
       .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .grid2 .card { margin-bottom: 0; }
       .navcard { display: block; text-decoration: none; color: var(--text); }
@@ -1628,10 +1634,16 @@
     function smoothBehavior() { return reduceMotion() ? "auto" : "smooth"; }
 
     /* ---------- 返頂掣 ---------- */
+    var toTopShown = false;
     window.addEventListener("scroll", function () {
-      $("#toTop").classList.toggle("show", window.scrollY > 600);
+      /* 捲動每幀都觸發，狀態冇變就唔好掂 DOM，唔好同捲動搶主線程 */
+      var show = window.scrollY > 600;
+      if (show === toTopShown) return;
+      toTopShown = show;
+      $("#toTop").classList.toggle("show", show);
     }, { passive: true });
     $("#toTop").addEventListener("click", function () {
+      stopPageScrollAnim(); /* 停咗滾輪緩動先，唔好兩邊搶捲動位置 */
       window.scrollTo({ top: 0, behavior: smoothBehavior() });
     });
 
@@ -1674,13 +1686,14 @@
         var max = row.scrollWidth - row.clientWidth;
         if (st.target != null) {
           var diff = st.target - row.scrollLeft;
-          if (Math.abs(diff) < 0.5) { row.scrollLeft = st.target; st.target = null; return; }
-          /* 每幀行剩低距離嘅約 22%（dt 正規化，60Hz／120Hz 手感一致） */
-          row.scrollLeft += diff * (1 - Math.pow(0.78, dt / 16.7));
+          if (Math.abs(diff) < 0.4) { row.scrollLeft = st.target; st.target = null; return; }
+          /* 指數緩動，時間常數約 110ms：起步唔會一格彈出去，
+             收尾慢慢貼埋目標；dt 正規化，60Hz／120Hz 手感一致 */
+          row.scrollLeft += diff * (1 - Math.exp(-dt / 110));
         } else if (st.vel) {
           row.scrollLeft += st.vel * dt;
-          st.vel *= Math.exp(-dt / 300); /* 慣性衰減，約 0.3 秒時間常數 */
-          if (Math.abs(st.vel) < 0.02 || row.scrollLeft <= 0 || row.scrollLeft >= max) { st.vel = 0; return; }
+          st.vel *= Math.exp(-dt / 420); /* 慣性衰減，約 0.42 秒時間常數，滑得耐啲先停 */
+          if (Math.abs(st.vel) < 0.012 || row.scrollLeft <= 0 || row.scrollLeft >= max) { st.vel = 0; return; }
         } else return;
         st.raf = requestAnimationFrame(step);
       };
@@ -1697,7 +1710,8 @@
       if (!row || row.scrollWidth <= row.clientWidth) return;
       chipDrag = {
         row: row, id: ev.pointerId, startX: ev.clientX, startLeft: row.scrollLeft,
-        moved: false, lastLeft: row.scrollLeft, lastT: ev.timeStamp, vel: 0
+        moved: false, lastT: ev.timeStamp, vel: 0,
+        samples: [{ t: ev.timeStamp, left: row.scrollLeft }]
       };
     });
     document.addEventListener("pointermove", function (ev) {
@@ -1710,14 +1724,18 @@
         try { chipDrag.row.setPointerCapture(ev.pointerId); } catch (e) {}
       }
       ev.preventDefault();
-      chipDrag.row.scrollLeft = chipDrag.startLeft - dx; /* 1:1 跟手，唔緩動 */
-      var dt = ev.timeStamp - chipDrag.lastT;
-      if (dt > 0) {
-        var sample = (chipDrag.row.scrollLeft - chipDrag.lastLeft) / dt;
-        chipDrag.vel = chipDrag.vel * 0.65 + sample * 0.35; /* 平滑少少，唔好俾單幀抖動影響 */
-        chipDrag.lastLeft = chipDrag.row.scrollLeft;
-        chipDrag.lastT = ev.timeStamp;
-      }
+      /* 高更新率滑鼠一幀入面有幾個 move 事件，攞最新嗰個位置跟手最貼 */
+      var coalesced = ev.getCoalescedEvents ? ev.getCoalescedEvents() : null;
+      var lastEv = coalesced && coalesced.length ? coalesced[coalesced.length - 1] : ev;
+      chipDrag.row.scrollLeft = chipDrag.startLeft - (lastEv.clientX - chipDrag.startX); /* 1:1 跟手，唔緩動 */
+      /* 放手速度用最近約 120ms 嘅位置樣本計平均，唔好俾單幀抖動
+         或者拖拉初期嘅慢速污染，慣性先至跟返放手嗰下嘅真速度 */
+      var now = ev.timeStamp;
+      chipDrag.samples.push({ t: now, left: chipDrag.row.scrollLeft });
+      while (chipDrag.samples.length > 2 && now - chipDrag.samples[0].t > 120) chipDrag.samples.shift();
+      var first = chipDrag.samples[0];
+      if (now - first.t >= 30) chipDrag.vel = (chipDrag.row.scrollLeft - first.left) / (now - first.t);
+      chipDrag.lastT = now;
     });
     function endChipDrag(ev) {
       if (!chipDrag || ev.pointerId !== chipDrag.id) return;
@@ -1731,7 +1749,7 @@
           ev.timeStamp - drag.lastT < 90 && Math.abs(drag.vel) > 0.08) {
         var st = chipAnimOf(drag.row);
         st.target = null;
-        st.vel = Math.max(-2.4, Math.min(2.4, drag.vel));
+        st.vel = Math.max(-3, Math.min(3, drag.vel));
         runChipAnim(drag.row);
       }
     }
@@ -1772,6 +1790,96 @@
       st.target = target; /* 連續碌會累積目標，動畫器緩動追上去，手感順滑 */
       runChipAnim(row);
     }, { passive: false });
+
+    /* ---------- 頁面直捲：滾輪緩動 ----------
+       滑鼠滾輪一格格跳（每格約 100px 即時到位）係捲動唔順嘅主因，
+       所以同 chip 行一樣：滾輪只累積目標位置，rAF 用指數緩動
+       （時間常數約 90ms）追上去，連續碌會疊加，停碌就慢慢貼埋，
+       唔一格格、又唔會拖泥帶水 lag。
+       只接管滾輪：觸控橫掃／直掃、鍵盤、拖 scrollbar 全部交返
+       原生（原生觸控慣性本身已經順，唔好同佢打交）。
+       唔用 CSS scroll-behavior:smooth——嗰個會令換頁 scrollTo(0,0)
+       同自動收合補償都變慢慢碌；呢度換頁／撳掣／鍵盤捲動一律即刻
+       停咗緩動（stopPageScrollAnim），跳頂照舊即時。
+       用戶開咗「減少動態」就完全唔接管，交返瀏覽器。 */
+    var pageScroll = { raf: 0, target: null, lastT: 0, lastY: 0 };
+    var drawerEl = $("#drawer"); /* 滾輪事件好密，唔好每次 querySelector */
+    function pageMaxScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+    function stopPageScrollAnim() {
+      if (pageScroll.raf) cancelAnimationFrame(pageScroll.raf);
+      pageScroll.raf = 0;
+      pageScroll.target = null;
+    }
+    /* 版面高度喺緩動途中變咗（例如展開區喺畫面上方自動收合，
+       JS 補償咗捲動位置）：目標同預期位置一齊平移返同等距離，
+       動畫先至會去返同一段內容，唔會彈返轉頭。 */
+    function adjustPageScrollAnim(dy) {
+      if (pageScroll.target == null) return;
+      pageScroll.target = Math.max(0, pageScroll.target + dy);
+      pageScroll.lastY += dy;
+    }
+    function runPageScrollAnim() {
+      if (pageScroll.raf) return;
+      pageScroll.lastT = performance.now();
+      pageScroll.lastY = window.scrollY;
+      var step = function (now) {
+        pageScroll.raf = 0;
+        if (pageScroll.target == null) return;
+        /* 實際位置同我哋上一幀 set 嘅差太遠 = 有其他嘢郁咗捲動
+           （拖 scrollbar、觸控、鍵盤、換頁跳頂、原生平滑捲動），
+           即刻放手，唔好同用戶搶。 */
+        if (Math.abs(window.scrollY - pageScroll.lastY) > 3) { pageScroll.target = null; return; }
+        var dt = Math.min(50, Math.max(1, now - pageScroll.lastT));
+        pageScroll.lastT = now;
+        /* 內容高度可能啱啱變咗（收合／換組），每幀夾返目標入範圍 */
+        pageScroll.target = Math.max(0, Math.min(pageMaxScroll(), pageScroll.target));
+        var diff = pageScroll.target - window.scrollY;
+        if (Math.abs(diff) < 0.4) {
+          window.scrollTo(0, pageScroll.target);
+          pageScroll.target = null;
+          return;
+        }
+        window.scrollTo(0, window.scrollY + diff * (1 - Math.exp(-dt / 90)));
+        pageScroll.lastY = window.scrollY;
+        pageScroll.raf = requestAnimationFrame(step);
+      };
+      pageScroll.raf = requestAnimationFrame(step);
+    }
+    /* 呢個 handler 要排喺 chip 行 wheel handler 之後登記：
+       chip 行食咗嘅滾輪會 defaultPrevented，呢度直接跳過；
+       chip 行捲到盡頭放返出嚟嗰啲，先至由頁面緩動接手。 */
+    document.addEventListener("wheel", function (ev) {
+      if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      if (reduceMotion()) return;
+      if (!ev.deltaY || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+      /* 抽屜開住嗰陣唔好捲後面頁面；textarea／select 入面嘅滾輪
+         係佢哋自己嘅（捲內容／揀選項），唔好搶。 */
+      if (drawerEl.classList.contains("show")) return;
+      var t = ev.target;
+      if (t && t.closest && t.closest("textarea, select, [contenteditable]")) return;
+      var delta = ev.deltaY;
+      if (ev.deltaMode === 1) delta *= 32;                     /* 行數模式（Firefox）：一格 3 行 ≈ 96px，同 Chrome 一格睇齊 */
+      else if (ev.deltaMode === 2) delta *= window.innerHeight * 0.9; /* 頁數模式 */
+      var max = pageMaxScroll();
+      var base = pageScroll.target != null ? pageScroll.target : window.scrollY;
+      /* 已經喺頂／底再向外碌：放返原生（overscroll 回彈等），唔好困住 */
+      if ((delta < 0 && base <= 0) || (delta > 0 && base >= max)) return;
+      ev.preventDefault();
+      pageScroll.target = Math.max(0, Math.min(max, base + delta));
+      runPageScrollAnim();
+    }, { passive: false });
+    /* 用戶用其他方法捲動（撳住拖、觸控、鍵盤）嗰陣即刻停緩動 */
+    document.addEventListener("pointerdown", stopPageScrollAnim);
+    document.addEventListener("touchstart", stopPageScrollAnim, { passive: true });
+    document.addEventListener("keydown", function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(ev.key) >= 0) {
+        stopPageScrollAnim();
+      }
+    });
 
     /* ---------- 通用 render 小工具 ---------- */
     var viewEl = function () { return $("#view"); };
@@ -1878,35 +1986,53 @@
           (p.note_zh ? '<p class="note">' + esc(p.note_zh) + "</p>" : "") +
         "</div></article>";
     }
-    /* 展開區（拆詞＋例句／例句＋備註／例句＋拆詞）自動收合：
-       展開嗰陣用 IntersectionObserver 觀察住嗰區；用戶向下滑到成區
-       完全離開畫面（底邊都過咗畫面頂）就自動收合，唔好一路佔住版面。
-       仲睇緊（有任何部分喺畫面入面）或者未滑到（喺畫面下方）都唔收。
-       收合嗰陣成區喺畫面上方，收起會令下面內容向上移，所以即刻將
-       捲動位置減返成區高度補償，用戶眼前嘅內容唔會彈位。
-       Observer 只觀察展開緊嘅區，收合／轉頁就唔再觀察，唔影響捲動。 */
+    /* 展開區（拆詞＋例句／例句＋備註／例句＋拆詞）自動收合，雙向都得：
+       展開嗰陣用 IntersectionObserver 觀察住嗰區；用戶無論向下滑
+       （成區過咗畫面頂，底邊 <= 0）定向上滑（成區跌出畫面底，
+       頂邊 >= 畫面高度），只要成區完全離開畫面就自動收合，
+       唔好一路佔住版面。仲有任何部分喺畫面入面就唔收。
+       前提係嗰區展開之後入過畫面（detailSeen）：撳展開嗰陣個掣
+       喺畫面最底、展開區成區喺畫面下方未入過嚟嘅，唔好一展開
+       就即刻收返；等佢入過畫面、再完全離開，先至收。
+       補償捲動位置要分方向：
+       - 成區喺畫面上方收合：下面內容會向上移，所以即刻將捲動
+         位置減返成區高度，眼前內容唔彈位；滾輪緩動進行中嘅話
+         目標位置都要一齊平移（adjustPageScrollAnim）。
+       - 成區喺畫面下方收合：收起只影響畫面下方嘅版面高度，
+         眼前內容本身唔會移，千祈唔好補償，補咗反而會彈位。 */
     function setToggleBtn(el, open) {
       var t = document.querySelector('[data-toggle="' + el.id + '"]');
       if (!t) return;
       t.textContent = t.textContent.replace(open ? "▾" : "▴", open ? "▴" : "▾");
       t.setAttribute("aria-expanded", open ? "true" : "false");
     }
+    var detailSeen = typeof WeakSet === "function" ? new WeakSet() : null;
+    function markDetailSeen(el) { if (detailSeen) detailSeen.add(el); else el.__detailSeen = true; }
+    function detailWasSeen(el) { return detailSeen ? detailSeen.has(el) : !!el.__detailSeen; }
+    function clearDetailSeen(el) { if (detailSeen) detailSeen.delete(el); else el.__detailSeen = false; }
     var detailObserver = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var el = entry.target;
-        if (!el.isConnected) { detailObserver.unobserve(el); return; }
-        if (entry.isIntersecting) return;
-        if (entry.boundingClientRect.bottom > 0) return;
-        collapseDetail(el);
+        if (!el.isConnected) { detailObserver.unobserve(el); clearDetailSeen(el); return; }
+        if (entry.isIntersecting) { markDetailSeen(el); return; }
+        if (!detailWasSeen(el)) return; /* 未入過畫面，唔好收 */
+        var rect = entry.boundingClientRect;
+        if (rect.bottom <= 0) collapseDetail(el, true);                    /* 向下滑走咗 */
+        else if (rect.top >= window.innerHeight) collapseDetail(el, false); /* 向上滑走咗 */
       });
     }, { threshold: 0 }) : null;
-    function collapseDetail(el) {
+    function collapseDetail(el, aboveViewport) {
       if (el.style.display === "none") return;
-      var h = el.getBoundingClientRect().height + 8;
+      var h = el.getBoundingClientRect().height + 8; /* +8 係 .detail 嘅 margin-top */
       el.style.display = "none";
       setToggleBtn(el, false);
       if (detailObserver) detailObserver.unobserve(el);
-      if (h > 0 && window.scrollY > 0) window.scrollBy(0, -h);
+      clearDetailSeen(el);
+      if (aboveViewport && h > 0 && window.scrollY > 0) {
+        var dy = -Math.min(h, window.scrollY);
+        adjustPageScrollAnim(dy);
+        window.scrollBy(0, dy);
+      }
     }
     document.addEventListener("click", function (ev) {
       var t = ev.target.closest ? ev.target.closest("[data-toggle]") : null;
@@ -1918,9 +2044,16 @@
         el.style.display = "none";
         setToggleBtn(el, false);
         if (detailObserver) detailObserver.unobserve(el);
+        clearDetailSeen(el);
       } else {
         el.style.display = "";
         setToggleBtn(el, true);
+        /* 即刻量一次：展開區有任何部分喺畫面入面就當入過畫面，
+           唔好等 observer 回調——用戶展開完即刻快速滑走嗰陣，
+           回調嚟到嗰區已經離開畫面，冇呢步就會漏收。 */
+        var rect = el.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) markDetailSeen(el);
+        else clearDetailSeen(el);
         if (detailObserver) detailObserver.observe(el);
       }
     });
@@ -3048,6 +3181,7 @@
       prevHash = location.hash || "#/";
       setChrome(route);
       Speak.stop();
+      stopPageScrollAnim(); /* 換頁跳頂要即時，唔好俾滾輪緩動拉返落去 */
       window.scrollTo(0, 0);
       SPK = [];
       detailSeq = 0;
