@@ -205,51 +205,64 @@
         padding: 5px 9px; font-size: 13px; text-align: left; line-height: 1.4; color: var(--text);
       }
       .wchip .r { color: var(--rom-c); font-weight: 600; font-size: 12px; }
-      /* 文法／附錄角色拆解詞片：左邊撳落朗讀，右邊星星收藏，
-         兩個掣分開，唔好互相干擾（唔可以掣入面再包掣）。 */
-      .bdchip { display: inline-flex; align-items: stretch; padding: 0; overflow: hidden; min-height: 32px; }
+      /* 文法／附錄角色拆解詞片：撳詞片朗讀，右上角細星收藏，
+         兩個掣分開，唔好互相干擾（唔可以掣入面再包掣）。
+         星星絕對定位唔佔版面，朗讀掣右邊留返少少位俾粒星，
+         啲字唔會走去星底。 */
+      .bdchip { position: relative; display: inline-flex; align-items: stretch; padding: 0; overflow: hidden; min-height: 32px; }
       .wchip-speak {
         border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
-        padding: 5px 3px 5px 9px; line-height: 1.4;
+        padding: 5px 26px 5px 9px; line-height: 1.4;
       }
       .bdchip:has(> .wchip-speak.speaking) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-      .bdchip:has(> .wchip-speak.speaking) .r { color: var(--on-accent); }
+      .bdchip:has(> .wchip-speak.speaking) .r,
+      .bdchip:has(> .wchip-speak.speaking) .wc-fav { color: var(--on-accent); }
       /* ---------- 逐詞小卡片：撳卡朗讀嗰隻字，撳星收藏 ---------- */
       .wordcards { display: flex; flex-wrap: wrap; gap: 6px; }
       .wcard {
-        display: inline-flex; align-items: stretch;
+        position: relative; display: inline-flex; align-items: stretch;
         background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 10px;
         overflow: hidden; color: var(--text); line-height: 1.3;
       }
       .wc-speak {
         display: inline-flex; align-items: center; gap: 8px;
         border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
-        padding: 6px 3px 6px 10px;
+        padding: 6px 9px 6px 10px;
       }
       .wc-speak:active { background: var(--accent-soft); }
       .wcard .wc-main { display: flex; flex-direction: column; min-width: 0; }
       .wcard .wc-rom { color: var(--rom-c); font-weight: 700; font-size: 14px; }
       .wcard .wc-zh { font-size: 13px; }
       .wcard .wc-th { font-size: 13px; color: var(--thai-c); }
-      .wcard .wc-ic { color: var(--accent); flex: none; display: inline-flex; }
+      /* 喇叭貼右下角，同右上角粒星同一欄，唔好同星爭位 */
+      .wcard .wc-ic { color: var(--accent); flex: none; display: inline-flex; align-self: flex-end; margin-bottom: 1px; }
       .wcard .wc-ic svg { width: 15px; height: 15px; }
       .wcard:has(> .wc-speak.speaking) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
       .wcard:has(> .wc-speak.speaking) .wc-rom, .wcard:has(> .wc-speak.speaking) .wc-zh,
-      .wcard:has(> .wc-speak.speaking) .wc-th, .wcard:has(> .wc-speak.speaking) .wc-ic { color: var(--on-accent); }
-      /* 拆詞卡收藏星：同全站收藏掣同一套金色 — 未收藏淡金底＋
-         金色空心星，已收藏金色實心底＋深色實心星。闊度夠手指撳，
-         高度跟足張卡，唔好搞擠卡入面啲字。 */
+      .wcard:has(> .wc-speak.speaking) .wc-th, .wcard:has(> .wc-speak.speaking) .wc-ic,
+      .wcard:has(> .wc-speak.speaking) .wc-fav { color: var(--on-accent); }
+      /* 拆詞卡收藏星：卡右上角一粒細星，絕對定位，唔佔版面、
+         冇色塊底（之前全高淡金色帶搞到成張卡變形，唔好再咁）。
+         未收藏金色空心星 ☆，已收藏金色實心星 ★ 稍為大粒少少，
+         一眼分到又唔搶眼。掣本身 32px 觸控範圍大過視覺粒星，
+         撳卡朗讀、撳星收藏，星喺朗讀掣上面唔打交。 */
       .wc-fav {
-        flex: none; width: 36px; border: 0; border-left: 1px dashed var(--gold);
-        background: var(--gold-soft); color: var(--gold); font-size: 17px; line-height: 1;
-        padding: 0; cursor: pointer; transition: background .15s ease, color .15s ease;
+        position: absolute; top: 0; right: 0; z-index: 1;
+        width: 32px; height: 32px; min-height: 32px;
+        display: flex; align-items: center; justify-content: center;
+        border: 0; background: transparent; color: var(--gold);
+        font-size: 15px; line-height: 1; padding: 0; cursor: pointer;
+        transition: transform .12s ease, color .15s ease;
       }
-      .bdchip .wc-fav { width: 34px; font-size: 15px; }
-      .wc-fav.on { background: var(--gold); color: #3a2703; }
+      /* 角色詞片得一行高，粒星貼右邊置中，唔好凸出卡外 */
+      .bdchip .wc-fav { top: 50%; margin-top: -15px; width: 30px; height: 30px; min-height: 30px; font-size: 14px; }
+      .wc-fav.on { font-size: 16px; }
+      .bdchip .wc-fav.on { font-size: 15px; }
       @media (hover: hover) {
-        .wc-fav:hover { box-shadow: inset 0 0 0 1px var(--gold); }
+        .wc-fav:hover { transform: scale(1.18); }
       }
-      .wc-fav:active { transform: scale(.94); }
+      .wc-fav:active { transform: scale(.9); }
+      .wc-fav:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; border-radius: 8px; }
       .exbox { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; margin-top: 8px; }
       .badge {
         display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px;
@@ -2129,7 +2142,7 @@
         "</div>";
     }
     /* 逐詞小卡片：每隻字一張卡（羅馬拼音＋中文解釋＋泰文），撳卡即刻
-       讀嗰隻字，右邊星星收藏／取消（bdFavBtn，見「逐詞拆解收藏」）。
+       讀嗰隻字，右上角細星收藏／取消（bdFavBtn，見「逐詞拆解收藏」）。
        label 傳 null 就唔出標題（對話句入面用，費事太嘈）。
        genderSwitch=true 嗰陣，有 th_m／rom_m／zh_m 嘅卡（禮貌尾、代詞）
        跟男女聲原地換字換朗讀；對話／對方講嘅句子唔傳，卡跟返講者本身。
@@ -2251,7 +2264,7 @@
     }
 
     /* ================================================================
-       逐詞拆解收藏（拆詞卡右邊粒星）
+       逐詞拆解收藏（拆詞卡右上角粒星）
        拆解詞喺資料入面冇 id（佢哋係句子嘅一部分，唔係獨立條目），
        所以收藏身份用「泰文＋核心意思」hash：bw:<hash>，存喺 fx。
        核心意思 = 中文解釋去掉括號入面嘅語境註解（例如「好（สบายดี
@@ -3063,7 +3076,7 @@
        文法教室 + 造句練習
        ================================================================ */
     /* 文法／附錄例句嘅角色拆解詞片（同逐詞小卡分開：呢啲多咗角色標籤）。
-       同逐詞卡一樣：撳詞片朗讀，右邊星星收藏（bdFavBtn）。 */
+       同逐詞卡一樣：撳詞片朗讀，右上角細星收藏（bdFavBtn）。 */
     function bdChipsHtml(breakdown, genderSwitch) {
       if (!breakdown || !breakdown.length) return "";
       ensureBreakdownIndex();
@@ -4077,7 +4090,7 @@
         viewEl().innerHTML = '<h2 class="page">我嘅收藏</h2>' +
           (total
             ? '<p class="lead">共 <span data-fav-total>' + total + "</span> 項，按原本分類自動分組，撳組標題可以收合。撳多次「★ 已收藏」就會取消收藏；拆解、朗讀、男女版照用，唔使跳返原頁。</p>" + body
-            : '<p class="lead">未有收藏。全站內容都可以收藏：句子、詞語、逐詞拆解入面嘅詞、情景問答、對話句、文法功能詞同句型、俚語、歌曲詞句、附錄同測驗題，卡上面撳「☆ 收藏」或者拆詞卡右邊粒星，就會出現喺呢度，仲會自動按分類分組。</p>' +
+            : '<p class="lead">未有收藏。全站內容都可以收藏：句子、詞語、逐詞拆解入面嘅詞、情景問答、對話句、文法功能詞同句型、俚語、歌曲詞句、附錄同測驗題，卡上面撳「☆ 收藏」或者拆詞卡右上角粒星，就會出現喺呢度，仲會自動按分類分組。</p>' +
               '<div class="grid2">' +
                 navCard("#/sentences", "去句子", "日常對話句，逐句收藏") +
                 navCard("#/vocab", "去詞語", "三階段詞庫，逐詞收藏") +
