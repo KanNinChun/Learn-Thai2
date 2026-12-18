@@ -14,88 +14,308 @@ here), do not build from this directory. List the existing artifacts and
 request a change by describing the edit — that spawns a builder to do the
 work.
 
-## Working method and UI/UX rules (user requirement — read first)
+> 分工：呢份 AGENTS.md 係俾 AI agent 睇嘅守則（工作方法、UI／UX、
+> 內容同進度規則全部喺晒呢度）；README.md 係俾人睇嘅說明
+> （網站係咩、點用、點安裝、點加內容）。agent 守則唔好寫返入 README。
 
-The user cares a lot about UI/UX detail. For every change — feature, layout,
-or content — follow this order; never jump straight to editing:
+## 工作方法同 UI／UX 守則（用戶要求，維護前必讀）
 
-1. **Think first**: what problem is being solved, how the user actually uses
-   it (phone first, desktop must also work well), and how/why the current
-   code does it.
-2. **Consider the possibilities**: alternative approaches and their trade-offs,
-   edge cases, and what could break — the same content appearing on several
-   pages (dedupe, one consistent state site-wide), old data / learning
-   progress / favourites being lost (migration needed?), progress
-   backup/restore compatibility with old backups, complete sentences with no
-   dropped words, one consistent romanization per Thai word, male/female
-   versions in sync, word-breakdown glosses matching the sentence context.
-3. **Implement step by step**: small steps, verify each one — run
-   `tools/assign-ids.js` and `tools/validate-data.js` after content changes;
-   actually click through UI changes and check both narrow phone and wide
-   desktop layouts before calling it done. No big-bang rewrites.
+用戶好注意 UI／UX 細節。無論改功能、改版面定加內容，都要跟呢個次序做，
+唔好未諗清楚就郁手：
 
-UI design follows mainstream-site conventions; do not invent odd designs:
+1. **先思考**：搞清楚要解決咩問題、用戶實際點用（手機為主、電腦都要好用），
+   現有做法係點、點解咁寫。
+2. **再考慮可能性**：諗唔同方案點取捨，列晒邊界情況同會整壞咩——
+   同一內容喺唔同頁重複出現要唔要去重、狀態係咪全站一致；
+   舊數據／學習進度／收藏會唔會唔見、要唔要遷移；
+   進度備份／還原同舊備份兼唔兼容；
+   內容係咪完整句唔漏字、拼音全站一致、男女版同步、
+   逐詞拆解卡解釋係咪啱嗰句嘅語境（見下面各節細則）。
+3. **再逐步實現**：細步改、每步驗證——改完內容跑
+   `tools/assign-ids.js` 同 `tools/validate-data.js`；
+   改 UI 要實際撳掣測試，手機窄版同桌面寬版都睇過版面先算完成。
+   唔好一次過大改完先發現問題。
 
-- Buttons must be clearly visible and obviously tappable — no grey/invisible
-  controls. Favourite button: pale-gold fill + gold outline "☆ 收藏",
-  solid gold "★ 已收藏" when on; inside word-breakdown cards it shrinks to
-  one small gold star at the top-right (hollow = off, solid = on).
-  Same style, same position, everywhere.
-- No big colour blocks eating layout: a small button stays small; never
-  stretch a star into a full-height coloured panel that deforms the card.
-- No ugly browser defaults: the blue mobile tap highlight is disabled
-  (`-webkit-tap-highlight-color: transparent`, site's own `:active` feedback
-  instead — do not remove); scrollbar is a single muted colour, thin and
-  rounded, no gradient, no hover tricks.
-- Compact, non-duplicated layout: header/nav must not take half the screen
-  (category chips in one row + hamburger menu); never repeat a feature on
-  two pages (the homepage has no sentence-category list — that lives on the
-  sentences page and in the menu); long pages use collapsible sections
-  (grammar page: four big sections, collapsed by default).
-- Touch swipe, mouse drag, and mouse wheel must all work (chip rows drag and
-  wheel-scroll horizontally; expanded detail areas auto-collapse when scrolled
-  fully out of view in either direction, without the visible content jumping).
-- Fullscreen immersion: header fullscreen button (`requestFullscreen`) plus
-  PWA install (manifest + icons in `assets/`); hide the fullscreen button
-  when already running as an installed app.
+UI 設計原則（跟主流網站做法，唔好自創奇怪設計）：
 
-Full maintainer notes, including the Chinese version of these rules and all
-content/data conventions: see `README.md` in this directory. Keep README and
-this file in sync with the site whenever behaviour changes.
+- **掣要一眼睇得出撳得**：明顯顏色、清楚狀態，唔好灰色隱形。
+  例如收藏掣：未收藏係淡金底＋金色描邊「☆ 收藏」，已收藏係金色實心
+  「★ 已收藏」；拆詞卡入面細粒啲，就右上角一粒金色細星
+  （未收藏空心、已收藏實心）。全站同一款、同一位置。
+- **唔好有大色塊佔版面**：細掣就係細掣，唔好將一粒星放大成成嚿色底區塊，
+  擠走原本內容、搞到卡變形。
+- **唔好留瀏覽器預設醜效果**：手機撳掣嘅藍色 tap 框已用
+  `-webkit-tap-highlight-color: transparent` 熄咗，改用網站自己嘅撳落反應，
+  唔好加返；scrollbar 單一沉實色、幼身圓角、冇漸變、冇 hover 花招
+  （細則見下面「捲動手感同 scrollbar」）。
+- **版面緊湊、唔重複**：header／導覽唔好佔半版，分類收做一行 chip＋漢堡選單；
+  同一功能唔好喺兩頁重複出現（例如主頁唔再放「句子分類」區塊，
+  分類清單喺句子頁同選單已經有；主頁淨係搜尋、統計、進度、繼續學習同專區入口）。
+  長頁用收合分區（例如文法頁四個大區塊預設收合），入頁一眼睇晒有咩。
+- **三種操作都要 work**：觸控滑動、滑鼠拖拉、滾輪捲動，手機同桌面都試過。
+  chip 行橫捲要可以拖、可以滾輪推；展開區捲離畫面自動收合，上下捲都生效、
+  眼前內容唔彈位。
+- **全屏投入感**：header 有全屏掣（`requestFullscreen`，Esc 退出），
+  另加 PWA 安裝（manifest＋icon，見 README 檔案結構表），由主畫面圖示開就冇網址列；
+  已經用 app 模式開緊就唔好再出全屏掣。
 
-## Content maintenance rule (do not break)
+## ⚠️ 進度 key 規則（最重要，唔好改返轉頭）
 
-Content lives only in `assets/data/*.json` — edit those files to add,
-remove, or reorder words/phrases/categories. Every favouritable item
-carries a permanent `id` in the data — phrases `p-####`, words
-`w-####`, scenario answers `a-####`, scenario asks `q-####`, dialogue
-lines `d-####`, function words `f-####`, sentence patterns `t-####`,
-exercises `e-####`, song vocab `m-####`, song lines `l-####` (slang,
-grammar/appendix sections, and quiz questions keep their slug ids) —
-assigned automatically by `tools/assign-ids.js`; never type or edit
-ids by hand, and never reuse a deleted entry's id (the next-number
-counters live in `tools/id-counters.json`). After adding content, run
-`node tools/assign-ids.js` once to assign ids to the new entries, then
-`node tools/validate-data.js`; both validate uniqueness and fail
-loudly on duplicates. Learner progress in localStorage is keyed by
-that stable id, never by position or content text: phrase keys are
-`ph:` + id, word keys are `wd:` + id, other favourites live in `fx`
-with typed keys like `sa:`/`sq:`/`dl:`/`gf:`/`gp:` + id (see the
-`*Key` functions in `index.html`, progress format version 3, with
-automatic migration of legacy v1 index-based keys and v2 Thai+Chinese
-hash keys in `migrateProgress`). Favourites cover everything site-wide —
-phrases, words, scenario asks/answers, dialogue lines, grammar function
-words/patterns/sections/exercises, slang, song vocab/lines, appendix
-sections, quiz questions, and word-breakdown words (breakdown words have
-no id: key `bw:` + hash of Thai + core meaning, resolved onto the matching
-vocab entry by `buildBreakdownIndex()` when one exists, otherwise kept as
-a breakdown-only favourite grouped by source on the favourites page).
-Entries with identical Thai+Chinese
-but different ids share one favourite state (`registerFavDups`) so the
-same content can never be favourited twice or shown inconsistently, and
-the favourites page auto-groups by original category.
-Editing any text (Thai, Chinese, romanization), adding, deleting, or
-reordering content must never disturb progress or require users to
-clear localStorage. Never reintroduce index/position-based or
-content-hash progress keys. Full maintainer notes: see `README.md`
-in this directory.
+用戶嘅學習進度（學咗／收藏／測驗成績／繼續學習）存喺瀏覽器 localStorage
+（key `thai-progress-v1`，設定係 `thai-prefs-v1`）。
+
+**進度 key 係資料入面嘅「穩定 ID」，唔係位置、唔係內容：**
+
+- 句子：`ph:` + 條目 id（例如 `ph:p-0001`），存喺 `fp`（收藏）／`lp`（學咗）
+- 詞語：`wd:` + 條目 id（例如 `wd:w-0001`），存喺 `fw`／`lw`
+- 其他收藏一律存喺 `fx`，key 係「類型前綴 + 條目 id」：
+  情景答案 `sa:a-0001`、情景問句 `sq:q-0001`、對話句 `dl:d-0001`、
+  實用功能詞 `gf:f-0001`、基本句型 `gp:t-0001`、造句練習 `ex:e-0001`、
+  歌曲重點詞 `sv:m-0001`、歌曲句 `sn:l-0001`；
+  俚語 `sg:slang-1`、文法講解章節 `gs:<slug>`、附錄章節 `ap:<slug>`、
+  測驗題 `qz:<id>` 用返資料本身已有嘅 slug id。
+
+全站可收藏內容（句子、詞語、情景問答、對話句、文法功能詞／句型／
+講解／練習、俚語、歌曲重點詞同歌詞句、附錄、測驗題）喺
+`assets/data/*.json` 入面都有一個 `id` 欄位，一經派發就永久唔變。
+`index.html` 嘅 `phraseKey()`／`wordKey()`／`answerKey()` 同其他
+`*Key()` 就係用呢個 id 計 key。收藏頁（`#/favorites`）按內容原本
+分類自動分組（句子跟分類、詞語跟詞組／分類詞彙、情景跟情景主題…），
+每組可收合，唔使用戶手動整理。
+
+**收藏去重**：全站有唔少「泰文＋中文完全一樣、但 id 唔同」嘅條目
+（同一個詞出現喺詞庫同幾個分類詞彙、同一句答案出現喺幾個情景）。
+呢啲同一內容嘅收藏狀態會自動同步（`registerFavDups()` 資料載入嗰陣
+登記對照兼合併現有收藏；之後撳任何一處全部一齊開／關），收藏頁
+只顯示一次、計數只計一次，唔會重複收藏或者一處有星另一處冇。
+同泰文唔同意思嘅條目唔會夾埋。改呢部分邏輯嗰陣唔好整走佢。
+
+**逐詞拆解收藏**：拆解詞冇 id，收藏身份係 `bw:` + hash（泰文＋
+核心意思，核心意思即中文解釋去掉括號語境註解），存喺 `fx`。
+`buildBreakdownIndex()` 喺全份資料載齊之後將每個拆詞身份對返
+詞庫／分類詞彙／功能詞／歌曲重點詞入面同一泰文＋同一意思嘅條目：
+對得上嘅星直接用嗰條條目嘅 key（舊 `bw:` 收藏自動搬過去），
+收藏頁喺原本分類顯示一次；對唔上嘅拆解獨有詞保留 `bw:`，
+喺收藏頁「拆詞收藏」一節按出處分類分組，卡有出處句子。
+同一泰文唔同意思唔會夾埋；備份／還原包埋 `bw:` key。
+改拆解詞中文解釋嘅核心意思部分會令嗰個 `bw:` 身份改變
+（對得上詞庫嘅唔受影響，因為收藏已經搬去條目 key）。
+
+因為 key 只認 id、唔認任何文字：
+
+- ✅ 改泰文、改中文翻譯、改拼音、改備註、改例句 — 嗰條進度完全唔郁
+- ✅ 刪詞、刪句、加詞、加句、成個分類調位、搬分類、分類改名 — 用戶進度全部唔受影響
+- ✅ 唔使、亦唔應該叫用戶清 localStorage
+- 淨係刪走嗰條本身，佢嘅進度先會變成無主記錄，開站遷移嗰陣靜靜清走，屬正確行為。
+- 唔可以用泰文（或者泰文＋中文 hash）做 key 代替：全站有唔少條目係「同泰文、唔同意思」，
+  齋用內容認人會令唔同意思嘅條目共用進度（學咗一個詞義標埋另一個），係錯嘅；
+  而且改中文翻譯就會令進度失聯 — 呢個正係上一代（v2）嘅死症，唔好行返轉頭。
+- **唔好再用序號做 key**（舊版 v1 用過 `p:分類id:序號`／`w:組id:序號`／`v:分類id:序號`，
+  一刪嘢就全部移位對錯位，就係呢個 bug 嘅來源）。
+
+### ID 係自動派嘅，唔好人手打
+
+ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦唔應該自己諗 ID：
+
+- **加新內容嗰陣**：淨係喺 JSON 入面填 `th`／`rom`／`zh` 等內容欄位，**唔使填 `id`**，
+  然後喺網站根目錄跑一次：
+  ```
+  node tools/assign-ids.js
+  ```
+  （喺 `tools` 資料夾隔籬、即網站根目錄行。）腳本會掃晒全部可收藏內容
+  （句子／詞語／情景問答／對話句／功能詞／句型／造句練習／歌曲詞句），
+  冇 id 嘅自動派下一個未用過嘅號碼，已經有 id 嘅唔會郁，
+  跑幾多次都安全。派完記得連同改好嘅 JSON 一齊保存／deploy。
+- **唔可以重用已刪條目嘅 id**：下一個號碼記喺 `tools/id-counters.json`，唔係齋睇現存最大號碼，
+  所以刪走最大號嗰條都唔會重用佢個號碼。⚠️ 唔好刪 `tools/id-counters.json`，唔好手改入面啲數字調低。
+- **驗證**：每次跑腳本都會檢查 id 唯一、格式正確、冇漏派；`node tools/assign-ids.js --check`
+  可以淨驗證唔改檔。發現重複 id 會即刻報錯兼列出邊條出事，唔會靜靜哋寫入壞資料 —
+  見到報錯就檢查係咪有人手改錯 id，唔好繞過佢。
+- 唔好人手改任何現有條目嘅 `id`，改咗等於將嗰條嘅用戶進度搬去另一條（或者變無主）。
+
+現時派發進度（加新內容前可以對一對）：句子去到 `p-1033`、詞語去到 `w-2330`、情景答案去到 `a-0673`、情景問句去到 `q-0232`、對話句去到 `d-0973`、功能詞去到 `f-0012`、句型去到 `t-0021`、造句練習去到 `e-0030`、歌曲重點詞去到 `m-0105`、歌曲句去到 `l-0006`，
+下一個號碼以 `tools/id-counters.json` 為準。
+
+### 版本同遷移
+
+- 進度結構有版本號：`thai-progress-v1` 入面嘅 `v` 欄位，而家係 **3**。
+- `fx`（其他收藏）係後加欄位，舊記錄冇就當空，唔使遷移、唔使升版本號；
+  收藏頁入頁嗰陣會清理無主記錄（條目已刪）同將舊 hash key 搬去 id key。
+- 開站嗰陣 `migrateProgress()`（喺 `index.html` 第二段 script）會自動遷移舊記錄，全程用戶唔使做任何嘢：
+  - v1 序號 key：按舊序號去現行資料攞返嗰條，換做佢嘅 id key；
+  - v2 內容 hash key：用 hash 對返現行資料，搵到嗰條（內容重複嗰陣係嗰幾條）就換做 id key。
+- 轉唔到嘅舊記錄（嗰條已經刪走咗、或者內容改到對唔返）會靜靜忽略；唔識嘅 key、損壞咗嘅 JSON
+  都會被忽略，唔會整死個站（`Store` 載入嗰陣逐個欄位驗證形狀）。
+- 日後如果再改進度格式：將 `Store.VERSION` 加一，並喺 `migrateProgress` 加多一步轉換，
+  唔好直接改格式就算。
+
+### 進度備份／還原（搬網址、換手機）
+
+進度存喺 localStorage，按網址（origin）分開：Muse 公開連結、Cloudflare
+`pages.dev`、用戶自己域名各自一份，唔會自動互通。網站有「進度備份／還原」頁
+（路由 `#/backup`，入口喺漢堡選單上半部、主頁進度數字旁邊，同選單底部
+設定／清除進度隔籬），俾用戶搬進度：
+
+- **備份**：喺舊網址撳「下載備份檔」，會下載
+  `thai-progress-backup-YYYY-MM-DD.json`；或者撳「複製備份碼」將同一份
+  JSON 複製去剪貼簿（手機唔想處理檔案嗰陣用）。複製唔到嗰陣會顯示備份碼
+  俾用戶長撳手動複製。
+- **備份格式（version 1）**：
+  ```json
+  {
+    "app": "thai-learning",
+    "type": "progress-backup",
+    "version": 1,
+    "exportedAt": "ISO 時間",
+    "progress": { "…": "thai-progress-v1 全部內容" },
+    "prefs": { "…": "thai-prefs-v1 全部內容" }
+  }
+  ```
+  即係學咗／收藏／測驗成績／繼續學習位置，加埋男女聲、顯示泰文字、
+  朗讀語速設定，一份過帶走。
+- **還原**：喺新網址揀備份檔，或者貼上備份碼。程式會先完整驗證
+  （`validateProgressBackupText`：係咪呢個網站嘅備份、備份版本啱唔啱、
+  progress／prefs 係咪合法 object、每條記錄 key 係咪認得嘅格式、數字
+  同設定值合唔合法、大小有冇超限），唔啱就顯示清楚錯誤，**唔寫入任何嘢**。
+  驗證通過會出確認框，列明備份時間同內容數量，用戶撳確認先寫入，
+  寫完自動 reload 令進度即刻生效。
+- **還原係合併，唔係覆蓋**（`Store.importBackup`）：學咗／收藏兩邊有嘅
+  都保留，撳錯舊備份都唔會刪走新進度；測驗保留較好成績同較多次數；
+  設定（男女聲／顯示／語速）跟備份；「繼續學習」位置以現時嗰個優先，
+  現時冇先用備份嗰個。兩份 localStorage 一齊寫，寫唔到（私密模式、
+  空間滿）會還原返原本內容兼報錯，唔會寫一半。
+- **舊版備份照收**：備份入面 `progress.v` 係 1（序號 key）或者 2
+  （內容 hash key）都還原到，合併後 reload 嗰陣 `migrateProgress`
+  會照舊轉做 v3 穩定 ID；已刪內容嘅舊記錄會靜靜略過。備份版本或者
+  進度版本新過網站識讀嘅，就拒絕還原並提示先更新網站。
+- 日後如果改備份格式：將 `BACKUP_VERSION` 加一，驗證嗰度要繼續收返
+  舊版本（或者寫明點轉換），唔好令用戶舊備份突然還原唔到。
+  `window.ThaiProgressBackup` 係留俾維護／自動測試用嘅細介面
+  （create／fileName／validateText／validateObject），唔好隨便改名。
+
+## 其他維護須知
+
+- **朗讀**全部用裝置本身嘅 `speechSynthesis` 泰文語音即場讀，冇任何 MP3、冇伺服器串流。
+  裝置冇泰文語音嗰陣，頁頂會出提示，唔會出錯。送去 TTS 嘅文本會經
+  `ttsChunks()` 拆段逐段讀（顯示文字唔郁）：先按空格／逗號分小句，
+  每小句再將句尾禮貌詞／語氣詞（ครับ／ค่ะ／คะ／นะครับ／นะ／สิ／เหรอ 等）
+  拆做獨立一段，實詞段尾加「...」停頓填充，段間停 150ms；四個字元
+  以內嘅短詞／短段語速另外壓到 0.72 以下。因為部分裝置語音（例如
+  Windows Chrome）會吞咗短單字（ดี／แต่／แพง 撳落去冇聲）同句尾實詞
+  （หนังสืออยู่บนโต๊ะครับ 直接 skip โต๊ะ、เจอกันตอนไหนดี 尾字冇讀；
+  淨係句尾加句號唔夠，2026-12-18 改拆段）。唔好用重複讀兩次嚟填充
+  （用戶實測「ตก ตก」唔接受），任何字都淨係讀一次。預設基速：
+  單句正常 0.73、慢速 0.52，成段自然 0.85、慢速 0.52，再乘用戶
+  自己調嘅 `Prefs.speed`（預設 0.75）；改基速唔好覆蓋用戶設定。
+  `window.ThaiTTS`（chunks／text）係維護驗證用細介面，唔好改名。打斷上一段朗讀嗰陣會
+  `cancel()` 之後等引擎 `speaking`／`pending` 清晒先出新聲
+  （`whenQuiet()`，上限 800ms），唔好淨等固定毫秒數，上一段嘅聲會
+  漏出嚟串音（撳ไป卡讀埋前面個ไม่）；判斷「有冇嘢讀緊」要連埋
+  自己嘅 `speakingId`／`seqId`，唔好淨信引擎旗。
+- **男女聲切換**係原地換字（`applyGender()`），唔可以改到嗌 `render()` —
+  `render()` 會跳返頁頂兼重寫成頁，用戶碌到邊、展開咗邊張卡都會冇晒。
+- **男女版資料約定**：跟切換嘅句子／例句一律 `th`/`rom` 寫女版
+  （ค่ะ／คะ、ฉัน、khâ/khá、chǎn），`th_m`/`rom_m` 寫男版
+  （ครับ、ผม、khráp、phǒm）；逐詞卡如果中文解釋有分男女
+  （例如「嗎呀（是非問句，女聲）」），再加 `zh_m`。造句練習答案用
+  `answer_th`/`answer_rom`（女版）＋ `answer_th_m`/`answer_rom_m`（男版）。
+  適用範圍：主句子同佢嘅例句、詞庫例句、基本句型、實用功能詞例句、
+  文法教室例句、造句練習答案同詞片、情景入面用戶自己答嗰啲句子，
+  連埋入面嘅禮貌尾／代詞逐詞卡。加新內容嗰陣，有ค่ะ/คะ/ฉัน就要齊男版，
+  唔好將ครับ版寫入 `th` 扮女版 — 2026-12-17 就係文法例句大部分冇男版，
+  男聲模式仲顯示ค่ะ。`tools/validate-data.js` 會捉呢類漏。
+  固定唔跟切換嘅：分類對話、情景對方問句同對方答句（聽力理解）、
+  完整對話示範、歌詞、測驗選項、附錄聲調例句，同詞庫入面教緊
+  ผม/ฉัน/ดิฉัน/หนู/ครับ/ค่ะ 本身嗰幾條例句（轉咗就教唔到嗰隻字）。
+- **首屏效能**：開頁只載 `meta.json`；`extras.json` 喺背景預熱；`data.json`／`vocab.json`／
+  `scenarios.json`／`grammar.json` 入到嗰頁先按需載入（`loadJSON` 有快取，重入唔會再載）。
+  唔好將大份 JSON 加返入啟動流程。
+- **「全部對話」頁**係展開先渲染（lazy）：每段對話第一次撳開嗰陣先起入面啲句子，
+  唔好改返開頁 render 晒（530 句會起幾千個 DOM 節點，手機會窒）。
+- 搜尋比對字串有快取（`hayMatchCached`，存在條目物件嘅 `__h1`／`__h2`，只喺記憶體）；
+  改搜尋邏輯嗰陣留意唔好整走佢。
+- 每條句子／詞語應該齊泰文（`th`）、拼音（`rom`）、中文（`zh`）三樣；
+  句子同例句要有逐詞拆解（`words` 陣列），而家覆蓋率係 100%，加新內容要跟返。
+- **拆解卡解釋唔可以抄成句意思**：每張卡嘅 `zh` 要講返隻字自己喺嗰句
+  入面嘅意思同角色，複合詞／成句意思放括號補充。例如
+  เป็นยังไงบ้าง 三張卡係 เป็น＝係／處於、ยังไง＝點樣／如何、
+  บ้าง＝一啲／吓（軟化語氣），唔可以三張都寫「點」。2026-12-17
+  全站審核修咗呢類抄法（ก็ได้、ไม่ค่อย、ดีขึ้น、เป็นห่วง 等複合詞
+  意思抄俾每個部分）；`tools/validate-data.js` 會捉同一句唔同詞
+  相同核心解釋。
+- **展開區自動收合**：拆詞＋例句／例句＋備註／例句＋拆詞展開之後，
+  用戶無論向下滑定向上滑，只要成區完全離開畫面就會自動收合
+  （`detailObserver`，IntersectionObserver 只觀察展開緊嘅區；
+  展開後未入過畫面嘅唔收，`detailSeen`）。補償捲動位置要分方向：
+  成區喺畫面上方收合先至減返成區高度補償（眼前內容唔彈位，
+  滾輪緩動目標要一齊平移 `adjustPageScrollAnim`）；成區喺畫面
+  下方收合唔好補償，補咗反而彈位。改 toggle 邏輯嗰陣唔好整走佢。
+- **改完內容嘅固定流程**：`node tools/assign-ids.js`（派新 id）→
+  `node tools/validate-data.js`（驗證）→ 兩支都過先 deploy。
+  驗證會捉埋「同音錯字卡」：拆解卡嘅泰文一定要喺返所屬句子入面出現 —
+  2026-12-11 全面審核嗰陣就係咁捉到 1,100+ 張錯卡（句入面係 หน่อย 軟化詞、
+  張卡寫咗 น้อย；句入面係 ถ่าย 影相、張卡寫咗 ไทย 泰國呢類），全部修好。
+  寫新拆解嗰陣，記住逐張卡對一次句子原文，唔好齋靠拼音配對 —
+  泰文同音字好多（ไหม／ใหม่／ไม้、ทาง／ทั้ง／ถัง、ว่าง／วาง…），靠音配對實出事。
+- **拼音全站一致**（2026-12-18 全站審核：357 個詞曾經有兩個拼音，
+  例如ก่อน 詞條 `gòon`、例句卡 `gòn`，全部定準）：同一個泰文詞喺詞條、
+  拆解卡、例句拼音入面只可以有一個拼音，`tools/validate-data.js` 會捉。
+  定準慣例：唔送氣音 ป／ต 寫 `bp`／`dt`（ไป `bpai`、ต้อง `dtông`）、
+  ก 寫 `g`、ออ 長音寫 `oo`（ก่อน `gòon`、ขอ `khǒo`）、อี 寫 `ii`、
+  เออ 寫 `oe`（เจอ `joe`）、อึ／อือ 寫 `ue`／`uee`、เอีย／เอือ／อัว 寫
+  `iia`／`uuea`／`ua`、ไอ `ai` 同อาย `aai`／อาว `aao` 要分清長短；
+  แ 寫 `ae` 定 `aae` 跟返嗰隻字已定準嘅詞條拼音，唔好自創第二種。
+  唔好用 IPA 符號（ʉ／ɛ／ɔ／ə）寫拼音。真異讀例外：น้ำ 湯麵語境
+  縮讀 `nám`、ตอนนี้／ตอนเช้า／ตอนเย็น 入面ตอน縮讀 `ton-`，
+  驗證器例外清單要寫明原因先可以加。
+- **例句要完整正經句**（2026-12-18 用戶糾正）：「口語／local」係指
+  曼谷人日常會講、禮貌自然、唔 textbook，唔係省略字詞嘅碎片講法。
+  唔好漏本應完整嘅詞（พูดภาษาไทยได้ 唔好寫พูดไทยได้）、唔好用打字
+  縮寫（จริงเหรอ 唔好寫จริงหรอ、เป็นยังไงบ้าง 唔好寫เป็นไงบ้าง）；
+  新手學完要講得出完整句子。真正日常固定講法（กินข้าวยัง、เป็นยังไงบ้าง
+  本身）同口語語氣詞組教緊嗰啲詞（ป่ะ／อ่ะ 等，俾用戶聽得明）保留，
+  但佢哋嘅例句一樣要係完整句子。
+- **捲動手感同 scrollbar**（2026-12-18）：頁面直捲同 chip 行橫捲都係
+  滾輪累積目標位置再 rAF 指數緩動（頁面 `runPageScrollAnim` 時間常數
+  約 90ms、chip 行 `chipAnimOf`／`runChipAnim` 約 110ms），chip 行拖拉
+  1:1 跟手、放手用最近 120ms 樣本速度慣性滑行（衰減約 420ms）；
+  唔好改返做即時加 delta 一格格跳。頁面緩動只接管滾輪，觸控／鍵盤／
+  拖 scrollbar 交返原生，換頁跳頂同撳掣會即刻停緩動
+  （`stopPageScrollAnim`），`prefers-reduced-motion` 嗰陣完全唔接管。
+  唔好喺 `html` 加 `scroll-behavior: smooth`，會令 `render()` 換頁
+  `scrollTo(0,0)` 同自動收合補償變成慢慢碌；要平滑嘅位用
+  `smoothBehavior()` 逐個指定。`.card` 唔好加返
+  `content-visibility: auto`，離屏估計高度會令捲動一格格跳；
+  `html` 嘅 `overflow-anchor: none` 亦唔好拎走，唔係瀏覽器會同
+  自動收合嘅人手補償打架彈位。Scrollbar 係單一沉實灰綠色
+  （變數 `--scroll-thumb`，唔漸變、唔加 hover 效果）：Chromium 用
+  `::-webkit-scrollbar`，Firefox
+  標準屬性包喺 `@supports not selector(::-webkit-scrollbar)` 入面，
+  唔好拆出嚟，唔係 Chromium 會忽略成套 webkit 樣式。chip 行橫
+  scrollbar 只喺有滑鼠裝置顯示，手機保持隱藏唔佔位。
+  Header 係毛玻璃（半透明 `--header-bg`＋`backdrop-filter: blur(14px)`，
+  `@supports` 包住，唔支援就 fallback 實色 `--bg`）；改 header 底色
+  嗰陣淺／深兩版 `--header-bg` 要跟返 `--bg` 同步，唔好再調透明啲，
+  唔係捲動時下面啲字會透上嚟搞到 header 文字唔清楚。
+- **收藏掣視覺規格**（2026-12-18 用戶糾正過兩次）：全站收藏掣由
+  `favBtn()`／拆詞卡嘅 `wc-fav` 出，唔好喺個別頁面自創另一款。
+  一般卡：淡金底＋金色描邊「☆ 收藏」，已收藏金色實心「★ 已收藏」，
+  唔可以用灰色（灰色等於隱形，用戶搵唔到）。逐詞拆解卡空間細，
+  用右上角一粒細星（`star-only`，未收藏金色空心、已收藏實心），
+  唔好俾星星佔成嚿色底區塊、唔好推開卡入面嘅拼音／中文／泰文；
+  撳卡朗讀、撳星收藏，兩者唔好打交（星掣要 `stopPropagation`）。
+  新增可收藏內容嗰陣，收藏狀態要跟返去重規則（見上面「收藏去重」），
+  收藏頁按原本分類自動分組，唔使用戶手動整理。
+- **手機撳掣藍框**：全域 `* { -webkit-tap-highlight-color: transparent }`
+  熄咗手機瀏覽器預設嘅藍色點按高亮，撳落反應由網站自己嘅 `:active`
+  樣式俾。呢行唔好刪，刪咗手機撳任何掣都會閃一嚿藍色長方形。
+- **全屏同安裝**：header 全屏掣同選單「全屏同安裝」都行
+  `toggleFullscreen()`（`requestFullscreen({ navigationUI: "hide" })`，
+  唔支援就 fallback 普通 request，Esc 或再撳退出）；
+  PWA 安裝靠 `assets/manifest.webmanifest`＋四個 icon（見 README 檔案結構表）。
+  已經 standalone／fullscreen 開緊嗰陣，`syncFullscreenUI()` 會收起全屏掣，
+  唔好改到 app 模式仲出掣。deploy 去新主機嗰陣記得連 `assets/` 入面
+  manifest 同 icon 一齊上，唔係安裝圖示會唔見。
+- **主頁結構**：主頁（`renderHome`）淨係搜尋、統計數字、進度／繼續學習
+  同「專區同練習」入口卡，**唔好加返「句子分類」清單**——分類喺句子頁
+  同漢堡選單已經齊，主頁再放係重複（2026-12-18 用戶指出後刪走）。
