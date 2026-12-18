@@ -1020,16 +1020,21 @@
          （ดี／แต่／แพง 撳落去冇聲）同成句句尾實詞
          （หนังสืออยู่บนโต๊ะครับ 直接 skip 咗โต๊ะ、เจอกันตอนไหนดี
          尾字ดี冇讀；2026-12-18 用戶實測，淨係句尾加句號唔夠）。
-         做法一律唔重複任何字（用戶實測重複讀變「ตก ตก」唔接受）：
-         成句拆段逐段讀——先按空格／逗號分小句，每小句再將句尾
+         做法一律唔重複任何字（用戶實測重複讀變「ตก ตก」唔接受）。
+         第一版將禮貌詞拆做獨立一段、實詞段尾加「...」、段間再停
+         150ms，實詞係唔吞喇，但三重停頓疊埋，讀到ครับ／ค่ะ之前
+         要等一陣先出聲，好唔自然（2026-12-18 用戶投訴）。
+         而家改做成句一次過讀，唔拆段、唔加段間延遲：每個小句句尾
          禮貌詞／語氣詞（ครับ／ค่ะ／คะ／นะครับ／นะ／สิ／เหรอ 等）
-         拆做獨立一段，實詞嗰段尾加「...」停頓填充，令實詞變成
-         段尾、唔會俾後面個禮貌尾連住吞走；冇禮貌尾嘅句子，
-         最後實詞段一樣有「...」收尾。四個字元以內嘅短詞／短段
-         另外喺 speak／playSeq 將語速壓到 0.72 以下，音節長啲
-         冇咁易俾吞。原本以？／！結尾嘅，嗰個標點保留喺最後一段。
-         ชนะครับ 呢類唔可以拆做 ช＋นะครับ：นะครับ／นะคะ 前面
-         實詞段少過四個字元就退而拆ครับ／ค่ะ／คะ。 */
+         前面加一個空格做詞邊界——泰文空格即係短語邊界，引擎唔會
+         再將โต๊ะครับ黏埋當一個生字吞走前面個實詞，而空格嘅停頓
+         只係自然嘅短語間隔，唔似拆段咁要等引擎重新起聲。成句尾
+         保留「...」做犧牲尾巴（原本？／！就保留嗰個標點再加「..」），
+         句尾音節唔會俾引擎截斷；呢個停頓喺句尾之後，唔會阻住
+         ครับ／ค่ะ。短詞／短句另外喺 speak／playSeq 用 ttsRate
+         將語速壓到 0.72 以下，音節長啲冇咁易俾吞。
+         ชนะครับ 呢類唔可以分做 ช＋นะครับ：นะครับ／นะคะ 前面
+         實詞少過四個字元就退而分ครับ／ค่ะ／คะ。 */
       function ttsCore(text) {
         return String(text || "").trim().replace(/[\s.。…?？!！]+$/, "");
       }
@@ -1048,34 +1053,47 @@
       }
       var TTS_PARTICLES = ["นะครับ", "นะคะ", "ครับ", "ค่ะ", "คะ", "นะ", "สิ",
         "เถอะ", "เหรอ", "หรอ", "ล่ะ", "เนอะ", "มั้ง", "แหละ", "จ้า", "อ่ะ"];
-      /* 成句拆段：返一個朗讀文本陣列，逐段排隊讀（見上面說明）。
-         每段尾都有停頓填充或者原句嘅？／！，實詞唔會俾吞。 */
+      /* 成句朗讀文本：返單元素陣列，成句一次過讀（見上面說明）。
+         小句之間保留原本空格／逗號；小句句尾禮貌詞前面加空格做
+         詞邊界，句尾加「...」犧牲尾巴防截斷。唔好改返拆段逐段讀，
+         拆段加段間延遲就係ครับ／ค่ะ之前嗰陣停頓嘅來源。 */
       function ttsChunks(text) {
         var clean = String(text || "").trim();
         if (!clean) return [];
         var ending = /[?？!！]$/.test(clean) ? clean.slice(-1) : "";
         var core = ttsCore(clean);
         if (!core) return [clean];
-        var clauses = core.split(/[\s,，·]+/).filter(Boolean);
-        var chunks = [];
-        clauses.forEach(function (clause, ci) {
-          var last = ci === clauses.length - 1;
-          var main = clause, particle = "";
+        /* split 連分隔符一齊留低：奇數位係原本嘅空格／逗號。 */
+        var parts = core.split(/([\s,，·]+)/);
+        var out = "";
+        parts.forEach(function (part, pi) {
+          if (!part) return;
+          if (pi % 2 === 1) {
+            out += /[,，]/.test(part) ? ", " : " ";
+            return;
+          }
+          var main = part, particle = "";
           for (var i = 0; i < TTS_PARTICLES.length; i++) {
             var p = TTS_PARTICLES[i];
-            if (clause.length > p.length + 1 && clause.slice(-p.length) === p) {
-              var m = clause.slice(0, -p.length);
+            if (part.length > p.length + 1 && part.slice(-p.length) === p) {
+              var m = part.slice(0, -p.length);
               if ((p === "นะครับ" || p === "นะคะ") && m.length < 4) continue;
               main = m; particle = p; break;
             }
           }
-          chunks.push(main + "...");
-          if (particle) chunks.push(particle + (last && ending ? ending : "..."));
-          else if (last && ending) chunks[chunks.length - 1] = main + ending + "..";
+          out += particle ? main + " " + particle : main;
         });
-        return chunks;
+        out = out.replace(/\s+$/, "");
+        return [out + (ending ? ending + ".." : "...")];
       }
-      /* 維護／驗證用：喺 console 檢查拆段結果，唔影響頁面功能。 */
+      /* 短詞／短句（去空格八個字元以內，例如ดี、ดีครับ）語速壓到
+         0.72 以下，音節長啲冇咁易俾引擎吞；長句用返原本語速，
+         唔好因為禮貌詞唔再獨立一段就成句拖慢。 */
+      function ttsRate(rate, chunk) {
+        var core = ttsCore(chunk).replace(/\s+/g, "");
+        return core && core.length <= 8 ? Math.min(rate, 0.72) : rate;
+      }
+      /* 維護／驗證用：喺 console 檢查朗讀文本，唔影響頁面功能。 */
       window.ThaiTTS = { chunks: ttsChunks, text: ttsText };
 
       function speak(id, text, slow, el) {
@@ -1123,7 +1141,7 @@
           catch (e) { giveUp(id, "voice-failed"); return; }
           utter.lang = "th-TH";
           utter.voice = voice;
-          utter.rate = isShortText(chunk) ? Math.min(rate, 0.72) : rate;
+          utter.rate = ttsRate(rate, chunk);
           utter.pitch = 1;
           utter.volume = 1;
           var started = false;
@@ -1159,8 +1177,8 @@
             if (mySession !== session || failed) return;
             chunkIdx += 1;
             if (chunkIdx < chunks.length) {
-              /* 段與段之間停一停，實詞段同禮貌尾分得開，唔好連住吞。 */
-              seqTimer = setTimeout(startUtterance, 150);
+              /* 唔加段間延遲：延遲加拆段就係禮貌尾之前停頓嘅來源。 */
+              startUtterance();
             } else if (speakingId === id) setSpeaking(null);
           };
           utter.onerror = function (ev) {
@@ -1200,7 +1218,7 @@
       /* 成段朗讀（取代舊時嘅預錄 MP3 播放器）：將一串泰文逐句排隊讀出。
          mode="slow"：慢速（0.52 倍基速）逐句讀，句與句之間停耐啲，方便跟讀；
          mode="natural"：自然速度（0.85 倍基速）逐行讀，停頓短啲。
-         每行再用 ttsChunks 拆段，句尾實詞唔俾禮貌尾吞走。全程用裝置泰文語音，
+         每行再用 ttsChunks 處理（禮貌詞前加空格邊界），句尾實詞唔俾禮貌尾吞走。全程用裝置泰文語音，
          冇任何 MP3 檔案。再撳多次同一個掣（或者轉頁）就會停。 */
       function playSeq(id, texts, mode, el) {
         var lines = [];
@@ -1228,7 +1246,7 @@
         } catch (e) {}
         seqId = id;
         setSpeaking(id, el);
-        /* 每行拆段排隊：段間停 150ms，行與行之間停 pause。 */
+        /* 每行成句排隊：行與行之間停 pause，行內唔加任何延遲。 */
         var queue = [];
         lines.forEach(function (line, li) {
           var cs = ttsChunks(line);
@@ -1258,7 +1276,7 @@
           catch (e) { fail(); return; }
           utter.lang = "th-TH";
           utter.voice = voice;
-          utter.rate = isShortText(lines[i].text) ? Math.min(rate, 0.72) : rate;
+          utter.rate = ttsRate(rate, lines[i].text);
           utter.pitch = 1;
           utter.volume = 1;
           var started = false;
@@ -1276,7 +1294,7 @@
             if (mySession !== session) return;
             var wasLastOfLine = lines[i].lastOfLine;
             i += 1;
-            seqTimer = setTimeout(next, wasLastOfLine ? pause : 150);
+            seqTimer = setTimeout(next, wasLastOfLine ? pause : 0);
           }
           utter.onstart = function () {
             started = true;
