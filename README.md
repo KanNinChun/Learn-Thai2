@@ -209,3 +209,17 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   新手學完要講得出完整句子。真正日常固定講法（กินข้าวยัง、เป็นยังไงบ้าง
   本身）同口語語氣詞組教緊嗰啲詞（ป่ะ／อ่ะ 等，俾用戶聽得明）保留，
   但佢哋嘅例句一樣要係完整句子。
+- **捲動手感同 scrollbar**（2026-12-18）：chip 行滾輪係累積目標位置再
+  rAF 緩動（`chipAnimOf`／`runChipAnim`），拖拉 1:1 跟手、放手有慣性；
+  唔好改返做 `row.scrollLeft += delta` 一格格跳。唔好喺 `html` 加
+  `scroll-behavior: smooth`，會令 `render()` 換頁 `scrollTo(0,0)` 同
+  自動收合補償變成慢慢碌；要平滑嘅位用 `smoothBehavior()` 逐個指定，
+  佢會尊重 `prefers-reduced-motion`。Scrollbar 係主題色（teal→amber
+  漸變，變數 `--scroll-*`）：Chromium 用 `::-webkit-scrollbar`，Firefox
+  標準屬性包喺 `@supports not selector(::-webkit-scrollbar)` 入面，
+  唔好拆出嚟，唔係 Chromium 會忽略成套 webkit 樣式。chip 行橫
+  scrollbar 只喺有滑鼠裝置顯示，手機保持隱藏唔佔位。
+  Header 係毛玻璃（半透明 `--header-bg`＋`backdrop-filter: blur(14px)`，
+  `@supports` 包住，唔支援就 fallback 實色 `--bg`）；改 header 底色
+  嗰陣淺／深兩版 `--header-bg` 要跟返 `--bg` 同步，唔好再調透明啲，
+  唔係捲動時下面啲字會透上嚟搞到 header 文字唔清楚。

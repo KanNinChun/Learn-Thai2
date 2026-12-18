@@ -24,6 +24,12 @@
         --chip-bg: #edf3ef;
         --chip-border: #c4dacf;
         --danger: #b3352b;
+        /* scrollbar 主題色：teal（拼音色）漸變去 amber（泰文色），平時淡、hover 先明顯 */
+        --scroll-thumb: rgba(11, 93, 80, .30);
+        --scroll-thumb-hover: rgba(11, 93, 80, .55);
+        --scroll-gold: rgba(143, 98, 20, .38);
+        --scroll-gold-hover: rgba(143, 98, 20, .62);
+        --header-bg: rgba(251, 251, 249, .72); /* 毛玻璃 header 底色（--bg 嘅半透明版） */
         --radius: 10px;
         --font: "PingFang TC", "PingFang SC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
         --font-rom: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -45,10 +51,19 @@
           --chip-bg: #15211c;
           --chip-border: #2b4a3e;
           --danger: #e08a80;
+          --scroll-thumb: rgba(62, 194, 164, .32);
+          --scroll-thumb-hover: rgba(62, 194, 164, .60);
+          --scroll-gold: rgba(217, 168, 78, .42);
+          --scroll-gold-hover: rgba(217, 168, 78, .66);
+          --header-bg: rgba(18, 21, 20, .72);
         }
       }
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      html {
+        -webkit-text-size-adjust: 100%;
+        scrollbar-gutter: stable; /* 長短頁切換唔好因為 scrollbar 出現／消失而移位 */
+        scroll-padding-top: 60px;
+      }
       body {
         margin: 0;
         background: var(--bg);
@@ -73,8 +88,15 @@
         height: 52px;
         display: flex; align-items: center; gap: 4px;
         padding: 0 8px;
-        background: var(--bg);
+        background: var(--bg); /* fallback：唔支援 backdrop-filter 嘅瀏覽器用實色 */
         border-bottom: 1px solid var(--border);
+      }
+      @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+        header {
+          background: var(--header-bg);
+          -webkit-backdrop-filter: blur(14px) saturate(1.4);
+          backdrop-filter: blur(14px) saturate(1.4);
+        }
       }
       header .ttl { font-size: 17px; font-weight: 700; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
       .iconbtn {
@@ -115,6 +137,10 @@
         margin: 0 -12px; padding-left: 12px; padding-right: 12px;
         /* 桌面滑鼠拖拉橫移（JS 見「分類 chip 行」嗰段）：拖嗰陣唔好選字 */
         -webkit-user-select: none; user-select: none;
+        overscroll-behavior-x: contain; /* 捲到盡頭唔好連鎖做瀏覽器返回手勢 */
+        /* 兩邊淡出，提示左右仲有 chip（padding 12px，淡出 16px 只輕輕食入第一粒少少） */
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
       }
       .chiprow::-webkit-scrollbar { display: none; }
       .chiprow .chip { -webkit-user-drag: none; }
@@ -236,7 +262,7 @@
       #drawer {
         position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 51;
         background: var(--surface); display: none;
-        overflow-y: auto; padding: 10px 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       #drawer.show { display: block; animation: drawer-in .18s ease-out; }
       @keyframes drawer-in { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
@@ -332,6 +358,46 @@
       .prose h4 { font-size: 15px; margin: 12px 0 4px; }
       .prose ul, .prose ol { margin: 6px 0; padding-left: 22px; font-size: 14px; }
       .prose blockquote { margin: 8px 0; padding: 8px 12px; background: var(--surface-alt); border-radius: 8px; font-size: 14px; }
+      /* ---------- 主題 scrollbar ----------
+         幼身圓角、透明軌道，thumb 用 teal→amber 漸變（拼音色→泰文色），
+         平時淡色，hover 先變實兼粗少少，撳住拖嗰陣用返 accent 實色。
+         border 透明邊框係用嚟將 thumb 視覺收幼（10px 槽、4px 實體），
+         同時保留夠大嘅拖拉命中範圍。 */
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-corner { background: transparent; }
+      ::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        border: 3px solid transparent;
+        background: linear-gradient(135deg, var(--scroll-thumb), var(--scroll-gold)) padding-box;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        border-width: 2px;
+        background: linear-gradient(135deg, var(--scroll-thumb-hover), var(--scroll-gold-hover)) padding-box;
+      }
+      ::-webkit-scrollbar-thumb:active {
+        border-width: 2px;
+        background: linear-gradient(135deg, var(--accent), var(--gold)) padding-box;
+      }
+      /* chip 行橫 scrollbar：手機觸控保持隱藏（原生橫掃＋邊緣淡出已經夠提示，
+         唔好佔位搞到版面移）；有滑鼠嘅裝置先出條 6px 幼 bar，跟返主題色。 */
+      @media (hover: hover) and (pointer: fine) {
+        .chiprow { padding-bottom: 5px; }
+        .chiprow::-webkit-scrollbar { display: block; height: 6px; }
+        .chiprow::-webkit-scrollbar-thumb { border-width: 2px; }
+        .chiprow::-webkit-scrollbar-thumb:hover,
+        .chiprow::-webkit-scrollbar-thumb:active { border-width: 1px; }
+      }
+      /* Firefox 冇 ::-webkit-scrollbar，用標準屬性俾返幼身主題色。
+         要包喺 @supports 入面：Chromium 一旦見到 scrollbar-width/color
+         就會忽略上面成套 webkit 樣式，唔好俾佢搶。 */
+      @supports not selector(::-webkit-scrollbar) {
+        * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+        .chiprow { scrollbar-width: none; }
+        @media (hover: hover) and (pointer: fine) {
+          .chiprow { scrollbar-width: thin; }
+        }
+      }
       @media (prefers-reduced-motion: reduce) { #drawer.show { animation: none; } }
     </style>
   </head>
@@ -1570,13 +1636,19 @@
       if (parseHash().head === "generator" && EXTRAS) renderGeneratorSoft(EXTRAS);
     }
 
+    /* ---------- 平滑捲動小工具 ----------
+       用戶開咗系統「減少動態」就全部即時跳，唔好夾硬平滑。 */
+    function reduceMotion() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+    function smoothBehavior() { return reduceMotion() ? "auto" : "smooth"; }
+
     /* ---------- 返頂掣 ---------- */
     window.addEventListener("scroll", function () {
       $("#toTop").classList.toggle("show", window.scrollY > 600);
     }, { passive: true });
     $("#toTop").addEventListener("click", function () {
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      window.scrollTo({ top: 0, behavior: smoothBehavior() });
     });
 
     /* ---------- 分類 chip 行：桌面拖拉＋滾輪橫移 ----------
@@ -1588,15 +1660,61 @@
        瀏覽器原生橫掃，chip 點擊照舊。 */
     var chipDrag = null;         /* 進行中嘅滑鼠拖拉狀態 */
     var chipClickBlockUntil = 0; /* 拖完放手嗰下 click 要吞咗，唔好誤觸 chip */
+    /* chip 行平滑動畫：滾輪唔再一格格跳，改做向目標位置緩動（target）；
+       拖拉放手就用放手速度慣性滑行（vel，px/ms）慢慢減速。
+       每行一個狀態存 WeakMap，render 換走舊行會自動回收。 */
+    var chipAnim = typeof WeakMap === "function" ? new WeakMap() : null;
+    function chipAnimOf(row) {
+      var st = chipAnim ? chipAnim.get(row) : row.__chipAnim;
+      if (!st) {
+        st = { raf: 0, target: null, vel: 0, lastT: 0 };
+        if (chipAnim) chipAnim.set(row, st); else row.__chipAnim = st;
+      }
+      return st;
+    }
+    function stopChipAnim(row) {
+      var st = chipAnim ? chipAnim.get(row) : row.__chipAnim;
+      if (!st) return;
+      if (st.raf) cancelAnimationFrame(st.raf);
+      st.raf = 0; st.target = null; st.vel = 0;
+    }
+    function runChipAnim(row) {
+      var st = chipAnimOf(row);
+      if (st.raf) return;
+      st.lastT = performance.now();
+      var step = function (now) {
+        st.raf = 0;
+        if (!row.isConnected) { st.target = null; st.vel = 0; return; }
+        var dt = Math.min(50, Math.max(1, now - st.lastT));
+        st.lastT = now;
+        var max = row.scrollWidth - row.clientWidth;
+        if (st.target != null) {
+          var diff = st.target - row.scrollLeft;
+          if (Math.abs(diff) < 0.5) { row.scrollLeft = st.target; st.target = null; return; }
+          /* 每幀行剩低距離嘅約 22%（dt 正規化，60Hz／120Hz 手感一致） */
+          row.scrollLeft += diff * (1 - Math.pow(0.78, dt / 16.7));
+        } else if (st.vel) {
+          row.scrollLeft += st.vel * dt;
+          st.vel *= Math.exp(-dt / 300); /* 慣性衰減，約 0.3 秒時間常數 */
+          if (Math.abs(st.vel) < 0.02 || row.scrollLeft <= 0 || row.scrollLeft >= max) { st.vel = 0; return; }
+        } else return;
+        st.raf = requestAnimationFrame(step);
+      };
+      st.raf = requestAnimationFrame(step);
+    }
     function chipRowOf(ev) {
       var t = ev.target;
       return t && t.closest ? t.closest(".chiprow") : null;
     }
     document.addEventListener("pointerdown", function (ev) {
-      if (ev.pointerType !== "mouse" || ev.button !== 0) return;
       var row = chipRowOf(ev);
+      if (row) stopChipAnim(row); /* 撳住嗰行就停慣性，唔好同手指／滑鼠打交 */
+      if (ev.pointerType !== "mouse" || ev.button !== 0) return;
       if (!row || row.scrollWidth <= row.clientWidth) return;
-      chipDrag = { row: row, id: ev.pointerId, startX: ev.clientX, startLeft: row.scrollLeft, moved: false };
+      chipDrag = {
+        row: row, id: ev.pointerId, startX: ev.clientX, startLeft: row.scrollLeft,
+        moved: false, lastLeft: row.scrollLeft, lastT: ev.timeStamp, vel: 0
+      };
     });
     document.addEventListener("pointermove", function (ev) {
       if (!chipDrag || ev.pointerId !== chipDrag.id) return;
@@ -1608,13 +1726,30 @@
         try { chipDrag.row.setPointerCapture(ev.pointerId); } catch (e) {}
       }
       ev.preventDefault();
-      chipDrag.row.scrollLeft = chipDrag.startLeft - dx;
+      chipDrag.row.scrollLeft = chipDrag.startLeft - dx; /* 1:1 跟手，唔緩動 */
+      var dt = ev.timeStamp - chipDrag.lastT;
+      if (dt > 0) {
+        var sample = (chipDrag.row.scrollLeft - chipDrag.lastLeft) / dt;
+        chipDrag.vel = chipDrag.vel * 0.65 + sample * 0.35; /* 平滑少少，唔好俾單幀抖動影響 */
+        chipDrag.lastLeft = chipDrag.row.scrollLeft;
+        chipDrag.lastT = ev.timeStamp;
+      }
     });
     function endChipDrag(ev) {
       if (!chipDrag || ev.pointerId !== chipDrag.id) return;
-      if (chipDrag.moved) chipClickBlockUntil = Date.now() + 350;
-      chipDrag.row.classList.remove("dragging");
+      var drag = chipDrag;
       chipDrag = null;
+      drag.row.classList.remove("dragging");
+      if (!drag.moved) return;
+      chipClickBlockUntil = Date.now() + 350;
+      /* 放手慣性：啱啱仲郁緊先滑（停低超過 90ms 先放手就唔好自己走） */
+      if (ev.type === "pointerup" && !reduceMotion() &&
+          ev.timeStamp - drag.lastT < 90 && Math.abs(drag.vel) > 0.08) {
+        var st = chipAnimOf(drag.row);
+        st.target = null;
+        st.vel = Math.max(-2.4, Math.min(2.4, drag.vel));
+        runChipAnim(drag.row);
+      }
     }
     document.addEventListener("pointerup", endChipDrag);
     document.addEventListener("pointercancel", endChipDrag);
@@ -1643,9 +1778,15 @@
       if (ev.deltaMode === 1) delta *= 16;                    /* 行數模式（Firefox 滾輪） */
       else if (ev.deltaMode === 2) delta *= row.clientWidth;  /* 頁數模式 */
       if (!delta) return;
-      if ((delta < 0 && row.scrollLeft <= 0) || (delta > 0 && row.scrollLeft >= max)) return;
+      var st = chipAnimOf(row);
+      var base = st.target != null ? st.target : row.scrollLeft;
+      if ((delta < 0 && base <= 0) || (delta > 0 && base >= max)) return;
       ev.preventDefault();
-      row.scrollLeft += delta;
+      var target = Math.max(0, Math.min(max, base + delta));
+      if (reduceMotion()) { stopChipAnim(row); row.scrollLeft = target; return; }
+      st.vel = 0;
+      st.target = target; /* 連續碌會累積目標，動畫器緩動追上去，手感順滑 */
+      runChipAnim(row);
     }, { passive: false });
 
     /* ---------- 通用 render 小工具 ---------- */
@@ -1984,7 +2125,7 @@
             fwHits.map(function (h) { return functionWordCard(h.fw, h.gr.title_zh); }).join("");
         }
         box.innerHTML = out || '<p class="dim">搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</p>";
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start", behavior: smoothBehavior() });
       }).catch(loadError);
     }
 
@@ -2040,7 +2181,7 @@
         "<h3 class='sec'>本分類詞彙（" + cat.vocab.length + "）</h3>" + vocabHtml +
         dialogueHtml(cat.dialogue, true);
       var chip = $('.chiprow .chip.on');
-      if (chip && chip.scrollIntoView) chip.scrollIntoView({ inline: "center", block: "nearest" });
+      if (chip && chip.scrollIntoView) chip.scrollIntoView({ inline: "center", block: "nearest", behavior: smoothBehavior() });
     }
 
     /* ---------- 全部對話 ---------- */
@@ -2302,7 +2443,7 @@
       if (!grammarBound) { grammarBound = true; viewEl().addEventListener("click", grammarClick); }
       if (focus) {
         var el = document.getElementById(focus === "function-words" ? "function-words" : "basic-patterns");
-        if (el) el.scrollIntoView({ block: "start" });
+        if (el) el.scrollIntoView({ block: "start", behavior: smoothBehavior() });
       }
     }
     function grammarClick(ev) {
@@ -2770,7 +2911,7 @@
         });
         var title = document.getElementById("backupConfirmTitle");
         if (title) title.focus();
-        if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
+        if (box.scrollIntoView) box.scrollIntoView({ block: "nearest", behavior: smoothBehavior() });
       }
 
       $("#backupDownloadBtn").addEventListener("click", function () {
