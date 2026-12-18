@@ -65,7 +65,10 @@
           --header-bg: rgba(18, 21, 20, .72);
         }
       }
-      * { box-sizing: border-box; }
+      /* -webkit-tap-highlight-color：熄咗手機瀏覽器預設嗰嚿藍色點按高亮
+         （圓角掣撳落都會閃一嚿藍色長方形，好醜）；撳壓回饋改用下面
+         「撳壓回饋」一段網站自己嘅 active 反應。 */
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       [hidden] { display: none !important; } /* 全屏／安裝掣唔支援嗰陣真係收埋，唔好俾 display 規則頂返出嚟 */
       html {
         -webkit-text-size-adjust: 100%;
@@ -89,6 +92,40 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       button { font-family: inherit; cursor: pointer; }
       a { color: var(--accent); }
+      /* ---------- 撳壓回饋（唔好出瀏覽器藍色長方形）----------
+         藍色長方形係瀏覽器預設 tap highlight／focus outline，正常但同
+         網站主題唔夾：上面 * 已熄咗 tap highlight，呢度再分開處理 focus——
+         滑鼠／觸控撳唔出框，鍵盤 Tab 先用 :focus-visible 出主題色 outline
+         （桌面鍵盤操作要睇到而家 focus 喺邊，唔可以完全冇指示）。
+         個別掣有自己 focus 樣式嘅（收藏星、文法區塊標題、備份檔案掣）
+         寫喺後面，照舊優先過呢度嘅通用規則。
+         撳落嘅回饋用返網站自己嘅：細掣輕微縮細＋變暗，卡／行連結變底色，
+         全站 button、chip、卡、連結一致。 */
+      :focus:not(:focus-visible) { outline: none; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      /* chip 行同 seg 掣組會裁走外面嘅 outline，改畫入面；
+         已選中嗰粒底色就係 accent，框要轉 on-accent 先睇得到 */
+      .chip:focus-visible, .seg button:focus-visible { outline-offset: -2px; }
+      .chip.on:focus-visible, .seg button.on:focus-visible { outline-color: var(--on-accent); }
+      button, a, summary, [role="button"] { touch-action: manipulation; } /* 撳掣唔好等雙擊縮放，反應即時啲 */
+      .spk, .chip, .toggle, .btn, .genderbtn, .iconbtn, #toTop {
+        transition: transform .12s ease, background-color .12s ease, filter .12s ease;
+      }
+      .spk:active, .chip:active, .toggle:active, .btn:active, .genderbtn:active, .iconbtn:active, #toTop:active { transform: scale(.96); }
+      .spk:active, .chip:active, .btn:active, .genderbtn:active { filter: brightness(.94); }
+      .navcard, .rowlink, .optbtn, .wchip { transition: background-color .12s ease, border-color .12s ease; }
+      .navcard:active, .rowlink:active, .optbtn:active, nav.bottom a:active,
+      #drawer a.ditem:active, .seg button:active { background: var(--surface-alt); }
+      .wchip:active { background: var(--accent-soft); }
+      a:active, details > summary:active { opacity: .75; }
+      /* 卡／chip／掣形連結已經有上面嘅底色／縮放回饋，唔好再疊 opacity 變淡成嚿 */
+      .navcard:active, .rowlink:active, nav.bottom a:active, #drawer a.ditem:active,
+      .chip:active, .btn:active { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .spk, .chip, .toggle, .btn, .genderbtn, .iconbtn, #toTop,
+        .navcard, .rowlink, .optbtn, .wchip { transition: none; }
+        .spk:active, .chip:active, .toggle:active, .btn:active, .genderbtn:active, .iconbtn:active, #toTop:active { transform: none; }
+      }
       .rom { font-family: var(--font-rom); letter-spacing: -0.01em; }
       .th { font-size: 16px; color: var(--thai-c); }
       .dim { color: var(--dim); }
@@ -195,7 +232,7 @@
          已收藏金色實心＋深色字，對比明顯。 */
       .spk.act-fav {
         background: var(--gold-soft); border-color: var(--gold); color: var(--gold);
-        font-weight: 700; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+        font-weight: 700; transition: background .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease;
       }
       .spk.act-fav.on { background: var(--gold); border-color: var(--gold); color: #3a2703; }
       @media (hover: hover) {
