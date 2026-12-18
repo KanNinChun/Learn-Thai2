@@ -719,6 +719,23 @@
         toast(msg);
       }
 
+      /* 送去 TTS 之前嘅文本填充（顯示文字唔郁，淨改朗讀文本）：
+         部分裝置泰文語音（例如 Windows Chrome）會吞咗好短嘅單字
+         （ดี 撳落去冇聲）同成句句尾嘅短音節（เจอกันตอนไหนดี
+         尾字ดี冇讀出嚟）。做法：成句尾加句號俾引擎一個停頓收尾，
+         唔好俾尾字俾音訊尾截走；三個字元以內嘅短詞就重複讀兩次
+         （ดี. ดี.），成段長咗引擎先肯出聲，讀音同意思都唔變。
+         原本以？／！結尾嘅保留返嗰個標點。 */
+      function ttsText(text) {
+        var clean = String(text || "").trim();
+        if (!clean) return clean;
+        var ending = /[?？!！]$/.test(clean) ? clean.slice(-1) : ".";
+        var core = clean.replace(/[\s.。…?？!！]+$/, "");
+        if (!core) return clean;
+        if (core.replace(/\s+/g, "").length <= 3) return core + ". " + core + ".";
+        return core + ending;
+      }
+
       function speak(id, text, slow, el) {
         var clean = String(text || "").trim();
         if (!clean) return;
@@ -732,8 +749,10 @@
 
         var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
         if (!synth) { giveUp(id, "no-engine"); return; }
+        var wasActive = false;
         try {
-          if (synth.speaking || synth.pending) synth.cancel();
+          wasActive = !!(synth.speaking || synth.pending);
+          if (wasActive) synth.cancel();
           if (synth.paused) synth.resume();
         } catch (e) {}
         var voice = null;
@@ -741,39 +760,47 @@
         if (!voice) { giveUp(id, "no-voice"); return; }
 
         var failed = false;
-        var utter;
-        try { utter = new SpeechSynthesisUtterance(clean); }
-        catch (e) { giveUp(id, "voice-failed"); return; }
-        utter.lang = "th-TH";
-        utter.voice = voice;
-        utter.rate = rate;
-        utter.pitch = 1;
-        utter.volume = 1;
-        var started = false;
-        guardTimer = setTimeout(function () {
-          guardTimer = null;
-          if (mySession !== session || started || failed) return;
-          failed = true;
-          silenceSynth();
-          giveUp(id, "voice-failed");
-        }, 1200);
-        utter.onstart = function () { started = true; clearGuard(); };
-        utter.onend = function () {
-          clearGuard();
-          if (mySession !== session || failed) return;
-          if (speakingId === id) setSpeaking(null);
-        };
-        utter.onerror = function () {
-          clearGuard();
-          if (mySession !== session || failed) return;
-          failed = true;
-          giveUp(id, "voice-failed");
-        };
-        try { synth.speak(utter); }
-        catch (e) {
-          clearGuard();
-          if (mySession === session && !failed) { failed = true; giveUp(id, "voice-failed"); }
+        function startUtterance() {
+          if (mySession !== session) return;
+          var utter;
+          try { utter = new SpeechSynthesisUtterance(ttsText(clean)); }
+          catch (e) { giveUp(id, "voice-failed"); return; }
+          utter.lang = "th-TH";
+          utter.voice = voice;
+          utter.rate = rate;
+          utter.pitch = 1;
+          utter.volume = 1;
+          var started = false;
+          guardTimer = setTimeout(function () {
+            guardTimer = null;
+            if (mySession !== session || started || failed) return;
+            failed = true;
+            silenceSynth();
+            giveUp(id, "voice-failed");
+          }, 1200);
+          utter.onstart = function () { started = true; clearGuard(); };
+          utter.onend = function () {
+            clearGuard();
+            if (mySession !== session || failed) return;
+            if (speakingId === id) setSpeaking(null);
+          };
+          utter.onerror = function () {
+            clearGuard();
+            if (mySession !== session || failed) return;
+            failed = true;
+            giveUp(id, "voice-failed");
+          };
+          try { synth.speak(utter); }
+          catch (e) {
+            clearGuard();
+            if (mySession === session && !failed) { failed = true; giveUp(id, "voice-failed"); }
+          }
         }
+        /* 啱啱 cancel 完上一段就即刻 speak，新嗰段有時會俾 Chrome
+           吞咗（撳完冇聲）；打斷上一段嗰陣等 80ms 先出聲，
+           平時冇嘢播緊就即撳即讀，唔加延遲。 */
+        if (wasActive) setTimeout(startUtterance, 80);
+        else startUtterance();
       }
       function stop() {
         session += 1;
@@ -804,8 +831,10 @@
         var voice = null;
         try { voice = pickThaiVoice(); } catch (e) {}
         if (!voice) { giveUp(id, "no-voice"); return; }
+        var wasActive = false;
         try {
-          if (synth.speaking || synth.pending) synth.cancel();
+          wasActive = !!(synth.speaking || synth.pending);
+          if (wasActive) synth.cancel();
           if (synth.paused) synth.resume();
         } catch (e) {}
         seqId = id;
@@ -827,7 +856,7 @@
             return;
           }
           var utter;
-          try { utter = new SpeechSynthesisUtterance(lines[i]); }
+          try { utter = new SpeechSynthesisUtterance(ttsText(lines[i])); }
           catch (e) { fail(); return; }
           utter.lang = "th-TH";
           utter.voice = voice;
@@ -854,7 +883,9 @@
           try { synth.speak(utter); }
           catch (e) { clearTimeout(startGuard); fail(); }
         }
-        next();
+        /* 同 speak 一樣：打斷上一段嗰陣等 80ms，免得新段俾吞。 */
+        if (wasActive) seqTimer = setTimeout(next, 80);
+        else next();
       }
       return { speak: speak, stop: stop, playSeq: playSeq, updateVoiceHint: updateVoiceHint };
     })();
