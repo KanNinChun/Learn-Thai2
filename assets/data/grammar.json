@@ -1,6 +1,7 @@
 {
  "sentence_patterns": [
   {
+   "id": "t-0001",
    "pattern_zh": "代詞 ＋ 動詞 ＋ 名詞",
    "th": "ฉันกินข้าวค่ะ",
    "rom": "chǎn gin khâao khâ",
@@ -50,6 +51,7 @@
    ]
   },
   {
+   "id": "t-0002",
    "pattern_zh": "代詞 ＋ 動詞 ＋ 名詞 ＋ ที่ไหน（邊度）",
    "th": "คุณไปไหนคะ",
    "rom": "khun bpai nǎi khá",
@@ -97,6 +99,7 @@
    ]
   },
   {
+   "id": "t-0003",
    "pattern_zh": "อยาก ＋ 動詞（想做）",
    "th": "อยากไปเที่ยวค่ะ",
    "rom": "yàak bpai thîiao khâ",
@@ -137,6 +140,7 @@
    ]
   },
   {
+   "id": "t-0004",
    "pattern_zh": "กำลัง ＋ 動詞（做緊）",
    "th": "กำลังกินข้าวค่ะ",
    "rom": "gam-lang gin khâao khâ",
@@ -184,6 +188,7 @@
    ]
   },
   {
+   "id": "t-0005",
    "pattern_zh": "動詞 ＋ อยู่（做緊，口語版）",
    "th": "กินข้าวอยู่ค่ะ",
    "rom": "gin khâao yùu khâ",
@@ -231,6 +236,7 @@
    ]
   },
   {
+   "id": "t-0006",
    "pattern_zh": "動詞 ＋ แล้ว（做咗）",
    "th": "กินแล้วค่ะ",
    "rom": "gin láew khâ",
@@ -266,6 +272,7 @@
    ]
   },
   {
+   "id": "t-0007",
    "pattern_zh": "ไม่ ＋ 動詞／形容詞（唔）",
    "th": "ไม่เข้าใจค่ะ",
    "rom": "mâi khâo-jai khâ",
@@ -301,6 +308,7 @@
    ]
   },
   {
+   "id": "t-0008",
    "pattern_zh": "名詞 ＋ 形容詞（泰文語序）",
    "th": "ของดี",
    "rom": "khǒong dii",
@@ -334,6 +342,7 @@
    ]
   },
   {
+   "id": "t-0009",
    "pattern_zh": "...เท่าไหร่（幾多錢／幾多）",
    "th": "อันนี้เท่าไหร่คะ",
    "rom": "an-níi thâo-rài khá",
@@ -365,6 +374,7 @@
    ]
   },
   {
+   "id": "t-0010",
    "pattern_zh": "...ไหม（係唔係／得唔得）",
    "th": "พูดช้าๆ ได้ไหมคะ",
    "rom": "phûut cháa-cháa dâi mǎi khá",
@@ -417,6 +427,7 @@
    ]
   },
   {
+   "id": "t-0011",
    "pattern_zh": "เพราะ...ก็เลย...（因為…所以…）",
    "th": "ฝนตก ก็เลยอยู่บ้านค่ะ",
    "rom": "fǒn dtòk gôo-loei yùu bâan khâ",
@@ -481,6 +492,7 @@
    ]
   },
   {
+   "id": "t-0012",
    "pattern_zh": "อยากได้ ＋ 名詞（我想要…）",
    "th": "อยากได้น้ำเปล่าค่ะ",
    "th_m": "อยากได้น้ำเปล่าครับ",
@@ -507,6 +519,7 @@
    ]
   },
   {
+   "id": "t-0013",
    "pattern_zh": "ไม่เอา ＋ 名詞（我唔要…）",
    "th": "ไม่เอาน้ำแข็งค่ะ",
    "th_m": "ไม่เอาน้ำแข็งครับ",
@@ -533,6 +546,7 @@
    ]
   },
   {
+   "id": "t-0014",
    "pattern_zh": "ขอ ＋ 名詞 ＋ หน่อยได้ไหม（可唔可以俾…我）",
    "th": "ขอเมนูหน่อยได้ไหมคะ",
    "th_m": "ขอเมนูหน่อยได้ไหมครับ",
@@ -569,6 +583,7 @@
    ]
   },
   {
+   "id": "t-0015",
    "pattern_zh": "名詞 ＋ อยู่ตรงไหน（…喺邊度）",
    "th": "ห้องน้ำอยู่ตรงไหนคะ",
    "th_m": "ห้องน้ำอยู่ตรงไหนครับ",
@@ -595,6 +610,7 @@
    ]
   },
   {
+   "id": "t-0016",
    "pattern_zh": "ชอบ ＋ 名詞／動詞（鍾意…；唔鍾意加 ไม่）",
    "th": "ชอบอาหารไทยมากค่ะ",
    "th_m": "ชอบอาหารไทยมากครับ",
@@ -626,6 +642,7 @@
    ]
   },
   {
+   "id": "t-0017",
    "pattern_zh": "จะไป ＋ 地方（我要去…）",
    "th": "จะไปสนามบินค่ะ",
    "th_m": "จะไปสนามบินครับ",
@@ -652,6 +669,7 @@
    ]
   },
   {
+   "id": "t-0018",
    "pattern_zh": "มี ＋ 名詞 ＋ ไหม（有冇…）",
    "th": "มีไวไฟไหมคะ",
    "th_m": "มีไวไฟไหมครับ",
@@ -678,6 +696,7 @@
    ]
   },
   {
+   "id": "t-0019",
    "pattern_zh": "ช่วย ＋ 動詞 ＋ ให้หน่อยได้ไหม（可唔可以幫我…）",
    "th": "ช่วยเปิดประตูให้หน่อยได้ไหมคะ",
    "th_m": "ช่วยเปิดประตูให้หน่อยได้ไหมครับ",
@@ -724,6 +743,7 @@
    ]
   },
   {
+   "id": "t-0020",
    "pattern_zh": "รอ ＋ สักครู่（等一陣）",
    "th": "รอสักครู่หน่อยค่ะ",
    "th_m": "รอสักครู่หน่อยครับ",
@@ -750,6 +770,7 @@
    ]
   },
   {
+   "id": "t-0021",
    "pattern_zh": "ไม่ต้องรีบ ＋ ค่อยๆ นะ（唔使急，慢慢嚟）",
    "th": "ไม่ต้องรีบค่ะ ค่อยๆ นะคะ",
    "th_m": "ไม่ต้องรีบครับ ค่อยๆ นะครับ",
@@ -795,6 +816,7 @@
     "desc_zh": "放喺動詞前後，講件事幾時發生、去到邊個階段；動詞本身唔使變形。",
     "items": [
      {
+      "id": "f-0001",
       "th": "แล้ว",
       "rom": "láew",
       "zh": "咗、已經",
@@ -821,6 +843,7 @@
       ]
      },
      {
+      "id": "f-0002",
       "th": "ยัง",
       "rom": "yang",
       "zh": "未、仲",
@@ -869,6 +892,7 @@
       ]
      },
      {
+      "id": "f-0003",
       "th": "เพิ่ง",
       "rom": "phôeng",
       "zh": "啱啱",
@@ -895,6 +919,7 @@
       ]
      },
      {
+      "id": "f-0004",
       "th": "จะ",
       "rom": "jà",
       "zh": "就嚟、會",
@@ -926,6 +951,7 @@
       ]
      },
      {
+      "id": "f-0005",
       "th": "ก่อน",
       "rom": "gòon",
       "zh": "先",
@@ -963,6 +989,7 @@
     "desc_zh": "放句尾，唔改變基本意思，係加強感情、令語氣自然啲，同中文「啦、呀、㗎」差唔多。",
     "items": [
      {
+      "id": "f-0006",
       "th": "เลย",
       "rom": "loei",
       "zh": "真係、完全",
@@ -1011,6 +1038,7 @@
       ]
      },
      {
+      "id": "f-0007",
       "th": "จัง",
       "rom": "jang",
       "zh": "好、真係",
@@ -1037,6 +1065,7 @@
       ]
      },
      {
+      "id": "f-0008",
       "th": "เหรอ",
       "rom": "rǒe",
       "zh": "真㗎？",
@@ -1063,6 +1092,7 @@
       ]
      },
      {
+      "id": "f-0009",
       "th": "นะ",
       "rom": "ná",
       "zh": "軟化句尾",
@@ -1095,6 +1125,7 @@
     "desc_zh": "請求、約人、添食嗰陣日日都用得着嘅三個小詞。",
     "items": [
      {
+      "id": "f-0010",
       "th": "หน่อย",
       "rom": "nòi",
       "zh": "一下、少少",
@@ -1121,6 +1152,7 @@
       ]
      },
      {
+      "id": "f-0011",
       "th": "ด้วย",
       "rom": "dûai",
       "zh": "都、一齊",
@@ -1147,6 +1179,7 @@
       ]
      },
      {
+      "id": "f-0012",
       "th": "อีก",
       "rom": "ìik",
       "zh": "再、又",
@@ -4183,11 +4216,11 @@
  ],
  "exercises": [
   {
+   "id": "e-0001",
    "answer_rom": "chǎn yàak dùuem à-mee-rí-gaa-nôo yen, mâi wǎan khâ",
    "answer_th": "ฉันอยากดื่มอเมริกาโน่เย็น ไม่หวานค่ะ",
    "answer_zh": "我想飲凍美式，唔甜。",
    "explain_zh": "基本語序：主詞ฉัน＋助動詞อยาก＋動詞ดื่ม＋受詞อเมริกาโน่เย็น；補充要求不หวาน放最後，同中文「我想飲凍美式，唔甜」排法一樣。",
-   "id": "ex1",
    "prompt_zh": "我想飲凍美式，唔甜。",
    "words": [
     {
@@ -4223,11 +4256,11 @@
    "answer_rom_m": "phǒm yàak dùuem à-mee-rí-gaa-nôo yen, mâi wǎan khráp"
   },
   {
+   "id": "e-0002",
    "answer_rom": "khǒo phèt nói khâ",
    "answer_th": "ขอเผ็ดน้อยค่ะ",
    "answer_zh": "我要小辣。",
    "explain_zh": "請求用ขอ開頭最禮貌；เผ็ดน้อย係「辣＋少」，形容詞程度放後面，唔好排做น้อยเผ็ด。",
-   "id": "ex2",
    "prompt_zh": "我要小辣。",
    "words": [
     {
@@ -4253,11 +4286,11 @@
    "answer_rom_m": "khǒo phèt nói khráp"
   },
   {
+   "id": "e-0003",
    "answer_rom": "khǒo thûai nòi khâ",
    "answer_th": "ขอถ้วยหน่อยค่ะ",
    "answer_zh": "請俾個碗我。",
    "explain_zh": "「ขอ＋物件＋หน่อย」係本地人請人俾嘢嘅固定禮貌講法，หน่อย放物件後面軟化語氣，唔加就會變到好似落命令。",
-   "id": "ex3",
    "prompt_zh": "請俾個碗我。",
    "words": [
     {
@@ -4288,11 +4321,11 @@
    "answer_rom_m": "khǒo thûai nòi khráp"
   },
   {
+   "id": "e-0004",
    "answer_rom": "an-níi thâo-rài khá",
    "answer_th": "อันนี้เท่าไหร่คะ",
    "answer_zh": "呢個幾錢？",
    "explain_zh": "疑問詞เท่าไหร่放句尾，同中文「呢個幾錢」一樣唔使調位；女聲問句尾音用คะ（khá），唔係ค่ะ；男聲用ครับ。",
-   "id": "ex4",
    "prompt_zh": "呢個幾錢？",
    "words": [
     {
@@ -4318,11 +4351,11 @@
    "answer_rom_m": "an-níi thâo-rài khráp"
   },
   {
+   "id": "e-0005",
    "answer_rom": "chǎn mâi gin phèt khâ",
    "answer_th": "ฉันไม่กินเผ็ดค่ะ",
    "answer_zh": "我唔食辣。",
    "explain_zh": "否定詞ไม่放喺動詞กิน前面，同中文「唔食」一樣；主詞＋唔＋動詞＋受詞，順序唔變。",
-   "id": "ex5",
    "prompt_zh": "我唔食辣。",
    "words": [
     {
@@ -4360,11 +4393,11 @@
    "answer_rom_m": "phǒm mâi gin phèt khráp"
   },
   {
+   "id": "e-0006",
    "answer_rom": "gâaew glaang, mâi sài náam-khǎeng khâ",
    "answer_th": "แก้วกลาง ไม่ใส่น้ำแข็งค่ะ",
    "answer_zh": "中杯，唔好冰。",
    "explain_zh": "แก้วกลาง係「杯＋中」，尺寸放名詞後面；補充要求不ใส่น้ำแข็ง（唔＋落＋冰）放後面講，店員一聽就明。",
-   "id": "ex6",
    "prompt_zh": "中杯，唔好冰。",
    "words": [
     {
@@ -4390,11 +4423,11 @@
    "answer_rom_m": "gâaew glaang, mâi sài náam-khǎeng khráp"
   },
   {
+   "id": "e-0007",
    "answer_rom": "chǎn yàak bpai sà-nǎam-bin khâ",
    "answer_th": "ฉันอยากไปสนามบินค่ะ",
    "answer_zh": "我想去機場。",
    "explain_zh": "主詞＋อยาก（想）＋ไป（去）＋目的地，同中文「我想去機場」逐詞對位；搭的士時直接講「ไปสนามบินค่ะ／ครับ」都得。",
-   "id": "ex7",
    "prompt_zh": "我想去機場。",
    "words": [
     {
@@ -4433,11 +4466,11 @@
    "answer_rom_m": "phǒm yàak bpai sà-nǎam-bin khráp"
   },
   {
+   "id": "e-0008",
    "answer_rom": "ráan níi à-ròi mâak khâ",
    "answer_th": "ร้านนี้อร่อยมากค่ะ",
    "answer_zh": "呢間餐廳好好食。",
    "explain_zh": "形容詞อร่อย放名詞後面，程度มาก放最後面：餐廳＋好食＋非常，同中文「好好食」調轉，唔好排做มากอร่อย。",
-   "id": "ex8",
    "prompt_zh": "呢間餐廳好好食。",
    "words": [
     {
@@ -4468,11 +4501,11 @@
    "answer_rom_m": "ráan níi à-ròi mâak khráp"
   },
   {
+   "id": "e-0009",
    "answer_rom": "khun gin khâao rǔue yang khá",
    "answer_th": "คุณกินข้าวหรือยังคะ",
    "answer_zh": "你食咗飯未？",
    "explain_zh": "先講完整句「你食飯」，最後加หรือยัง就變「食咗未」；呢句係泰國人打招呼最常用嘅問候，答「กินแล้ว」（食咗）或者「ยัง」（未）。",
-   "id": "ex9",
    "prompt_zh": "你食咗飯未？",
    "words": [
     {
@@ -4508,11 +4541,11 @@
    "answer_rom_m": "khun gin khâao rǔue yang khráp"
   },
   {
+   "id": "e-0010",
    "answer_rom": "chǎn gam-lang gin khâao yùu khâ",
    "answer_th": "ฉันกำลังกินข้าวอยู่ค่ะ",
    "answer_zh": "我食緊飯。",
    "explain_zh": "「做緊」要用กำลัง＋動詞＋อยู่前後夾住，動詞กิน唔使變形；受詞ข้าว放喺動詞同อยู่中間。",
-   "id": "ex10",
    "prompt_zh": "我食緊飯。",
    "words": [
     {
@@ -4555,11 +4588,11 @@
    "answer_rom_m": "phǒm gam-lang gin khâao yùu khráp"
   },
   {
+   "id": "e-0011",
    "answer_rom": "khǒo thûai nòi khâ",
    "answer_th": "ขอถ้วยหน่อยค่ะ",
    "answer_zh": "請俾個碗我。",
    "explain_zh": "請求公式：ขอ（請俾）＋名詞＋หน่อย＋ค่ะ／ครับ。ขอ 行先，禮貌尾音放最尾。",
-   "id": "ex1",
    "prompt_zh": "請俾個碗我。",
    "words": [
     {
@@ -4589,11 +4622,11 @@
    "answer_rom_m": "khǒo thûai nòi khráp"
   },
   {
+   "id": "e-0012",
    "answer_rom": "ao náam yen nùeng gâaew khâ",
    "answer_th": "เอาน้ำเย็นหนึ่งแก้วค่ะ",
    "answer_zh": "我要一杯凍水。",
    "explain_zh": "數量次序同中文相反：名詞（น้ำเย็น）＋數字（หนึ่ง）＋量詞（แก้ว），唔係「หนึ่งแก้วน้ำเย็น」。",
-   "id": "ex2",
    "prompt_zh": "我要一杯凍水。",
    "words": [
     {
@@ -4628,11 +4661,11 @@
    "answer_rom_m": "ao náam yen nùeng gâaew khráp"
   },
   {
+   "id": "e-0013",
    "answer_rom": "ráan níi à-ròi gwàa ráan nân khâ",
    "answer_th": "ร้านนี้อร่อยกว่าร้านนั้นค่ะ",
    "answer_zh": "呢間餐廳好食過嗰間。",
    "explain_zh": "比較公式：主詞＋形容詞＋กว่า＋比較對象。กว่า 黐住形容詞後面。",
-   "id": "ex3",
    "prompt_zh": "呢間餐廳好食過嗰間。",
    "words": [
     {
@@ -4667,11 +4700,11 @@
    "answer_rom_m": "ráan níi à-ròi gwàa ráan nân khráp"
   },
   {
+   "id": "e-0014",
    "answer_rom": "chûai thàai rûup hâi nòi khâ",
    "answer_th": "ช่วยถ่ายรูปให้หน่อยค่ะ",
    "answer_zh": "幫我影張相吖。",
    "explain_zh": "幫人做嘢：ช่วย＋動詞＋ให้＋หน่อย。ให้ 表示「幫我做」，放動詞後面。",
-   "id": "ex4",
    "prompt_zh": "幫我影張相吖。",
    "words": [
     {
@@ -4706,11 +4739,11 @@
    "answer_rom_m": "chûai thàai rûup hâi nòi khráp"
   },
   {
+   "id": "e-0015",
    "answer_rom": "chǎn yàak bpai sà-nǎam-bin khâ",
    "answer_th": "ฉันอยากไปสนามบินค่ะ",
    "answer_zh": "我想去機場。",
    "explain_zh": "主詞＋อยาก（想）＋動詞＋地點，同中文「我想去」次序一樣。",
-   "id": "ex5",
    "prompt_zh": "我想去機場。（男聲）",
    "words": [
     {
@@ -4747,11 +4780,11 @@
    "answer_rom_m": "phǒm yàak bpai sà-nǎam-bin khráp"
   },
   {
+   "id": "e-0016",
    "answer_rom": "ao gâaew glaang, mâi wǎan loei khâ",
    "answer_th": "เอาแก้วกลาง ไม่หวานเลยค่ะ",
    "answer_zh": "要中杯，完全唔甜。",
    "explain_zh": "點餐先講要咩（เอา＋แก้วกลาง），再講要求（ไม่หวานเลย），禮貌尾音放最尾。",
-   "id": "ex6",
    "prompt_zh": "要中杯，完全唔甜。",
    "words": [
     {
@@ -4781,11 +4814,11 @@
    "answer_rom_m": "ao gâaew glaang, mâi wǎan loei khráp"
   },
   {
+   "id": "e-0017",
    "answer_rom": "sûuea dtua níi yài gwàa dtua nân khâ",
    "answer_th": "เสื้อตัวนี้ใหญ่กว่าตัวนั้นค่ะ",
    "answer_zh": "呢件衫大過嗰件。",
    "explain_zh": "衫嘅量詞係 ตัว。比較：主詞＋ใหญ่＋กว่า＋ตัวนั้น，形容詞喺主詞後面。",
-   "id": "ex7",
    "prompt_zh": "呢件衫大過嗰件。",
    "words": [
     {
@@ -4820,11 +4853,11 @@
    "answer_rom_m": "sûuea dtua níi yài gwàa dtua nân khráp"
   },
   {
+   "id": "e-0018",
    "answer_rom": "chǎn súue an níi hâi phûuean khâ",
    "answer_th": "ฉันซื้ออันนี้ให้เพื่อนค่ะ",
    "answer_zh": "我買呢個俾朋友。",
    "explain_zh": "主詞＋動詞＋受詞＋ให้＋人：「買俾邊個」個 ให้＋人 放喺受詞後面，同中文「買呢個俾朋友」次序一樣。",
-   "id": "ex8",
    "prompt_zh": "我買呢個俾朋友。（男聲）",
    "words": [
     {
@@ -4866,11 +4899,11 @@
    "answer_rom_m": "phǒm súue an níi hâi phûuean khráp"
   },
   {
+   "id": "e-0019",
    "answer_rom": "phró fǒn dtòk, chǎn gôo loei yùu roong-raaem khâ",
    "answer_th": "เพราะฝนตก ฉันก็เลยอยู่โรงแรมค่ะ",
    "answer_zh": "因為落雨，所以我留喺酒店。",
    "explain_zh": "เพราะ（因為）＋原因，ก็เลย（所以）＋結果。口語好多時唔講 เพราะ，齋講 ฝนตก ก็เลยอยู่โรงแรมค่ะ／ครับ 都得。",
-   "id": "ex9",
    "prompt_zh": "因為落雨，所以我留喺酒店。",
    "words": [
     {
@@ -4913,11 +4946,11 @@
    "answer_rom_m": "phró fǒn dtòk, phǒm gôo loei yùu roong-raaem khráp"
   },
   {
+   "id": "e-0020",
    "answer_rom": "thâa mâi phèt, gôo gin khâ",
    "answer_th": "ถ้าไม่เผ็ด ก็กินค่ะ",
    "answer_zh": "如果唔辣，我就食。",
    "explain_zh": "ถ้า（如果）＋條件，ก็（就）＋結果。主詞「我」可以唔講，本地人就係咁講。",
-   "id": "ex10",
    "prompt_zh": "如果唔辣，我就食。",
    "words": [
     {
@@ -4952,7 +4985,7 @@
    "answer_rom_m": "thâa mâi phèt, gôo gin khráp"
   },
   {
-   "id": "d1",
+   "id": "e-0021",
    "prompt_zh": "一齊去食飯啦，好唔好？",
    "words": [
     {
@@ -4986,7 +5019,7 @@
    "answer_rom_m": "bpai gin-khâao gan ná khráp"
   },
   {
-   "id": "d2",
+   "id": "e-0022",
    "prompt_zh": "咁你呢，想飲咩？",
    "words": [
     {
@@ -5020,7 +5053,7 @@
    "answer_rom_m": "khun lâ khráp yàak dùuem à-rai"
   },
   {
-   "id": "d3",
+   "id": "e-0023",
    "prompt_zh": "好食嘅餐廳喺邊呀？",
    "words": [
     {
@@ -5054,7 +5087,7 @@
    "answer_rom_m": "ráan thîi à-ròi yùu nǎi khráp"
   },
   {
-   "id": "d4",
+   "id": "e-0024",
    "prompt_zh": "買咗嘅嘢放喺邊？",
    "words": [
     {
@@ -5088,7 +5121,7 @@
    "answer_rom_m": "khǒong thîi súue yùu nǎi khráp"
   },
   {
-   "id": "d5",
+   "id": "e-0025",
    "prompt_zh": "我俾蚊咬，好痕。",
    "words": [
     {
@@ -5122,7 +5155,7 @@
    "answer_rom_m": "doon yung-gàt khráp khan mâak"
   },
   {
-   "id": "d6",
+   "id": "e-0026",
    "prompt_zh": "落雨令到條路好滑。",
    "words": [
     {
@@ -5152,7 +5185,7 @@
    "explain_zh": "主詞＋ทำให้＋結果，使役句式。"
   },
   {
-   "id": "d7",
+   "id": "e-0027",
    "prompt_zh": "唔該俾止痛藥我。",
    "words": [
     {
@@ -5181,7 +5214,7 @@
    "answer_rom_m": "khǒo yaa-gâe-bpùat nòi khráp"
   },
   {
-   "id": "d8",
+   "id": "e-0028",
    "prompt_zh": "洗手間喺邊呀？（用砌詞諗）",
    "words": [
     {
@@ -5210,7 +5243,7 @@
    "answer_rom_m": "hôong-náam yùu nǎi khráp"
   },
   {
-   "id": "d9",
+   "id": "e-0029",
    "prompt_zh": "店員話四百五十蚊，你想確認：四百五十，係咪？",
    "words": [
     {
@@ -5239,7 +5272,7 @@
    "answer_rom_m": "sìi-róoi-hâa-sìp bàat châi mǎi khráp"
   },
   {
-   "id": "d10",
+   "id": "e-0030",
    "prompt_zh": "唔貴㗎，放心啦。",
    "words": [
     {

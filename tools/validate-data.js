@@ -6,9 +6,13 @@
    deploy 之前跑一次，檢查有冇整爛資料：
 
      1. 六份 JSON 全部 parse 到（冇打漏逗號之類）
-     2. 每條句子／詞語／情景答案齊 id、泰文 th、拼音 rom、中文 zh；
-        詞庫詞要有詞性 pos_zh；測驗題 answer_index 唔越界、有講解
-     3. id 格式正確（p-/w-/a- 加數字）、全站唯一；
+     2. 每條可收藏內容（句子／詞語／情景問答／對話句／功能詞／
+        基本句型／造句練習／歌曲重點詞同歌詞句）齊 id、泰文 th、
+        拼音 rom、中文 zh；詞庫詞要有詞性 pos_zh；
+        測驗題 answer_index 唔越界、有講解
+     3. id 格式正確（p-/w-/a-/q-/d-/f-/t-/e-/m-/l- 加數字）、
+        全站唯一；俚語／文法章節／附錄章節／測驗題嘅 slug id
+        亦要齊全同唯一（收藏 key 用佢哋）；
         tools/id-counters.json 嘅下一個號碼唔細過已用最大值
         （細過就會派到重複 id）
      4. 逐詞拆解卡：每張卡嘅泰文要喺返所屬句子（或者佢嘅男版句）
@@ -81,9 +85,20 @@ if (!D || !V || !S || !G || !E || !M) {
 const ids = new Map();
 function regId(id, ctx) {
   if (!id) { bad(ctx + "：冇 id（跑 node tools/assign-ids.js 派返）"); return; }
-  if (!/^[pwa]-\d+$/.test(id)) bad(ctx + "：id 格式異常「" + id + "」");
+  if (!/^[a-z]-\d+$/.test(id)) bad(ctx + "：id 格式異常「" + id + "」");
   if (ids.has(id)) bad(ctx + "：id 重複「" + id + "」（首次出現喺 " + ids.get(id) + "）");
   else ids.set(id, ctx);
+}
+
+/* slug id（俚語 slang-數字、文法／附錄章節英文 slug、測驗題 id）：
+   收藏 key 直接用佢哋，所以要齊全、格式啱、同類入面唯一。 */
+const slugIds = new Map();
+function regSlugId(id, ctx) {
+  if (!id) { bad(ctx + "：冇 id（收藏認唔到呢條）"); return; }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) bad(ctx + "：id 格式異常「" + id + "」");
+  const k = ctx.split(" ")[0] + ":" + id;
+  if (slugIds.has(k)) bad(ctx + "：id 重複「" + id + "」");
+  else slugIds.set(k, ctx);
 }
 
 /* ---------- 拆解卡檢查 ---------- */
@@ -209,6 +224,8 @@ for (const c of D.categories) {
   if (!lines.length) bad("分類 " + c.id + "：冇對話 dialogue.lines");
   dialogueLines += lines.length;
   lines.forEach((l, i) => {
+    regId(l.id, "分類 " + c.id + " 對話[" + i + "]");
+    if (l.id && !/^d-\d+$/.test(l.id)) bad("分類 " + c.id + " 對話[" + i + "]：對話句 id 應該係 d- 開頭");
     if (!isStr(l.th) || !isStr(l.rom) || !isStr(l.zh)) bad("分類 " + c.id + " 對話[" + i + "]：缺 th/rom/zh");
     checkCards(l.words, l.th, null, "分類 " + c.id + " 對話[" + i + "]");
   });
@@ -237,12 +254,18 @@ for (const sc of S.scenarios) {
   if (!Array.isArray(sc.exchanges) || !sc.exchanges.length) bad("情景 " + sc.id + "：冇 exchanges");
   if (!Array.isArray(sc.full_dialogue) || !sc.full_dialogue.length) bad("情景 " + sc.id + "：冇 full_dialogue");
   (sc.full_dialogue || []).forEach((l, i) => {
+    regId(l.id, "情景 " + sc.id + " 完整對話[" + i + "]");
+    if (l.id && !/^d-\d+$/.test(l.id)) bad("情景 " + sc.id + " 完整對話[" + i + "]：對話句 id 應該係 d- 開頭");
     if (!isStr(l.th) || !isStr(l.rom) || !isStr(l.zh)) bad("情景 " + sc.id + " 完整對話[" + i + "]：缺 th/rom/zh");
     checkCards(l.words, l.th, null, "情景 " + sc.id + " 完整對話[" + i + "]");
   });
   for (const ex of sc.exchanges || []) {
     if (!ex.ask || !isStr(ex.ask.th) || !isStr(ex.ask.rom) || !isStr(ex.ask.zh)) bad("情景 " + sc.id + "：ask 缺 th/rom/zh");
-    else checkCards(ex.ask.words, ex.ask.th, null, "情景 " + sc.id + " ask");
+    else {
+      regId(ex.ask.id, "情景 " + sc.id + " ask");
+      if (ex.ask.id && !/^q-\d+$/.test(ex.ask.id)) bad("情景 " + sc.id + " ask：問句 id 應該係 q- 開頭");
+      checkCards(ex.ask.words, ex.ask.th, null, "情景 " + sc.id + " ask");
+    }
     if (!Array.isArray(ex.answers) || !ex.answers.length) bad("情景 " + sc.id + "：exchange 冇 answers");
     for (const a of ex.answers || []) {
       answerCount++;
@@ -261,6 +284,8 @@ for (const sc of S.scenarios) {
 if (!Array.isArray(G.sentence_patterns) || !G.sentence_patterns.length) bad("grammar.json：冇 sentence_patterns（基本句型）");
 for (const sp of G.sentence_patterns || []) {
   const ctx = "基本句型「" + (sp.pattern_zh || "?") + "」";
+  regId(sp.id, ctx);
+  if (sp.id && !/^t-\d+$/.test(sp.id)) bad(ctx + "：句型 id 應該係 t- 開頭");
   for (const k of ["pattern_zh", "th", "rom", "zh", "note_zh"]) {
     if (!isStr(sp[k])) bad(ctx + "：缺 " + k);
   }
@@ -279,6 +304,8 @@ for (const gr of (G.function_words && G.function_words.groups) || []) {
   for (const fw of gr.items || []) {
     functionWordCount++;
     const ctx = "實用功能詞「" + (fw.th || "?") + "」";
+    regId(fw.id, ctx);
+    if (fw.id && !/^f-\d+$/.test(fw.id)) bad(ctx + "：功能詞 id 應該係 f- 開頭");
     for (const k of ["th", "rom", "zh", "pos_zh", "usage_zh"]) {
       if (!isStr(fw[k])) bad(ctx + "：缺 " + k);
     }
@@ -292,6 +319,7 @@ for (const gr of (G.function_words && G.function_words.groups) || []) {
   }
 }
 for (const sec of G.sections) {
+  regSlugId(sec.id, "文法章節 " + sec.title_zh);
   for (const ex of sec.examples || []) {
     if (!isStr(ex.th) || !isStr(ex.rom) || !isStr(ex.zh)) bad("文法 " + sec.title_zh + "：例句缺 th/rom/zh");
     checkGender(ex, "文法 " + sec.title_zh + " 例句", true);
@@ -299,6 +327,8 @@ for (const sec of G.sections) {
   }
 }
 for (const ex of G.exercises || []) {
+  regId(ex.id, "造句練習 " + (ex.prompt_zh || "?"));
+  if (ex.id && !/^e-\d+$/.test(ex.id)) bad("造句練習 " + ex.id + "：練習 id 應該係 e- 開頭（舊 ex1/d1 編號要跑 assign-ids 換走）");
   for (const k of ["prompt_zh", "answer_th", "answer_rom", "answer_zh", "explain_zh"]) {
     if (!isStr(ex[k])) bad("造句練習 " + ex.id + "：缺 " + k);
   }
@@ -310,6 +340,7 @@ for (const ex of G.exercises || []) {
 /* ---------- extras.json ---------- */
 (E.quiz.questions || []).forEach((q, i) => {
   const ctx = "測驗題[" + i + "]";
+  regSlugId(q.id, ctx);
   if (!isStr(q.question_zh)) bad(ctx + "：缺 question_zh");
   if (!Array.isArray(q.options) || q.options.length < 2) bad(ctx + "：選項少於 2 個");
   if (typeof q.answer_index !== "number" || q.answer_index < 0 || q.answer_index >= (q.options || []).length) {
@@ -318,18 +349,26 @@ for (const ex of G.exercises || []) {
   if (!isStr(q.explain_zh)) bad(ctx + "：缺 explain_zh");
 });
 for (const e of E.slang.entries || []) {
+  regSlugId(e.id, "俚語 " + (e.zh || "?"));
   if (!isStr(e.th) || !isStr(e.rom) || !isStr(e.zh)) bad("俚語 " + e.id + "：缺 th/rom/zh");
   checkCards(e.words, e.th, null, "俚語 " + e.id);
   checkExample(e.example, "俚語 " + e.id, true);
 }
 for (const song of E.songs.songs || []) {
   for (const l of (song.chorus_lines || []).concat(song.lines || [])) {
+    regId(l.id, "歌曲 " + song.id + " 歌詞句");
+    if (l.id && !/^l-\d+$/.test(l.id)) bad("歌曲 " + song.id + "：歌詞句 id 應該係 l- 開頭");
     if (!isStr(l.th) || !isStr(l.rom) || !isStr(l.zh)) bad("歌曲 " + song.id + "：歌詞行缺 th/rom/zh");
     checkCards(l.words, l.th, null, "歌曲 " + song.id);
   }
   for (const v of song.vocab || []) {
+    regId(v.id, "歌曲 " + song.id + " 重點詞「" + (v.th || "?") + "」");
+    if (v.id && !/^m-\d+$/.test(v.id)) bad("歌曲 " + song.id + " 重點詞：id 應該係 m- 開頭");
     if (!isStr(v.th) || !isStr(v.rom) || !isStr(v.zh)) bad("歌曲 " + song.id + "：重點詞缺 th/rom/zh");
   }
+}
+for (const sec of (E.appendix && E.appendix.sections) || []) {
+  regSlugId(sec.id, "附錄章節 " + sec.title_zh);
 }
 
 /* ---------- 佔位符殘留（產生器模板除外） ---------- */
@@ -352,12 +391,12 @@ scanPlaceholders(E.slang, "extras.slang");
 /* ---------- id counters ---------- */
 try {
   const counters = JSON.parse(fs.readFileSync(path.join(__dirname, "id-counters.json"), "utf8"));
-  const max = { p: 0, w: 0, a: 0 };
+  const max = {};
   for (const id of ids.keys()) {
-    const m = /^([pwa])-(\d+)$/.exec(id);
-    if (m) max[m[1]] = Math.max(max[m[1]], +m[2]);
+    const m = /^([a-z])-(\d+)$/.exec(id);
+    if (m) max[m[1]] = Math.max(max[m[1]] || 0, +m[2]);
   }
-  for (const k of ["p", "w", "a"]) {
+  for (const k of Object.keys(max)) {
     if (!(counters[k] > max[k])) bad("id-counters.json：" + k + " 嘅下一個號碼 " + counters[k] + " 細過已用最大值 " + max[k] + "，會派到重複 id");
   }
 } catch (e) {

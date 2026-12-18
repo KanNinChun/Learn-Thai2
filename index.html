@@ -175,6 +175,10 @@
       .spk.slow { background: transparent; border-color: var(--rom-c); color: var(--rom-c); }
       .spk.slow.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
       .spk.act-fav.on { background: var(--gold); border-color: var(--gold); color: #3a2703; }
+      /* 窄位用嘅星星掣（文法／附錄章節標題行、歌曲重點詞表）：
+         淨出星，觸控範圍照樣夠大，唔好遮住標題 */
+      .spk.star-only { padding: 0 10px; min-width: 40px; justify-content: center; font-size: 15px; flex: none; }
+      details > summary .spk { flex: none; }
       .spk.plain { background: transparent; }
       .toggle {
         height: 32px; padding: 0 10px; border-radius: 999px; font-size: 13px;
@@ -393,6 +397,16 @@
       details.gsec > summary { display: flex; align-items: flex-start; gap: 10px; }
       details.gsec > summary .grow { flex: 1; min-width: 0; }
       @media (prefers-reduced-motion: reduce) { .gchev { transition: none; } }
+      /* ---------- 收藏頁分組 ----------
+         按內容原本分類自動分組，每組一個可收合 details：
+         標題＋數量常駐，撳標題收合／展開嗰組。 */
+      details.favgroup { padding: 10px 12px; margin-bottom: 8px; }
+      details.favgroup > summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; }
+      details.favgroup > summary::-webkit-details-marker { display: none; }
+      details.favgroup > summary .grow { flex: 1; min-width: 0; }
+      details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
+      .favgroup-body { padding-top: 10px; }
+      .favgroup-body .card:last-child { margin-bottom: 0; }
       .prose p { margin: 6px 0; font-size: 14px; }
       .prose h4 { font-size: 15px; margin: 12px 0 4px; }
       .prose ul, .prose ol { margin: 6px 0; padding-left: 22px; font-size: 14px; }
@@ -507,6 +521,8 @@
     /* ================================================================
        學習進度 Store（全部存瀏覽器 localStorage，唔經任何伺服器）：
        - lp 學咗嘅句子、lw 學咗嘅詞語、fp 收藏句子、fw 收藏詞語
+       - fx 其他收藏（情景問答、對話句、文法、俚語、歌曲、附錄、
+         測驗題、造句練習）：key 帶類型前綴，見下面各 *Key 函數
        - last 上次睇到邊頁（主頁「繼續學習」用）、quiz 測驗成績記錄
        【進度 key 規則・維護必讀】key 係資料入面嘅「穩定 ID」，唔係位置、
        唔係內容：句子 key = "ph:" + 條目 id（例如 ph:p-0001），詞語 key =
@@ -530,7 +546,7 @@
       var PKEY = "thai-progress-v1", SKEY = "thai-prefs-v1";
       var PROGRESS_VERSION = 3;
       var freshQuiz = function () { return { best: 0, total: 0, lastScore: null, lastDate: "", runs: 0 }; };
-      var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, last: null, quiz: freshQuiz() }; };
+      var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz() }; };
       var data = freshData();
       /* 防呆：逐個欄位驗證形狀，壞咗嗰個就回復預設，唔好成份資料唔要 */
       function saneMap(x) {
@@ -557,6 +573,7 @@
           if (p && typeof p === "object") {
             data.lp = saneMap(p.lp); data.lw = saneMap(p.lw);
             data.fp = saneMap(p.fp); data.fw = saneMap(p.fw);
+            data.fx = saneMap(p.fx); /* 舊記錄冇 fx 就係空，唔使遷移 */
             data.quiz = saneQuiz(p.quiz);
             if (p.last && typeof p.last === "object" && typeof p.last.hash === "string") {
               data.last = { hash: p.last.hash, label: typeof p.last.label === "string" ? p.last.label : "" };
@@ -584,6 +601,14 @@
         if (data[kind][key]) delete data[kind][key]; else data[kind][key] = 1;
         save();
         return !!data[kind][key];
+      }
+      /* 直接設定開／關（唔係切換）：內容相同嘅重複條目同步收藏狀態用 */
+      function set(kind, key, on) {
+        if (!key || !data[kind]) return false;
+        var had = !!data[kind][key];
+        if (on && !had) { data[kind][key] = 1; save(); return true; }
+        if (!on && had) { delete data[kind][key]; save(); return true; }
+        return false;
       }
       function count(kind, prefix) {
         var n = 0;
@@ -634,8 +659,9 @@
       function importBackup(backup) {
         var incoming = backup.progress;
         var next = clone(data);
-        ["lp", "lw", "fp", "fw"].forEach(function (kind) {
+        ["lp", "lw", "fp", "fw", "fx"].forEach(function (kind) {
           var src = incoming[kind] || {};
+          if (!next[kind]) next[kind] = {};
           Object.keys(src).forEach(function (k) { next[kind][k] = 1; });
         });
         next.v = Math.min(
@@ -671,7 +697,7 @@
       }
       return {
         data: function () { return data; },
-        has: has, toggle: toggle, count: count,
+        has: has, toggle: toggle, set: set, count: count,
         setLast: setLast, recordQuiz: recordQuiz, clearAll: clearAll,
         savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
         VERSION: PROGRESS_VERSION
@@ -711,12 +737,38 @@
       if (!w || !w.th) return null;
       return w.id ? "wd:" + w.id : hashWordKey(w);
     }
-    function answerKey(a) {
-      if (!a || !a.th) return null;
-      return a.id ? "sa:" + a.id : "sa:" + contentHash(String(a.th) + "" + String(a.zh || ""));
+    /* 其他收藏（Store.fx）嘅 key：一律「類型前綴 + 條目穩定 id」，
+       同句子／詞語同一套規則 — 只認 id，改字、調位、搬組都唔走位。
+       id 由 tools/assign-ids.js 自動派（q/d/f/t/e/m/l 編號）；
+       俚語、文法／附錄章節、測驗題本身已有 slug id，直接用。
+       萬一有條目未派 id（未跑 assign-ids.js），退返內容 hash，
+       跑完腳本之後收藏頁會將 hash key 對返 id key（見 renderFavorites
+       嘅無主記錄清理之前嘅對照），唔好成頁死。 */
+    function fxKey(type, item, thField, zhField) {
+      if (!item) return null;
+      if (item.id) return type + ":" + item.id;
+      var th = item[thField || "th"];
+      if (!th) return null;
+      return type + ":" + contentHash(String(th) + "" + String(item[zhField || "zh"] || ""));
     }
-    /* v3 正式 key 嘅樣：前綴 + p-/w-/a- 號碼。遷移靠佢分得出邊啲
-       key 已經係 v3（留低）、邊啲係 v2 hash key（要轉）。 */
+    function answerKey(a) { return fxKey("sa", a); }        /* 情景答案 a-#### */
+    function askKey(a) { return fxKey("sq", a); }           /* 情景問句 q-#### */
+    function dialogueKey(l) { return fxKey("dl", l); }      /* 對話句 d-#### */
+    function funcWordKey(w) { return fxKey("gf", w); }      /* 實用功能詞 f-#### */
+    function patternKey(sp) { return fxKey("gp", sp); }     /* 基本句型 t-#### */
+    function grammarSectionKey(sec) { return fxKey("gs", sec, "title_zh", "pattern_zh"); } /* 文法講解章節 slug */
+    function exerciseKey(ex) { return fxKey("ex", ex, "answer_th", "answer_zh"); }         /* 造句練習 e-#### */
+    function slangKey(e) { return fxKey("sg", e); }         /* 俚語 slang-數字 */
+    function songVocabKey(v) { return fxKey("sv", v); }     /* 歌曲重點詞 m-#### */
+    function songLineKey(l) { return fxKey("sn", l); }      /* 歌曲句 l-#### */
+    function appendixKey(sec) { return fxKey("ap", sec, "title_zh", "pattern_zh"); }       /* 附錄章節 slug */
+    function quizKey(q) { return fxKey("qz", q, "question_zh", "explain_zh"); }            /* 測驗題 slug */
+    /* fx 正式 key 嘅樣（備份驗證同遷移清理用）：類型前綴 + id。
+       hash 退路 key 係「類型:小寫英數」，一併接受，唔好誤刪。 */
+    var FX_KEY_RE = /^(sa:a-\d+|sq:q-\d+|dl:d-\d+|gf:f-\d+|gp:t-\d+|ex:e-\d+|sv:m-\d+|sn:l-\d+|sg:slang-\d+|(gs|ap|qz):[a-z0-9]+(-[a-z0-9]+)*|(sa|sq|dl|gf|gp|ex|sg|sv|sn|gs|ap|qz):[a-z0-9]+)$/;
+    /* v3 正式 key 嘅樣：前綴 + p-/w- 號碼。遷移靠佢分得出邊啲
+       key 已經係 v3（留低）、邊啲係 v2 hash key（要轉）。
+       fx 嘅 key 唔經呢度，佢哋一出世就係 id key，見 FX_KEY_RE。 */
     var ID_KEY_RE = /^(ph:p-\d+|wd:w-\d+|sa:a-\d+)$/;
     function isIdKey(k) { return ID_KEY_RE.test(k); }
 
@@ -1199,11 +1251,75 @@
       return CACHE[name];
     }
     function loadMeta() { return loadJSON("meta.json"); }
-    function loadData() { return loadJSON("data.json"); }
+    /* 載入完順手登記「內容相同嘅重複條目」對照（registerFavDups，
+       見進度掣嗰段）：同一內容喺唔同頁／唔同分類出現，收藏狀態
+       要一致、唔可以重複收藏。每份資料只登記一次（__favReg 旗）。 */
+    function loadData() {
+      return loadJSON("data.json").then(function (data) {
+        if (!data.__favReg) {
+          data.__favReg = 1;
+          var lines = [];
+          data.categories.forEach(function (c) {
+            (c.dialogue.lines || []).forEach(function (l) { lines.push({ key: dialogueKey(l), th: l.th, zh: l.zh }); });
+          });
+          registerFavDups("fx", lines);
+        }
+        return data;
+      });
+    }
     function loadVocab() { return loadJSON("vocab.json"); }
-    function loadScenarios() { return loadJSON("scenarios.json"); }
-    function loadGrammar() { return loadJSON("grammar.json"); }
-    function loadExtras() { return loadJSON("extras.json"); }
+    function loadScenarios() {
+      return loadJSON("scenarios.json").then(function (pack) {
+        if (!pack.__favReg) {
+          pack.__favReg = 1;
+          var items = [];
+          pack.scenarios.forEach(function (sc) {
+            sc.exchanges.forEach(function (e) {
+              items.push({ key: askKey(e.ask), th: e.ask.th, zh: e.ask.zh });
+              e.answers.forEach(function (a) { items.push({ key: answerKey(a), th: a.th, zh: a.zh }); });
+            });
+            (sc.full_dialogue || []).forEach(function (l) { items.push({ key: dialogueKey(l), th: l.th, zh: l.zh }); });
+          });
+          registerFavDups("fx", items);
+        }
+        return pack;
+      });
+    }
+    function loadGrammar() {
+      return loadJSON("grammar.json").then(function (pack) {
+        if (!pack.__favReg) {
+          pack.__favReg = 1;
+          var items = [];
+          ((pack.function_words && pack.function_words.groups) || []).forEach(function (g) {
+            g.items.forEach(function (w) { items.push({ key: funcWordKey(w), th: w.th, zh: w.zh }); });
+          });
+          (pack.sentence_patterns || []).forEach(function (sp) { items.push({ key: patternKey(sp), th: sp.th, zh: sp.zh }); });
+          (pack.sections || []).forEach(function (sec) { items.push({ key: grammarSectionKey(sec), th: sec.title_zh, zh: sec.pattern_zh }); });
+          (pack.exercises || []).forEach(function (ex) { items.push({ key: exerciseKey(ex), th: ex.answer_th, zh: ex.answer_zh }); });
+          registerFavDups("fx", items);
+        }
+        return pack;
+      });
+    }
+    function loadExtras() {
+      return loadJSON("extras.json").then(function (x) {
+        if (!x.__favReg) {
+          x.__favReg = 1;
+          var items = [];
+          (x.slang.entries || []).forEach(function (e) { items.push({ key: slangKey(e), th: e.th, zh: e.zh }); });
+          (x.songs.songs || []).forEach(function (song) {
+            (song.vocab || []).forEach(function (v) { items.push({ key: songVocabKey(v), th: v.th, zh: v.zh }); });
+            (song.chorus_lines || []).concat(song.lines || []).forEach(function (l) { items.push({ key: songLineKey(l), th: l.th, zh: l.zh }); });
+          });
+          ((x.appendix && x.appendix.sections) || []).forEach(function (sec) { items.push({ key: appendixKey(sec), th: sec.title_zh, zh: sec.pattern_zh }); });
+          (x.quiz.questions || []).forEach(function (q) {
+            items.push({ key: quizKey(q), th: q.question_zh, zh: q.explain_zh });
+          });
+          registerFavDups("fx", items);
+        }
+        return x;
+      });
+    }
 
     /* ================================================================
        進度遷移（v1 序號 key／v2 內容 hash key → v3 穩定 ID key）＋進度索引
@@ -1304,8 +1420,30 @@
             /* 唔識嘅 key：丟棄，唔好留低垃圾 */
           });
         });
+        /* fx（其他收藏）一出世就係 id key，唔使遷移；淨係清走
+           唔識認嘅垃圾 key。條目已刪嘅無主 key 喺收藏頁清理
+           （嗰度先載齊全部資料對得返）。 */
+        if (!d.fx || typeof d.fx !== "object") { d.fx = {}; changed = true; }
+        Object.keys(d.fx).forEach(function (k) {
+          if (!FX_KEY_RE.test(k)) { delete d.fx[k]; changed = true; }
+        });
         if (d.v !== Store.VERSION) { d.v = Store.VERSION; changed = true; }
         if (changed) Store.save();
+        /* 登記內容相同嘅重複句子／詞語（例如同一個詞出現喺詞庫
+           同幾個分類詞彙，泰文＋中文完全一樣但 id 唔同）：收藏
+           狀態要同步，唔可以一處收藏咗、另一處冇，或者收藏兩次。
+           registerFavDups 會順手合併現有收藏（任何一處收藏咗，
+           全部當收藏咗），之後撳任何一處都一齊開／關。 */
+        var phraseItems = [], wordItems = [];
+        data.categories.forEach(function (c) {
+          c.phrases.forEach(function (p) { phraseItems.push({ key: phraseKey(p), th: p.th, zh: p.zh }); });
+          (c.vocab || []).forEach(function (w) { wordItems.push({ key: wordKey(w), th: w.th, zh: w.zh }); });
+        });
+        bank.groups.forEach(function (g) {
+          g.words.forEach(function (w) { wordItems.push({ key: wordKey(w), th: w.th, zh: w.zh }); });
+        });
+        registerFavDups("fp", phraseItems);
+        registerFavDups("fw", wordItems);
       } catch (e) { /* 遷移失敗唔可以拖死成頁：進度最多今次唔準，下次開站再試 */ }
     }
     /* 進度就緒保證：會顯示進度嘅頁面（分類／詞語／收藏／溫習／搜尋結果）
@@ -1369,9 +1507,11 @@
     function validateBackupMap(value, kind, label, counter) {
       if (value === undefined) return {};
       if (!isPlainObject(value)) backupFail("備份格式唔啱：「" + label + "」應該係一個記錄清單。冇寫入任何進度。");
-      var keyRe = (kind === "lp" || kind === "fp")
-        ? /^(ph:(p-\d+|[a-z0-9]+)|p:[A-Za-z0-9_-]+:\d+)$/
-        : /^(wd:(w-\d+|[a-z0-9]+)|(w|v):[A-Za-z0-9_-]+:\d+)$/;
+      var keyRe = kind === "fx"
+        ? FX_KEY_RE
+        : (kind === "lp" || kind === "fp")
+          ? /^(ph:(p-\d+|[a-z0-9]+)|p:[A-Za-z0-9_-]+:\d+)$/
+          : /^(wd:(w-\d+|[a-z0-9]+)|(w|v):[A-Za-z0-9_-]+:\d+)$/;
       var out = {};
       Object.keys(value).forEach(function (k) {
         counter.total += 1;
@@ -1454,6 +1594,8 @@
         lw: validateBackupMap(raw.progress.lw, "lw", "學咗嘅詞語", counter),
         fp: validateBackupMap(raw.progress.fp, "fp", "收藏句子", counter),
         fw: validateBackupMap(raw.progress.fw, "fw", "收藏詞語", counter),
+        /* fx 係後加嘅其他收藏：舊備份冇呢個欄位就當空，照還原 */
+        fx: validateBackupMap(raw.progress.fx, "fx", "其他收藏", counter),
         last: validateBackupLast(raw.progress.last),
         quiz: validateBackupQuiz(raw.progress.quiz)
       };
@@ -1484,6 +1626,7 @@
           learnedWords: Object.keys(progress.lw).length,
           favoritePhrases: Object.keys(progress.fp).length,
           favoriteWords: Object.keys(progress.fw).length,
+          favoriteExtra: Object.keys(progress.fx).length,
           quizRuns: progress.quiz.runs,
           quizBest: progress.quiz.best
         }
@@ -1549,7 +1692,7 @@
         "</div>" +
         "<h4>主要分頁</h4>" +
         '<a class="ditem" href="#/">主頁</a>' +
-        '<a class="ditem" href="#/favorites">我嘅收藏<span class="n">' + (Store.count("fp") + Store.count("fw")) + ' 項</span></a>' +
+        '<a class="ditem" href="#/favorites">我嘅收藏<span class="n">' + favTotalCount() + ' 項</span></a>' +
         '<a class="ditem" href="#/review">今日溫習<span class="n">每日抽 10 句</span></a>' +
         '<a class="ditem" href="#/backup">進度備份／還原<span class="n">搬網址・換手機</span></a>' +
         '<a class="ditem" href="#/sentences">句子<span class="n">' + meta.stats.phrases + ' 句</span></a>' +
@@ -1958,14 +2101,99 @@
       return (label ? '<div class="xs dim" style="font-weight:700;margin-bottom:5px">' + esc(label) + "</div>" : "") +
         '<div class="wordcards">' + chips + "</div>";
     }
-    /* ---------- 進度掣（學咗／收藏） ---------- */
+    /* ---------- 進度掣（學咗／收藏） ----------
+       收藏掣全站同一款、同一位置（卡嘅朗讀掣行尾段）：未收藏係
+       「☆ 收藏」空心星，已收藏係金色實心「★ 已收藏」，一眼分到；
+       撳完即場切換，唔使 refresh、唔跳頂。窄位（章節標題行、
+       歌曲詞表）用 starOnly 淨出星，觸控範圍照樣夠大。
+       kind：fp 收藏句子、fw 收藏詞語、fx 其他收藏（情景／文法／
+       俚語／歌曲／對話／附錄／測驗，key 帶類型前綴見各 *Key）。 */
     function learnBtn(kind, key) {
       var on = Store.has(kind, key);
       return '<button class="spk act-learn' + (on ? " on" : "") + '" data-' + kind + '="' + esc(key) + '">' + (on ? "✓ 學咗" : "標記學咗") + "</button>";
     }
-    function favBtn(kind, key) {
+    function favBtn(kind, key, starOnly) {
+      if (!key) return "";
       var on = Store.has(kind, key);
-      return '<button class="spk act-fav' + (on ? " on" : "") + '" data-' + kind + '="' + esc(key) + '">' + (on ? "★ 已收藏" : "☆ 收藏") + "</button>";
+      var label = starOnly ? (on ? "★" : "☆") : (on ? "★ 已收藏" : "☆ 收藏");
+      return '<button class="spk act-fav' + (starOnly ? " star-only" : "") + (on ? " on" : "") +
+        '" data-' + kind + '="' + esc(key) + '" aria-pressed="' + (on ? "true" : "false") +
+        '" aria-label="' + (on ? "取消收藏" : "收藏") + '">' + label + "</button>";
+    }
+    function favBtnFx(key, starOnly) { return favBtn("fx", key, starOnly); }
+
+    /* ---------- 收藏去重：內容相同嘅條目狀態同步 ----------
+       全站有唔少「泰文＋中文完全一樣、但 id 唔同」嘅條目（同一個
+       詞出現喺詞庫同幾個分類詞彙、同一句答案出現喺幾個情景…）。
+       如果各收藏各，收藏頁就會見到同一內容出現幾次、唔同頁狀態
+       又唔一致 — 用戶最怕就係呢樣。所以：
+       - 資料載入嗰陣 registerFavDups 登記邊啲 key 係同一內容；
+       - 登記嗰陣合併現有收藏：任何一處收藏咗，全部當收藏咗
+         （舊收藏唔會唔見，淨係補齊其他處嘅狀態）；
+       - 之後撳任何一處收藏／取消，全部一齊開／關；
+       - 收藏頁同一內容只顯示一次，計數亦只計一次（favCountOf）。
+       注意：淨係「泰文＋中文都一樣」先算同一內容；同泰文唔同意思
+       嘅條目唔會俾人夾埋一齊，收藏邊個意思就邊個。 */
+    var FAV_DUP = {}; /* "kind:key" -> [同一內容嘅其他 key（同 kind）] */
+    function registerFavDups(kind, items) {
+      var byContent = {};
+      items.forEach(function (it) {
+        if (!it.key || !it.th) return;
+        var ck = it.th + "''' + SEP + '''" + (it.zh || "");
+        (byContent[ck] = byContent[ck] || []).push(it.key);
+      });
+      var changed = false;
+      Object.keys(byContent).forEach(function (ck) {
+        var keys = byContent[ck];
+        if (keys.length < 2) return;
+        keys.forEach(function (k) {
+          FAV_DUP[kind + ":" + k] = keys.filter(function (x) { return x !== k; });
+        });
+        var anyOn = keys.some(function (k) { return Store.has(kind, k); });
+        if (anyOn) keys.forEach(function (k) { if (Store.set(kind, k, true)) changed = true; });
+      });
+      if (changed) {
+        /* 畫面上已經 render 咗嘅掣即場跟返新狀態 */
+        $all("[data-" + kind + "]").forEach(function (b) {
+          var k = b.getAttribute("data-" + kind);
+          if (Store.has(kind, k)) syncFavBtn(b, true);
+        });
+        refreshProgressBits();
+      }
+    }
+    function syncFavBtn(b, on) {
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "取消收藏" : "收藏");
+      b.textContent = b.classList.contains("star-only") ? (on ? "★" : "☆") : (on ? "★ 已收藏" : "☆ 收藏");
+    }
+    /* 收藏計數（去重後）：同一內容幾多個 key 都只計一次。
+       對照未登記嘅 key（嗰份資料未載入）暫時逐個計，載入登記後
+       refreshProgressBits 會修正返數字。 */
+    function favCountOf(map, kind) {
+      var n = 0;
+      Object.keys(map || {}).forEach(function (k) {
+        var sibs = FAV_DUP[kind + ":" + k] || [];
+        var countedAlready = sibs.some(function (x) { return x < k && map[x]; });
+        if (!countedAlready) n++;
+      });
+      return n;
+    }
+    function favTotalCount() {
+      var d = Store.data();
+      return favCountOf(d.fp, "fp") + favCountOf(d.fw, "fw") + favCountOf(d.fx, "fx");
+    }
+    /* 收藏頁分組數量即場更新：取消收藏嗰陣唔成頁重繪（唔跳位、
+       撳錯可以即刻撳返），淨係改返組標題同大類標題嘅數字。
+       每組容器有 data-favgroup，入面第一個 data-favgroup-count
+       就係嗰組自己嘅數字（大類容器嘅數字喺子組之前，順序保證）。 */
+    function updateFavGroupCounts() {
+      $all("[data-favgroup]").forEach(function (g) {
+        var c = g.querySelector("[data-favgroup-count]");
+        if (c) c.textContent = g.querySelectorAll(".act-fav.on").length;
+      });
+      var t = document.querySelector("[data-fav-total]");
+      if (t) t.textContent = viewEl().querySelectorAll(".act-fav.on").length;
     }
     function catLearned(catId) {
       var keys = PROGRESS_INDEX.catKeys && PROGRESS_INDEX.catKeys[catId];
@@ -1985,7 +2213,7 @@
       if (!META) return "";
       return "已學句子 <b>" + Store.count("lp") + "</b> / " + META.stats.phrases +
         " ・ 已學詞語 <b>" + bankLearnedCount() + "</b> / " + META.vocabStats.words +
-        " ・ 收藏 <b>" + (Store.count("fp") + Store.count("fw")) + "</b> 項" +
+        " ・ 收藏 <b>" + favTotalCount() + "</b> 項" +
         ' ・ <a href="#/backup">備份／還原進度</a>';
     }
     function refreshProgressBits() {
@@ -2096,17 +2324,32 @@
         if (detailObserver) detailObserver.observe(el);
       }
     });
-    /* 學咗／收藏掣：即場切換 Store 同掣嘅樣，唔成頁重繪（唔會跳返去頂） */
+    /* 學咗／收藏掣：即場切換 Store 同掣嘅樣，唔成頁重繪（唔會跳返去頂）。
+       同一條內容喺畫面出現幾次（搜尋結果＋分類頁嗰種同頁重複，
+       或者內容相同嘅重複條目）全部一齊同步，唔會一處已收藏、
+       另一處冇。章節標題行入面嘅星星掣要 preventDefault，
+       唔好撳收藏嗰陣順手收合／展開嗰節。 */
     document.addEventListener("click", function (ev) {
-      var b = ev.target.closest ? ev.target.closest("[data-lp],[data-lw],[data-fp],[data-fw]") : null;
+      var b = ev.target.closest ? ev.target.closest("[data-lp],[data-lw],[data-fp],[data-fw],[data-fx]") : null;
       if (!b) return;
-      var kind = b.hasAttribute("data-lp") ? "lp" : b.hasAttribute("data-lw") ? "lw" : b.hasAttribute("data-fp") ? "fp" : "fw";
+      if (b.closest && b.closest("summary")) ev.preventDefault();
+      var kind = ["lp", "lw", "fp", "fw", "fx"].filter(function (k) { return b.hasAttribute("data-" + k); })[0];
       var key = b.getAttribute("data-" + kind);
       var on = Store.toggle(kind, key);
-      $all('[data-' + kind + '="' + key + '"]').forEach(function (x) {
-        x.classList.toggle("on", on);
-        x.textContent = (kind === "lp" || kind === "lw") ? (on ? "✓ 學咗" : "標記學咗") : (on ? "★ 已收藏" : "☆ 收藏");
+      var keys = [key].concat(FAV_DUP[kind + ":" + key] || []);
+      /* 內容相同嘅重複條目一齊開／關，唔好重複收藏 */
+      keys.slice(1).forEach(function (k) { Store.set(kind, k, on); });
+      keys.forEach(function (k) {
+        $all('[data-' + kind + '="' + k + '"]').forEach(function (x) {
+          if (kind === "lp" || kind === "lw") {
+            x.classList.toggle("on", on);
+            x.textContent = on ? "✓ 學咗" : "標記學咗";
+          } else {
+            syncFavBtn(x, on);
+          }
+        });
       });
+      updateFavGroupCounts();
       refreshProgressBits();
     });
     function dialogueHtml(dlg, withSpeak) {
@@ -2115,7 +2358,7 @@
           thHtml(l.th) +
           '<div class="romline rom">' + esc(l.rom) + "</div>" +
           '<div class="small">' + esc(l.zh) + "</div>" +
-          (withSpeak ? '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + "</div>" : "") +
+          (withSpeak ? '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(dialogueKey(l)) + "</div>" : "") +
           (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") +
           "</div></div>";
       }).join("");
@@ -2166,7 +2409,7 @@
           navCard("#/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
           navCard("#/grammar/patterns", "基本句型", meta.grammarPatternCount + " 個新手最常用句型公式：想要、唔要、喺邊度、等陣，換個詞就砌到新句") +
           navCard("#/grammar/function-words", "實用功能詞", meta.grammarFunctionWordCount + " 個砌句零件：แล้ว（咗）、ยัง（未）、เลย（真係）、นะ（啦），加喺句尾就自己變到新句") +
-          navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子同詞語，集中練最想講嗰啲") +
+          navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、情景、文法同俚語，按分類自動分組，集中練最想講嗰啲") +
           navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
           navCard("#/quiz", "詞彙測驗", "睇中文揀泰文・" + meta.quizCount + " 題即時批改，另有 " + meta.grammarExerciseCount + " 題造句練習") +
           navCard("#/slang", "俚語聽得明", meta.slangCount + " 則本地俚語同粗口，聽明唔亂講") +
@@ -2354,7 +2597,7 @@
             c.dialogue.lines.map(function (l) {
               return '<div class="dline"><div class="who">' + esc(l.speaker) + '</div><div style="flex:1;min-width:0">' + thHtml(l.th) +
                 '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + "</div>" +
-                '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + "</div>" +
+                '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(dialogueKey(l)) + "</div>" +
                 (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") +
                 "</div></div>";
             }).join("");
@@ -2458,13 +2701,13 @@
         var answers = e.answers.map(function (a) {
           return '<div style="margin-top:8px"><div class="xs dim" style="font-weight:700">你答' + (a.when_zh ? "（" + esc(a.when_zh) + "）" : "") + "</div>" +
             gThHtml(a) + gRomHtml(a) + '<div class="small">' + esc(a.zh) + "</div>" +
-            '<div class="spkrow">' + spkBtn(answerTh(a), false, null, gPair(a)) + spkBtn(answerTh(a), true, null, gPair(a)) + "</div>" +
+            '<div class="spkrow">' + spkBtn(answerTh(a), false, null, gPair(a)) + spkBtn(answerTh(a), true, null, gPair(a)) + favBtnFx(answerKey(a)) + "</div>" +
             (a.words && a.words.length ? '<div style="margin-top:6px">' + wordsHtml(a.words, null, true) + "</div>" : "") +
             "</div>";
         }).join("");
-        return '<article class="card"><div class="xs dim" style="font-weight:700">第 ' + (i + 1) + " 問・" + esc(e.ask.who_zh) + "會問</div>" +
+        return '<article class="card"><div class="xs dim" style="font-weight:700">第 ' + (i + 1) + " 問・" + esc(e.ask.who_zh) + "</div>" +
           thHtml(e.ask.th) + '<div class="romline rom">' + esc(e.ask.rom) + '</div><div class="small">' + esc(e.ask.zh) + "</div>" +
-          '<div class="spkrow">' + spkBtn(e.ask.th, false) + spkBtn(e.ask.th, true) + "</div>" +
+          '<div class="spkrow">' + spkBtn(e.ask.th, false) + spkBtn(e.ask.th, true) + favBtnFx(askKey(e.ask)) + "</div>" +
           (e.ask.words && e.ask.words.length ? '<div style="margin-top:6px">' + wordsHtml(e.ask.words, null) + "</div>" : "") +
           answers +
           (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</article>";
@@ -2498,10 +2741,11 @@
         detailSeq += 1;
         var did = "gp" + detailSeq;
         detail = '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">逐詞拆解 ▾</button>' +
+          favBtnFx(patternKey(sp)) +
           '</div><div class="detail" id="' + did + '" style="display:none">' +
           wordsHtml(sp.words, "逐詞拆解（撳卡聽嗰隻字點讀）", true) + "</div>";
       } else {
-        detail = "</div>";
+        detail = favBtnFx(patternKey(sp)) + "</div>";
       }
       return '<article class="card gcard"><div class="zh">' + esc(sp.pattern_zh) + "</div>" + gThHtml(sp) + gRomHtml(sp) +
         '<div class="small">' + esc(sp.zh) + "</div>" +
@@ -2526,9 +2770,10 @@
         var did = "gf" + detailSeq;
         detail = '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句' +
           (fw.examples.length > 1 ? "（" + fw.examples.length + "）" : "") + "＋拆詞 ▾</button>" +
+          favBtnFx(funcWordKey(fw)) +
           '</div><div class="detail" id="' + did + '" style="display:none">' + exs + "</div>";
       } else {
-        detail = "</div>";
+        detail = favBtnFx(funcWordKey(fw)) + "</div>";
       }
       return '<article class="card gcard">' +
         (groupTitle ? '<div class="xs dim" style="margin-bottom:2px">' + esc(groupTitle) + "</div>" : "") +
@@ -2557,7 +2802,8 @@
       }).join("");
       return '<details class="card catd gsec"><summary><span class="grow"><span class="zh">' + esc(s.title_zh) +
         '</span> <span class="badge">' + s.examples.length + ' 例句</span><br><span class="dim small">' + esc(s.pattern_zh) +
-        '</span></span><span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
+        '</span></span>' + favBtnFx(grammarSectionKey(s), true) +
+        '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
         '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
         (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
         (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs + "</div></details>";
@@ -2594,7 +2840,7 @@
       return '<article class="card gcard" data-ex-card="' + key + '"><div class="zh">砌句：' + esc(ex.prompt_zh) + "</div>" +
         '<div class="buildarea" style="margin-top:8px">' + (pickedHtml || '<span class="dim small">撳下面啲詞，按語序砌返句句子出嚟</span>') + "</div>" +
         '<div class="wordchips">' + chipsHtml + "</div>" +
-        '<div class="spkrow"><button class="spk" data-check="' + key + '">檢查答案</button><button class="spk plain" data-clear="' + key + '">清除重砌</button></div>' +
+        '<div class="spkrow"><button class="spk" data-check="' + key + '">檢查答案</button><button class="spk plain" data-clear="' + key + '">清除重砌</button>' + favBtnFx(exerciseKey(ex)) + "</div>" +
         resultHtml + "</article>";
     }
     var grammarBound = false;
@@ -2761,7 +3007,7 @@
         var right = quizState.picked === q.answer_index;
         fb = '<p style="font-weight:700;color:' + (right ? "var(--accent)" : "var(--danger)") + '">' + (right ? "啱！" : "唔啱，正解係第 " + (q.answer_index + 1) + " 個。") + "</p>" +
           (q.explain_zh ? '<p class="note">' + esc(q.explain_zh) + "</p>" : "") +
-          '<div class="spkrow">' + spkBtn(q.options[q.answer_index].th, false) + '<button class="spk" id="quizNext">' + (quizState.idx + 1 >= total ? "睇成績" : "下一題") + "</button></div>";
+          '<div class="spkrow">' + spkBtn(q.options[q.answer_index].th, false) + favBtnFx(quizKey(q)) + '<button class="spk" id="quizNext">' + (quizState.idx + 1 >= total ? "睇成績" : "下一題") + "</button></div>";
       }
       viewEl().innerHTML = '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
         '<p class="lead">' + esc(extras.quiz.desc_zh) + "</p>" +
@@ -2784,40 +3030,43 @@
     /* ================================================================
        俚語 / 歌曲 / 附錄
        ================================================================ */
+    /* 俚語卡（俚語頁＋收藏頁共用） */
+    function slangCard(e) {
+      var warn = e.severity && e.severity !== "俚語";
+      detailSeq += 1;
+      var did = "sl" + detailSeq;
+      return '<article class="card"><div class="zh">' + esc(e.zh) +
+        ' <span class="badge' + (warn ? " warn" : "") + '">' + esc(e.severity) + "</span></div>" +
+        thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + "</div>" +
+        '<p class="note"><b>字面／由來：</b>' + esc(e.literal_zh) + "</p>" +
+        '<p class="note"><b>幾時用：</b>' + esc(e.usage_zh) + "</p>" +
+        (e.warning_zh ? '<p class="note" style="color:var(--danger)">' + esc(e.warning_zh) + "</p>" : "") +
+        '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) +
+        '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句＋拆詞 ▾</button>' +
+        favBtnFx(slangKey(e)) + "</div>" +
+        '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡聽嗰隻字點讀）") + exampleHtml(e.example) +
+        (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</div></article>";
+    }
     function renderSlang(extras) {
       var s = extras.slang;
       viewEl().innerHTML = '<h2 class="page">' + esc(s.title_zh) + '</h2><p class="lead">' + esc(s.desc_zh) + "</p>" +
-        s.entries.map(function (e) {
-          var warn = e.severity && e.severity !== "俚語";
-          detailSeq += 1;
-          var did = "sl" + detailSeq;
-          return '<article class="card"><div class="zh">' + esc(e.zh) +
-            ' <span class="badge' + (warn ? " warn" : "") + '">' + esc(e.severity) + "</span></div>" +
-            thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + "</div>" +
-            '<p class="note"><b>字面／由來：</b>' + esc(e.literal_zh) + "</p>" +
-            '<p class="note"><b>幾時用：</b>' + esc(e.usage_zh) + "</p>" +
-            (e.warning_zh ? '<p class="note" style="color:var(--danger)">' + esc(e.warning_zh) + "</p>" : "") +
-            '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) +
-            '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句＋拆詞 ▾</button></div>' +
-            '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡聽嗰隻字點讀）") + exampleHtml(e.example) +
-            (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</div></article>";
-        }).join("");
+        s.entries.map(slangCard).join("");
     }
     function renderSongs(extras) {
       var s = extras.songs;
       viewEl().innerHTML = '<h2 class="page">' + esc(s.title_zh) + "</h2>" +
         s.songs.map(function (song) {
           var chorus = song.chorus_lines.map(function (l) {
-            return '<div class="exbox">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + "</div>" +
+            return '<div class="exbox">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(songLineKey(l)) + "</div>" +
               (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") + "</div>";
           }).join("");
           var lines = song.lines && song.lines.length ? "<h4 style='margin:12px 0 4px;font-size:15px'>歌詞逐句</h4>" + song.lines.map(function (l) {
-            return '<div style="padding:6px 0;border-bottom:1px dashed var(--border)">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + "</div>" +
+            return '<div style="padding:6px 0;border-bottom:1px dashed var(--border)">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(songLineKey(l)) + "</div>" +
               (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") + "</div>";
           }).join("") : "";
-          var vocab = '<table class="tbl"><tr><th>泰文</th><th>拼音</th><th>中文</th><th>出現</th></tr>' +
+          var vocab = '<table class="tbl"><tr><th>泰文</th><th>拼音</th><th>中文</th><th>出現</th><th>收藏</th></tr>' +
             song.vocab.map(function (v) {
-              return "<tr><td>" + (Prefs.showThai ? esc(v.th) : "") + '</td><td class="rom">' + esc(v.rom) + "</td><td>" + esc(v.zh) + "</td><td>" + v.count_in_song + " 次</td></tr>";
+              return "<tr><td>" + (Prefs.showThai ? esc(v.th) : "") + '</td><td class="rom">' + esc(v.rom) + "</td><td>" + esc(v.zh) + "</td><td>" + v.count_in_song + ' 次</td><td style="text-align:center">' + favBtnFx(songVocabKey(v), true) + "</td></tr>";
             }).join("") + "</table>";
           return '<article class="card flat"><div class="zh" style="font-size:16px">' + esc(song.title) + '</div>' +
             '<div class="small dim">' + esc(song.artist) + "</div>" +
@@ -2828,23 +3077,27 @@
             '<p class="note">' + esc(song.note_zh) + "</p></article>";
         }).join("");
     }
+    /* 附錄章節（附錄頁＋收藏頁共用） */
+    function appendixSectionHtml(s) {
+      var tables = (s.tables || []).map(function (t) {
+        return '<p class="small" style="font-weight:700;margin:10px 0 2px">' + esc(t.title_zh) + '</p><table class="tbl"><tr>' +
+          t.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr>" +
+          t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+      }).join("");
+      return '<details class="card catd gsec"><summary><span class="grow"><span class="zh">' + esc(s.title_zh) + '</span><br><span class="dim small">' + esc(s.pattern_zh) + "</span></span>" +
+        favBtnFx(appendixKey(s), true) +
+        '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
+        '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
+        (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
+        (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") +
+        s.examples.map(function (e) {
+          return '<div class="exbox">' + thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + '</div><div class="small">' + esc(e.zh) + '</div><div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) + "</div>" + bdChipsHtml(e.breakdown) + "</div>";
+        }).join("") + tables + "</div></details>";
+    }
     function renderAppendix(extras) {
       var a = extras.appendix;
       viewEl().innerHTML = '<h2 class="page">' + esc(a.title_zh) + "</h2>" +
-        a.sections.map(function (s) {
-          var tables = (s.tables || []).map(function (t) {
-            return '<p class="small" style="font-weight:700;margin:10px 0 2px">' + esc(t.title_zh) + '</p><table class="tbl"><tr>' +
-              t.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr>" +
-              t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
-          }).join("");
-          return '<details class="card catd"><summary><span class="zh">' + esc(s.title_zh) + '</span><br><span class="dim small">' + esc(s.pattern_zh) + "</span></summary>" +
-            '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
-            (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
-            (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") +
-            s.examples.map(function (e) {
-              return '<div class="exbox">' + thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + '</div><div class="small">' + esc(e.zh) + '</div><div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) + "</div>" + bdChipsHtml(e.breakdown) + "</div>";
-            }).join("") + tables + "</div></details>";
-        }).join("");
+        a.sections.map(appendixSectionHtml).join("");
     }
 
     /* ================================================================
@@ -2961,7 +3214,7 @@
       return {
         learnedPhrases: Store.count("lp"),
         learnedWords: Store.count("lw"),
-        favorites: Store.count("fp") + Store.count("fw"),
+        favorites: favTotalCount(),
         quizRuns: q.runs,
         quizBest: q.best
       };
@@ -3110,7 +3363,7 @@
         var summary = {
           learnedPhrases: s.learnedPhrases,
           learnedWords: s.learnedWords,
-          favorites: s.favoritePhrases + s.favoriteWords,
+          favorites: s.favoritePhrases + s.favoriteWords + (s.favoriteExtra || 0),
           quizRuns: s.quizRuns,
           quizBest: s.quizBest
         };
@@ -3230,38 +3483,227 @@
     /* ================================================================
        我嘅收藏 + 今日溫習
        ================================================================ */
+    /* 收藏頁專用卡：原頁嵌喺其他卡入面嘅內容（情景問答、對話句、
+       歌曲詞句、測驗題、造句練習），喺收藏頁獨立成卡，保留出處
+       同上文，拆解／朗讀／男女版照用，唔使跳返原頁都溫到。 */
+    function favAskCard(sc, e) {
+      return '<article class="card"><div class="xs dim" style="font-weight:700">' + esc(sc.title_zh) + "・" + esc(e.ask.who_zh) + "</div>" +
+        thHtml(e.ask.th) + '<div class="romline rom">' + esc(e.ask.rom) + '</div><div class="small">' + esc(e.ask.zh) + "</div>" +
+        '<div class="spkrow">' + spkBtn(e.ask.th, false) + spkBtn(e.ask.th, true) + favBtnFx(askKey(e.ask)) + "</div>" +
+        (e.ask.words && e.ask.words.length ? '<div style="margin-top:6px">' + wordsHtml(e.ask.words, null) + "</div>" : "") +
+        "</article>";
+    }
+    function favAnswerCard(sc, e, a) {
+      return '<article class="card"><div class="xs dim" style="font-weight:700">' + esc(sc.title_zh) + (a.when_zh ? "・" + esc(a.when_zh) : "") + "</div>" +
+        '<div class="small dim">問：' + esc(e.ask.zh) + "</div>" +
+        gThHtml(a) + gRomHtml(a) + '<div class="small">' + esc(a.zh) + "</div>" +
+        '<div class="spkrow">' + spkBtn(answerTh(a), false, null, gPair(a)) + spkBtn(answerTh(a), true, null, gPair(a)) + favBtnFx(answerKey(a)) + "</div>" +
+        (a.words && a.words.length ? '<div style="margin-top:6px">' + wordsHtml(a.words, null, true) + "</div>" : "") +
+        "</article>";
+    }
+    function favDialogueCard(source, l) {
+      return '<article class="card"><div class="xs dim" style="font-weight:700">' + esc(source) + "・" + esc(l.speaker) + "</div>" +
+        thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + "</div>" +
+        '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(dialogueKey(l)) + "</div>" +
+        (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") +
+        "</article>";
+    }
+    function favSongVocabCard(song, v) {
+      return '<article class="card"><div class="zh">' + esc(v.zh) + ' <span class="badge">歌入面出現 ' + v.count_in_song + " 次</span></div>" +
+        thHtml(v.th) + '<div class="romline rom">' + esc(v.rom) + "</div>" +
+        '<p class="note">' + esc(song.title) + "</p>" +
+        '<div class="spkrow">' + spkBtn(v.th, false) + spkBtn(v.th, true) + favBtnFx(songVocabKey(v)) + "</div>" +
+        exampleHtml(v.example) + "</article>";
+    }
+    function favSongLineCard(song, l) {
+      return '<article class="card"><div class="xs dim" style="font-weight:700">' + esc(song.title) + "</div>" +
+        thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + "</div>" +
+        '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(songLineKey(l)) + "</div>" +
+        (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") +
+        "</article>";
+    }
+    function favQuizCard(q) {
+      var ans = q.options[q.answer_index];
+      return '<article class="card"><div class="xs dim" style="font-weight:700">詞彙測驗</div>' +
+        '<div class="zh">' + esc(q.question_zh) + "</div>" +
+        thHtml(ans.th) + '<div class="romline rom">' + esc(ans.rom) + '</div><div class="small">' + esc(ans.zh) + "</div>" +
+        (q.explain_zh ? '<p class="note">' + esc(q.explain_zh) + "</p>" : "") +
+        '<div class="spkrow">' + spkBtn(ans.th, false) + spkBtn(ans.th, true) + favBtnFx(quizKey(q)) + "</div></article>";
+    }
+    function favExerciseCard(ex) {
+      var ans = { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m };
+      return '<article class="card"><div class="zh">砌句：' + esc(ex.prompt_zh) + "</div>" +
+        gThHtml(ans) + gRomHtml(ans) + '<div class="small">' + esc(ex.answer_zh) + "</div>" +
+        (ex.explain_zh ? '<p class="note">' + esc(ex.explain_zh) + "</p>" : "") +
+        '<div class="spkrow">' + spkBtn(phraseTh(ans), false, null, gPair(ans)) + spkBtn(phraseTh(ans), true, null, gPair(ans)) + favBtnFx(exerciseKey(ex)) + "</div></article>";
+    }
+
+    /* 我嘅收藏：全站可收藏內容集中一頁，按內容原本分類自動分組
+       （句子跟分類、詞語跟詞組／分類詞彙、情景跟情景主題、文法
+       跟功能詞組／句型／講解／練習、俚語跟級別、歌曲跟歌、
+       對話跟分類／情景），每組有標題同數量、可以收合，唔使用戶
+       手動整理；冇收藏嘅組同大類唔顯示。同一內容（泰文＋中文
+       一樣嘅重複條目）只顯示一次。入頁嗰陣順手清理無主記錄
+       （條目已刪）同將舊 hash key 收藏搬去 id key，令標題數量
+       同實際卡數永遠對得返。 */
     function renderFavorites() {
-      Promise.all([loadData(), loadVocab(), ensureProgressReady()]).then(function (arr) {
+      Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(), ensureProgressReady()]).then(function (arr) {
         if (parseHash().head !== "favorites") return;
-        var data = arr[0], bank = arr[1];
+        var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3], extras = arr[4];
         SPK = [];
-        var fp = Store.data().fp, fw = Store.data().fw;
-        var phraseHtml = "";
-        data.categories.forEach(function (c) {
-          c.phrases.forEach(function (p) {
-            var key = phraseKey(p);
-            if (key && fp[key]) phraseHtml += phraseCard(p, c.title_zh, key);
+        var d = Store.data();
+        var liveKeys = { fp: {}, fw: {}, fx: {} };
+        var hashToId = {};
+        function regLive(kind, key, hashKey) {
+          if (key) liveKeys[kind][key] = 1;
+          if (key && hashKey && key !== hashKey) hashToId[kind + ":" + hashKey] = key;
+        }
+        /* 條目描述：key／內容身份／點 render。html 係函數，淨係
+           真係收藏咗先 render，唔好為幾千條未收藏內容起卡。 */
+        function ent(kind, key, hashKey, th, zh, htmlFn) {
+          regLive(kind, key, hashKey);
+          return { kind: kind, key: key, th: th, zh: zh, html: htmlFn };
+        }
+        function entFx(type, item, thField, zhField, htmlFn) {
+          var th = item[thField || "th"], zh = item[zhField || "zh"];
+          var hashKey = th ? type + ":" + contentHash(String(th) + "" + String(zh || "")) : null;
+          return ent("fx", fxKey(type, item, thField, zhField), hashKey, th, zh, htmlFn);
+        }
+        var sections = [
+          { title: "句子", groups: data.categories.map(function (c) {
+              return { title: c.title_zh, entries: c.phrases.map(function (p) {
+                return ent("fp", phraseKey(p), hashPhraseKey(p), p.th, p.zh, function () { return phraseCard(p, null, phraseKey(p)); });
+              }) };
+            }) },
+          { title: "詞語", groups: bank.groups.map(function (g) {
+              return { title: g.title_zh, source: "詞庫", entries: g.words.map(function (w) {
+                return ent("fw", wordKey(w), hashWordKey(w), w.th, w.zh, function () { return bankWordCard(w, null, wordKey(w)); });
+              }) };
+            }).concat(data.categories.map(function (c) {
+              return { title: c.title_zh, source: "分類詞彙", entries: (c.vocab || []).map(function (v) {
+                return ent("fw", wordKey(v), hashWordKey(v), v.th, v.zh, function () { return catVocabCard(c, v); });
+              }) };
+            })) },
+          { title: "情景問答", groups: scen.scenarios.map(function (sc) {
+              var entries = [];
+              sc.exchanges.forEach(function (e) {
+                entries.push(entFx("sq", e.ask, null, null, function () { return favAskCard(sc, e); }));
+                e.answers.forEach(function (a) {
+                  entries.push(entFx("sa", a, null, null, function () { return favAnswerCard(sc, e, a); }));
+                });
+              });
+              return { title: sc.title_zh, entries: entries };
+            }) },
+          { title: "對話句", groups: data.categories.map(function (c) {
+              return { title: c.title_zh, source: "分類對話", entries: (c.dialogue.lines || []).map(function (l) {
+                return entFx("dl", l, null, null, function () { return favDialogueCard(c.title_zh, l); });
+              }) };
+            }).concat(scen.scenarios.map(function (sc) {
+              return { title: sc.title_zh, source: "情景對話", entries: (sc.full_dialogue || []).map(function (l) {
+                return entFx("dl", l, null, null, function () { return favDialogueCard(sc.title_zh, l); });
+              }) };
+            })) },
+          { title: "文法", groups: ((gram.function_words && gram.function_words.groups) || []).map(function (g) {
+              return { title: "功能詞・" + g.title_zh, entries: g.items.map(function (w) {
+                return entFx("gf", w, null, null, function () { return functionWordCard(w, null); });
+              }) };
+            }).concat([
+              { title: "基本句型", entries: (gram.sentence_patterns || []).map(function (sp) {
+                  return entFx("gp", sp, null, null, function () { return sentencePatternCard(sp); });
+                }) },
+              { title: "文法講解", entries: (gram.sections || []).map(function (sec) {
+                  return entFx("gs", sec, "title_zh", "pattern_zh", function () { return grammarSectionHtml(sec); });
+                }) },
+              { title: "造句練習", entries: (gram.exercises || []).map(function (ex) {
+                  return entFx("ex", ex, "answer_th", "answer_zh", function () { return favExerciseCard(ex); });
+                }) }
+            ]) },
+          { title: "俚語", groups: (function () {
+              var levels = [];
+              extras.slang.entries.forEach(function (e) { if (levels.indexOf(e.severity) < 0) levels.push(e.severity); });
+              return levels.map(function (lv) {
+                return { title: lv, entries: extras.slang.entries.filter(function (e) { return e.severity === lv; }).map(function (e) {
+                  return entFx("sg", e, null, null, function () { return slangCard(e); });
+                }) };
+              });
+            })() },
+          { title: "歌曲", groups: extras.songs.songs.map(function (song) {
+              var entries = (song.chorus_lines || []).concat(song.lines || []).map(function (l) {
+                return entFx("sn", l, null, null, function () { return favSongLineCard(song, l); });
+              }).concat((song.vocab || []).map(function (v) {
+                return entFx("sv", v, null, null, function () { return favSongVocabCard(song, v); });
+              }));
+              return { title: song.title, entries: entries };
+            }) },
+          { title: "附錄", groups: [
+              { title: "附錄速查", entries: ((extras.appendix && extras.appendix.sections) || []).map(function (sec) {
+                  return entFx("ap", sec, "title_zh", "pattern_zh", function () { return appendixSectionHtml(sec); });
+                }) }
+            ] },
+          { title: "測驗題", groups: [
+              { title: "詞彙測驗", entries: extras.quiz.questions.map(function (q) {
+                  return entFx("qz", q, "question_zh", "explain_zh", function () { return favQuizCard(q); });
+                }) }
+            ] }
+        ];
+        /* 清理：hash key 收藏搬去 id key；無主記錄（條目已刪）刪走。
+           淨係喺全部資料載齊嘅呢度做，唔好喺其他頁誤刪。 */
+        var changed = false;
+        ["fp", "fw", "fx"].forEach(function (kind) {
+          Object.keys(d[kind]).forEach(function (k) {
+            var target = hashToId[kind + ":" + k];
+            if (target && target !== k) {
+              d[kind][target] = 1;
+              (FAV_DUP[kind + ":" + target] || []).forEach(function (x) { d[kind][x] = 1; });
+              delete d[kind][k];
+              changed = true;
+            } else if (!liveKeys[kind][k]) {
+              delete d[kind][k];
+              changed = true;
+            }
           });
         });
-        var wordHtml = "";
-        bank.groups.forEach(function (g) {
-          g.words.forEach(function (w) {
-            var key = wordKey(w);
-            if (key && fw[key]) wordHtml += bankWordCard(w, g.title_zh, key);
+        if (changed) { Store.save(); refreshProgressBits(); }
+        /* 去重顯示：同一內容（同 kind、泰文＋中文一樣）只出一次，
+           出邊一組就跟返第一個遇到嘅原本分類。 */
+        var seenContent = {};
+        function take(en) {
+          if (!en.key || !Store.has(en.kind, en.key)) return false;
+          var ck = en.kind + "" + en.th + "" + (en.zh || "");
+          if (seenContent[ck]) return false;
+          seenContent[ck] = 1;
+          return true;
+        }
+        var total = 0, body = "";
+        sections.forEach(function (sec) {
+          var secCount = 0, groupsHtml = "";
+          sec.groups.forEach(function (g) {
+            var cards = [];
+            g.entries.forEach(function (en) { if (take(en)) cards.push(en.html()); });
+            if (!cards.length) return;
+            secCount += cards.length;
+            groupsHtml += '<details class="card favgroup" data-favgroup open><summary><span class="grow"><span class="zh">' +
+              esc(g.title) + "</span>" +
+              (g.source ? ' <span class="dim small">' + esc(g.source) + "</span>" : "") +
+              ' <span class="badge"><span data-favgroup-count>' + cards.length + '</span> 項</span></span>' +
+              '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
+              '<div class="favgroup-body">' + cards.join("") + "</div></details>";
           });
-        });
-        data.categories.forEach(function (c) {
-          c.vocab.forEach(function (v) {
-            var key = wordKey(v);
-            if (key && fw[key]) wordHtml += catVocabCard(c, v);
-          });
+          if (!secCount) return;
+          total += secCount;
+          body += '<div data-favgroup><h3 class="sec">' + esc(sec.title) +
+            '（<span data-favgroup-count>' + secCount + "</span>）</h3>" + groupsHtml + "</div>";
         });
         viewEl().innerHTML = '<h2 class="page">我嘅收藏</h2>' +
-          '<p class="lead">收藏咗嘅句子同詞語集中喺呢度，隨時返嚟練。撳多次「★ 已收藏」就會取消收藏。</p>' +
-          "<h3 class='sec'>收藏句子（" + Store.count("fp") + "）</h3>" +
-          (phraseHtml || '<p class="dim">未有收藏句子。喺句子卡撳「☆ 收藏」就會出現喺呢度。</p>') +
-          "<h3 class='sec'>收藏詞語（" + Store.count("fw") + "）</h3>" +
-          (wordHtml || '<p class="dim">未有收藏詞語。喺詞語卡撳「☆ 收藏」就會出現喺呢度。</p>');
+          (total
+            ? '<p class="lead">共 <span data-fav-total>' + total + "</span> 項，按原本分類自動分組，撳組標題可以收合。撳多次「★ 已收藏」就會取消收藏；拆解、朗讀、男女版照用，唔使跳返原頁。</p>" + body
+            : '<p class="lead">未有收藏。全站內容都可以收藏：句子、詞語、情景問答、對話句、文法功能詞同句型、俚語、歌曲詞句、附錄同測驗題，卡上面撳「☆ 收藏」就會出現喺呢度，仲會自動按分類分組。</p>' +
+              '<div class="grid2">' +
+                navCard("#/sentences", "去句子", "日常對話句，逐句收藏") +
+                navCard("#/vocab", "去詞語", "三階段詞庫，逐詞收藏") +
+                navCard("#/scenarios", "去情景問答", "店員問咩、你點答，都收藏得") +
+                navCard("#/grammar", "去文法", "功能詞、句型、講解、練習") +
+              "</div>");
       }).catch(loadError);
     }
     function renderReview() {
