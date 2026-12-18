@@ -19,6 +19,7 @@
         --accent-soft: #e9f0ed;
         --on-accent: #ffffff;
         --gold: #8f6214;
+        --gold-soft: #f6ead2; /* 收藏掣未收藏狀態嘅淡金底 */
         --rom-c: #0b5d50;
         --thai-c: #8a5a13;
         --chip-bg: #edf3ef;
@@ -43,6 +44,7 @@
           --accent-soft: #173029;
           --on-accent: #05231b;
           --gold: #d9a84e;
+          --gold-soft: #2c2310;
           --rom-c: #3ec2a4;
           --thai-c: #dfa94f;
           --chip-bg: #15211c;
@@ -174,10 +176,21 @@
       .spk.speak { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
       .spk.slow { background: transparent; border-color: var(--rom-c); color: var(--rom-c); }
       .spk.slow.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      /* 收藏掣（全站同一款）：未收藏唔好灰色隱形 — 淡金底＋金色
+         描邊＋金色星星文字，一眼知撳得（參考主流網站收藏掣做法）；
+         已收藏金色實心＋深色字，對比明顯。 */
+      .spk.act-fav {
+        background: var(--gold-soft); border-color: var(--gold); color: var(--gold);
+        font-weight: 700; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+      }
       .spk.act-fav.on { background: var(--gold); border-color: var(--gold); color: #3a2703; }
+      @media (hover: hover) {
+        .spk.act-fav:hover { box-shadow: inset 0 0 0 1px var(--gold); }
+      }
+      .spk.act-fav:active { transform: scale(.97); }
       /* 窄位用嘅星星掣（文法／附錄章節標題行、歌曲重點詞表）：
          淨出星，觸控範圍照樣夠大，唔好遮住標題 */
-      .spk.star-only { padding: 0 10px; min-width: 40px; justify-content: center; font-size: 15px; flex: none; }
+      .spk.star-only { padding: 0 10px; min-width: 42px; justify-content: center; font-size: 16px; flex: none; }
       details > summary .spk { flex: none; }
       .spk.plain { background: transparent; }
       .toggle {
@@ -192,22 +205,51 @@
         padding: 5px 9px; font-size: 13px; text-align: left; line-height: 1.4; color: var(--text);
       }
       .wchip .r { color: var(--rom-c); font-weight: 600; font-size: 12px; }
-      /* ---------- 逐詞小卡片：撳落去即刻讀嗰隻字 ---------- */
+      /* 文法／附錄角色拆解詞片：左邊撳落朗讀，右邊星星收藏，
+         兩個掣分開，唔好互相干擾（唔可以掣入面再包掣）。 */
+      .bdchip { display: inline-flex; align-items: stretch; padding: 0; overflow: hidden; min-height: 32px; }
+      .wchip-speak {
+        border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+        padding: 5px 3px 5px 9px; line-height: 1.4;
+      }
+      .bdchip:has(> .wchip-speak.speaking) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .bdchip:has(> .wchip-speak.speaking) .r { color: var(--on-accent); }
+      /* ---------- 逐詞小卡片：撳卡朗讀嗰隻字，撳星收藏 ---------- */
       .wordcards { display: flex; flex-wrap: wrap; gap: 6px; }
       .wcard {
-        display: inline-flex; align-items: center; gap: 8px;
+        display: inline-flex; align-items: stretch;
         background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 10px;
-        padding: 6px 8px 6px 10px; text-align: left; color: var(--text); line-height: 1.3;
+        overflow: hidden; color: var(--text); line-height: 1.3;
       }
-      .wcard:active { background: var(--accent-soft); }
+      .wc-speak {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+        padding: 6px 3px 6px 10px;
+      }
+      .wc-speak:active { background: var(--accent-soft); }
       .wcard .wc-main { display: flex; flex-direction: column; min-width: 0; }
       .wcard .wc-rom { color: var(--rom-c); font-weight: 700; font-size: 14px; }
       .wcard .wc-zh { font-size: 13px; }
       .wcard .wc-th { font-size: 13px; color: var(--thai-c); }
       .wcard .wc-ic { color: var(--accent); flex: none; display: inline-flex; }
       .wcard .wc-ic svg { width: 15px; height: 15px; }
-      .wcard.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-      .wcard.speaking .wc-rom, .wcard.speaking .wc-zh, .wcard.speaking .wc-th, .wcard.speaking .wc-ic { color: var(--on-accent); }
+      .wcard:has(> .wc-speak.speaking) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .wcard:has(> .wc-speak.speaking) .wc-rom, .wcard:has(> .wc-speak.speaking) .wc-zh,
+      .wcard:has(> .wc-speak.speaking) .wc-th, .wcard:has(> .wc-speak.speaking) .wc-ic { color: var(--on-accent); }
+      /* 拆詞卡收藏星：同全站收藏掣同一套金色 — 未收藏淡金底＋
+         金色空心星，已收藏金色實心底＋深色實心星。闊度夠手指撳，
+         高度跟足張卡，唔好搞擠卡入面啲字。 */
+      .wc-fav {
+        flex: none; width: 36px; border: 0; border-left: 1px dashed var(--gold);
+        background: var(--gold-soft); color: var(--gold); font-size: 17px; line-height: 1;
+        padding: 0; cursor: pointer; transition: background .15s ease, color .15s ease;
+      }
+      .bdchip .wc-fav { width: 34px; font-size: 15px; }
+      .wc-fav.on { background: var(--gold); color: #3a2703; }
+      @media (hover: hover) {
+        .wc-fav:hover { box-shadow: inset 0 0 0 1px var(--gold); }
+      }
+      .wc-fav:active { transform: scale(.94); }
       .exbox { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; margin-top: 8px; }
       .badge {
         display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px;
@@ -522,7 +564,8 @@
        學習進度 Store（全部存瀏覽器 localStorage，唔經任何伺服器）：
        - lp 學咗嘅句子、lw 學咗嘅詞語、fp 收藏句子、fw 收藏詞語
        - fx 其他收藏（情景問答、對話句、文法、俚語、歌曲、附錄、
-         測驗題、造句練習）：key 帶類型前綴，見下面各 *Key 函數
+         測驗題、造句練習、逐詞拆解詞）：key 帶類型前綴，見下面
+         各 *Key 函數同「逐詞拆解收藏」一段
        - last 上次睇到邊頁（主頁「繼續學習」用）、quiz 測驗成績記錄
        【進度 key 規則・維護必讀】key 係資料入面嘅「穩定 ID」，唔係位置、
        唔係內容：句子 key = "ph:" + 條目 id（例如 ph:p-0001），詞語 key =
@@ -764,8 +807,10 @@
     function appendixKey(sec) { return fxKey("ap", sec, "title_zh", "pattern_zh"); }       /* 附錄章節 slug */
     function quizKey(q) { return fxKey("qz", q, "question_zh", "explain_zh"); }            /* 測驗題 slug */
     /* fx 正式 key 嘅樣（備份驗證同遷移清理用）：類型前綴 + id。
-       hash 退路 key 係「類型:小寫英數」，一併接受，唔好誤刪。 */
-    var FX_KEY_RE = /^(sa:a-\d+|sq:q-\d+|dl:d-\d+|gf:f-\d+|gp:t-\d+|ex:e-\d+|sv:m-\d+|sn:l-\d+|sg:slang-\d+|(gs|ap|qz):[a-z0-9]+(-[a-z0-9]+)*|(sa|sq|dl|gf|gp|ex|sg|sv|sn|gs|ap|qz):[a-z0-9]+)$/;
+       hash 退路 key 係「類型:小寫英數」，一併接受，唔好誤刪。
+       bw: 係逐詞拆解詞收藏（拆解詞冇 id，用泰文＋核心意思
+       hash，見「逐詞拆解收藏」一段），一併接受。 */
+    var FX_KEY_RE = /^(sa:a-\d+|sq:q-\d+|dl:d-\d+|gf:f-\d+|gp:t-\d+|ex:e-\d+|sv:m-\d+|sn:l-\d+|sg:slang-\d+|(gs|ap|qz):[a-z0-9]+(-[a-z0-9]+)*|(sa|sq|dl|gf|gp|ex|sg|sv|sn|gs|ap|qz|bw):[a-z0-9]+)$/;
     /* v3 正式 key 嘅樣：前綴 + p-/w- 號碼。遷移靠佢分得出邊啲
        key 已經係 v3（留低）、邊啲係 v2 hash key（要轉）。
        fx 嘅 key 唔經呢度，佢哋一出世就係 id key，見 FX_KEY_RE。 */
@@ -2083,20 +2128,24 @@
         (ex.words && ex.words.length ? '<div style="margin-top:8px">' + wordsHtml(ex.words, "例句逐詞拆解", true) + "</div>" : "") +
         "</div>";
     }
-    /* 逐詞小卡片：每隻字一張卡（羅馬拼音＋中文解釋＋泰文），撳落去即刻讀嗰隻字。
+    /* 逐詞小卡片：每隻字一張卡（羅馬拼音＋中文解釋＋泰文），撳卡即刻
+       讀嗰隻字，右邊星星收藏／取消（bdFavBtn，見「逐詞拆解收藏」）。
        label 傳 null 就唔出標題（對話句入面用，費事太嘈）。
        genderSwitch=true 嗰陣，有 th_m／rom_m／zh_m 嘅卡（禮貌尾、代詞）
-       跟男女聲原地換字換朗讀；對話／對方講嘅句子唔傳，卡跟返講者本身。 */
+       跟男女聲原地換字換朗讀；對話／對方講嘅句子唔傳，卡跟返講者本身。
+       收藏身份用返資料入面嘅基本版（女版 th／zh），男女模式共用
+       同一個收藏，唔會男版女版各收藏一次。 */
     function wordsHtml(words, label, genderSwitch) {
       if (!words || !words.length) return "";
+      ensureBreakdownIndex();
       var chips = words.map(function (w) {
         var sw = genderSwitch && w.th_m;
         var id = regSpk(sw ? phraseTh(w) : w.th, false, sw ? gPair(w) : null);
-        return '<button class="wcard" data-spk="' + id + '" aria-label="聽呢個詞：' + esc(w.zh) + '">' +
+        return '<span class="wcard"><button class="wc-speak" data-spk="' + id + '" aria-label="聽呢個詞：' + esc(w.zh) + '">' +
           '<span class="wc-main">' + gText("wc-rom rom", w.rom, sw ? w.rom_m : null) +
           gText("wc-zh", w.zh, sw ? w.zh_m : null) +
           (Prefs.showThai ? gText("wc-th th", w.th, sw ? w.th_m : null) : "") +
-          '</span><span class="wc-ic">' + ICON_SPK + "</span></button>";
+          '</span><span class="wc-ic">' + ICON_SPK + "</span></button>" + bdFavBtn(w) + "</span>";
       }).join("");
       return (label ? '<div class="xs dim" style="font-weight:700;margin-bottom:5px">' + esc(label) + "</div>" : "") +
         '<div class="wordcards">' + chips + "</div>";
@@ -2164,7 +2213,10 @@
     function syncFavBtn(b, on) {
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.setAttribute("aria-label", on ? "取消收藏" : "收藏");
+      /* 拆詞卡星星（data-bw）標籤講明係收藏嗰個詞，唔好同成句收藏撈亂 */
+      b.setAttribute("aria-label", b.hasAttribute("data-bw")
+        ? (on ? "取消收藏呢個詞" : "收藏呢個詞")
+        : (on ? "取消收藏" : "收藏"));
       b.textContent = b.classList.contains("star-only") ? (on ? "★" : "☆") : (on ? "★ 已收藏" : "☆ 收藏");
     }
     /* 收藏計數（去重後）：同一內容幾多個 key 都只計一次。
@@ -2188,12 +2240,303 @@
        每組容器有 data-favgroup，入面第一個 data-favgroup-count
        就係嗰組自己嘅數字（大類容器嘅數字喺子組之前，順序保證）。 */
     function updateFavGroupCounts() {
+      /* 唔計拆詞卡星星（.wc-fav）：收藏卡入面嘅逐詞拆解都有星，
+         計埋入去組數量就會多過實際卡數。淨計卡本身嘅收藏掣。 */
       $all("[data-favgroup]").forEach(function (g) {
         var c = g.querySelector("[data-favgroup-count]");
-        if (c) c.textContent = g.querySelectorAll(".act-fav.on").length;
+        if (c) c.textContent = g.querySelectorAll(".act-fav.on:not(.wc-fav)").length;
       });
       var t = document.querySelector("[data-fav-total]");
-      if (t) t.textContent = viewEl().querySelectorAll(".act-fav.on").length;
+      if (t) t.textContent = viewEl().querySelectorAll(".act-fav.on:not(.wc-fav)").length;
+    }
+
+    /* ================================================================
+       逐詞拆解收藏（拆詞卡右邊粒星）
+       拆解詞喺資料入面冇 id（佢哋係句子嘅一部分，唔係獨立條目），
+       所以收藏身份用「泰文＋核心意思」hash：bw:<hash>，存喺 fx。
+       核心意思 = 中文解釋去掉括號入面嘅語境註解（例如「好（สบายดี
+       ＝我幾好）」核心係「好」），令同一詞喺唔同句、註解唔同都
+       認得返係同一個收藏；同泰文唔同意思（เป็น「係」vs「唔緊要」、
+       ช้า「慢」vs「遲」）核心唔同，唔會夾埋。男女版共用基本版
+       （女版 th／zh）做身份，唔會各收藏一次。
+       去重（唔好同詞庫重複收藏）：全份資料載齊之後
+       buildBreakdownIndex() 會將每個拆詞身份對返詞庫／分類詞彙／
+       功能詞／歌曲重點詞入面「同一泰文＋同一意思」嘅條目
+       （意思比對：中文解釋完全一樣，或者拆開嘅意思詞有重疊，
+       粵語／書面語同義詞會先統一，例如係＝是、唔＝不、邊度＝哪裡）。
+       對得上嘅拆詞星直接改用嗰條條目本身嘅收藏 key（fw 或者
+       fx gf:／sv:），之前用 bw: 收藏咗嘅狀態會搬過去、bw: key
+       刪走 — 所以喺拆詞卡收藏同喺詞庫收藏係同一件事，狀態全站
+       同步，收藏頁只顯示一次、計數只計一次，顯示喺原本分類。
+       對唔上嘅（拆解獨有詞，例如นะคะ、ได้「得唔得」）保留 bw:
+       key，收藏頁「拆詞收藏」一節按出處分類分組顯示，卡上面有
+       泰文＋拼音＋中文＋出處句子。呢啲身份入面，同一泰文、意思
+       詞有重疊嘅寫法變體（บ้าง「一啲／吓」同「吓」）會登記做
+       同一組（FAV_DUP），狀態同步、收藏頁只出一張。
+       索引未建好之前（資料背景載入緊）星星先用 bw: key 照常運作，
+       建好嗰陣畫面上嘅星會原地升級做對應條目 key 兼同步狀態，
+       用戶唔使 refresh。備份／還原包埋 bw: key（FX_KEY_RE 已接受），
+       舊備份冇 bw: 照還原；還原返嚟嘅 bw: 收藏會喺索引建好嗰陣
+       自動搬去對應條目。
+       ================================================================ */
+    function bdCore(zh) {
+      var s = String(zh == null ? "" : zh);
+      var c = s.replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+      if (c) return c;
+      /* 成個解釋都係括號入面（例如「（女性禮貌語尾）」、
+         「（連接詞：ขอบคุณที่…＝多謝你幫忙）」）：攞括號入面
+         第一段做核心，唔好成句語境註解當意思，唔係同一詞喺
+         唔同句會變成幾個唔同收藏。 */
+      var inner = s.replace(/[（）()]/g, "").trim();
+      return inner.split(/[：:=＝]/)[0].trim() || inner;
+    }
+    /* 粵語／書面語同義詞統一：拆解解釋多數用粵語（係、唔、邊度），
+       詞庫解釋有啲用書面語（是、不、哪裡），唔統一就對唔返同一意思。 */
+    var BD_SYN = {
+      "係": "是", "唔": "不", "冇": "沒", "邊度": "哪裡", "邊": "哪", "邊個": "哪個",
+      "呢個": "這個", "呢度": "這裡", "呢啲": "這些", "嗰個": "那個", "嗰度": "那裡",
+      "嗰啲": "那些", "嚟": "來", "俾": "給", "嘅": "的", "喺": "在", "仲": "還",
+      "點樣": "怎麼", "咩": "什麼", "乜嘢": "什麼", "幾多": "多少", "點解": "為什麼",
+      "而家": "現在", "依家": "現在", "尋日": "昨天", "聽日": "明天", "今日": "今天", "咗": "了"
+    };
+    function bdNormToken(t) {
+      t = t.replace(/[？?。！!…]+$/, "");
+      if (t.length > 1) t = t.replace(/呀$/, ""); /* 未呀→未、得呀→得；淨係「呀」就保留 */
+      if (BD_SYN[t]) return BD_SYN[t];
+      t = t.replace(/女聲/g, "女仔").replace(/男聲/g, "男仔")
+           .replace(/女性/g, "女仔").replace(/男性/g, "男仔")
+           .replace(/語尾/g, "尾音");
+      return BD_SYN[t] || t;
+    }
+    /* 中文解釋拆做意思詞清單：「係／處於」→ [是, 處於]、「耐、久」→ [耐, 久] */
+    function bdTokens(zh) {
+      var seen = {}, out = [];
+      bdCore(zh).split(/[／、，;；\/·・：:…\s]+/).forEach(function (t) {
+        t = bdNormToken(t.trim());
+        if (t && !seen[t]) { seen[t] = 1; out.push(t); }
+      });
+      return out;
+    }
+    function bdKeyOf(w) { return "bw:" + contentHash(String(w.th) + "" + bdCore(w.zh)); }
+    var BD_ALIAS = {};  /* bw key -> {kind, key}：對得上詞庫等條目嘅拆詞身份 */
+    var BD_IDENT = null; /* bw key -> 身份資料（收藏頁「拆詞收藏」用），索引建好先有 */
+    var _bdPromise = null;
+    /* 拆詞卡星星掣：索引建好兼對得上條目就直接用嗰條條目嘅 key，
+       未建好／對唔上就用 bw: key。data-bw 永遠留低，索引建好嗰陣
+       靠佢原地升級畫面上已經 render 咗嘅星。 */
+    function bdFavBtn(w) {
+      var bw = bdKeyOf(w);
+      var a = BD_ALIAS[bw];
+      var kind = a ? a.kind : "fx", key = a ? a.key : bw;
+      var on = Store.has(kind, key) || Store.has("fx", bw);
+      return '<button class="wc-fav act-fav star-only' + (on ? " on" : "") + '" data-' + kind + '="' + esc(key) +
+        '" data-bw="' + esc(bw) + '" aria-pressed="' + (on ? "true" : "false") +
+        '" aria-label="' + (on ? "取消收藏呢個詞" : "收藏呢個詞") + '">' + (on ? "★" : "☆") + "</button>";
+    }
+    /* 背景載齊五份資料先建索引（第一次 render 拆詞卡嗰陣觸發，
+       唔阻塞首屏；之後全部用快取）。載入失敗就下次再試，
+       星星用 bw: key 照常運作，唔會死。 */
+    function ensureBreakdownIndex() {
+      if (_bdPromise) return _bdPromise;
+      _bdPromise = Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(), ensureProgressReady()])
+        .then(function (arr) { buildBreakdownIndex(arr[0], arr[1], arr[2], arr[3], arr[4]); })
+        .catch(function () { _bdPromise = null; });
+      return _bdPromise;
+    }
+    function buildBreakdownIndex(data, bank, scen, gram, extras) {
+      if (BD_IDENT) return;
+      /* 候選條目：詞庫／分類詞彙（fw）、功能詞／歌曲重點詞（fx）。
+         prio 係意思分數打和嗰陣嘅優先次序：詞庫 > 功能詞 >
+         分類詞彙 > 歌曲重點詞（顯示喺邊個原本分類跟呢個揀）。 */
+      var candByTh = {};
+      function addCand(kind, key, th, zh, prio) {
+        if (!key || !th) return;
+        var tokenSet = {};
+        bdTokens(zh).forEach(function (t) { tokenSet[t] = 1; });
+        (candByTh[th] = candByTh[th] || []).push(
+          { kind: kind, key: key, zh: zh, core: bdCore(zh), tokenSet: tokenSet, prio: prio });
+      }
+      bank.groups.forEach(function (g) {
+        g.words.forEach(function (w) { addCand("fw", wordKey(w), w.th, w.zh, 0); });
+      });
+      ((gram.function_words && gram.function_words.groups) || []).forEach(function (g) {
+        g.items.forEach(function (w) { addCand("fx", funcWordKey(w), w.th, w.zh, 1); });
+      });
+      data.categories.forEach(function (c) {
+        (c.vocab || []).forEach(function (w) { addCand("fw", wordKey(w), w.th, w.zh, 2); });
+      });
+      (extras.songs.songs || []).forEach(function (song) {
+        (song.vocab || []).forEach(function (v) { addCand("fx", songVocabKey(v), v.th, v.zh, 3); });
+      });
+      /* 掃晒全站拆解位，登記每個拆詞身份同佢第一次出現嘅出處
+         （收藏頁「拆詞收藏」分組同出處句子用第一次出現嗰個）。 */
+      var ident = {};
+      function scan(words, srcGroup, src) {
+        (words || []).forEach(function (w) {
+          if (!w || !w.th) return;
+          var k = bdKeyOf(w);
+          if (!ident[k]) {
+            ident[k] = {
+              key: k, th: w.th, zh: w.zh, rom: w.rom,
+              th_m: w.th_m || null, rom_m: w.rom_m || null, zh_m: w.zh_m || null,
+              core: bdCore(w.zh), tokens: bdTokens(w.zh),
+              srcGroup: srcGroup, src: src, target: null
+            };
+          }
+        });
+      }
+      function srcOf(o) { return { th: o.th, rom: o.rom, zh: o.zh, th_m: o.th_m || null, rom_m: o.rom_m || null }; }
+      data.categories.forEach(function (c) {
+        c.phrases.forEach(function (p) {
+          scan(p.words, c.title_zh, srcOf(p));
+          if (p.example) scan(p.example.words, c.title_zh, srcOf(p.example));
+        });
+        (c.dialogue.lines || []).forEach(function (l) { scan(l.words, c.title_zh + "・對話", srcOf(l)); });
+      });
+      bank.groups.forEach(function (g) {
+        g.words.forEach(function (w) { if (w.example) scan(w.example.words, "詞庫・" + g.title_zh, srcOf(w.example)); });
+      });
+      scen.scenarios.forEach(function (sc) {
+        sc.exchanges.forEach(function (e) {
+          scan(e.ask.words, sc.title_zh, srcOf(e.ask));
+          e.answers.forEach(function (a) { scan(a.words, sc.title_zh, srcOf(a)); });
+        });
+        (sc.full_dialogue || []).forEach(function (l) { scan(l.words, sc.title_zh + "・對話", srcOf(l)); });
+      });
+      (gram.sentence_patterns || []).forEach(function (sp) { scan(sp.words, "文法・基本句型", srcOf(sp)); });
+      ((gram.function_words && gram.function_words.groups) || []).forEach(function (g) {
+        g.items.forEach(function (fw) {
+          fw.examples.forEach(function (e) { scan(e.words, "文法・功能詞", srcOf(e)); });
+        });
+      });
+      (gram.sections || []).forEach(function (sec) {
+        sec.examples.forEach(function (e) { scan(e.breakdown, "文法・" + sec.title_zh, srcOf(e)); });
+      });
+      (extras.slang.entries || []).forEach(function (e) {
+        scan(e.words, "俚語", srcOf(e));
+        if (e.example) scan(e.example.words, "俚語", srcOf(e.example));
+      });
+      (extras.songs.songs || []).forEach(function (song) {
+        (song.chorus_lines || []).concat(song.lines || []).forEach(function (l) {
+          scan(l.words, song.title, srcOf(l));
+        });
+      });
+      ((extras.appendix && extras.appendix.sections) || []).forEach(function (sec) {
+        (sec.examples || []).forEach(function (e) { scan(e.breakdown, "附錄・" + sec.title_zh, srcOf(e)); });
+      });
+      /* 直接對返候選條目：中文解釋完全一樣最高分，其次核心一樣，
+         再其次意思詞重疊數量。冇任何重疊就唔對（唔同意思唔夾埋）。 */
+      Object.keys(ident).forEach(function (k) {
+        var id = ident[k], best = null, bestScore = 0;
+        (candByTh[id.th] || []).forEach(function (c) {
+          var score = 0;
+          if (c.zh === id.zh) score = 100;
+          else {
+            var shared = 0;
+            id.tokens.forEach(function (t) { if (c.tokenSet[t]) shared++; });
+            score = shared * 10 + (c.core === id.core ? 5 : 0);
+          }
+          if (score > 0 && (score > bestScore || (score === bestScore && best && c.prio < best.prio))) {
+            best = c; bestScore = score;
+          }
+        });
+        id.target = best;
+      });
+      /* 串連對返：未對上嘅身份如果同意義詞同一個已對上嘅同泰文
+         身份有重疊（例如ได้「得呀」同「得／可以」），跟埋去
+         同一條條目，令同一詞唔同寫法狀態一致。行幾輪直到穩定。 */
+      for (var round = 0; round < 5; round++) {
+        var byTh = {}, changed = false;
+        Object.keys(ident).forEach(function (k) {
+          (byTh[ident[k].th] = byTh[ident[k].th] || []).push(ident[k]);
+        });
+        Object.keys(byTh).forEach(function (th) {
+          var list = byTh[th];
+          list.forEach(function (id) {
+            if (id.target) return;
+            var best = null, bestShared = 0;
+            list.forEach(function (other) {
+              if (!other.target || other === id) return;
+              var otherTokens = {};
+              other.tokens.forEach(function (t) { otherTokens[t] = 1; });
+              var shared = 0;
+              id.tokens.forEach(function (t) { if (otherTokens[t]) shared++; });
+              if (shared > bestShared) { bestShared = shared; best = other; }
+            });
+            if (best) { id.target = best.target; changed = true; }
+          });
+        });
+        if (!changed) break;
+      }
+      BD_IDENT = ident;
+      /* 對得上嘅：登記 alias，之前用 bw: 收藏咗嘅狀態搬去條目
+         本身（連佢內容相同嘅重複條目一齊開），bw: key 刪走，
+         之後收藏頁同計數都只會見到條目嗰一份，唔重複。 */
+      var d = Store.data(), storeChanged = false;
+      Object.keys(ident).forEach(function (k) {
+        var id = ident[k];
+        if (!id.target) return;
+        BD_ALIAS[k] = { kind: id.target.kind, key: id.target.key };
+        if (d.fx[k]) {
+          delete d.fx[k];
+          storeChanged = true;
+          Store.set(id.target.kind, id.target.key, true);
+          (FAV_DUP[id.target.kind + ":" + id.target.key] || []).forEach(function (s) {
+            Store.set(id.target.kind, s, true);
+          });
+        }
+      });
+      /* 對唔上嘅：同一泰文、意思詞有重疊嘅寫法變體登記做同一組，
+         狀態同步、收藏頁只出一張（union-find 分組）。 */
+      var parent = {};
+      Object.keys(ident).forEach(function (k) { if (!ident[k].target) parent[k] = k; });
+      function findRoot(x) {
+        while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        return x;
+      }
+      var unByTh = {};
+      Object.keys(parent).forEach(function (k) {
+        (unByTh[ident[k].th] = unByTh[ident[k].th] || []).push(k);
+      });
+      Object.keys(unByTh).forEach(function (th) {
+        var list = unByTh[th];
+        for (var i = 0; i < list.length; i++) {
+          for (var j = i + 1; j < list.length; j++) {
+            var a = ident[list[i]], bTokens = {};
+            ident[list[j]].tokens.forEach(function (t) { bTokens[t] = 1; });
+            var share = a.tokens.some(function (t) { return bTokens[t]; });
+            if (share) parent[findRoot(list[i])] = findRoot(list[j]);
+          }
+        }
+      });
+      var groups = {};
+      Object.keys(parent).forEach(function (k) {
+        var r = findRoot(k);
+        (groups[r] = groups[r] || []).push(k);
+      });
+      Object.keys(groups).forEach(function (r) {
+        var keys = groups[r];
+        if (keys.length < 2) return;
+        keys.forEach(function (k) {
+          FAV_DUP["fx:" + k] = keys.filter(function (x) { return x !== k; });
+        });
+        if (keys.some(function (k) { return Store.has("fx", k); })) {
+          keys.forEach(function (k) { if (Store.set("fx", k, true)) storeChanged = true; });
+        }
+      });
+      if (storeChanged) Store.save();
+      /* 畫面上已經 render 咗嘅拆詞星原地升級：對得上條目嘅換做
+         條目 key，全部按最新狀態同步星星，唔使 refresh。 */
+      $all("[data-bw]").forEach(function (b) {
+        var bw = b.getAttribute("data-bw");
+        var a = BD_ALIAS[bw];
+        if (a) {
+          ["fp", "fw", "fx"].forEach(function (kind) { b.removeAttribute("data-" + kind); });
+          b.setAttribute("data-" + a.kind, a.key);
+        }
+        syncFavBtn(b, Store.has(a ? a.kind : "fx", a ? a.key : bw) || Store.has("fx", bw));
+      });
+      refreshProgressBits();
     }
     function catLearned(catId) {
       var keys = PROGRESS_INDEX.catKeys && PROGRESS_INDEX.catKeys[catId];
@@ -2249,7 +2592,7 @@
           '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">拆詞＋例句 ▾</button>' +
           (key ? learnBtn("lp", key) + favBtn("fp", key) : "") + "</div>" +
         '<div class="detail" id="' + did + '" style="display:none">' +
-          wordsHtml(p.words, "逐詞拆解（撳卡聽嗰隻字點讀）", true) + exampleHtml(p.example) +
+          wordsHtml(p.words, "逐詞拆解（撳卡朗讀，撳星收藏）", true) + exampleHtml(p.example) +
           (p.note_zh ? '<p class="note">' + esc(p.note_zh) + "</p>" : "") +
         "</div></article>";
     }
@@ -2409,7 +2752,7 @@
           navCard("#/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
           navCard("#/grammar/patterns", "基本句型", meta.grammarPatternCount + " 個新手最常用句型公式：想要、唔要、喺邊度、等陣，換個詞就砌到新句") +
           navCard("#/grammar/function-words", "實用功能詞", meta.grammarFunctionWordCount + " 個砌句零件：แล้ว（咗）、ยัง（未）、เลย（真係）、นะ（啦），加喺句尾就自己變到新句") +
-          navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、情景、文法同俚語，按分類自動分組，集中練最想講嗰啲") +
+          navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、拆詞、情景、文法同俚語，按分類自動分組，集中練最想講嗰啲") +
           navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
           navCard("#/quiz", "詞彙測驗", "睇中文揀泰文・" + meta.quizCount + " 題即時批改，另有 " + meta.grammarExerciseCount + " 題造句練習") +
           navCard("#/slang", "俚語聽得明", meta.slangCount + " 則本地俚語同粗口，聽明唔亂講") +
@@ -2719,15 +3062,17 @@
     /* ================================================================
        文法教室 + 造句練習
        ================================================================ */
-    /* 文法／附錄例句嘅角色拆解詞片（同逐詞小卡分開：呢啲多咗角色標籤） */
+    /* 文法／附錄例句嘅角色拆解詞片（同逐詞小卡分開：呢啲多咗角色標籤）。
+       同逐詞卡一樣：撳詞片朗讀，右邊星星收藏（bdFavBtn）。 */
     function bdChipsHtml(breakdown, genderSwitch) {
       if (!breakdown || !breakdown.length) return "";
+      ensureBreakdownIndex();
       return '<div class="wordchips" style="margin-top:6px">' + breakdown.map(function (b) {
         var sw = genderSwitch && b.th_m;
         var id = regSpk(sw ? phraseTh(b) : b.th, false, sw ? gPair(b) : null);
-        return '<button class="wchip" data-spk="' + id + '"><span class="badge" style="margin-right:4px">' + esc(b.role_zh) + "</span>" +
+        return '<span class="wchip bdchip"><button class="wchip-speak" data-spk="' + id + '" aria-label="聽呢個詞：' + esc(b.zh) + '"><span class="badge" style="margin-right:4px">' + esc(b.role_zh) + "</span>" +
           (Prefs.showThai ? gText("", b.th, sw ? b.th_m : null) + " · " : "") +
-          gText("r rom", b.rom, sw ? b.rom_m : null) + " " + gText("", b.zh, sw ? b.zh_m : null) + "</button>";
+          gText("r rom", b.rom, sw ? b.rom_m : null) + " " + gText("", b.zh, sw ? b.zh_m : null) + "</button>" + bdFavBtn(b) + "</span>";
       }).join("") + "</div>";
     }
     /* 基本句型卡（文法頁基本句型區塊＋搜尋結果共用）：公式＋例句＋逐詞拆解。
@@ -2743,7 +3088,7 @@
         detail = '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">逐詞拆解 ▾</button>' +
           favBtnFx(patternKey(sp)) +
           '</div><div class="detail" id="' + did + '" style="display:none">' +
-          wordsHtml(sp.words, "逐詞拆解（撳卡聽嗰隻字點讀）", true) + "</div>";
+          wordsHtml(sp.words, "逐詞拆解（撳卡朗讀，撳星收藏）", true) + "</div>";
       } else {
         detail = favBtnFx(patternKey(sp)) + "</div>";
       }
@@ -3044,7 +3389,7 @@
         '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) +
         '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句＋拆詞 ▾</button>' +
         favBtnFx(slangKey(e)) + "</div>" +
-        '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡聽嗰隻字點讀）") + exampleHtml(e.example) +
+        '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡朗讀，撳星收藏）") + exampleHtml(e.example) +
         (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</div></article>";
     }
     function renderSlang(extras) {
@@ -3537,6 +3882,23 @@
         (ex.explain_zh ? '<p class="note">' + esc(ex.explain_zh) + "</p>" : "") +
         '<div class="spkrow">' + spkBtn(phraseTh(ans), false, null, gPair(ans)) + spkBtn(phraseTh(ans), true, null, gPair(ans)) + favBtnFx(exerciseKey(ex)) + "</div></article>";
     }
+    /* 拆詞收藏卡：詞庫等條目對唔上嘅拆解獨有詞，顯示泰文＋拼音＋
+       中文，連第一次出現嘅出處句子（朗讀／男女版照用），
+       唔使跳返原頁都知個詞喺邊句學返嚟。id 係 BD_IDENT 身份。 */
+    function favBreakdownCard(id) {
+      var src = id.src || {};
+      return '<article class="card"><div class="xs dim" style="font-weight:700">拆詞收藏・' + esc(id.srcGroup) + "</div>" +
+        '<div class="zh">' + gText("", id.zh, id.zh_m) + "</div>" +
+        (Prefs.showThai ? '<div class="thline th">' + gText("", id.th, id.th_m) + "</div>" : "") +
+        '<div class="romline rom">' + gText("", id.rom, id.rom_m) + "</div>" +
+        '<div class="spkrow">' + spkBtn(phraseTh(id), false, null, gPair(id)) + spkBtn(phraseTh(id), true, null, gPair(id)) + favBtnFx(id.key) + "</div>" +
+        (src.th ? '<div class="exbox"><div class="xs dim" style="font-weight:700">出處句子</div>' +
+          (Prefs.showThai ? '<div class="thline th">' + gText("", src.th, src.th_m) + "</div>" : "") +
+          '<div class="romline rom">' + gText("", src.rom, src.rom_m) + "</div>" +
+          '<div class="small">' + esc(src.zh || "") + "</div>" +
+          '<div class="spkrow">' + spkBtn(phraseTh(src), false, null, gPair(src)) + spkBtn(phraseTh(src), true, null, gPair(src)) + "</div></div>" : "") +
+        "</article>";
+    }
 
     /* 我嘅收藏：全站可收藏內容集中一頁，按內容原本分類自動分組
        （句子跟分類、詞語跟詞組／分類詞彙、情景跟情景主題、文法
@@ -3547,7 +3909,9 @@
        （條目已刪）同將舊 hash key 收藏搬去 id key，令標題數量
        同實際卡數永遠對得返。 */
     function renderFavorites() {
-      Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(), ensureProgressReady()]).then(function (arr) {
+      /* 等埋拆詞索引：對得上詞庫嘅拆詞收藏要先搬去條目 key，
+         收藏頁先唔會同詞語組重複顯示同一個詞。 */
+      Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(), ensureProgressReady(), ensureBreakdownIndex()]).then(function (arr) {
         if (parseHash().head !== "favorites") return;
         var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3], extras = arr[4];
         SPK = [];
@@ -3569,6 +3933,17 @@
           var hashKey = th ? type + ":" + contentHash(String(th) + "" + String(zh || "")) : null;
           return ent("fx", fxKey(type, item, thField, zhField), hashKey, th, zh, htmlFn);
         }
+        /* 拆詞收藏：淨係列對唔上詞庫等條目嘅拆解獨有詞（對得上嘅
+           已經搬去條目 key，喺詞語／文法／歌曲組顯示一次就夠）。
+           按第一次出現嘅出處分類分組，唔使用戶手動整理。 */
+        var bdGroups = [], bdGroupByTitle = {};
+        if (BD_IDENT) Object.keys(BD_IDENT).forEach(function (k) {
+          var id = BD_IDENT[k];
+          if (id.target) return;
+          var g = bdGroupByTitle[id.srcGroup];
+          if (!g) { g = { title: id.srcGroup, entries: [] }; bdGroupByTitle[id.srcGroup] = g; bdGroups.push(g); }
+          g.entries.push(ent("fx", k, null, id.th, id.zh, function () { return favBreakdownCard(id); }));
+        });
         var sections = [
           { title: "句子", groups: data.categories.map(function (c) {
               return { title: c.title_zh, entries: c.phrases.map(function (p) {
@@ -3584,6 +3959,7 @@
                 return ent("fw", wordKey(v), hashWordKey(v), v.th, v.zh, function () { return catVocabCard(c, v); });
               }) };
             })) },
+          { title: "拆詞收藏", groups: bdGroups },
           { title: "情景問答", groups: scen.scenarios.map(function (sc) {
               var entries = [];
               sc.exchanges.forEach(function (e) {
@@ -3665,13 +4041,17 @@
         });
         if (changed) { Store.save(); refreshProgressBits(); }
         /* 去重顯示：同一內容（同 kind、泰文＋中文一樣）只出一次，
-           出邊一組就跟返第一個遇到嘅原本分類。 */
-        var seenContent = {};
+           出邊一組就跟返第一個遇到嘅原本分類。登記咗係同一組嘅
+           條目（內容相同嘅重複條目、拆詞寫法變體組）都只出一次。 */
+        var seenContent = {}, takenKeys = {};
         function take(en) {
           if (!en.key || !Store.has(en.kind, en.key)) return false;
           var ck = en.kind + "" + en.th + "" + (en.zh || "");
           if (seenContent[ck]) return false;
+          var sibs = FAV_DUP[en.kind + ":" + en.key] || [];
+          if (sibs.some(function (s) { return takenKeys[en.kind + ":" + s]; })) return false;
           seenContent[ck] = 1;
+          takenKeys[en.kind + ":" + en.key] = 1;
           return true;
         }
         var total = 0, body = "";
@@ -3697,7 +4077,7 @@
         viewEl().innerHTML = '<h2 class="page">我嘅收藏</h2>' +
           (total
             ? '<p class="lead">共 <span data-fav-total>' + total + "</span> 項，按原本分類自動分組，撳組標題可以收合。撳多次「★ 已收藏」就會取消收藏；拆解、朗讀、男女版照用，唔使跳返原頁。</p>" + body
-            : '<p class="lead">未有收藏。全站內容都可以收藏：句子、詞語、情景問答、對話句、文法功能詞同句型、俚語、歌曲詞句、附錄同測驗題，卡上面撳「☆ 收藏」就會出現喺呢度，仲會自動按分類分組。</p>' +
+            : '<p class="lead">未有收藏。全站內容都可以收藏：句子、詞語、逐詞拆解入面嘅詞、情景問答、對話句、文法功能詞同句型、俚語、歌曲詞句、附錄同測驗題，卡上面撳「☆ 收藏」或者拆詞卡右邊粒星，就會出現喺呢度，仲會自動按分類分組。</p>' +
               '<div class="grid2">' +
                 navCard("#/sentences", "去句子", "日常對話句，逐句收藏") +
                 navCard("#/vocab", "去詞語", "三階段詞庫，逐詞收藏") +
