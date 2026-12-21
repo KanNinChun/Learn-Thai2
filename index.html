@@ -408,6 +408,20 @@
       #voiceHint.show { display: block; }
       .searchbox { display: flex; gap: 8px; margin-bottom: 12px; }
       .searchbox input { flex: 1; height: 40px; }
+      /* 搜尋框入面嘅 ✕ 清除掣：有字或者有結果先出現，一撳清走輸入同結果。
+         原生 type=search 嘅清除掣熄咗，唔好同自家嗰粒重複出現。 */
+      .search-field { position: relative; flex: 1; min-width: 0; }
+      .searchbox .search-field input { width: 100%; padding-right: 42px; }
+      .searchbox input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+      .search-clear {
+        position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+        width: 30px; height: 30px; border: 0; border-radius: 50%; padding: 0;
+        background: var(--surface-alt); color: var(--text);
+        font-size: 15px; line-height: 1; cursor: pointer;
+        display: none; align-items: center; justify-content: center;
+      }
+      .search-clear.show { display: inline-flex; }
+      .search-clear:active { background: var(--accent-soft); }
       .btn {
         height: 38px; padding: 0 16px; border-radius: 8px; border: 0;
         background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700;
@@ -3054,11 +3068,14 @@
       esc(searchSnippetText(hit, query)) + "</span>";
     }
 
+    /* 搜尋序號：每撳一次搜尋或者清除就加一，未返嘅舊搜尋返到嚟嗰陣
+       對唔上序號就唔好再寫結果，唔係清完又會彈返出嚟。 */
+    var searchSeq = 0;
     function renderHome(meta) {
       var st = meta.stats, vs = meta.vocabStats;
       viewEl().innerHTML =
         '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
-        '<form class="searchbox" id="searchForm"><input class="txt" id="searchInput" type="search" aria-label="搜尋句子、詞語、情景" placeholder="搜尋句子、詞語、情景…（中文／泰文／拼音都得）" autocomplete="off"><button class="btn" type="submit">搜尋</button></form>' +
+        '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋句子、詞語、情景" placeholder="搜尋句子、詞語、情景…（中文／泰文／拼音都得）" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
         '<div id="searchResults"></div>' +
         '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span><span><b>" + meta.grammarExerciseCount + "</b> 題造句</span></div>" +
         '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
@@ -3077,10 +3094,31 @@
           navCard("#/dialogues", "全部對話", st.dialogues + " 段分類對話，一次睇晒，撳掣成段讀出嚟") +
           navCard("#/guide", "發音指南", "五個聲調同拼音點讀，一次講清") +
         "</div>";
+      var sInput = $("#searchInput"), sClear = $("#searchClear");
+      /* ✕ 有字或者有結果先出：手動刪晒啲字但結果仲喺度，一樣要俾人清走結果。 */
+      function syncSearchClear() {
+        sClear.classList.toggle("show", sInput.value !== "" || $("#searchResults").innerHTML !== "");
+      }
+      function clearSearch() {
+        searchSeq += 1; /* 作廢未返嘅搜尋，清完唔好彈返結果出嚟 */
+        sInput.value = "";
+        $("#searchResults").innerHTML = "";
+        syncSearchClear();
+        sInput.focus();
+      }
       $("#searchForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
-        runSearch($("#searchInput").value, meta);
+        runSearch(sInput.value, meta);
+        syncSearchClear();
       });
+      sInput.addEventListener("input", syncSearchClear);
+      sInput.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && (sInput.value !== "" || $("#searchResults").innerHTML !== "")) {
+          ev.preventDefault();
+          clearSearch();
+        }
+      });
+      sClear.addEventListener("click", clearSearch);
     }
     function navCard(href, t, d) {
       return '<a class="card flat navcard" href="' + href + '"><div class="t">' + esc(t) + '</div><div class="d">' + esc(d) + "</div></a>";
@@ -3089,11 +3127,13 @@
     function runSearch(qRaw, meta) {
       var box = $("#searchResults");
       var q = normQ(qRaw);
+      var seq = ++searchSeq;
       if (!q) { box.innerHTML = ""; return; }
       box.innerHTML = '<p class="dim small">搜尋緊…</p>';
       /* 搜尋要搵得到全站內容：俚語／歌曲／附錄／測驗喺 extras，
          唔載埋就會有成個專區搜尋唔到（2026-12-21 最強 audit）。 */
       Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(), ensureProgressReady()]).then(function (arr) {
+        if (seq !== searchSeq) return; /* 用戶已經清走或者搜咗第二樣，唔好寫返舊結果 */
         var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3], extras = arr[4];
         var query = makeSearchQuery(qRaw);
         /* 每區連同佢最好嗰個分一齊收集，最後按相關性排區：
@@ -3380,7 +3420,7 @@
         var out = sections.map(function (s) { return s.html; }).join("");
         box.innerHTML = out || '<p class="dim">搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</p>";
         box.scrollIntoView({ block: "start", behavior: smoothBehavior() });
-      }).catch(loadError);
+      }).catch(function (e) { if (seq === searchSeq) loadError(e); });
     }
 
     function bankWordCard(w, groupTitle, key) {
