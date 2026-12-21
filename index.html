@@ -704,8 +704,19 @@
           }
         }
       } catch (e) { /* 讀唔到就用預設值 */ data = freshData(); }
-      function save() { try { window.localStorage.setItem(PKEY, JSON.stringify(data)); } catch (e) {} }
-      function savePrefs() { try { window.localStorage.setItem(SKEY, JSON.stringify(Prefs)); } catch (e) {} }
+      /* save 返 true／false：寫唔到（私密模式、瀏覽器封鎖網站資料、
+         空間滿）唔可以靜靜扮成功——用戶撳完收藏以為存咗，閂咗再開
+         唔見晒，係最傷信任嗰種。呼叫方（收藏／學咗掣）見到 false
+         要即刻提示用戶。saveFailed 俾收藏頁顯示「今次開住先有效」。 */
+      var saveFailed = false;
+      function save() {
+        try { window.localStorage.setItem(PKEY, JSON.stringify(data)); saveFailed = false; return true; }
+        catch (e) { saveFailed = true; return false; }
+      }
+      function savePrefs() {
+        try { window.localStorage.setItem(SKEY, JSON.stringify(Prefs)); return true; }
+        catch (e) { return false; }
+      }
       function has(kind, key) { return !!(key && data[kind] && data[kind][key]); }
       function toggle(kind, key) {
         if (!key) return false;
@@ -811,6 +822,7 @@
         has: has, toggle: toggle, set: set, count: count,
         setLast: setLast, recordQuiz: recordQuiz, clearAll: clearAll,
         savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
+        saveFailed: function () { return saveFailed; },
         VERSION: PROGRESS_VERSION
       };
     })();
@@ -891,12 +903,12 @@
 
     /* ---------- toast ---------- */
     var toastTimer = null;
-    function toast(msg) {
+    function toast(msg, ms) {
       var t = $("#toast");
       t.textContent = msg;
       t.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 6000);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, ms || 6000);
     }
 
     /* ================================================================
@@ -916,6 +928,13 @@
       var seqTimer = null;
       var seqId = null;
       var lastCancelAt = 0;
+      /* busyUntil：估計上一段聲播完嘅時間。引擎嘅 speaking／pending
+         旗有時會短暫報 false，但聲其實仲喺度播或者排緊隊；淨信
+         旗就會喺舊聲未停嗰陣排新聲入去，結果讀埋前面個字、或者
+         同一個字讀兩次（2026-12-21 用戶投訴逐詞拆解朗讀串音）。
+         busyUntil 未過，一律當打斷處理：cancel + 等引擎停晒。 */
+      var busyUntil = 0;
+      var lastTapId = null, lastTapAt = 0;
 
       function refreshVoices() {
         if (!("speechSynthesis" in window)) return voiceList;
@@ -982,10 +1001,11 @@
         } catch (e) {}
       }
       /* 打斷上一段之後，等引擎真係停晒（speaking／pending 都清咗）
-         先出新聲，唔好淨係等固定毫秒數：Windows Chrome 嘅 cancel()
-         係非同步，上一段嘅聲有時會漏出嚟同新嗰段串埋一齊讀
-         （撳ไป卡讀埋前面個ไม่）。等唔切（800ms 上限）就再 cancel
-         一次、等多 150ms 先出，唔好無限等。 */
+         先出新聲，唔好淨係等固定毫秒數：cancel() 係非同步，上一段
+         嘅聲有時會漏出嚟同新嗰段串埋一齊讀（撳ไป卡讀埋前面個ไม่、
+         同一個字讀兩次）。等嘅途中每 400ms 再 cancel 一次，催引擎
+         清隊；等到 1200ms 都仲 busy，先至最後 cancel 一次、等多
+         200ms 出聲，唔好無限等到用戶以為冇反應再撳多下。 */
       function whenQuiet(synth, mySession, cb) {
         var waited = 0;
         (function poll() {
@@ -996,17 +1016,22 @@
             setTimeout(function () { if (mySession === session) cb(); }, 60);
             return;
           }
-          if (waited >= 800) {
+          if (waited >= 1200) {
             cancelSynth(synth);
-            setTimeout(function () { if (mySession === session) cb(); }, 150);
+            setTimeout(function () { if (mySession === session) cb(); }, 200);
             return;
           }
-          waited += 50;
-          setTimeout(poll, 50);
+          waited += 40;
+          if (waited % 400 === 0) cancelSynth(synth);
+          setTimeout(poll, 40);
         })();
       }
       function giveUp(id, kind) {
         if (speakingId === id) setSpeaking(null);
+        /* 失敗嗰段可能仲喺引擎隊入面遲啲先出聲：留 1.5 秒緩衝，
+           下一撳當打斷處理（cancel + 等停），唔好再排一段入去
+           變成同一個字讀兩次。 */
+        busyUntil = Math.max(busyUntil, Date.now() + 1500);
         var msg = {
           "no-engine": "語音播唔到：呢個瀏覽器冇內置語音引擎，逐句朗讀用唔到。試下用 Chrome 開呢版，或者喺裝置加裝泰文語音。",
           "no-voice": "語音播唔到：裝置冇泰文語音。去裝置設定加裝泰文語音包，之後逐句朗讀就會即撳即讀。",
@@ -1060,6 +1085,11 @@
       function ttsChunks(text) {
         var clean = String(text || "").trim();
         if (!clean) return [];
+        /* 防呆：拆解卡寫咗「ฉัน / ผม」呢種斜線變體嗰陣，淨讀第一個，
+           唔好讀晒兩邊（資料已經改返 th/th_m，呢度係最後防線）。 */
+        if (clean.length <= 20 && clean.indexOf(" / ") >= 0) {
+          clean = clean.split(" / ")[0].trim();
+        }
         var ending = /[?？!！]$/.test(clean) ? clean.slice(-1) : "";
         var core = ttsCore(clean);
         if (!core) return [clean];
@@ -1099,12 +1129,21 @@
       function speak(id, text, slow, el) {
         var clean = String(text || "").trim();
         if (!clean) return;
-        if (speakingId === id) { stop(); return; }
+        var now = Date.now();
+        /* 連撳同一張卡太密（300ms 內）當同一下撳：出聲有少少延遲
+           嗰陣用戶好易撳多下，第二下唔應該變成取消、第三下再排
+           一段入隊，搞到同一個字讀兩次。 */
+        if (id === lastTapId && now - lastTapAt < 300) return;
+        lastTapId = id; lastTapAt = now;
+        /* 撳緊讀緊嗰張卡 = 停。speakingId 仲係佢但估計播完時間
+           已過（onend 唔嚟、狀態卡住）就當重讀，唔好撳落冇反應。 */
+        if (speakingId === id && now < busyUntil) { stop(); return; }
         /* 我哋自己記住有冇嘢讀緊，唔好淨信引擎嘅 speaking／pending
            旗：旗有時會短暫報 false，但上一段其實仲喺度播，唔 cancel
-           就會漏聲串入新嗰段（撳ไป讀埋ไม่）。啱啱 cancel 完 350ms
-           內再撳都當打斷處理，等引擎清乾淨先出聲。 */
-        var wasOurs = speakingId !== null || seqId !== null;
+           就會漏聲串入新嗰段（撳ไป讀埋ไม่）。busyUntil 未過、或者
+           啱啱 cancel 完 350ms 內再撳，都當打斷處理，等引擎清
+           乾淨先出聲。 */
+        var wasOurs = speakingId !== null || seqId !== null || now < busyUntil;
         session += 1;
         var mySession = session;
         clearGuard();
@@ -1161,19 +1200,24 @@
             clearGuard();
             /* onend 有時唔會嚟（引擎 bug），唔好令 speakingId 一路
                卡住（再撳同一張卡會變停、唔係重讀）：按文本長度估
-               一個上限，到時淨係清 UI 狀態，唔 cancel 把聲。 */
+               一個上限，到時淨係清 UI 狀態，唔 cancel 把聲。
+               busyUntil 記低估計播完時間（加 400ms 緩衝），期間
+               撳其他卡一律當打斷，唔俾舊聲串入新嗰段。 */
+            var estMs = Math.min(30000, 2500 + chunk.length * 160 / Math.max(utter.rate, 0.3));
+            busyUntil = Date.now() + estMs + 400;
             endTimer = setTimeout(function () {
               if (done || mySession !== session) return;
               done = true;
               chunkIdx += 1;
               if (chunkIdx < chunks.length) startUtterance();
               else if (speakingId === id) setSpeaking(null);
-            }, Math.min(30000, 2500 + chunk.length * 160 / Math.max(utter.rate, 0.3)));
+            }, estMs);
           };
           utter.onend = function () {
             done = true;
             if (endTimer) clearTimeout(endTimer);
             clearGuard();
+            if (mySession === session) busyUntil = 0;
             if (mySession !== session || failed) return;
             chunkIdx += 1;
             if (chunkIdx < chunks.length) {
@@ -1196,6 +1240,9 @@
             failed = true;
             giveUp(id, "voice-failed");
           };
+          /* 未 onstart 之前都當引擎忙緊（段聲可能排緊隊），
+             唔好俾下一撳以為冇嘢播緊而直接排多一段入去。 */
+          busyUntil = Math.max(busyUntil, Date.now() + 3000);
           try { synth.speak(utter); }
           catch (e) {
             clearGuard();
@@ -1227,8 +1274,11 @@
           if (s) lines.push(s);
         });
         if (!lines.length) return;
-        if (seqId === id) { stop(); return; }
-        var wasOurs = speakingId !== null || seqId !== null;
+        var now = Date.now();
+        if (id === lastTapId && now - lastTapAt < 300) return;
+        lastTapId = id; lastTapAt = now;
+        if (seqId === id && now < busyUntil) { stop(); return; }
+        var wasOurs = speakingId !== null || seqId !== null || now < busyUntil;
         session += 1;
         var mySession = session;
         clearGuard();
@@ -1299,9 +1349,11 @@
           utter.onstart = function () {
             started = true;
             clearTimeout(startGuard);
-            /* onend 唔嚟都唔好成段卡死喺一句：估個上限就跳下一句。 */
-            endTimer = setTimeout(advance,
-              Math.min(30000, 2500 + lines[i].text.length * 160 / Math.max(utter.rate, 0.3)));
+            /* onend 唔嚟都唔好成段卡死喺一句：估個上限就跳下一句。
+               busyUntil 同 speak 一樣記低估計播完時間，防串音。 */
+            var estMs = Math.min(30000, 2500 + lines[i].text.length * 160 / Math.max(utter.rate, 0.3));
+            busyUntil = Date.now() + estMs + 400;
+            endTimer = setTimeout(advance, estMs);
           };
           utter.onend = advance;
           utter.onerror = function (ev) {
@@ -1318,6 +1370,7 @@
             }
             fail();
           };
+          busyUntil = Math.max(busyUntil, Date.now() + 3000);
           try { synth.speak(utter); }
           catch (e) { clearTimeout(startGuard); fail(); }
         }
@@ -1332,10 +1385,14 @@
        pair（可選）= {f: 女版泰文, m: 男版泰文}：有登記嘅掣喺切換男女聲嗰陣
        會俾 applyGender() 原地換走朗讀文本，唔使成頁重繪。 */
     var SPK = [];
+    /* 編號一路遞增、永遠唔重用（同 SEQ 一樣）：SPK 每次 render
+       重置，但編號唔重置，舊頁面／舊卡嘅編號唔會撞到新卡，
+       唔會撳新卡變咗停舊聲或者讀錯詞。 */
+    var spkN = 0;
     /* 登記一個朗讀目標，返佢嘅編號。spkBtn／wordsHtml／bdChipsHtml 共用，
        唔好再各自 SPK.push（以前三處各寫一份，好易改漏）。 */
     function regSpk(text, slow, pair) {
-      var id = "s" + SPK.length;
+      var id = "s" + (spkN++);
       SPK.push({ id: id, text: text, slow: !!slow, textF: pair ? pair.f : null, textM: pair ? pair.m : null });
       return id;
     }
@@ -2323,14 +2380,26 @@
     function thHtml(th) { return Prefs.showThai ? '<div class="thline th">' + esc(th) + "</div>" : ""; }
     /* 例句（句子／詞庫／俚語共用）：有 th_m／rom_m 就跟男女聲切換
        泰文、拼音、朗讀文本同逐詞卡；冇男版嘅例句（中性句、俚語例句、
-       詞庫入面教緊男女詞本身嗰幾條）兩種模式顯示同一版。 */
-    function exampleHtml(ex) {
+       詞庫入面教緊男女詞本身嗰幾條）兩種模式顯示同一版。
+       mainTh 係上面主句／主詞泰文：例句真係包含主句／主詞先標
+       「例句」；只係相關講法（答句、換詞示範）就標「相關講法」，
+       唔好令用戶以為例句同上面嗰句對唔返、係配錯咗
+       （2026-12-21 用戶投訴）。句型詞含「...」嘅，主詞分段全部
+       喺例句出現就算對應。 */
+    function exampleHtml(ex, mainTh) {
       if (!ex) return "";
-      return '<div class="exbox"><div class="xs dim" style="font-weight:700">例句</div>' +
+      var flatTh = function (s) { return String(s || "").replace(/[\s·,，。.?？!！…]+/g, ""); };
+      var exFlat = flatTh(ex.th), exFlatM = flatTh(ex.th_m);
+      var parts = String(mainTh || "").split("...").map(flatTh).filter(Boolean);
+      var isExample = !parts.length || parts.every(function (part) {
+        return exFlat.indexOf(part) >= 0 || (exFlatM && exFlatM.indexOf(part) >= 0);
+      });
+      return '<div class="exbox"><div class="xs dim" style="font-weight:700">' +
+        (isExample ? "例句" : "相關講法") + "</div>" +
         gThHtml(ex) + gRomHtml(ex) +
         '<div class="small">' + esc(ex.zh) + "</div>" +
         '<div class="spkrow">' + spkBtn(phraseTh(ex), false, null, gPair(ex)) + spkBtn(phraseTh(ex), true, null, gPair(ex)) + "</div>" +
-        (ex.words && ex.words.length ? '<div style="margin-top:8px">' + wordsHtml(ex.words, "例句逐詞拆解", true) + "</div>" : "") +
+        (ex.words && ex.words.length ? '<div style="margin-top:8px">' + wordsHtml(ex.words, isExample ? "例句逐詞拆解" : "相關講法逐詞拆解", true) + "</div>" : "") +
         "</div>";
     }
     /* 逐詞小卡片：每隻字一張卡（羅馬拼音＋中文解釋＋泰文），撳卡即刻
@@ -2797,7 +2866,7 @@
           '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">拆詞＋例句 ▾</button>' +
           (key ? learnBtn("lp", key) + favBtn("fp", key) : "") + "</div>" +
         '<div class="detail" id="' + did + '" style="display:none">' +
-          wordsHtml(p.words, "逐詞拆解（撳卡朗讀，撳星收藏）", true) + exampleHtml(p.example) +
+          wordsHtml(p.words, "逐詞拆解（撳卡朗讀，撳星收藏）", true) + exampleHtml(p.example, p.th) +
           (p.note_zh ? '<p class="note">' + esc(p.note_zh) + "</p>" : "") +
         "</div></article>";
     }
@@ -2880,10 +2949,18 @@
     document.addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest("[data-lp],[data-lw],[data-fp],[data-fw],[data-fx]") : null;
       if (!b) return;
-      if (b.closest && b.closest("summary")) ev.preventDefault();
+      /* 收藏／學咗掣淨係切換狀態，唔可以順手觸發任何導航或者
+         收合：preventDefault 擋 summary 開合同連結預設行為，
+         唔好撳收藏跳咗去第二頁（2026-12-21 用戶投訴）。 */
+      ev.preventDefault();
       var kind = ["lp", "lw", "fp", "fw", "fx"].filter(function (k) { return b.hasAttribute("data-" + k); })[0];
       var key = b.getAttribute("data-" + kind);
       var on = Store.toggle(kind, key);
+      /* 拆詞星：對得上詞庫嗰陣用條目 key，但舊 bw: key 可能仲
+         留喺 fx（備份還原、索引未建好嗰陣收藏）。開／關嗰陣一併
+         清走 bw:，唔好取消咗收藏、refresh 之後粒星又著返。 */
+      var bwKey = b.getAttribute("data-bw");
+      if (bwKey && !(kind === "fx" && key === bwKey)) Store.set("fx", bwKey, false);
       var keys = [key].concat(FAV_DUP[kind + ":" + key] || []);
       /* 內容相同嘅重複條目一齊開／關，唔好重複收藏 */
       keys.slice(1).forEach(function (k) { Store.set(kind, k, on); });
@@ -2899,6 +2976,14 @@
       });
       updateFavGroupCounts();
       refreshProgressBits();
+      /* 即時反饋：收藏成功講明去邊度睇返，唔好令用戶撳完唔知
+         收藏咗嘅嘢去咗邊；存唔到（私密模式／封鎖網站資料）要
+         即刻警告，唔好等佢閂咗再開先發現唔見晒。 */
+      if (Store.saveFailed()) {
+        toast("儲存唔到：瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）。今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。");
+      } else if (on && (kind === "fp" || kind === "fw" || kind === "fx")) {
+        toast("已收藏 ★ 喺選單「我嘅收藏」睇返", 2500);
+      }
     });
     function dialogueHtml(dlg, withSpeak) {
       var lines = dlg.lines.map(function (l) {
@@ -3080,7 +3165,7 @@
         '<div class="spkrow">' + spkBtn(w.th, false) + spkBtn(w.th, true) +
           '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句＋備註 ▾</button>' +
           (key ? learnBtn("lw", key) + favBtn("fw", key) : "") + "</div>" +
-        '<div class="detail" id="' + did + '" style="display:none">' + exampleHtml(w.example) +
+        '<div class="detail" id="' + did + '" style="display:none">' + exampleHtml(w.example, w.th) +
           (w.note_zh ? '<p class="note">' + esc(w.note_zh) + "</p>" : "") + "</div></article>";
     }
 
@@ -3594,7 +3679,7 @@
         '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) +
         '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">例句＋拆詞 ▾</button>' +
         favBtnFx(slangKey(e)) + "</div>" +
-        '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡朗讀，撳星收藏）") + exampleHtml(e.example) +
+        '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡朗讀，撳星收藏）") + exampleHtml(e.example, e.th) +
         (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</div></article>";
     }
     function renderSlang(extras) {
@@ -4063,7 +4148,7 @@
         thHtml(v.th) + '<div class="romline rom">' + esc(v.rom) + "</div>" +
         '<p class="note">' + esc(song.title) + "</p>" +
         '<div class="spkrow">' + spkBtn(v.th, false) + spkBtn(v.th, true) + favBtnFx(songVocabKey(v)) + "</div>" +
-        exampleHtml(v.example) + "</article>";
+        exampleHtml(v.example, v.th) + "</article>";
     }
     function favSongLineCard(song, l) {
       return '<article class="card"><div class="xs dim" style="font-weight:700">' + esc(song.title) + "</div>" +
@@ -4228,8 +4313,13 @@
             ] }
         ];
         /* 清理：hash key 收藏搬去 id key；無主記錄（條目已刪）刪走。
-           淨係喺全部資料載齊嘅呢度做，唔好喺其他頁誤刪。 */
-        var changed = false;
+           淨係喺全部資料載齊嘅呢度做，唔好喺其他頁誤刪。
+           鐵律：驗證唔到就唔准刪。拆詞索引未建好（BD_IDENT 係
+           null，例如某份資料載入失敗）嗰陣，bw: 收藏對唔返條目
+           唔代表條目冇咗——刪咗就係用戶收藏無聲消失
+           （2026-12-21 用戶投訴收藏唔見咗）。呢啲記錄保留，
+           下面會出提示叫用戶 refresh，唔會扮「未有收藏」。 */
+        var changed = false, unverified = 0;
         ["fp", "fw", "fx"].forEach(function (kind) {
           Object.keys(d[kind]).forEach(function (k) {
             var target = hashToId[kind + ":" + k];
@@ -4239,6 +4329,10 @@
               delete d[kind][k];
               changed = true;
             } else if (!liveKeys[kind][k]) {
+              /* bw: 拆詞收藏永遠唔喺呢度刪：索引未建好、或者拆解
+                 卡改咗寫法令身份對唔返，都唔代表用戶冇收藏過。
+                 保留記錄兼出提示（下面），俾用戶自己決定清唔清。 */
+              if (kind === "fx" && k.indexOf("bw:") === 0) { unverified++; return; }
               delete d[kind][k];
               changed = true;
             }
@@ -4279,16 +4373,38 @@
           body += '<div data-favgroup><h3 class="sec">' + esc(sec.title) +
             '（<span data-favgroup-count>' + secCount + "</span>）</h3>" + groupsHtml + "</div>";
         });
-        viewEl().innerHTML = '<h2 class="page">我嘅收藏</h2>' +
+        /* 提示區：存唔到進度、或者有對唔返內容嘅舊拆詞收藏記錄，
+           要講清楚，唔好俾用戶以為收藏無聲消失。空狀態唔好一堆字，
+           四張卡講明係「去邊度收藏」嘅捷徑，唔係收藏內容本身
+           （2026-12-21 用戶投訴一撳就跳去分類、收藏唔知去咗邊）。 */
+        var notices = "";
+        if (Store.saveFailed()) {
+          notices += '<div class="errbox">瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）：收藏今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。</div>';
+        }
+        if (unverified) {
+          notices += '<div class="errbox">有 ' + unverified + ' 項舊拆詞收藏記錄對唔返而家嘅內容，暫時顯示唔到。記錄冇刪走，refresh 一次再睇；仲係顯示唔到嘅話，可以清除呢啲舊記錄，其他收藏唔受影響。<br><br>' +
+            '<button class="btn" id="clearUnverifiedBtn">清除顯示唔到嘅舊記錄</button></div>';
+        }
+        viewEl().innerHTML = '<h2 class="page">我嘅收藏</h2>' + notices +
           (total
-            ? '<p class="lead">共 <span data-fav-total>' + total + "</span> 項，按原本分類自動分組，撳組標題可以收合。撳多次「★ 已收藏」就會取消收藏；拆解、朗讀、男女版照用，唔使跳返原頁。</p>" + body
-            : '<p class="lead">未有收藏。全站內容都可以收藏：句子、詞語、逐詞拆解入面嘅詞、情景問答、對話句、文法功能詞同句型、俚語、歌曲詞句、附錄同測驗題，卡上面撳「☆ 收藏」或者拆詞卡右上角粒星，就會出現喺呢度，仲會自動按分類分組。</p>' +
-              '<div class="grid2">' +
-                navCard("#/sentences", "去句子", "日常對話句，逐句收藏") +
-                navCard("#/vocab", "去詞語", "三階段詞庫，逐詞收藏") +
-                navCard("#/scenarios", "去情景問答", "店員問咩、你點答，都收藏得") +
-                navCard("#/grammar", "去文法", "功能詞、句型、講解、練習") +
-              "</div>");
+            ? '<p class="lead">共 <span data-fav-total>' + total + "</span> 項，按原本分類自動分組。</p>" + body
+            : (unverified ? "" :
+              '<p class="lead">未有收藏。喺任何卡撳「☆ 收藏」，或者拆詞卡右上角粒星，收藏咗嘅嘢就會喺呢度按分類分組顯示。</p>' +
+              '<h3 class="sec">去邊度收藏</h3><div class="grid2">' +
+                navCard("#/sentences", "句子", "去句子頁逐句收藏") +
+                navCard("#/vocab", "詞語", "去詞語頁逐詞收藏") +
+                navCard("#/scenarios", "情景問答", "店員問咩、你點答") +
+                navCard("#/grammar", "文法", "功能詞、句型、練習") +
+              "</div>"));
+        var clearBtn = $("#clearUnverifiedBtn");
+        if (clearBtn) clearBtn.addEventListener("click", function () {
+          var dd = Store.data();
+          Object.keys(dd.fx).forEach(function (k) {
+            if (k.indexOf("bw:") === 0 && !liveKeys.fx[k]) delete dd.fx[k];
+          });
+          Store.save();
+          renderFavorites();
+        });
       }).catch(loadError);
     }
     function renderReview() {
