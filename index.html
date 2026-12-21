@@ -212,8 +212,8 @@
 
       /* ---------- phrase / word rows ---------- */
       .zh { font-weight: 600; font-size: 15px; }
-      .thline { font-size: 17px; margin-top: 1px; color: var(--thai-c); font-weight: 600; }
-      .romline { font-size: 13.5px; color: var(--rom-c); font-weight: 600; }
+      .thline { font-size: 17px; margin-top: 1px; color: var(--thai-c); font-weight: 600; overflow-wrap: anywhere; }
+      .romline { font-size: 13.5px; color: var(--rom-c); font-weight: 600; overflow-wrap: anywhere; }
       .note { font-size: 13px; color: var(--dim); margin-top: 6px; }
       .spkrow { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
       .spk {
@@ -254,6 +254,7 @@
       .wchip {
         border: 1px solid var(--chip-border); background: var(--chip-bg); border-radius: 8px;
         padding: 5px 9px; font-size: 13px; text-align: left; line-height: 1.4; color: var(--text);
+        max-width: 100%; overflow-wrap: anywhere;
       }
       .wchip .r { color: var(--rom-c); font-weight: 600; font-size: 12px; }
       /* 文法／附錄角色拆解詞片：撳詞片朗讀，右上角細星收藏，
@@ -271,7 +272,7 @@
       /* ---------- 逐詞小卡片：撳卡朗讀嗰隻字，撳星收藏 ---------- */
       .wordcards { display: flex; flex-wrap: wrap; gap: 6px; }
       .wcard {
-        position: relative; display: inline-flex; align-items: stretch;
+        position: relative; display: inline-flex; align-items: stretch; max-width: 100%;
         background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 10px;
         overflow: hidden; color: var(--text); line-height: 1.3;
       }
@@ -281,7 +282,7 @@
         padding: 6px 9px 6px 10px;
       }
       .wc-speak:active { background: var(--accent-soft); }
-      .wcard .wc-main { display: flex; flex-direction: column; min-width: 0; }
+      .wcard .wc-main { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
       .wcard .wc-rom { color: var(--rom-c); font-weight: 700; font-size: 14px; }
       .wcard .wc-zh { font-size: 13px; }
       .wcard .wc-th { font-size: 13px; color: var(--thai-c); }
@@ -1090,6 +1091,17 @@
         if (clean.length <= 20 && clean.indexOf(" / ") >= 0) {
           clean = clean.split(" / ")[0].trim();
         }
+        /* 數字唔好原樣交俾引擎：191／1669 呢啲電話要逐位讀
+           （หนึ่งเก้าหนึ่ง），引擎讀成一百九十一就教錯人；555
+           逐位讀先係笑聲。24 小時係固定講法，讀ยี่สิบสี่。 */
+        /* 淨係電話／編號語境先逐位讀；一般數量、價錢交返引擎
+           用數量讀法，唔好將 100 讀成หนึ่งศูนย์ศูนย์。 */
+        clean = clean.replace(/24(?=\s*ชั่วโมง)/g, "ยี่สิบสี่")
+          .replace(/(โทร\s*)(\d+)|\b(191|1669|555)\b/g, function (m, pre, num, known) {
+            var names = ["ศูนย์", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า"];
+            var digits = num || known;
+            return (pre || "") + digits.split("").map(function (d) { return names[+d]; }).join("");
+          });
         var ending = /[?？!！]$/.test(clean) ? clean.slice(-1) : "";
         var core = ttsCore(clean);
         if (!core) return [clean];
@@ -1163,13 +1175,25 @@
         } catch (e) {}
         var voice = null;
         try { voice = pickThaiVoice(); } catch (e) {}
-        if (!voice) { giveUp(id, "no-voice"); return; }
+        /* 語音清單未載入完（啱啱開頁就撳）唔好即刻判冇泰文
+           語音：等一陣再揀，揀到先出聲，揀唔到先提示。 */
+        if (!voice && voicesSettled) { giveUp(id, "no-voice"); return; }
 
         var failed = false;
+        var voiceWaited = false;
         var chunks = ttsChunks(clean);
         var chunkIdx = 0;
         function startUtterance() {
           if (mySession !== session) return;
+          if (!voice) {
+            try { voice = pickThaiVoice(); } catch (e) {}
+            if (!voice && !voicesSettled && !voiceWaited) {
+              voiceWaited = true;
+              setTimeout(startUtterance, 700);
+              return;
+            }
+            if (!voice) { giveUp(id, "no-voice"); return; }
+          }
           if (chunkIdx >= chunks.length) {
             if (speakingId === id) setSpeaking(null);
             return;
@@ -1287,7 +1311,8 @@
         if (!synth) { giveUp(id, "no-engine"); return; }
         var voice = null;
         try { voice = pickThaiVoice(); } catch (e) {}
-        if (!voice) { giveUp(id, "no-voice"); return; }
+        if (!voice && voicesSettled) { giveUp(id, "no-voice"); return; }
+        var voiceWaited = false;
         var wasActive = wasOurs || (Date.now() - lastCancelAt < 350);
         try {
           wasActive = wasActive || !!(synth.speaking || synth.pending || synth.paused);
@@ -1316,6 +1341,15 @@
         }
         function next() {
           if (mySession !== session) return;
+          if (!voice) {
+            try { voice = pickThaiVoice(); } catch (e) {}
+            if (!voice && !voicesSettled && !voiceWaited) {
+              voiceWaited = true;
+              seqTimer = setTimeout(next, 700);
+              return;
+            }
+            if (!voice) { giveUp(id, "no-voice"); return; }
+          }
           if (i >= lines.length) {
             clearSeq();
             if (speakingId === id) setSpeaking(null);
@@ -1841,7 +1875,9 @@
     function parseHash() {
       var path = (location.hash || "#/").replace(/^#\/?/, "");
       var parts = path.split("/");
-      return { head: parts[0] || "", tail: parts[1] ? decodeURIComponent(parts[1]) : "" };
+      var tail = "";
+      if (parts[1]) { try { tail = decodeURIComponent(parts[1]); } catch (e) { tail = parts[1]; } }
+      return { head: parts[0] || "", tail: tail };
     }
     var TITLES = {
       "": "泰文學習", sentences: "句子分類", vocab: "詞語", scenarios: "情景問答",
@@ -1930,7 +1966,7 @@
       });
       $("#segThai").addEventListener("click", function (ev) {
         var b = ev.target.closest("[data-t]"); if (!b) return;
-        Prefs.showThai = b.getAttribute("data-t") === "1"; Store.savePrefs(); syncDrawerSettings(); render();
+        Prefs.showThai = b.getAttribute("data-t") === "1"; Store.savePrefs(); syncDrawerSettings(); var _y = window.scrollY; render(); window.scrollTo(0, _y);
       });
       $("#selSpeed").addEventListener("change", function (ev) { Prefs.speed = parseFloat(ev.target.value) || 0.75; Store.savePrefs(); });
       $all("#drawer a").forEach(function (a) { a.addEventListener("click", closeDrawer); });
@@ -1959,6 +1995,9 @@
     function closeDrawer() { $("#drawer").classList.remove("show"); $("#scrim").classList.remove("show"); }
     $("#menuBtn").addEventListener("click", openDrawer);
     $("#scrim").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeDrawer();
+    });
     $("#genderBtn").addEventListener("click", function () {
       Prefs.gender = Prefs.gender === "m" ? "f" : "m";
       Store.savePrefs();
@@ -2458,11 +2497,24 @@
        注意：淨係「泰文＋中文都一樣」先算同一內容；同泰文唔同意思
        嘅條目唔會俾人夾埋一齊，收藏邊個意思就邊個。 */
     var FAV_DUP = {}; /* "kind:key" -> [同一內容嘅其他 key（同 kind）] */
+    /* 內容身份正規化（2026-12-21 最強 audit）：同一內容喺唔同
+       分類出現嗰陣，中文有時淨係差標點（「食咗啦」vs「食咗啦。」）
+       或者同義寫法（今日／今天、尋日／噚日），齋用原文比對就會
+       當兩個收藏、狀態唔同步。句子（fp）成句泰文一樣就係同一句，
+       中文寫法唔同都當同一內容；詞語／其他（fw／fx）同泰文可以
+       有唔同意思，要連正規化中文一齊比對先算同一內容。 */
+    function favContentKey(kind, th, zh) {
+      var nth = String(th || "").replace(/[\s，。！？、；：「」『』（）()·・…]+/g, "");
+      if (kind === "fp") return nth;
+      var nzh = String(zh || "").replace(/[\s，。！？、；：「」『』（）()·・…]+/g, "")
+        .replace(/今天/g, "今日").replace(/噚日|琴日/g, "尋日");
+      return nth + "\u0001" + nzh;
+    }
     function registerFavDups(kind, items) {
       var byContent = {};
       items.forEach(function (it) {
         if (!it.key || !it.th) return;
-        var ck = it.th + "''' + SEP + '''" + (it.zh || "");
+        var ck = favContentKey(kind, it.th, it.zh);
         (byContent[ck] = byContent[ck] || []).push(it.key);
       });
       var changed = false;
@@ -2474,12 +2526,24 @@
         });
         var anyOn = keys.some(function (k) { return Store.has(kind, k); });
         if (anyOn) keys.forEach(function (k) { if (Store.set(kind, k, true)) changed = true; });
+        /* 學咗狀態跟收藏一樣同步：同一句／同一個詞喺一處標記
+           學咗，其他處都當學咗，統計唔好重複計。 */
+        var learnKind = kind === "fp" ? "lp" : kind === "fw" ? "lw" : null;
+        if (learnKind && keys.some(function (k) { return Store.has(learnKind, k); })) {
+          keys.forEach(function (k) { if (Store.set(learnKind, k, true)) changed = true; });
+        }
       });
       if (changed) {
         /* 畫面上已經 render 咗嘅掣即場跟返新狀態 */
         $all("[data-" + kind + "]").forEach(function (b) {
           var k = b.getAttribute("data-" + kind);
           if (Store.has(kind, k)) syncFavBtn(b, true);
+        });
+        var lk = kind === "fp" ? "lp" : kind === "fw" ? "lw" : null;
+        if (lk) $all("[data-" + lk + "]").forEach(function (b) {
+          if (Store.has(lk, b.getAttribute("data-" + lk))) {
+            b.classList.add("on"); b.textContent = "✓ 學咗";
+          }
         });
         refreshProgressBits();
       }
@@ -2686,6 +2750,13 @@
       (gram.sections || []).forEach(function (sec) {
         sec.examples.forEach(function (e) { scan(e.breakdown, "文法・" + sec.title_zh, srcOf(e)); });
       });
+      /* 造句練習詞片同歌曲詞例句嘅拆詞卡都有收藏星，索引一定要
+         掃埋，唔係收藏咗會變成認唔到出處嘅 bw: 記錄（2026-12-21
+         最強 audit 搵到）。日後新增有拆詞卡嘅入口，呢度要跟住加。 */
+      (gram.exercises || []).forEach(function (ex) {
+        scan(ex.words, "文法・造句練習",
+          { th: ex.answer_th, rom: ex.answer_rom, zh: ex.answer_zh, th_m: ex.answer_th_m || null, rom_m: ex.answer_rom_m || null });
+      });
       (extras.slang.entries || []).forEach(function (e) {
         scan(e.words, "俚語", srcOf(e));
         if (e.example) scan(e.example.words, "俚語", srcOf(e.example));
@@ -2693,6 +2764,9 @@
       (extras.songs.songs || []).forEach(function (song) {
         (song.chorus_lines || []).concat(song.lines || []).forEach(function (l) {
           scan(l.words, song.title, srcOf(l));
+        });
+        (song.vocab || []).forEach(function (v) {
+          if (v.example) scan(v.example.words, song.title + "・重點詞例句", srcOf(v.example));
         });
       });
       ((extras.appendix && extras.appendix.sections) || []).forEach(function (sec) {
@@ -2961,7 +3035,8 @@
          清走 bw:，唔好取消咗收藏、refresh 之後粒星又著返。 */
       var bwKey = b.getAttribute("data-bw");
       if (bwKey && !(kind === "fx" && key === bwKey)) Store.set("fx", bwKey, false);
-      var keys = [key].concat(FAV_DUP[kind + ":" + key] || []);
+      var dupKind = kind === "lp" ? "fp" : kind === "lw" ? "fw" : kind;
+      var keys = [key].concat(FAV_DUP[dupKind + ":" + key] || []);
       /* 內容相同嘅重複條目一齊開／關，唔好重複收藏 */
       keys.slice(1).forEach(function (k) { Store.set(kind, k, on); });
       keys.forEach(function (k) {
@@ -3015,7 +3090,7 @@
       if (raw.indexOf(q) >= 0) return true;
       return bareQ.length > 0 && looseForm(raw).indexOf(bareQ) >= 0;
     }
-    /* 大集合（句子 993 條／詞語 1507 條）專用：比對字串第一次計好就
+    /* 大集合（千幾條句子／詞語）專用：比對字串第一次計好就
        快取喺條目物件上（__h1 原文小寫、__h2 去聲調版；只喺記憶體，
        唔會寫返入 JSON 檔），之後每次搜尋唔使逐條重新 normalize。 */
     function hayMatchCached(obj, parts, q, bareQ) {
@@ -3065,8 +3140,10 @@
       var q = normQ(qRaw);
       if (!q) { box.innerHTML = ""; return; }
       box.innerHTML = '<p class="dim small">搜尋緊…</p>';
-      Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), ensureProgressReady()]).then(function (arr) {
-        var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3];
+      /* 搜尋要搵得到全站內容：俚語／歌曲／附錄／測驗喺 extras，
+         唔載埋就會有成個專區搜尋唔到（2026-12-21 最強 audit）。 */
+      Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(), ensureProgressReady()]).then(function (arr) {
+        var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3], extras = arr[4];
         var bareQ = looseForm(q);
         var out = "";
         var phraseHits = [];
@@ -3148,6 +3225,61 @@
           out += "<h3 class='sec'>實用功能詞（砌句零件）（" + fwHits.length + "）</h3>" +
             '<a class="rowlink" href="#/grammar/function-words"><span class="grow"><span class="t">實用功能詞（砌句零件）</span><br><span class="d">喺文法頁第一個區塊，' + meta.grammarFunctionWordCount + ' 個功能詞逐個教用法位置同例句</span></span>' + ICON_CHEV + "</a>" +
             fwHits.map(function (h) { return functionWordCard(h.fw, h.gr.title_zh); }).join("");
+        }
+        var exHits = (gram.exercises || []).filter(function (ex) {
+          var parts = [ex.prompt_zh, ex.answer_zh, ex.answer_th, ex.answer_th_m || "", ex.answer_rom, ex.answer_rom_m || "", ex.explain_zh || ""];
+          (ex.words || []).forEach(function (w) { parts.push(w.th, w.rom, w.zh); });
+          return hayMatch(parts, q, bareQ);
+        });
+        if (exHits.length) {
+          out += "<h3 class='sec'>造句練習（" + exHits.length + "）</h3>" +
+            exHits.slice(0, 10).map(function (ex) { return exerciseHtml(ex, exerciseKey(ex)); }).join("");
+        }
+        var slangHits = (extras.slang.entries || []).filter(function (e) {
+          var ex = e.example || {};
+          return hayMatch([e.th, e.rom, e.zh, e.literal_zh, e.usage_zh, ex.th, ex.rom, ex.zh], q, bareQ);
+        });
+        if (slangHits.length) {
+          out += "<h3 class='sec'>俚語（" + slangHits.length + "）</h3>" +
+            slangHits.slice(0, 10).map(slangCard).join("");
+        }
+        var songVocabHits = [], songLineHits = [];
+        (extras.songs.songs || []).forEach(function (song) {
+          (song.vocab || []).forEach(function (v) {
+            var ex = v.example || {};
+            if (hayMatch([song.title, v.th, v.rom, v.zh, ex.th, ex.rom, ex.zh], q, bareQ)) songVocabHits.push({ song: song, v: v });
+          });
+          (song.chorus_lines || []).concat(song.lines || []).forEach(function (l) {
+            if (hayMatch([song.title, l.th, l.rom, l.zh], q, bareQ)) songLineHits.push({ song: song, l: l });
+          });
+        });
+        if (songVocabHits.length || songLineHits.length) {
+          out += "<h3 class='sec'>歌曲學泰文（" + (songVocabHits.length + songLineHits.length) + "）</h3>" +
+            songVocabHits.slice(0, 10).map(function (h) { return favSongVocabCard(h.song, h.v); }).join("") +
+            songLineHits.map(function (h) { return favSongLineCard(h.song, h.l); }).join("");
+        }
+        var appHits = ((extras.appendix && extras.appendix.sections) || []).filter(function (sec) {
+          var parts = [sec.title_zh, sec.rule_zh, sec.pattern_zh, sec.note_zh];
+          (sec.examples || []).forEach(function (e) { parts.push(e.th, e.rom, e.zh); });
+          (sec.tables || []).forEach(function (t) {
+            parts.push(t.title_zh);
+            (t.rows || []).forEach(function (r) { parts.push(r.join(" ")); });
+          });
+          return hayMatch(parts, q, bareQ);
+        });
+        if (appHits.length) {
+          out += "<h3 class='sec'>附錄速查（" + appHits.length + "）</h3>" + appHits.map(function (sec) {
+            return '<a class="rowlink" href="#/appendix"><span class="grow"><span class="t">' + esc(sec.title_zh) + '</span><br><span class="d">' + esc(sec.pattern_zh) + "</span></span>" + ICON_CHEV + "</a>";
+          }).join("");
+        }
+        var quizHits = (extras.quiz.questions || []).filter(function (qq) {
+          var parts = [qq.question_zh, qq.explain_zh || ""];
+          qq.options.forEach(function (o) { parts.push(o.th, o.rom, o.zh); });
+          return hayMatch(parts, q, bareQ);
+        });
+        if (quizHits.length) {
+          out += "<h3 class='sec'>詞彙測驗（" + quizHits.length + "）</h3>" +
+            '<a class="rowlink" href="#/quiz"><span class="grow"><span class="t">去做測驗</span><br><span class="d">有 ' + quizHits.length + ' 題同你搜尋嘅嘢有關</span></span>' + ICON_CHEV + "</a>";
         }
         box.innerHTML = out || '<p class="dim">搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</p>";
         box.scrollIntoView({ block: "start", behavior: smoothBehavior() });
@@ -3634,8 +3766,11 @@
           if (i === q.answer_index) cls += " right";
           else if (i === quizState.picked) cls += " wrong";
         }
+        /* 答之前唔出中文意思：題目問中文、選項又寫埋中文，
+           等於直接俾答案，測驗就冇意思。答完先出嚟對照學習。 */
         return '<button class="' + cls + '" data-opt="' + i + '">' + thHtml(o.th) +
-          '<div class="romline rom">' + esc(o.rom) + '</div><div class="small dim">' + esc(o.zh) + "</div></button>";
+          '<div class="romline rom">' + esc(o.rom) + "</div>" +
+          (answered ? '<div class="small dim">' + esc(o.zh) + "</div>" : "") + "</button>";
       }).join("");
       var fb = "";
       if (answered) {
@@ -4345,7 +4480,7 @@
         var seenContent = {}, takenKeys = {};
         function take(en) {
           if (!en.key || !Store.has(en.kind, en.key)) return false;
-          var ck = en.kind + "" + en.th + "" + (en.zh || "");
+          var ck = en.kind + "\u0001" + favContentKey(en.kind, en.th, en.zh);
           if (seenContent[ck]) return false;
           var sibs = FAV_DUP[en.kind + ":" + en.key] || [];
           if (sibs.some(function (s) { return takenKeys[en.kind + ":" + s]; })) return false;
@@ -4458,25 +4593,29 @@
       detailSeq = 0;
       if (!META) { loading(); return; }
       var head = route.head;
+      /* 非同步載入期間用戶可能已經轉咗頁：render 前確認仲喺
+         同一頁，唔好俾遲到嘅舊頁 render 蓋過而家嗰頁。 */
+      var routeHash = location.hash;
+      var stillHere = function () { return location.hash === routeHash; };
       if (head === "" ) { renderHome(META); return; }
       if (head === "sentences") { renderSentences(META); return; }
-      if (head === "category") { loading(); Promise.all([loadData(), ensureProgressReady()]).then(function (a) { if (parseHash().tail === route.tail) { SPK = []; renderCategory(META, a[0], route.tail); } }).catch(loadError); return; }
-      if (head === "dialogues") { loading(); loadData().then(function (d) { SPK = []; renderDialogues(d); }).catch(loadError); return; }
-      if (head === "guide") { loading(); loadData().then(function (d) { renderGuide(d); }).catch(loadError); return; }
-      if (head === "roadmap") { loading(); loadData().then(function (d) { renderRoadmap(d); }).catch(loadError); return; }
-      if (head === "path") { loading(); loadData().then(function (d) { renderPath(d, META); }).catch(loadError); return; }
-      if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { SPK = []; renderVocab(a[0]); }).catch(loadError); return; }
-      if (head === "scenarios") { loading(); loadScenarios().then(function (p) { renderScenarios(p); }).catch(loadError); return; }
-      if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (parseHash().tail === route.tail) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
-      if (head === "grammar") { loading(); loadGrammar().then(function (p) { SPK = []; renderGrammar(p, route.tail === "patterns" || route.tail === "function-words" ? route.tail : null); }).catch(loadError); return; }
+      if (head === "category") { loading(); Promise.all([loadData(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderCategory(META, a[0], route.tail); } }).catch(loadError); return; }
+      if (head === "dialogues") { loading(); loadData().then(function (d) { if (stillHere()) { SPK = []; renderDialogues(d); } }).catch(loadError); return; }
+      if (head === "guide") { loading(); loadData().then(function (d) { if (stillHere()) { SPK = []; renderGuide(d); } }).catch(loadError); return; }
+      if (head === "roadmap") { loading(); loadData().then(function (d) { if (stillHere()) { SPK = []; renderRoadmap(d); } }).catch(loadError); return; }
+      if (head === "path") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META); }).catch(loadError); return; }
+      if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderVocab(a[0]); } }).catch(loadError); return; }
+      if (head === "scenarios") { loading(); loadScenarios().then(function (p) { if (stillHere()) renderScenarios(p); }).catch(loadError); return; }
+      if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (stillHere()) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
+      if (head === "grammar") { loading(); loadGrammar().then(function (p) { if (stillHere()) { SPK = []; renderGrammar(p, route.tail === "patterns" || route.tail === "function-words" ? route.tail : null); } }).catch(loadError); return; }
       if (head === "favorites") { loading(); renderFavorites(); return; }
       if (head === "review") { loading(); renderReview(); return; }
       if (head === "backup") { renderBackup(); return; }
-      if (head === "quiz") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderQuiz(x); }).catch(loadError); return; }
-      if (head === "slang") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderSlang(x); }).catch(loadError); return; }
-      if (head === "songs") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderSongs(x); }).catch(loadError); return; }
-      if (head === "appendix") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderAppendix(x); }).catch(loadError); return; }
-      if (head === "generator") { loading(); loadExtras().then(function (x) { EXTRAS = x; SPK = []; renderGenerator(x); }).catch(loadError); return; }
+      if (head === "quiz") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderQuiz(x); } }).catch(loadError); return; }
+      if (head === "slang") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderSlang(x); } }).catch(loadError); return; }
+      if (head === "songs") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderSongs(x); } }).catch(loadError); return; }
+      if (head === "appendix") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderAppendix(x); } }).catch(loadError); return; }
+      if (head === "generator") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderGenerator(x); } }).catch(loadError); return; }
       renderHome(META);
     }
     window.addEventListener("hashchange", render);

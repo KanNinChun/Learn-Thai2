@@ -118,7 +118,7 @@ function isDigitCard(th) {
   for (const d of DIGIT_WORDS) rest = rest.split(d).join("");
   return rest === "";
 }
-function checkCards(words, ctxTh, ctxThM, ctx) {
+function checkCards(words, ctxTh, ctxThM, ctx, opts) {
   if (!Array.isArray(words)) return;
   /* ฯ 係泰文縮略符號（กรุงเทพฯ = กรุงเทพ），比對嗰陣兩邊都剝走佢 */
   const targets = [flat(ctxTh), flat(ctxThM)].filter(Boolean).map((t) => t.replace(/ฯ/g, ""));
@@ -130,6 +130,10 @@ function checkCards(words, ctxTh, ctxThM, ctx) {
       continue;
     }
     if ((w.th_m && !w.rom_m) || (!w.th_m && w.rom_m)) bad(ctx + "：拆解卡「" + w.th + "」th_m/rom_m 唔成對");
+    /* ฉัน 卡解釋寫「我（男講）」又冇 zh_m：女聲模式顯示ฉัน但
+       中文話男講，係錯（2026-12-21 最強 audit 搵到 28 處）。 */
+    if (w.th === "ฉัน" && /男/.test(w.zh) && !w.zh_m) bad(ctx + "：拆解卡「ฉัน」中文解釋寫男講但冇 zh_m，女版解釋要寫女講、男版放 zh_m");
+    if (w.th === "ผม" && /女/.test(w.zh) && !w.zh_m) bad(ctx + "：拆解卡「ผม」中文解釋寫女講但冇 zh_m");
     if (w.th.includes(" / ")) bad(ctx + "：拆解卡泰文「" + w.th + "」係斜線變體，朗讀會讀晒兩邊；男女版用 th/th_m 分開寫");
     /* 句型卡（含「...」嘅唔連續句型，例如 ไม่...เลย）唔係逐字卡，跳過 */
     if (w.th.includes("...") || w.th.includes("…")) continue;
@@ -153,6 +157,41 @@ function checkCards(words, ctxTh, ctxThM, ctx) {
     }
   }
   checkDuplicateGloss(words, ctx);
+  /* 拆解覆蓋殘留（2026-12-21 最強 audit）：卡嘅泰文喺句入面
+     出現唔代表拆啱——อย่างเดียว拆做ย่าง（燒烤）＋เดียว、
+     หลงทาง拆做ลง＋ทาง、สักครู่拆做ครู（老師），子字串對得上
+     但句入面有字冇卡解釋。順序掃一次：邊段字冇卡覆蓋就報。
+     豁免：禮貌尾／語氣詞段、阿拉伯數字、ชื่อ... 佔位、
+     複合詞＋組成部分重複卡（對唔上順序嗰張自動跳過）。
+     造句練習詞片係打亂嘅，唔做順序檢查（opts.noResidue）。 */
+  if (!(opts && opts.noResidue) && ctxTh) {
+    const sent = flat(ctxTh).replace(/ฯ/g, "").replace(/[0-9]/g, "").replace(/[!！?？。]+$/, "");
+    const PART = new Set(["ครับ", "ค่ะ", "คะ", "นะครับ", "นะคะ", "นะ", "...", "...ค่ะ", "...ครับ"]);
+    let pos = 0;
+    const gaps = [];
+    for (const w of words) {
+      if (!w || !isStr(w.th)) continue;
+      const cand = flat(w.th).replace(/ฯ/g, "").replace(/[0-9]/g, "");
+      if (!cand || cand.includes("...") || cand.includes("…")) continue;
+      let i = pos;
+      while (true) {
+        i = sent.indexOf(cand, i);
+        if (i < 0) break;
+        if (cand === "รับ" && i > 0 && sent[i - 1] === "ค") { i += 1; continue; } /* ครับ入面嘅รับ唔算 */
+        break;
+      }
+      if (i < 0) continue;
+      const gap = sent.slice(pos, i);
+      if (gap && !PART.has(gap) && gap.replace(/[!！?？。,，、]/g, "")) gaps.push(gap);
+      pos = i + cand.length;
+    }
+    const tail = sent.slice(pos);
+    if (tail && !PART.has(tail) && tail.replace(/[!！?？。,，、]/g, "")) gaps.push(tail);
+    if (gaps.length) {
+      bad(ctx + "：拆解卡冇覆蓋「" + gaps.join("、") + "」（句：「" + ctxTh +
+        "」；可能係拆錯詞，例如อย่าง拆做ย่าง、หลง拆做ลง，要逐張對返句子原文）");
+    }
+  }
 }
 /* 同一句拆解卡重複解釋檢查（見檔頭第 9 點） */
 function checkDuplicateGloss(words, ctx) {
@@ -194,6 +233,15 @@ function checkGender(o, ctx, required, allowMaleBase) {
     if (/(ฉัน|ดิฉัน)/.test(o.th_m)) bad(ctx + "：th_m 仲有ฉัน/ดิฉัน，男版應該係ผม：「" + o.th_m + "」");
     if (/(^|\s)kh[áâ](,|\s|$)/.test(o.rom_m || "")) bad(ctx + "：rom_m 仲有 khâ/khá：「" + o.rom_m + "」");
     if (/(^|\s)(dì-)?chǎn(,|\s|$)/.test(o.rom_m || "")) bad(ctx + "：rom_m 仲有 chǎn：「" + o.rom_m + "」");
+    /* 禮貌尾不對稱：男版有ครับ、女版冇ค่ะ/คะ（或者掉轉），
+       女仔學咗唔禮貌嗰版、男女版意思唔一致（2026-12-21
+       最強 audit 搵到 58 句）。นะคะ／นะครับ 各計一次。 */
+    const femN = ((o.th.match(/ค่ะ/g) || []).length) + ((o.th.match(/คะ(?=$|\s)/g) || []).length);
+    const maleN = (o.th_m.match(/ครับ/g) || []).length;
+    if (femN !== maleN) {
+      bad(ctx + "：男女版禮貌尾數量唔對稱（女版ค่ะ/คะ " + femN + " 個、男版ครับ " + maleN +
+        " 個）：「" + o.th + "」／「" + o.th_m + "」");
+    }
   } else if (required) {
     if (FEM_PARTICLE.test(o.th) || /(ฉัน|ดิฉัน)/.test(o.th)) {
       bad(ctx + "：有ค่ะ/คะ/ฉัน但冇 th_m 男版，男聲模式會顯示女版：「" + o.th + "」");
@@ -359,7 +407,10 @@ for (const gr of (G.function_words && G.function_words.groups) || []) {
 }
 for (const sec of G.sections) {
   regSlugId(sec.id, "文法章節 " + sec.title_zh);
+  const seenEx = new Set();
   for (const ex of sec.examples || []) {
+    if (seenEx.has(ex.th)) bad("文法 " + sec.title_zh + "：例句重複「" + ex.th + "」，同一節唔好出兩次同一句");
+    seenEx.add(ex.th);
     if (!isStr(ex.th) || !isStr(ex.rom) || !isStr(ex.zh)) bad("文法 " + sec.title_zh + "：例句缺 th/rom/zh");
     checkGender(ex, "文法 " + sec.title_zh + " 例句", true);
     checkCards(ex.breakdown, ex.th, ex.th_m, "文法 " + sec.title_zh + " 例句");
@@ -373,7 +424,7 @@ for (const ex of G.exercises || []) {
   }
   checkGender({ th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m },
     "造句練習 " + ex.id + " 答案", true);
-  checkCards(ex.words, ex.answer_th, ex.answer_th_m, "造句練習 " + ex.id);
+  checkCards(ex.words, ex.answer_th, ex.answer_th_m, "造句練習 " + ex.id, { noResidue: true });
 }
 
 /* ---------- extras.json ---------- */
@@ -405,6 +456,14 @@ for (const song of E.songs.songs || []) {
     regId(v.id, "歌曲 " + song.id + " 重點詞「" + (v.th || "?") + "」");
     if (v.id && !/^m-\d+$/.test(v.id)) bad("歌曲 " + song.id + " 重點詞：id 應該係 m- 開頭");
     if (!isStr(v.th) || !isStr(v.rom) || !isStr(v.zh)) bad("歌曲 " + song.id + "：重點詞缺 th/rom/zh");
+    /* 歌曲詞例句同其他例句一樣：要有逐詞拆解＋男女版（收藏頁
+       會顯示例句同拆詞卡，2026-12-21 最強 audit 搵到 105 條
+       全部冇拆解）。教緊หนู呢類性別詞本身嘅例句固定女版。 */
+    const genderedHead = ["ผม", "ฉัน", "ดิฉัน", "หนู", "ครับ", "ค่ะ"].includes(v.th);
+    checkExample(v.example, "歌曲 " + song.id + " 重點詞「" + (v.th || "?") + "」", !genderedHead);
+    if (!v.example || !Array.isArray(v.example.words) || !v.example.words.length) {
+      bad("歌曲 " + song.id + " 重點詞「" + (v.th || "?") + "」：例句冇逐詞拆解 words");
+    }
     checkWordExample(v.th, v.example, "歌曲 " + song.id + " 重點詞「" + (v.th || "?") + "」");
   }
 }
@@ -465,7 +524,25 @@ const expect = [
   ["grammarPatternCount", M.grammarPatternCount, (G.sentence_patterns || []).length],
   ["grammarFunctionWordCount", M.grammarFunctionWordCount, functionWordCount],
   ["grammarExerciseCount", M.grammarExerciseCount, G.exercises.length],
+  ["stats.vocab", M.stats.vocab, catVocabCount],
+  ["stats.dialogues", M.stats.dialogues, D.categories.length],
+  ["vocabStats.groups", M.vocabStats.groups, V.groups.length],
+  ["vocabStats.stage1", M.vocabStats.stage1, V.groups.filter((g) => g.stage === 1).reduce((n, g) => n + g.words.length, 0)],
+  ["vocabStats.stage2", M.vocabStats.stage2, V.groups.filter((g) => g.stage === 2).reduce((n, g) => n + g.words.length, 0)],
+  ["vocabStats.stage3_nouns", M.vocabStats.stage3_nouns, V.groups.filter((g) => g.stage === 3).reduce((n, g) => n + g.words.length, 0)],
+  ["songCount", M.songCount, (E.songs.songs || []).length],
+  ["appendixSectionCount", M.appendixSectionCount, ((E.appendix && E.appendix.sections) || []).length],
+  ["teachingSectionCount", M.teachingSectionCount, G.sections.length + ((E.appendix && E.appendix.sections) || []).length],
+  ["scenarios.length", M.scenarios.length, S.scenarios.length],
 ];
+M.scenarios.forEach((ms, i) => {
+  const ss = S.scenarios[i];
+  if (!ss) return;
+  if (ms.id !== ss.id) bad("meta：情景[" + i + "] id " + ms.id + " != scenarios.json " + ss.id);
+  if (ms.exchangeCount !== ss.exchanges.length) bad("meta：情景 " + ms.id + " exchangeCount " + ms.exchangeCount + " != 實際 " + ss.exchanges.length);
+  const ansN = ss.exchanges.reduce((n, e) => n + e.answers.length, 0);
+  if (ms.answerCount !== ansN) bad("meta：情景 " + ms.id + " answerCount " + ms.answerCount + " != 實際 " + ansN);
+});
 for (const [label, got, want] of expect) {
   if (got !== want) bad("meta：" + label + " 寫 " + got + "，實際 " + want);
 }
@@ -525,6 +602,25 @@ const ROM_EXCEPTIONS = {
     for (const [k, v] of Object.entries(x)) scanRom(v, where + "." + k);
   };
   scanRom([D, V, S, G, E], "data");
+}
+
+/* ---------- IPA 符號／錯拼音殘留 ----------
+   拼音一律用網站慣例（bp/dt/g/oo/ue/oe），唔可以用 IPA
+   （ʉ/ɛ/ɔ/ə）；附錄表格入面嘅拼音一樣要跟（2026-12-21
+   最強 audit 搵到附錄有 khʉʉ、nɔ́ɔng、yə́、pai、pen）。 */
+{
+  const scanStr = (x, where) => {
+    if (typeof x === "string") {
+      if (/[ʉɛɔə]/.test(x)) bad(where + "：有 IPA 符號，拼音要用網站慣例：" + x.slice(0, 60));
+      if (/ไป pai(\s|$|）|\))/.test(x) || /เป็น pen(\s|$|）|\))/.test(x)) {
+        bad(where + "：拼音寫錯（ไป係 bpai、เป็น係 bpen）：" + x.slice(0, 60));
+      }
+      return;
+    }
+    if (Array.isArray(x)) return x.forEach((v, i) => scanStr(v, where + "[" + i + "]"));
+    if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) scanStr(v, where + "." + k);
+  };
+  scanStr([D, V, S, G, E], "data");
 }
 
 /* ---------- 總結 ---------- */
