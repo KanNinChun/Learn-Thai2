@@ -257,6 +257,7 @@
         max-width: 100%; overflow-wrap: anywhere;
       }
       .wchip .r { color: var(--rom-c); font-weight: 600; font-size: 12px; }
+      .wchip svg { width: 14px; height: 14px; vertical-align: -2px; color: var(--accent); }
       /* 文法／附錄角色拆解詞片：撳詞片朗讀，右上角細星收藏，
          兩個掣分開，唔好互相干擾（唔可以掣入面再包掣）。
          星星絕對定位唔佔版面，朗讀掣右邊留返少少位俾粒星，
@@ -3188,7 +3189,12 @@
             e.answers.forEach(function (a) {
               fields.push([a.zh, "example", "情景對話", true], [a.th, "example", "情景對話", true],
                 [a.th_m, "example", "情景對話", true], [a.rom, "example", "情景對話", true],
-                [a.rom_m, "example", "情景對話", true], [a.when_zh, "visible"]);
+                /* when_zh（幾時用）喺搜尋結果卡面冇顯示，唔可以標
+                   visible——標咗命中嗰陣唔出摘要，張卡睇落唔關事
+                   （2026-12-21 搜「上面」出酒店／的士／BTS 情景卡，
+                   命中嘅係 when_zh「俾職員睇手機上面…」）。標 hidden
+                   先會出「幾時用：…」摘要講明點解出呢張卡。 */
+                [a.rom_m, "example", "情景對話", true], [a.when_zh, "example", "幾時用", true]);
               fields = fields.concat(wordsSearchFields(a.words));
             });
           });
@@ -3333,7 +3339,9 @@
             [sec.note_zh, "note", "備註", true]];
           (sec.examples || []).forEach(function (e) { fields = fields.concat(exampleSearchFields(e)); });
           (sec.tables || []).forEach(function (t) {
-            fields.push([t.title_zh, "visible"]);
+            /* 速查表標題喺搜尋結果卡面冇顯示，同 when_zh 一樣要標
+               hidden 出摘要，唔好標 visible 令張卡睇落唔關事。 */
+            fields.push([t.title_zh, "note", "速查表", true]);
             (t.rows || []).forEach(function (r) {
               r.forEach(function (cell) { fields.push([cell, "note", "速查表", true]); });
             });
@@ -3793,25 +3801,43 @@
       var clear = ev.target.closest("[data-clear]");
       if (!pick && !check && !clear) return;
       loadGrammar().then(function (pack) {
+        /* 練習卡 key 有兩種寫法都要認：文法頁用序號「exi<idx>」，
+           搜尋結果用收藏 key「ex:e-####」。之前 handler 淨係識 exi，
+           搜尋結果入面嘅練習卡詞片／檢查／清除全部撳唔郁
+           （2026-12-21 全功能檢查實測到）。data-pick 係
+           「key:詞片序號」，key 本身有冒號，要用最後一個冒號切。 */
         var find = function (key) {
-          var idx = parseInt(String(key).replace("exi", ""), 10);
-          return isNaN(idx) ? null : (pack.exercises[idx] || null);
+          var k = String(key);
+          if (k.indexOf("exi") === 0) {
+            var idx = parseInt(k.slice(3), 10);
+            return isNaN(idx) ? null : (pack.exercises[idx] || null);
+          }
+          var found = null;
+          (pack.exercises || []).forEach(function (ex) { if (exerciseKey(ex) === k) found = ex; });
+          return found;
         };
         var key = null;
         if (pick) {
-          var parts = pick.getAttribute("data-pick").split(":");
-          key = parts[0];
-          if (!find(key)) return;
-          exState[key].picked.push(parseInt(parts[1], 10));
+          var rawPick = pick.getAttribute("data-pick");
+          var cut = rawPick.lastIndexOf(":");
+          key = rawPick.slice(0, cut);
+          if (!find(key) || !exState[key]) return;
+          exState[key].picked.push(parseInt(rawPick.slice(cut + 1), 10));
           exState[key].result = null;
         } else if (clear) {
           key = clear.getAttribute("data-clear");
-          if (!find(key)) return;
+          if (!find(key) || !exState[key]) return;
           exState[key].picked = []; exState[key].result = null;
         } else if (check) {
           key = check.getAttribute("data-check");
-          var ex3 = find(key); if (!ex3) return;
+          var ex3 = find(key); if (!ex3 || !exState[key]) return;
           var st = exState[key];
+          /* 未砌完就撳檢查：提用戶砌埋剩低啲詞，唔好當答錯兼
+             即刻俾正解——唔小心撳到就冇得自己砌落去。 */
+          if (st.picked.length < ex3.words.length) {
+            toast("砌埋剩低 " + (ex3.words.length - st.picked.length) + " 個詞先檢查啦。");
+            return;
+          }
           var built = st.picked.map(function (wi) { return phraseTh(ex3.words[wi]); }).join(" ");
           var answerTh = Prefs.gender === "m" && ex3.answer_th_m ? ex3.answer_th_m : ex3.answer_th;
           st.result = normalizeThai(built) === normalizeThai(answerTh) ? "right" : "wrong";
@@ -3823,6 +3849,13 @@
         else renderGrammar(pack);
       });
     }
+    /* grammarClick 要開頁即綁，唔可以等入文法頁先綁：搜尋結果
+       都有造句練習卡，用戶未入過文法頁就搜尋，啲詞片會全部
+       撳唔郁（2026-12-21 全功能檢查實測到）。viewEl 係固定
+       容器，綁一次全站生效；renderGrammar 入面嗰句保留做保險，
+       grammarBound 旗保證唔會重複綁。 */
+    grammarBound = true;
+    viewEl().addEventListener("click", grammarClick);
 
     /* ================================================================
        測驗（選擇題，即時批改；完成成績記錄存 localStorage）
@@ -3925,7 +3958,12 @@
           }).join("") : "";
           var vocab = '<table class="tbl"><tr><th>泰文</th><th>拼音</th><th>中文</th><th>出現</th><th>收藏</th></tr>' +
             song.vocab.map(function (v) {
-              return "<tr><td>" + (Prefs.showThai ? esc(v.th) : "") + '</td><td class="rom">' + esc(v.rom) + "</td><td>" + esc(v.zh) + "</td><td>" + v.count_in_song + ' 次</td><td style="text-align:center">' + favBtnFx(songVocabKey(v), true) + "</td></tr>";
+              /* 重點詞表之前得收藏星、冇朗讀，新手聽唔到個詞點讀。
+                 泰文詞本身做朗讀掣（同拆詞卡一樣撳字即讀），
+                 隱藏泰文字嗰陣顯示拼音照樣撳得。 */
+              var spkId = regSpk(v.th, false);
+              return '<tr><td><button class="wchip" data-spk="' + spkId + '" aria-label="聽呢個詞：' + esc(v.zh) + '">' +
+                esc(Prefs.showThai ? v.th : v.rom) + " " + ICON_SPK + '</button></td><td class="rom">' + esc(v.rom) + "</td><td>" + esc(v.zh) + "</td><td>" + v.count_in_song + ' 次</td><td style="text-align:center">' + favBtnFx(songVocabKey(v), true) + "</td></tr>";
             }).join("") + "</table>";
           return '<article class="card flat"><div class="zh" style="font-size:16px">' + esc(song.title) + '</div>' +
             '<div class="small dim">' + esc(song.artist) + "</div>" +
