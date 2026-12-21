@@ -925,16 +925,12 @@
       var speakingId = null;
       var speakingEls = [];
       var session = 0;
-      var guardTimer = null;
       var seqTimer = null;
       var seqId = null;
-      var lastCancelAt = 0;
-      /* busyUntil：估計上一段聲播完嘅時間。引擎嘅 speaking／pending
-         旗有時會短暫報 false，但聲其實仲喺度播或者排緊隊；淨信
-         旗就會喺舊聲未停嗰陣排新聲入去，結果讀埋前面個字、或者
-         同一個字讀兩次（2026-12-21 用戶投訴逐詞拆解朗讀串音）。
-         busyUntil 未過，一律當打斷處理：cancel + 等引擎停晒。 */
-      var busyUntil = 0;
+      var clearTimer = null;
+      /* speakingUntil：估計而家嗰段聲播完嘅時間，淨係用嚟判斷
+         「撳緊讀緊嗰張卡 = 停」；唔用嚟排隊、唔用嚟重讀。 */
+      var speakingUntil = 0;
       var lastTapId = null, lastTapAt = 0;
 
       function refreshVoices() {
@@ -989,50 +985,11 @@
         speakingId = id;
         if (el) { el.classList.add("speaking"); speakingEls.push(el); }
       }
-      function clearGuard() { if (guardTimer) { clearTimeout(guardTimer); guardTimer = null; } }
       function clearSeq() { if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; } seqId = null; }
-      function cancelSynth(synth) {
-        try { synth.cancel(); } catch (e) {}
-        lastCancelAt = Date.now();
-      }
-      function silenceSynth() {
-        try {
-          var s = window.speechSynthesis;
-          if (s && (s.speaking || s.pending)) cancelSynth(s);
-        } catch (e) {}
-      }
-      /* 打斷上一段之後，等引擎真係停晒（speaking／pending 都清咗）
-         先出新聲，唔好淨係等固定毫秒數：cancel() 係非同步，上一段
-         嘅聲有時會漏出嚟同新嗰段串埋一齊讀（撳ไป卡讀埋前面個ไม่、
-         同一個字讀兩次）。等嘅途中每 400ms 再 cancel 一次，催引擎
-         清隊；等到 1200ms 都仲 busy，先至最後 cancel 一次、等多
-         200ms 出聲，唔好無限等到用戶以為冇反應再撳多下。 */
-      function whenQuiet(synth, mySession, cb) {
-        var waited = 0;
-        (function poll() {
-          if (mySession !== session) return;
-          var busy = false;
-          try { busy = !!(synth.speaking || synth.pending); } catch (e) {}
-          if (!busy) {
-            setTimeout(function () { if (mySession === session) cb(); }, 60);
-            return;
-          }
-          if (waited >= 1200) {
-            cancelSynth(synth);
-            setTimeout(function () { if (mySession === session) cb(); }, 200);
-            return;
-          }
-          waited += 40;
-          if (waited % 400 === 0) cancelSynth(synth);
-          setTimeout(poll, 40);
-        })();
-      }
+      function clearLater() { if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; } }
       function giveUp(id, kind) {
         if (speakingId === id) setSpeaking(null);
-        /* 失敗嗰段可能仲喺引擎隊入面遲啲先出聲：留 1.5 秒緩衝，
-           下一撳當打斷處理（cancel + 等停），唔好再排一段入去
-           變成同一個字讀兩次。 */
-        busyUntil = Math.max(busyUntil, Date.now() + 1500);
+        if (seqId === id) clearSeq();
         var msg = {
           "no-engine": "語音播唔到：呢個瀏覽器冇內置語音引擎，逐句朗讀用唔到。試下用 Chrome 開呢版，或者喺裝置加裝泰文語音。",
           "no-voice": "語音播唔到：裝置冇泰文語音。去裝置設定加裝泰文語音包，之後逐句朗讀就會即撳即讀。",
@@ -1041,376 +998,194 @@
         toast(msg);
       }
 
-      /* 送去 TTS 之前嘅文本處理（顯示文字唔郁，淨改朗讀文本）：
-         部分裝置泰文語音（例如 Windows Chrome）會吞咗好短嘅單字
-         （ดี／แต่／แพง 撳落去冇聲）同成句句尾實詞
-         （หนังสืออยู่บนโต๊ะครับ 直接 skip 咗โต๊ะ、เจอกันตอนไหนดี
-         尾字ดี冇讀；2026-12-18 用戶實測，淨係句尾加句號唔夠）。
-         做法一律唔重複任何字（用戶實測重複讀變「ตก ตก」唔接受）。
-         第一版將禮貌詞拆做獨立一段、實詞段尾加「...」、段間再停
-         150ms，實詞係唔吞喇，但三重停頓疊埋，讀到ครับ／ค่ะ之前
-         要等一陣先出聲，好唔自然（2026-12-18 用戶投訴）。
-         而家改做成句一次過讀，唔拆段、唔加段間延遲：每個小句句尾
-         禮貌詞／語氣詞（ครับ／ค่ะ／คะ／นะครับ／นะ／สิ／เหรอ 等）
-         前面加一個空格做詞邊界——泰文空格即係短語邊界，引擎唔會
-         再將โต๊ะครับ黏埋當一個生字吞走前面個實詞，而空格嘅停頓
-         只係自然嘅短語間隔，唔似拆段咁要等引擎重新起聲。成句尾
-         保留「...」做犧牲尾巴（原本？／！就保留嗰個標點再加「..」），
-         句尾音節唔會俾引擎截斷；呢個停頓喺句尾之後，唔會阻住
-         ครับ／ค่ะ。短詞／短句另外喺 speak／playSeq 用 ttsRate
-         將語速壓到 0.72 以下，音節長啲冇咁易俾吞。
-         ชนะครับ 呢類唔可以分做 ช＋นะครับ：นะครับ／นะคะ 前面
-         實詞少過四個字元就退而分ครับ／ค่ะ／คะ。 */
-      function ttsCore(text) {
-        return String(text || "").trim().replace(/[\s.。…?？!！]+$/, "");
-      }
-      function isShortText(text) {
-        var core = ttsCore(text);
-        return !!core && core.replace(/\s+/g, "").length <= 4;
-      }
+      /* 送去 TTS 嘅文字 = 卡上面嗰個字／嗰句本身，唔加任何嘢
+         （2026-12-21 用戶澄清：只撳一次都重讀／讀錯，pass 個字
+         入去就應該搞掂）。之前為咗防部分裝置吞短字／句尾實詞，
+         加過句尾「...」犧牲尾巴、禮貌詞前空格、短詞壓速，結果
+         引擎讀到怪、似重讀，全部拎走。而家唯一改動得兩個，
+         都唔係 padding、唔會令引擎重讀：
+         1. 電話／編號逐位讀（191＝หนึ่งเก้าหนึ่ง、555 笑聲、
+            24 ชั่วโมง＝ยี่สิบสี่），唔改會教錯讀法；
+         2. 防呆：拆解卡萬一寫咗「ฉัน / ผม」斜線變體，淨讀
+            第一個（資料而家冇呢種寫法，男女版用 th/th_m）。
+         短詞有聲靠語速唔好壓得太低（見 rateOf），唔靠加字、
+         唔靠重複讀。 */
       function ttsText(text) {
         var clean = String(text || "").trim();
-        if (!clean) return clean;
-        var ending = /[?？!！]$/.test(clean) ? clean.slice(-1) : ".";
-        var core = ttsCore(clean);
-        if (!core) return clean;
-        if (isShortText(clean)) return core + ". . .";
-        return core + ending;
-      }
-      var TTS_PARTICLES = ["นะครับ", "นะคะ", "ครับ", "ค่ะ", "คะ", "นะ", "สิ",
-        "เถอะ", "เหรอ", "หรอ", "ล่ะ", "เนอะ", "มั้ง", "แหละ", "จ้า", "อ่ะ"];
-      /* 成句朗讀文本：返單元素陣列，成句一次過讀（見上面說明）。
-         小句之間保留原本空格／逗號；小句句尾禮貌詞前面加空格做
-         詞邊界，句尾加「...」犧牲尾巴防截斷。唔好改返拆段逐段讀，
-         拆段加段間延遲就係ครับ／ค่ะ之前嗰陣停頓嘅來源。 */
-      function ttsChunks(text) {
-        var clean = String(text || "").trim();
-        if (!clean) return [];
-        /* 防呆：拆解卡寫咗「ฉัน / ผม」呢種斜線變體嗰陣，淨讀第一個，
-           唔好讀晒兩邊（資料已經改返 th/th_m，呢度係最後防線）。 */
         if (clean.length <= 20 && clean.indexOf(" / ") >= 0) {
           clean = clean.split(" / ")[0].trim();
         }
-        /* 數字唔好原樣交俾引擎：191／1669 呢啲電話要逐位讀
-           （หนึ่งเก้าหนึ่ง），引擎讀成一百九十一就教錯人；555
-           逐位讀先係笑聲。24 小時係固定講法，讀ยี่สิบสี่。 */
-        /* 淨係電話／編號語境先逐位讀；一般數量、價錢交返引擎
-           用數量讀法，唔好將 100 讀成หนึ่งศูนย์ศูนย์。 */
         clean = clean.replace(/24(?=\s*ชั่วโมง)/g, "ยี่สิบสี่")
           .replace(/(โทร\s*)(\d+)|\b(191|1669|555)\b/g, function (m, pre, num, known) {
             var names = ["ศูนย์", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า"];
             var digits = num || known;
             return (pre || "") + digits.split("").map(function (d) { return names[+d]; }).join("");
           });
-        var ending = /[?？!！]$/.test(clean) ? clean.slice(-1) : "";
-        var core = ttsCore(clean);
-        if (!core) return [clean];
-        /* split 連分隔符一齊留低：奇數位係原本嘅空格／逗號。 */
-        var parts = core.split(/([\s,，·]+)/);
-        var out = "";
-        parts.forEach(function (part, pi) {
-          if (!part) return;
-          if (pi % 2 === 1) {
-            out += /[,，]/.test(part) ? ", " : " ";
-            return;
-          }
-          var main = part, particle = "";
-          for (var i = 0; i < TTS_PARTICLES.length; i++) {
-            var p = TTS_PARTICLES[i];
-            if (part.length > p.length + 1 && part.slice(-p.length) === p) {
-              var m = part.slice(0, -p.length);
-              if ((p === "นะครับ" || p === "นะคะ") && m.length < 4) continue;
-              main = m; particle = p; break;
-            }
-          }
-          out += particle ? main + " " + particle : main;
-        });
-        out = out.replace(/\s+$/, "");
-        return [out + (ending ? ending + ".." : "...")];
+        return clean;
       }
-      /* 短詞／短句（去空格八個字元以內，例如ดี、ดีครับ）語速壓到
-         0.72 以下，音節長啲冇咁易俾引擎吞；長句用返原本語速，
-         唔好因為禮貌詞唔再獨立一段就成句拖慢。 */
-      function ttsRate(rate, chunk) {
-        var core = ttsCore(chunk).replace(/\s+/g, "");
-        return core && core.length <= 8 ? Math.min(rate, 0.72) : rate;
+      /* 維護／驗證用：喺 console 檢查朗讀文本，唔影響頁面功能。
+         chunks 而家永遠係單元素陣列，入面就係要讀嗰段文字本身。 */
+      function ttsChunks(text) {
+        var clean = ttsText(text);
+        return clean ? [clean] : [];
       }
-      /* 維護／驗證用：喺 console 檢查朗讀文本，唔影響頁面功能。 */
       window.ThaiTTS = { chunks: ttsChunks, text: ttsText };
 
-      function speak(id, text, slow, el) {
-        var clean = String(text || "").trim();
-        if (!clean) return;
-        var now = Date.now();
-        /* 連撳同一張卡太密（300ms 內）當同一下撳：出聲有少少延遲
-           嗰陣用戶好易撳多下，第二下唔應該變成取消、第三下再排
-           一段入隊，搞到同一個字讀兩次。 */
-        if (id === lastTapId && now - lastTapAt < 300) return;
-        lastTapId = id; lastTapAt = now;
-        /* 撳緊讀緊嗰張卡 = 停。speakingId 仲係佢但估計播完時間
-           已過（onend 唔嚟、狀態卡住）就當重讀，唔好撳落冇反應。 */
-        if (speakingId === id && now < busyUntil) { stop(); return; }
-        /* 我哋自己記住有冇嘢讀緊，唔好淨信引擎嘅 speaking／pending
-           旗：旗有時會短暫報 false，但上一段其實仲喺度播，唔 cancel
-           就會漏聲串入新嗰段（撳ไป讀埋ไม่）。busyUntil 未過、或者
-           啱啱 cancel 完 350ms 內再撳，都當打斷處理，等引擎清
-           乾淨先出聲。 */
-        var wasOurs = speakingId !== null || seqId !== null || now < busyUntil;
-        session += 1;
-        var mySession = session;
-        clearGuard();
-        clearSeq();
-        /* 預設基速（2026-12-18 用戶要求讀慢啲）：正常 0.85→0.73、
-           慢速 0.6→0.52；Prefs.speed 係用戶自己調嘅倍率，唔覆蓋。 */
-        var rate = (slow ? 0.52 : 0.73) * Prefs.speed;
-        setSpeaking(id, el);
-
-        var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
-        if (!synth) { giveUp(id, "no-engine"); return; }
-        var wasActive = wasOurs || (Date.now() - lastCancelAt < 350);
-        try {
-          wasActive = wasActive || !!(synth.speaking || synth.pending || synth.paused);
-          if (wasActive) cancelSynth(synth);
-          if (synth.paused) synth.resume();
-        } catch (e) {}
-        var voice = null;
-        try { voice = pickThaiVoice(); } catch (e) {}
-        /* 語音清單未載入完（啱啱開頁就撳）唔好即刻判冇泰文
-           語音：等一陣再揀，揀到先出聲，揀唔到先提示。 */
-        if (!voice && voicesSettled) { giveUp(id, "no-voice"); return; }
-
-        var failed = false;
-        var voiceWaited = false;
-        var chunks = ttsChunks(clean);
-        var chunkIdx = 0;
-        function startUtterance() {
+      /* 語速：基速乘用戶設定（Prefs.speed，預設 0.75），但唔好
+         壓到 0.5 以下——之前正常掣實際得 0.55、慢速掣得 0.39，
+         引擎拉長音節拉到似重讀／讀錯。正常基速 0.85（預設實際
+         約 0.64）、慢速基速 0.6（預設實際 0.45→夾返 0.5）。 */
+      function rateOf(base) {
+        var r = base * Prefs.speed;
+        return Math.max(0.5, Math.min(1.1, r));
+      }
+      function estMs(text, rate) {
+        return Math.min(30000, 1200 + text.length * 160 / Math.max(rate, 0.3));
+      }
+      /* 起一段聲：一個 utterance、叫一次 synth.speak()，完。
+         冇重試、冇 onend 之後再讀、冇計時器 cancel 完再排一段。
+         onend／onerror 淨係清 UI 狀態；onend 唔嚟（引擎 bug）就
+         靠 clearTimer 到時清狀態，一樣唔掂引擎、唔重讀。 */
+      function utterOnce(synth, voice, text, rate, mySession, id, onDone) {
+        var utter;
+        try { utter = new SpeechSynthesisUtterance(text); }
+        catch (e) { giveUp(id, "voice-failed"); return; }
+        utter.lang = "th-TH";
+        utter.voice = voice;
+        utter.rate = rate;
+        utter.pitch = 1;
+        utter.volume = 1;
+        speakingUntil = Date.now() + estMs(text, rate);
+        var done = false;
+        function finish(err) {
+          if (done) return;
+          done = true;
+          clearLater();
           if (mySession !== session) return;
-          if (!voice) {
-            try { voice = pickThaiVoice(); } catch (e) {}
-            if (!voice && !voicesSettled && !voiceWaited) {
-              voiceWaited = true;
-              setTimeout(startUtterance, 700);
-              return;
-            }
-            if (!voice) { giveUp(id, "no-voice"); return; }
-          }
-          if (chunkIdx >= chunks.length) {
-            if (speakingId === id) setSpeaking(null);
+          if (err && err !== "canceled" && err !== "interrupted") {
+            giveUp(id, "voice-failed");
             return;
           }
-          var chunk = chunks[chunkIdx];
-          var utter;
-          try { utter = new SpeechSynthesisUtterance(chunk); }
-          catch (e) { giveUp(id, "voice-failed"); return; }
-          utter.lang = "th-TH";
-          utter.voice = voice;
-          utter.rate = ttsRate(rate, chunk);
-          utter.pitch = 1;
-          utter.volume = 1;
-          var started = false;
-          var done = false;
-          var endTimer = null;
-          /* 引擎起聲慢（尤其第一次用）唔好太快判死刑：等足 3 秒
-             都未 onstart 先當失敗，免得將啱啱出到聲嗰段 cancel 咗。 */
-          guardTimer = setTimeout(function () {
-            guardTimer = null;
-            if (mySession !== session || started || failed) return;
-            failed = true;
-            silenceSynth();
-            giveUp(id, "voice-failed");
-          }, 3000);
-          utter.onstart = function () {
-            started = true;
-            clearGuard();
-            /* onend 有時唔會嚟（引擎 bug），唔好令 speakingId 一路
-               卡住（再撳同一張卡會變停、唔係重讀）：按文本長度估
-               一個上限，到時淨係清 UI 狀態，唔 cancel 把聲。
-               busyUntil 記低估計播完時間（加 400ms 緩衝），期間
-               撳其他卡一律當打斷，唔俾舊聲串入新嗰段。 */
-            var estMs = Math.min(30000, 2500 + chunk.length * 160 / Math.max(utter.rate, 0.3));
-            busyUntil = Date.now() + estMs + 400;
-            endTimer = setTimeout(function () {
-              if (done || mySession !== session) return;
-              done = true;
-              chunkIdx += 1;
-              if (chunkIdx < chunks.length) startUtterance();
-              else if (speakingId === id) setSpeaking(null);
-            }, estMs);
-          };
-          utter.onend = function () {
-            done = true;
-            if (endTimer) clearTimeout(endTimer);
-            clearGuard();
-            if (mySession === session) busyUntil = 0;
-            if (mySession !== session || failed) return;
-            chunkIdx += 1;
-            if (chunkIdx < chunks.length) {
-              /* 唔加段間延遲：延遲加拆段就係禮貌尾之前停頓嘅來源。 */
-              startUtterance();
-            } else if (speakingId === id) setSpeaking(null);
-          };
-          utter.onerror = function (ev) {
-            done = true;
-            if (endTimer) clearTimeout(endTimer);
-            clearGuard();
-            if (mySession !== session || failed) return;
-            /* canceled／interrupted 係我哋自己打斷造成，唔係故障，
-               唔好彈錯誤提示。 */
-            var err = ev && ev.error;
-            if (err === "canceled" || err === "interrupted") {
-              if (speakingId === id) setSpeaking(null);
-              return;
-            }
-            failed = true;
-            giveUp(id, "voice-failed");
-          };
-          /* 未 onstart 之前都當引擎忙緊（段聲可能排緊隊），
-             唔好俾下一撳以為冇嘢播緊而直接排多一段入去。 */
-          busyUntil = Math.max(busyUntil, Date.now() + 3000);
-          try { synth.speak(utter); }
-          catch (e) {
-            clearGuard();
-            if (mySession === session && !failed) { failed = true; giveUp(id, "voice-failed"); }
-          }
+          if (onDone) onDone();
+          else if (speakingId === id) setSpeaking(null);
         }
-        /* 打斷上一段嗰陣等引擎停晒先出新聲（whenQuiet），唔好漏聲
-           串音；平時冇嘢播緊就即撳即讀，唔加延遲。 */
-        if (wasActive) whenQuiet(synth, mySession, startUtterance);
-        else startUtterance();
+        utter.onend = function () { finish(null); };
+        utter.onerror = function (ev) { finish(ev && ev.error); };
+        clearLater();
+        clearTimer = setTimeout(function () {
+          clearTimer = null;
+          finish(null);
+        }, estMs(text, rate) + 1500);
+        try { synth.speak(utter); }
+        catch (e) { finish("voice-failed"); }
+      }
+      /* 撳掣前準備：攞引擎同泰文聲線。語音清單未載入完（啱啱
+         開頁就撳）等 700ms 再揀一次，唔好即刻判冇泰文語音；
+         呢個等待淨係第一次開頁、清單未齊嗰陣先發生。 */
+      function prepare(id, mySession, cb) {
+        var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+        if (!synth) { giveUp(id, "no-engine"); return; }
+        var voice = null;
+        try { voice = pickThaiVoice(); } catch (e) {}
+        if (voice) { cb(synth, voice); return; }
+        if (voicesSettled) { giveUp(id, "no-voice"); return; }
+        setTimeout(function () {
+          if (mySession !== session) return;
+          try { voice = pickThaiVoice(); } catch (e) {}
+          if (voice) cb(synth, voice);
+          else giveUp(id, "no-voice");
+        }, 700);
+      }
+      /* 打斷上一段：cancel 一次就即刻出新聲，唔等、唔輪詢、
+         唔重複 cancel。冇嘢讀緊就連 cancel 都唔叫，撳完即讀，
+         同舊站一樣冇延遲。 */
+      function interrupt(synth, wasSpeaking) {
+        try {
+          if (wasSpeaking || synth.speaking || synth.pending) {
+            synth.cancel();
+          }
+          if (synth.paused) synth.resume();
+        } catch (e) {}
+      }
+
+      function speak(id, text, slow, el) {
+        var clean = ttsText(text);
+        if (!clean) return;
+        var now = Date.now();
+        /* 同一張卡 300ms 內連撳當同一下：瀏覽器萬一將一次點按
+           報兩次 click，都唔會變成讀兩次。 */
+        if (id === lastTapId && now - lastTapAt < 300) return;
+        lastTapId = id; lastTapAt = now;
+        /* 撳緊讀緊嗰張卡 = 停；估計播完時間已過就當重讀。 */
+        if (speakingId === id && now < speakingUntil) { stop(); return; }
+        /* 先記低撳掣之前有冇嘢讀緊，先至 setSpeaking：調轉次序
+           會令 interrupt 以為自己嗰段係上一段，每次撳都 cancel
+           一次先出聲——cancel 完即刻 speak 係 Android 引擎出
+           怪聲／重讀嘅常見原因，冇嘢讀緊就連 cancel 都唔好叫。 */
+        var wasSpeaking = speakingId !== null || seqId !== null;
+        session += 1;
+        var mySession = session;
+        clearSeq();
+        clearLater();
+        setSpeaking(id, el);
+        prepare(id, mySession, function (synth, voice) {
+          if (mySession !== session) return;
+          interrupt(synth, wasSpeaking);
+          utterOnce(synth, voice, clean, rateOf(slow ? 0.6 : 0.85), mySession, id, null);
+        });
       }
       function stop() {
         session += 1;
-        clearGuard();
         clearSeq();
-        if ("speechSynthesis" in window) cancelSynth(window.speechSynthesis);
+        clearLater();
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (e) {}
         setSpeaking(null);
       }
 
-      /* 成段朗讀（取代舊時嘅預錄 MP3 播放器）：將一串泰文逐句排隊讀出。
-         mode="slow"：慢速（0.52 倍基速）逐句讀，句與句之間停耐啲，方便跟讀；
-         mode="natural"：自然速度（0.85 倍基速）逐行讀，停頓短啲。
-         每行再用 ttsChunks 處理（禮貌詞前加空格邊界），句尾實詞唔俾禮貌尾吞走。全程用裝置泰文語音，
-         冇任何 MP3 檔案。再撳多次同一個掣（或者轉頁）就會停。 */
+      /* 成段朗讀：逐行各起一個 utterance，讀完一行停一停先讀
+         下一行（慢速跟讀停 900ms、自然對話停 450ms）。每行都係
+         原文照 pass，唔加尾巴、唔拆段。再撳同一個掣就停。 */
       function playSeq(id, texts, mode, el) {
         var lines = [];
         (texts || []).forEach(function (t) {
-          var s = String(t || "").trim();
+          var s = ttsText(t);
           if (s) lines.push(s);
         });
         if (!lines.length) return;
         var now = Date.now();
         if (id === lastTapId && now - lastTapAt < 300) return;
         lastTapId = id; lastTapAt = now;
-        if (seqId === id && now < busyUntil) { stop(); return; }
-        var wasOurs = speakingId !== null || seqId !== null || now < busyUntil;
+        if (seqId === id && now < speakingUntil) { stop(); return; }
+        var wasSpeaking = speakingId !== null || seqId !== null;
         session += 1;
         var mySession = session;
-        clearGuard();
         clearSeq();
-        var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
-        if (!synth) { giveUp(id, "no-engine"); return; }
-        var voice = null;
-        try { voice = pickThaiVoice(); } catch (e) {}
-        if (!voice && voicesSettled) { giveUp(id, "no-voice"); return; }
-        var voiceWaited = false;
-        var wasActive = wasOurs || (Date.now() - lastCancelAt < 350);
-        try {
-          wasActive = wasActive || !!(synth.speaking || synth.pending || synth.paused);
-          if (wasActive) cancelSynth(synth);
-          if (synth.paused) synth.resume();
-        } catch (e) {}
+        clearLater();
         seqId = id;
         setSpeaking(id, el);
-        /* 每行成句排隊：行與行之間停 pause，行內唔加任何延遲。 */
-        var queue = [];
-        lines.forEach(function (line, li) {
-          var cs = ttsChunks(line);
-          cs.forEach(function (c, ci) {
-            queue.push({ text: c, lastOfLine: ci === cs.length - 1 });
-          });
-        });
-        lines = queue;
-        var rate = (mode === "slow" ? 0.52 : 0.85) * Prefs.speed;
+        var rate = rateOf(mode === "slow" ? 0.6 : 0.95);
         var pause = mode === "slow" ? 900 : 450;
         var i = 0;
-        function fail() {
+        prepare(id, mySession, function (synth, voice) {
           if (mySession !== session) return;
-          clearSeq();
-          silenceSynth();
-          giveUp(id, "voice-failed");
-        }
-        function next() {
-          if (mySession !== session) return;
-          if (!voice) {
-            try { voice = pickThaiVoice(); } catch (e) {}
-            if (!voice && !voicesSettled && !voiceWaited) {
-              voiceWaited = true;
-              seqTimer = setTimeout(next, 700);
-              return;
-            }
-            if (!voice) { giveUp(id, "no-voice"); return; }
-          }
-          if (i >= lines.length) {
-            clearSeq();
-            if (speakingId === id) setSpeaking(null);
-            return;
-          }
-          var utter;
-          try { utter = new SpeechSynthesisUtterance(lines[i].text); }
-          catch (e) { fail(); return; }
-          utter.lang = "th-TH";
-          utter.voice = voice;
-          utter.rate = ttsRate(rate, lines[i].text);
-          utter.pitch = 1;
-          utter.volume = 1;
-          var started = false;
-          var done = false;
-          var endTimer = null;
-          var startGuard = setTimeout(function () {
-            if (mySession !== session || started) return;
-            fail();
-          }, 3000);
-          function advance() {
-            if (done) return;
-            done = true;
-            clearTimeout(startGuard);
-            if (endTimer) clearTimeout(endTimer);
+          interrupt(synth, wasSpeaking);
+          (function next() {
             if (mySession !== session) return;
-            var wasLastOfLine = lines[i].lastOfLine;
-            i += 1;
-            seqTimer = setTimeout(next, wasLastOfLine ? pause : 0);
-          }
-          utter.onstart = function () {
-            started = true;
-            clearTimeout(startGuard);
-            /* onend 唔嚟都唔好成段卡死喺一句：估個上限就跳下一句。
-               busyUntil 同 speak 一樣記低估計播完時間，防串音。 */
-            var estMs = Math.min(30000, 2500 + lines[i].text.length * 160 / Math.max(utter.rate, 0.3));
-            busyUntil = Date.now() + estMs + 400;
-            endTimer = setTimeout(advance, estMs);
-          };
-          utter.onend = advance;
-          utter.onerror = function (ev) {
-            if (done) return;
-            done = true;
-            clearTimeout(startGuard);
-            if (endTimer) clearTimeout(endTimer);
-            if (mySession !== session) return;
-            var err = ev && ev.error;
-            if (err === "canceled" || err === "interrupted") {
+            if (i >= lines.length) {
               clearSeq();
               if (speakingId === id) setSpeaking(null);
               return;
             }
-            fail();
-          };
-          busyUntil = Math.max(busyUntil, Date.now() + 3000);
-          try { synth.speak(utter); }
-          catch (e) { clearTimeout(startGuard); fail(); }
-        }
-        /* 同 speak 一樣：打斷上一段嗰陣等引擎停晒先出聲，唔串音。 */
-        if (wasActive) whenQuiet(synth, mySession, next);
-        else next();
+            var line = lines[i];
+            i += 1;
+            utterOnce(synth, voice, line, rate, mySession, id, function () {
+              if (mySession !== session) return;
+              seqTimer = setTimeout(next, pause);
+            });
+          })();
+        });
       }
       return { speak: speak, stop: stop, playSeq: playSeq, updateVoiceHint: updateVoiceHint };
     })();
