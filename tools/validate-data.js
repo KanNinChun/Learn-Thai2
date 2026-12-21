@@ -623,6 +623,62 @@ const ROM_EXCEPTIONS = {
   scanStr([D, V, S, G, E], "data");
 }
 
+/* ---------- 翻譯逐條核對後嘅防再犯規則（2026-12-21） ----------
+   全站 10,293 個唔重複泰文＋中文配對逐條人手核對，修咗
+   643 處。以下係嗰次搵到、可以機械捉返嘅錯誤類別：
+   1. 亂碼字元 U+FFFD 入咗資料；
+   2. 已知錯譯配對（泰文同中文對唔上，唔准再出現）；
+   3. 禮貌尾音性別標籤寫錯（男仔／女仔／女性／男性禮貌語尾，
+      或者將ครับ講成高調問句尾音）——全站統一男聲／女聲；
+   4. 功能詞普通話 gloss（是／不／沒／什麼／哪裡…），
+      網站係廣東話，要用係／唔／咩／邊度；
+   5. 拆解卡核心解釋抄足成句翻譯（卡要講返隻字自己嘅意思，
+      唔可以將成句意思抄落一張卡；成句得一個詞加禮貌尾除外）。 */
+{
+  const KNOWN_WRONG = [
+    ["ไวไฟที่นี่เร็วมากค่ะ", "唔該俾Wi-Fi密碼我。"],
+    ["เดิน", "走"], ["เป็น", "是"], ["ไม่", "不／沒"],
+    ["สถานทูต", "領事館"], ["สถานทูต", "大使館、領事館"],
+    ["ตา", "公公（母系）"], ["เขาว่า", "佢知"],
+    ["น่ารัก", "好人"], ["รถไฟฟ้า", "電動列車"],
+    ["ตลาดนัดข้างๆ อร่อยมากครับ ลองดูนะครับ", "隔籬個夜市好好食，試下啦。"],
+    ["อันนี้ขายดีไหมคะ", "呢個受唔受歡迎？"],
+    ["งอนอยู่หรือเปล่า", "你嬲咗未？"],
+  ];
+  const MANDARIN_GLOSS = [
+    ["อะไร", "什麼"], ["ทำไม", "為什麼"], ["เมื่อไหร่", "什麼時候"],
+    ["ที่ไหน", "哪裡"], ["ที่นี่", "這裡"], ["ที่นั่น", "那裡"],
+    ["ใคร", "誰"], ["ยังไง", "怎樣（口語）"], ["ไม่มี", "沒有"],
+    ["กลับ", "回去"], ["ชอบ", "喜歡"], ["วันนี้", "今天"],
+    ["พรุ่งนี้", "明天"], ["เมื่อวาน", "昨天"], ["ตอนนี้", "現在"],
+  ];
+  const wrongSet = new Set([...KNOWN_WRONG, ...MANDARIN_GLOSS].map(([t, z]) => t + "\u0000" + z));
+  const core = (s) => String(s || "").replace(/（[^）]*）/g, "").replace(/[。？！?!.、，\s]/g, "");
+  const scan = (x, where) => {
+    if (typeof x === "string") {
+      if (x.includes("\uFFFD")) bad(where + "：有亂碼字元 U+FFFD：" + x.slice(0, 60));
+      if (/(男仔|女仔|女性|男性)(禮貌|疑問)(尾音|語尾)/.test(x)) {
+        bad(where + "：禮貌尾音性別標籤寫錯，要用男聲／女聲：" + x.slice(0, 60));
+      }
+      return;
+    }
+    if (Array.isArray(x)) return x.forEach((v, i) => scan(v, where + "[" + i + "]"));
+    if (!x || typeof x !== "object") return;
+    if (isStr(x.th) && isStr(x.zh) && wrongSet.has(x.th + "\u0000" + x.zh)) {
+      bad(where + "：已知錯譯／普通話 gloss「" + x.th + " = " + x.zh + "」，唔准再出現（見 2026-12-21 翻譯核對記錄）");
+    }
+    if (isStr(x.th) && isStr(x.zh) && Array.isArray(x.words) && x.words.length >= 3) {
+      for (const w of x.words) {
+        if (w && isStr(w.th) && w.th !== x.th && core(w.zh) && core(w.zh) === core(x.zh) && core(x.zh).length > 2) {
+          bad(where + "：拆解卡「" + w.th + "」核心解釋抄足成句翻譯「" + x.zh + "」，卡要講返隻字自己嘅意思");
+        }
+      }
+    }
+    for (const [k, v] of Object.entries(x)) scan(v, where + "." + k);
+  };
+  scan([D, V, S, G, E], "data");
+}
+
 /* ---------- 總結 ---------- */
 console.log("驗證範圍：句子 " + phraseCount + "、詞庫詞 " + vocabCount + "、分類詞 " + catVocabCount + "、情景答案 " + answerCount + "、id 共 " + ids.size + " 個");
 if (problems.length) {
