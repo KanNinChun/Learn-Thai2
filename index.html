@@ -1310,6 +1310,7 @@
        要一致、唔可以重複收藏。每份資料只登記一次（__favReg 旗）。 */
     function loadData() {
       return loadJSON("data.json").then(function (data) {
+        buildProgressIndex(data, null); /* 分類已學計數用，冪等 */
         if (!data.__favReg) {
           data.__favReg = 1;
           var lines = [];
@@ -1321,7 +1322,12 @@
         return data;
       });
     }
-    function loadVocab() { return loadJSON("vocab.json"); }
+    function loadVocab() {
+      return loadJSON("vocab.json").then(function (bank) {
+        buildProgressIndex(null, bank);
+        return bank;
+      });
+    }
     function loadScenarios() {
       return loadJSON("scenarios.json").then(function (pack) {
         if (!pack.__favReg) {
@@ -1502,17 +1508,58 @@
     }
     /* 進度就緒保證：會顯示進度嘅頁面（分類／詞語／收藏／溫習／搜尋結果）
        render 之前要等呢個 promise，確保舊 key 已經轉好、索引已經起好，
-       唔會出現「明明學咗但顯示未學」嘅一閃或者錯數。只會行一次。 */
+       唔會出現「明明學咗但顯示未學」嘅一閃或者錯數。只會行一次。
+
+       兩條路（2026-12-23 audit 建議 3）：
+       - 已經係 v3 進度（絕大多數用戶）：淨係載 registry.json
+         （約 33KB，assign-ids 自動產生）登記收藏去重分組同
+         詞庫 key 清單，主頁數字即刻計得準，唔使開頁就背景載
+         data.json＋vocab.json 幾 MB。大份資料入到嗰頁先按需載。
+       - 舊格式進度（v1 序號／v2 hash key，包括還原舊備份）：
+         遷移要對返現行資料，行返舊路載 data＋vocab 遷移。
+       登記表載唔到／數字同 meta 對唔上（改咗內容未重新產生）
+       一律退返舊路，唔會因為登記表出事整爛進度顯示。 */
     var _progressPromise = null;
+    function progressNeedsMigration() {
+      var d = Store.data();
+      if (d.v !== Store.VERSION) return true;
+      return ["lp", "lw", "fp", "fw"].some(function (kind) {
+        return Object.keys(d[kind] || {}).some(function (k) { return !isIdKey(k); });
+      });
+    }
+    function applyRegistry(reg) {
+      if (!reg || reg.v !== 1 || !reg.counts || !Array.isArray(reg.bankKeys) || !reg.dupGroups) return false;
+      if (typeof META !== "undefined" && META &&
+          (reg.counts.phrases !== META.stats.phrases ||
+           reg.counts.words !== META.vocabStats.words ||
+           reg.counts.catVocab !== META.stats.vocab)) return false;
+      if (!PROGRESS_INDEX.bankKeys) PROGRESS_INDEX.bankKeys = reg.bankKeys;
+      ["fp", "fw", "fx"].forEach(function (kind) {
+        registerDupGroups(kind, reg.dupGroups[kind] || []);
+      });
+      /* fx 垃圾 key 清理同 migrateProgress 一樣，唔使大份資料 */
+      var d = Store.data(), changed = false;
+      if (!d.fx || typeof d.fx !== "object") { d.fx = {}; changed = true; }
+      Object.keys(d.fx).forEach(function (k) {
+        if (!FX_KEY_RE.test(k)) { delete d.fx[k]; changed = true; }
+      });
+      if (changed) Store.save();
+      return true;
+    }
     function ensureProgressReady() {
       if (!_progressPromise) {
-        _progressPromise = Promise.all([
-          loadData().catch(function () { return null; }),
-          loadVocab().catch(function () { return null; })
-        ]).then(function (big) {
-          migrateProgress(big[0], big[1]);
-          refreshProgressBits();
-        });
+        var fullPath = function () {
+          return Promise.all([
+            loadData().catch(function () { return null; }),
+            loadVocab().catch(function () { return null; })
+          ]).then(function (big) { migrateProgress(big[0], big[1]); });
+        };
+        _progressPromise = (progressNeedsMigration()
+          ? fullPath()
+          : loadJSON("registry.json")
+              .then(function (reg) { if (!applyRegistry(reg)) return fullPath(); })
+              .catch(function () { return fullPath(); })
+        ).then(function () { refreshProgressBits(); });
       }
       return _progressPromise;
     }
@@ -2335,6 +2382,8 @@
        當兩個收藏、狀態唔同步。句子（fp）成句泰文一樣就係同一句，
        中文寫法唔同都當同一內容；詞語／其他（fw／fx）同泰文可以
        有唔同意思，要連正規化中文一齊比對先算同一內容。 */
+    /* ⚠️ 呢個正規化規則要同 tools/registry-lib.js 入面嗰個
+       favContentKey 一模一樣（登記表分組靠佢計），改一邊改埋另一邊。 */
     function favContentKey(kind, th, zh) {
       var nth = String(th || "").replace(/[\s，。！？、；：「」『』（）()·・…]+/g, "");
       if (kind === "fp") return nth;
@@ -2349,12 +2398,23 @@
         var ck = favContentKey(kind, it.th, it.zh);
         (byContent[ck] = byContent[ck] || []).push(it.key);
       });
+      registerDupGroups(kind, Object.keys(byContent).map(function (ck) { return byContent[ck]; }));
+    }
+    /* 登記一組組「同一內容」key：開頁由 registry.json 一次過登記
+       晒，或者每份資料載入嗰陣逐批登記（registerFavDups），
+       兩條路共用呢度。同一 key 出現喺多過一組嗰陣（例如對話句
+       喺 data 同 scenarios 都有同一內容），兄弟清單取聯集，
+       唔好俾後登記嗰批蓋走先登記嗰批。 */
+    function registerDupGroups(kind, groups) {
       var changed = false;
-      Object.keys(byContent).forEach(function (ck) {
-        var keys = byContent[ck];
-        if (keys.length < 2) return;
+      (groups || []).forEach(function (keys) {
+        if (!keys || keys.length < 2) return;
         keys.forEach(function (k) {
-          FAV_DUP[kind + ":" + k] = keys.filter(function (x) { return x !== k; });
+          var sibs = FAV_DUP[kind + ":" + k] || [];
+          keys.forEach(function (x) {
+            if (x !== k && sibs.indexOf(x) < 0) sibs.push(x);
+          });
+          FAV_DUP[kind + ":" + k] = sibs;
         });
         var anyOn = keys.some(function (k) { return Store.has(kind, k); });
         if (anyOn) keys.forEach(function (k) { if (Store.set(kind, k, true)) changed = true; });
@@ -4904,9 +4964,12 @@
 
     /* ---------- 啟動 ----------
        首屏關鍵路徑淨係載 meta.json（約 20KB）：主頁、選單、統計全部靠佢
-       就 render 到。extras／data／vocab 全部改做背景預熱或者入到嗰頁
-       先按需載入，唔阻塞首屏。進度遷移喺背景行（ensureProgressReady），
-       而會顯示進度嘅頁面 render 前會等埋佢，保證唔會顯示錯進度。 */
+       就 render 到。跟住 ensureProgressReady 喺背景登記收藏去重：
+       v3 用戶淨載 registry.json（約 33KB），舊格式進度先載
+       data＋vocab 遷移（見 ensureProgressReady）。extras／data／
+       vocab／scenarios／grammar 全部入到嗰頁先按需載入，唔再
+       開頁背景預熱幾 MB。會顯示進度嘅頁面 render 前會等埋
+       ensureProgressReady，保證唔會顯示錯進度。 */
     syncGenderBtn();
     loadMeta().then(function (meta) {
       META = meta;
@@ -4914,8 +4977,6 @@
       __booted = true;
       render();
       Speak.updateVoiceHint();
-      /* 背景預熱：extras 返到嚟就存低俾產生器頁用；進度遷移同時進行 */
-      loadExtras().then(function (x) { EXTRAS = x; }).catch(function () {});
       ensureProgressReady();
     }).catch(function () {
       viewEl().innerHTML = '<div class="errbox">內容載入失敗，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';

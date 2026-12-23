@@ -63,6 +63,7 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 |---|---|
 | `index.html` | 成個網站本體：版面、樣式、全部功能邏輯 |
 | `assets/data/meta.json` | 分類清單同全站統計數字（開頁先載呢份，要保持細） |
+| `assets/data/registry.json` | 收藏去重登記表（自動產生，唔好手改；開頁靠佢計準收藏數字，唔使載幾 MB 資料） |
 | `assets/data/data.json` | 64 個分類嘅句子、分類詞彙、對話、發音指南、學習路線 |
 | `assets/data/vocab.json` | 詞庫：59 組共 1567 詞（分三階段） |
 | `assets/data/scenarios.json` | 40 個情景問答 |
@@ -70,7 +71,8 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 | `assets/data/extras.json` | 測驗、俚語、歌曲、附錄、產生器選項 |
 | `assets/manifest.webmanifest` | 安裝做 App 用嘅清單（名「泰文學習」、全屏顯示） |
 | `assets/icon-*.png`／`assets/apple-touch-icon.png` | 安裝用 app 圖示 |
-| `tools/assign-ids.js` | 維護工具：自動幫新內容派編號（見下面） |
+| `tools/assign-ids.js` | 維護工具：自動幫新內容派編號＋重新產生登記表（見下面） |
+| `tools/registry-lib.js` | 維護工具：登記表產生邏輯（assign-ids 同 validate-data 共用） |
 | `tools/validate-data.js` | 維護工具：檢查資料有冇填漏、數字對唔對得返 |
 | `tools/id-counters.json` | 編號記錄，唔好刪、唔好手改 |
 
@@ -87,7 +89,7 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
    node tools/assign-ids.js
    node tools/validate-data.js
    ```
-   第一支幫新內容派編號，第二支檢查有冇填漏或者數字唔一致。
+   第一支幫新內容派編號兼重新產生登記表，第二支檢查有冇填漏或者數字唔一致。
    兩支都冇報錯先好 deploy；報錯就跟住提示改返。
 3. 如果加減咗分類／句子／詞語數量，同步更新 `meta.json`
    入面嘅數字（驗證工具會捉唔一致，唔使怕漏）。

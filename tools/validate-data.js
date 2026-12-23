@@ -62,6 +62,10 @@
         尾多「羅」音，查證數據乾淨、係裝置聲線讀錯呢個字，
         朗讀嗰陣 ttsText 換จื้ง、數據照舊จึ้ง，見 AGENTS.md；
         呢條係防日後真係入咗隱藏字元都冇人知）。
+    14. registry.json（收藏去重登記表）要同五份資料重新計出嚟
+        嘅結果一模一樣；唔一致即係改咗內容未跑 assign-ids，
+        開頁去重計數會唔準（網站會自動行返載大份資料嘅舊路，
+        但唔好靠佢，跑返 assign-ids 重新產生就得）。
 
    用法：
      node tools/validate-data.js
@@ -74,6 +78,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const { buildRegistry } = require("./registry-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -770,6 +775,20 @@ const ROM_EXCEPTIONS = {
     const [hi, lo] = [lum(gold), lum(goldSoft)].sort((a, b) => b - a);
     const ratio = (hi + 0.05) / (lo + 0.05);
     if (ratio < 4.5) bad("收藏金色對比不足 WCAG AA：" + gold + " 喺 " + goldSoft + " 上得 " + ratio.toFixed(2) + ":1，要 >= 4.5:1");
+  }
+}
+
+/* ---------- registry.json 登記表要同資料一致（第 14 點） ---------- */
+{
+  const expected = JSON.stringify(buildRegistry(D, V, S, G, E));
+  let actual = null;
+  try {
+    actual = JSON.stringify(JSON.parse(fs.readFileSync(path.join(DATA_DIR, "registry.json"), "utf8")));
+  } catch (e) {
+    bad("registry.json 讀唔到（" + e.message + "）：跑 node tools/assign-ids.js 重新產生");
+  }
+  if (actual && actual !== expected) {
+    bad("registry.json 同資料唔一致（改咗內容未重新產生登記表）：跑 node tools/assign-ids.js");
   }
 }
 
