@@ -633,7 +633,13 @@ const ROM_EXCEPTIONS = {
    4. 功能詞普通話 gloss（是／不／沒／什麼／哪裡…），
       網站係廣東話，要用係／唔／咩／邊度；
    5. 拆解卡核心解釋抄足成句翻譯（卡要講返隻字自己嘅意思，
-      唔可以將成句意思抄落一張卡；成句得一個詞加禮貌尾除外）。 */
+      唔可以將成句意思抄落一張卡；成句得一個詞加禮貌尾除外）；
+   6. 硬用香港俚語／簡稱入翻譯欄（2026-12-23 用戶投訴：硬用
+      香港講法令意思歪、唔易明，要普通正常清楚中文）。
+      只查翻譯欄 zh／zh_m／example_zh／answer_zh／prompt_zh，
+      教學說明 note_zh／desc_zh 唔查。推介菜式係正常書面講法，
+      例外。成日只喺泰文係บ่อย／เสมอ（經常）嗰陣先禁，
+      ทั้งวัน（全日）用成日／全日都得。 */
 {
   const KNOWN_WRONG = [
     ["ไวไฟที่นี่เร็วมากค่ะ", "唔該俾Wi-Fi密碼我。"],
@@ -666,6 +672,27 @@ const ROM_EXCEPTIONS = {
     if (!x || typeof x !== "object") return;
     if (isStr(x.th) && isStr(x.zh) && wrongSet.has(x.th + "\u0000" + x.zh)) {
       bad(where + "：已知錯譯／普通話 gloss「" + x.th + " = " + x.zh + "」，唔准再出現（見 2026-12-21 翻譯核對記錄）");
+    }
+    const HK_SLANG = ["碌卡", "埋單", "唱錢", "唱港紙", "叮熱", "唔該晒", "搞掂",
+      "好正", "乜都", "乜嘢", "吉枱", "吉房", "間舖", "傾計", "犀利", "頂唔順",
+      "呷醋", "死撐", "唔係好", "唔係幾", "夾錢", "幫幫手", "早抖", "早唞",
+      "銀包", "噚晚", "噚日", "琴晚", "琴日", "街市", "舊年", "出年", "恭喜晒",
+      "跳錶", "check-in", "攬", "錫啖", "拖吓手", "吖", "㗎啦", "真㗎", "嚟㗎"];
+    for (const k of ["zh", "zh_m", "example_zh", "answer_zh", "prompt_zh"]) {
+      const v = x[k];
+      if (!isStr(v)) continue;
+      for (const b of HK_SLANG) {
+        if (v.includes(b)) bad(where + "." + k + "：翻譯硬用香港俚語「" + b + "」，改普通正常講法（見 AUDIT-2026-12-23.md）：" + v.slice(0, 60));
+      }
+      if (/\bsend\b/.test(v) || /\bhea\b/.test(v)) {
+        bad(where + "." + k + "：翻譯夾英文俚語 send／hea，改傳／輕鬆：" + v.slice(0, 60));
+      }
+      if (v.includes("推介") && !v.includes("推介菜式")) {
+        bad(where + "." + k + "：翻譯用「推介」，改「介紹」（推介菜式例外）：" + v.slice(0, 60));
+      }
+      if (k === "zh" && v.includes("成日") && isStr(x.th) && /(บ่อย|เสมอ)/.test(x.th) && !/ทั้งวัน/.test(x.th)) {
+        bad(where + "：บ่อย／เสมอ係「經常」，唔好譯「成日」（成日係ทั้งวัน全日）：" + x.th + " = " + v.slice(0, 60));
+      }
     }
     if (isStr(x.th) && isStr(x.zh) && Array.isArray(x.words) && x.words.length >= 3) {
       for (const w of x.words) {
