@@ -26,7 +26,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2026-12-23-1";
+var SW_VERSION = "2026-12-23-2";
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -42,6 +42,7 @@ var PRECACHE = [
   "assets/data/extras.json",
   "assets/data/registry.json", /* 去重登記表（未有呢份檔案嘅部署會跳過，唔影響安裝） */
   "assets/manifest.webmanifest",
+  "assets/icon.svg",
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/icon-maskable-512.png",
