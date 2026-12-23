@@ -29,6 +29,9 @@
    就算刪走咗最大號嗰條，下次派發都唔會重用佢個號碼。
    ⚠️ 唔好刪 id-counters.json，唔好手改入面啲數字調低。
 
+   派完 id 會順手重新產生 assets/data/registry.json（收藏去重
+   登記表，見 tools/registry-lib.js），唔好手改嗰份檔案。
+
    用法：
      node tools/assign-ids.js           派 ID（俾未有 id 嘅條目）＋驗證
      node tools/assign-ids.js --check   淨驗證，唔改任何檔案
@@ -40,6 +43,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const { buildRegistry } = require("./registry-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -198,7 +202,13 @@ function main() {
   writeJSON(files.gram, gram);
   writeJSON(files.extras, extras);
   writeJSON(COUNTERS_PATH, counters);
-  console.log(`\n✅ 完成：新派 ${assigned} 個 id；資料檔同 id-counters.json 已更新。`);
+  /* 順手重新產生收藏去重登記表 registry.json（約 33KB）：開頁
+     靠佢登記邊啲條目係同一內容，唔使背景載幾 MB 大份資料。
+     改咗內容未跑呢支腳本，登記表就會過期，validate-data 會
+     報錯；網站嗰邊對唔上 meta 數字亦會自動行返舊路，唔會死。 */
+  const registry = buildRegistry(data, vocab, scen, gram, extras);
+  fs.writeFileSync(path.join(DATA_DIR, "registry.json"), JSON.stringify(registry), "utf8");
+  console.log(`\n✅ 完成：新派 ${assigned} 個 id；資料檔、id-counters.json 同 registry.json 已更新。`);
 }
 
 main();

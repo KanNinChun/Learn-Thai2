@@ -276,9 +276,20 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   固定唔跟切換嘅：分類對話、情景對方問句同對方答句（聽力理解）、
   完整對話示範、歌詞、測驗選項、附錄聲調例句，同詞庫入面教緊
   ผม/ฉัน/ดิฉัน/หนู/ครับ/ค่ะ 本身嗰幾條例句（轉咗就教唔到嗰隻字）。
-- **首屏效能**：開頁只載 `meta.json`；`extras.json` 喺背景預熱；`data.json`／`vocab.json`／
-  `scenarios.json`／`grammar.json` 入到嗰頁先按需載入（`loadJSON` 有快取，重入唔會再載）。
-  唔好將大份 JSON 加返入啟動流程。
+- **首屏效能**：開頁只載 `meta.json`＋`registry.json`（收藏去重登記表，
+  約 33KB，`tools/assign-ids.js` 自動產生、唔好手改，見
+  `tools/registry-lib.js`）；已經係 v3 進度嘅用戶靠登記表喺開頁登記
+  邊啲條目係同一內容（收藏／學咗同步、主頁數字去重計數），唔使背景
+  載 `data.json`／`vocab.json` 幾 MB。舊格式進度（v1／v2 key，包括
+  還原舊備份）遷移先行舊路載大份資料；登記表載唔到或者數字同 meta
+  對唔上（改咗內容未跑 assign-ids 重新產生）亦自動退返舊路，
+  `validate-data.js` 第 14 點會捉登記表過期。`extras.json`／
+  `data.json`／`vocab.json`／`scenarios.json`／`grammar.json` 全部
+  入到嗰頁先按需載入（`loadJSON` 有快取，重入唔會再載），唔好將
+  大份 JSON 加返入啟動流程。改 `favContentKey` 正規化規則要同步改
+  `tools/registry-lib.js` 嗰個，唔係登記表分組會同網站即場登記唔一致。
+  平日加內容 push 嗰陣記得連 `registry.json` 一齊 push，漏咗網站會
+  自動退舊路（唔會死，但冇咗慳流量效果）。
 - **「全部對話」頁**係展開先渲染（lazy）：每段對話第一次撳開嗰陣先起入面啲句子，
   唔好改返開頁 render 晒（530 句會起幾千個 DOM 節點，手機會窒）。
 - **搜尋配對同排序**（2026-12-21 用戶搜「上面」出 Wi-Fi 密碼、
