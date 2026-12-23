@@ -56,6 +56,11 @@
         全站掃出 30 處，句子拼音 token 唔受第 10 點管，所以要
         另外捉）。拆解卡泰文唔可以寫「ฉัน / ผม」呢種斜線變體，
         朗讀會讀晒兩邊；男女版用 th/th_m 分開寫。
+    13. 俚語／歌曲／附錄嘅 th/th_m 唔可以有隱藏字元（零寬、
+        控制字元）或者夾雜中文／拼音：朗讀 pass 嘅就係呢串字
+        本身，夾咗嘢裝置就會讀多個音（2026-12-23 用戶報จึ้ง
+        尾多「羅」音，查證數據乾淨、係裝置聲線問題；呢條係
+        防日後真係入咗隱藏字元都冇人知）。
 
    用法：
      node tools/validate-data.js
@@ -470,6 +475,35 @@ for (const song of E.songs.songs || []) {
 for (const sec of (E.appendix && E.appendix.sections) || []) {
   regSlugId(sec.id, "附錄章節 " + sec.title_zh);
 }
+
+/* ---------- 俚語／歌曲／附錄泰文字串隱藏字元（見檔頭第 13 點） ----------
+   呢三區每個朗讀掣 pass 嘅都係 th/th_m 原文（主詞、拆詞卡、
+   例句、歌詞句、重點詞、附錄例句＋拆解），所以 th/th_m 只可以
+   有泰文字元、空格、數字同基本標點；零寬／控制字元、中文、
+   拉丁字母夾入去，裝置語音就會讀多／讀錯，卡面又睇唔出。 */
+function scanThaiFields(obj, where) {
+  if (Array.isArray(obj)) { obj.forEach((v, i) => scanThaiFields(v, where + "[" + i + "]")); return; }
+  if (!obj || typeof obj !== "object") return;
+  for (const k of Object.keys(obj)) {
+    const v = obj[k];
+    if ((k === "th" || k === "th_m") && typeof v === "string") {
+      if (v !== v.trim()) bad(where + "." + k + "：泰文字串頭尾有空格「" + v + "」");
+      for (const ch of v) {
+        if (!/[฀-๿ 0-9.,!?…·-]/.test(ch)) {
+          bad(where + "." + k + "：泰文字串有非泰文字元 U+" +
+            ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") +
+            "「" + v + "」（朗讀會讀多／讀錯）");
+          break;
+        }
+      }
+    } else {
+      scanThaiFields(v, where + "." + k);
+    }
+  }
+}
+scanThaiFields(E.slang, "extras.slang");
+scanThaiFields(E.songs, "extras.songs");
+scanThaiFields(E.appendix, "extras.appendix");
 
 /* ---------- 佔位符殘留（產生器模板除外） ---------- */
 function scanPlaceholders(obj, where) {

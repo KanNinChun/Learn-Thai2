@@ -956,13 +956,31 @@
         } catch (e) { /* 保留上次清單 */ }
         return voiceList;
       }
+      /* 揀聲線次序：本機 th-TH ＞ th-TH ＞ 本機 th* ＞ th* ＞
+         名有 thai。唔好齋攞清單第一把泰文聲——桌面 Chrome 清單
+         第一把往往係網絡聲（localService=false），要將文字送去
+         伺服器合成，同「裝置本身讀、唔串流、即撳即讀」嘅設計
+         相反，仲會慢同多雜音；手機清單次序亦唔保證第一把就係
+         本機聲。2026-12-23 用戶報俚語จึ้ง（jûeng）朗讀尾多咗
+         個「羅」音：查證 pass 文字啱啱係「จึ้ง」原文（數據冇
+         隱藏字元、掣冇夾拼音／中文／備註、一次撳一個
+         utterance），尾音係裝置聲線渲染問題，唔可以靠加字／
+         改寫法遮——揀返本機 th-TH 聲線先係正路。 */
       function pickThaiVoice() {
         var voices = refreshVoices();
-        for (var i = 0; i < voices.length; i++) {
-          if (((voices[i].lang || "").toLowerCase()).indexOf("th") === 0) return voices[i];
-        }
-        for (var j = 0; j < voices.length; j++) {
-          if (((voices[j].name || "").toLowerCase()).indexOf("thai") >= 0) return voices[j];
+        var norm = function (v) { return (v.lang || "").toLowerCase().replace(/_/g, "-"); };
+        var tiers = [
+          function (v) { return norm(v) === "th-th" && v.localService; },
+          function (v) { return norm(v) === "th-th"; },
+          function (v) { return norm(v).indexOf("th") === 0 && v.localService; },
+          function (v) { return norm(v).indexOf("th") === 0; },
+          function (v) { return ((v.name || "").toLowerCase()).indexOf("thai") >= 0 && v.localService; },
+          function (v) { return ((v.name || "").toLowerCase()).indexOf("thai") >= 0; }
+        ];
+        for (var t = 0; t < tiers.length; t++) {
+          for (var i = 0; i < voices.length; i++) {
+            if (tiers[t](voices[i])) return voices[i];
+          }
         }
         return null;
       }
@@ -1048,11 +1066,19 @@
 
       /* 語速：基速乘用戶設定（Prefs.speed，預設 0.75），但唔好
          壓到 0.5 以下——之前正常掣實際得 0.55、慢速掣得 0.39，
-         引擎拉長音節拉到似重讀／讀錯。正常基速 0.85（預設實際
-         約 0.64）、慢速基速 0.6（預設實際 0.45→夾返 0.5）。 */
+         引擎拉長音節拉到似重讀／讀錯。句子正常基速 0.85（預設
+         實際約 0.64）、慢速基速 0.6（預設實際 0.45→夾返 0.5）。
+         單個短詞（冇空格、6 個字元內，例如จึ้ง、ดี、แต่、แพง）
+         正常掣基速用 1.0（預設實際 0.75）：短詞得一個音節，
+         再用句子基速會拉到尾音拖長、似多咗個音（2026-12-23
+         用戶聽到จึ้ง尾多「羅」音）；基速照乘用戶設定，唔覆蓋
+         用戶揀嘅速度，慢速掣亦唔受影響（撳慢速就係想慢）。 */
       function rateOf(base) {
         var r = base * Prefs.speed;
         return Math.max(0.5, Math.min(1.1, r));
+      }
+      function isShortWord(text) {
+        return text.length <= 6 && !/\s/.test(text);
       }
       function estMs(text, rate) {
         return Math.min(30000, 1200 + text.length * 160 / Math.max(rate, 0.3));
@@ -1146,7 +1172,7 @@
         prepare(id, mySession, function (synth, voice) {
           if (mySession !== session) return;
           interrupt(synth, wasSpeaking);
-          utterOnce(synth, voice, clean, rateOf(slow ? 0.6 : 0.85), mySession, id, null);
+          utterOnce(synth, voice, clean, rateOf(slow ? 0.6 : (isShortWord(clean) ? 1.0 : 0.85)), mySession, id, null);
         });
       }
       function stop() {
