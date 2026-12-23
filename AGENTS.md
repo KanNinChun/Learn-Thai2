@@ -418,6 +418,16 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   `toggleFullscreen()`（`requestFullscreen({ navigationUI: "hide" })`，
   唔支援就 fallback 普通 request，Esc 或再撳退出）；
   PWA 安裝靠 `assets/manifest.webmanifest`＋四個 icon（見 README 檔案結構表）。
+- **離線 service worker**（2026-12-23 用戶批准）：根目錄手寫 `sw.js`，
+  唔用 Workbox／build 工具，永遠冇 push notification。策略：`index.html`
+  同 `assets/data/*.json` network-first（有網永遠最新，平日加內容即刻
+  見到，唔會卡舊版），網絡失敗先用快取；manifest／icon cache-first。
+  安裝逐個檔案預載（唔用 `cache.addAll`），icon 未上傳 404 都唔會令
+  安裝失敗。改咗 `sw.js` 本身先加 `SW_VERSION`（改內容唔使）；新版
+  等用戶撳「有新版，撳一下更新」先啟用兼 reload，唔好自動
+  `skipWaiting` 學學吓換版；啟用嗰陣刪舊快取。進度喺 localStorage，
+  同快取分開，更新唔准清走。登記唔到（file://、非安全來源、快照
+  環境冇 sw.js）靜靜算數，網站照常行。deploy 記得連 `sw.js` 一齊上。
   已經 standalone／fullscreen 開緊嗰陣，`syncFullscreenUI()` 會收起全屏掣，
   唔好改到 app 模式仲出掣。deploy 去新主機嗰陣記得連 `assets/` 入面
   manifest 同 icon 一齊上，唔係安裝圖示會唔見。
