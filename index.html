@@ -6,7 +6,8 @@
     <meta name="color-scheme" content="light dark" />
     <!-- PWA：加到主畫面／安裝做 app 之後全屏開，冇網址列同瀏覽器介面。
          manifest 同 icon 放 assets/（跟 data 一齊 deploy，全部相對路徑）；
-         冇 service worker，內容永遠即時載最新版，唔會俾快取食住舊內容。 -->
+         sw.js 係手寫 service worker：有網永遠攞最新內容，冇網用快取
+         離線學，有新版出提示俾用戶撳先更新（見 sw.js 開頭說明）。 -->
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -401,6 +402,17 @@
         padding: 11px 13px; font-size: 13.5px; display: none; box-shadow: 0 4px 18px rgba(0,0,0,.25);
       }
       #toast.show { display: block; }
+      /* service worker 更新提示：有新版等緊先出，用戶撳更新先 reload，
+         唔好學學吓突然換版。放 toast 上面，唔遮底部導覽。 */
+      #swUpdate {
+        position: fixed; left: 12px; right: 12px; z-index: 61;
+        bottom: calc(128px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: var(--surface); color: var(--text); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 10px 12px; font-size: 14px;
+        display: none; align-items: center; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+      }
+      #swUpdate.show { display: flex; }
+      #swUpdate .grow { flex: 1; min-width: 0; }
       #voiceHint {
         display: none; background: var(--accent-soft); color: var(--text);
         font-size: 13px; padding: 8px 12px; border-bottom: 1px solid var(--border);
@@ -5013,6 +5025,59 @@
     }).catch(function () {
       viewEl().innerHTML = '<div class="errbox">內容載入失敗，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
     });
+
+    /* ---------- service worker（離線學習） ----------
+       手寫 sw.js，策略同更新流程見嗰份檔案開頭。呢度只負責登記
+       同出更新提示：有新版等緊就出「有新版，撳一下更新」，用戶
+       撳更新先啟用新版兼 reload，撳稍後就收起提示繼續學。
+       登記唔到（file:// 開、非安全來源、快照環境冇 sw.js、
+       舊瀏覽器唔支援）一律靜靜算數，網站照常行，唔好出錯。
+       學習進度存 localStorage，同快取分開，更新唔會清走。 */
+    (function registerServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      if (location.protocol !== "https:" &&
+          location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (reloading) return;
+        reloading = true;
+        location.reload();
+      });
+      function showUpdatePrompt(worker) {
+        if (document.getElementById("swUpdate")) return;
+        var bar = document.createElement("div");
+        bar.id = "swUpdate";
+        bar.setAttribute("role", "status");
+        bar.innerHTML = '<span class="grow">有新版，撳一下更新</span>' +
+          '<button type="button" class="btn" id="swUpdateBtn">更新</button>' +
+          '<button type="button" class="btn ghost" id="swLaterBtn">稍後</button>';
+        document.body.appendChild(bar);
+        requestAnimationFrame(function () { bar.classList.add("show"); });
+        document.getElementById("swUpdateBtn").addEventListener("click", function () {
+          bar.classList.remove("show");
+          worker.postMessage({ type: "SKIP_WAITING" });
+        });
+        document.getElementById("swLaterBtn").addEventListener("click", function () {
+          bar.remove();
+        });
+      }
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").then(function (reg) {
+          /* 開頁嗰陣已經有新版等緊（上次撳咗稍後） */
+          if (reg.waiting && navigator.serviceWorker.controller) showUpdatePrompt(reg.waiting);
+          reg.addEventListener("updatefound", function () {
+            var worker = reg.installing;
+            if (!worker) return;
+            worker.addEventListener("statechange", function () {
+              /* 第一次安裝（冇舊版行緊）唔使提示；有舊版先係更新 */
+              if (worker.state === "installed" && navigator.serviceWorker.controller) {
+                showUpdatePrompt(worker);
+              }
+            });
+          });
+        }).catch(function () { /* 登記唔到照常行，唔好打擾用戶 */ });
+      });
+    })();
     </script>
   </body>
 </html>
