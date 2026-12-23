@@ -29,7 +29,7 @@
         --accent: #0b5d50;
         --accent-soft: #e9f0ed;
         --on-accent: #ffffff;
-        --gold: #8f6214;
+        --gold: #8a5e13; /* 對 --gold-soft 對比 4.77:1，過 WCAG AA（舊 #8f6214 得 4.49） */
         --gold-soft: #f6ead2; /* 收藏掣未收藏狀態嘅淡金底 */
         --rom-c: #0b5d50;
         --thai-c: #8a5a13;
@@ -1732,7 +1732,7 @@
       else if (route.head !== "") { back.style.display = ""; back.onclick = function () { location.hash = "#/"; }; }
       else back.style.display = "none";
       var nav = NAVMAP[route.head] || "";
-      $all("#bottomNav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === nav); });
+      $all("#bottomNav a").forEach(function (a) { var on = a.getAttribute("data-nav") === nav; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     }
 
     /* ---------- 漢堡選單 ---------- */
@@ -1818,8 +1818,8 @@
       });
     }
     function syncDrawerSettings() {
-      $all("#segGender button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-g") === Prefs.gender); });
-      $all("#segThai button").forEach(function (b) { b.classList.toggle("on", (b.getAttribute("data-t") === "1") === Prefs.showThai); });
+      $all("#segGender button").forEach(function (b) { var on = b.getAttribute("data-g") === Prefs.gender; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      $all("#segThai button").forEach(function (b) { var on = (b.getAttribute("data-t") === "1") === Prefs.showThai; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       var sel = $("#selSpeed"); if (sel) sel.value = String(Prefs.speed);
     }
     function syncGenderBtn() { $("#genderBtn").textContent = Prefs.gender === "m" ? "男聲 ครับ" : "女聲 ค่ะ"; }
@@ -3125,7 +3125,7 @@
       var st = meta.stats, vs = meta.vocabStats;
       viewEl().innerHTML =
         '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
-        '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋句子、詞語、情景" placeholder="搜尋句子、詞語、情景…（中文／泰文／拼音都得）" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
+        '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋句子、詞語、情景" placeholder="搜尋：中文／泰文／拼音" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
         '<div id="searchResults"></div>' +
         '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span><span><b>" + meta.grammarExerciseCount + "</b> 題造句</span></div>" +
         '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
@@ -3493,9 +3493,9 @@
        ================================================================ */
     function chipRow(meta, activeId) {
       return '<div class="chiprowwrap"><div class="chiprow">' +
-        '<a class="chip' + (!activeId ? " on" : "") + '" href="#/sentences">全部</a>' +
+        '<a class="chip' + (!activeId ? " on" : "") + '" href="#/sentences"' + (!activeId ? ' aria-current="page"' : "") + '>全部</a>' +
         meta.categories.map(function (c) {
-          return '<a class="chip' + (c.id === activeId ? " on" : "") + '" href="#/category/' + esc(c.id) + '">' + esc(c.title_zh) + "</a>";
+          return '<a class="chip' + (c.id === activeId ? " on" : "") + '" href="#/category/' + esc(c.id) + '"' + (c.id === activeId ? ' aria-current="page"' : "") + '>' + esc(c.title_zh) + "</a>";
         }).join("") + "</div></div>";
     }
     function renderSentences(meta) {
@@ -3604,11 +3604,11 @@
         if (first) vocabState.groupId = first.id;
       }
       var stageChips = bank.stages.map(function (s) {
-        return '<button class="chip' + (s.stage === vocabState.stage ? " on" : "") + '" data-stage="' + s.stage + '">' + esc(s.title_zh) + "</button>";
+        return '<button class="chip' + (s.stage === vocabState.stage ? " on" : "") + '" data-stage="' + s.stage + '" aria-pressed="' + (s.stage === vocabState.stage) + '">' + esc(s.title_zh) + "</button>";
       }).join("");
       var groups = bank.groups.filter(function (g) { return g.stage === vocabState.stage; });
       var groupChips = groups.map(function (g) {
-        return '<button class="chip' + (g.id === vocabState.groupId ? " on" : "") + '" data-group="' + esc(g.id) + '">' + esc(g.title_zh) + "（" + g.words.length + "）</button>";
+        return '<button class="chip' + (g.id === vocabState.groupId ? " on" : "") + '" data-group="' + esc(g.id) + '" aria-pressed="' + (g.id === vocabState.groupId) + '">' + esc(g.title_zh) + "（" + g.words.length + "）</button>";
       }).join("");
       var cur = null;
       groups.forEach(function (g) { if (g.id === vocabState.groupId) cur = g; });
