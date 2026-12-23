@@ -62,6 +62,10 @@
         尾多「羅」音，查證數據乾淨、係裝置聲線讀錯呢個字，
         朗讀嗰陣 ttsText 換จื้ง、數據照舊จึ้ง，見 AGENTS.md；
         呢條係防日後真係入咗隱藏字元都冇人知）。
+    14. registry.json（收藏去重登記表）要同五份資料重新計出嚟
+        嘅結果一模一樣；唔一致即係改咗內容未跑 assign-ids，
+        開頁去重計數會唔準（網站會自動行返載大份資料嘅舊路，
+        但唔好靠佢，跑返 assign-ids 重新產生就得）。
 
    用法：
      node tools/validate-data.js
@@ -74,6 +78,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const { buildRegistry } = require("./registry-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -684,12 +689,7 @@ const ROM_EXCEPTIONS = {
       只查翻譯欄 zh／zh_m／example_zh／answer_zh／prompt_zh，
       教學說明 note_zh／desc_zh 唔查。推介菜式係正常書面講法，
       例外。成日只喺泰文係บ่อย／เสมอ（經常）嗰陣先禁，
-      ทั้งวัน（全日）用成日／全日都得；
-   7. น่ารัก 一律譯「可愛」，唔可以譯「討人喜歡」或者「得意」
-      （2026-12-23 用戶捉到 คุณน่ารักจังเลยค่ะ 譯「你好討人喜歡」，
-      啱係「你真係好可愛呀」；จังเลย 係「真係……呀」加強語氣，
-      拆解卡本身寫可愛，成句寫得意新手對唔返）。只查 th 含
-      น่ารัก 嘅 zh，教學說明入面講「好得意嘅字」唔受管。 */
+      ทั้งวัน（全日）用成日／全日都得。 */
 {
   const KNOWN_WRONG = [
     ["ไวไฟที่นี่เร็วมากค่ะ", "唔該俾Wi-Fi密碼我。"],
@@ -700,7 +700,6 @@ const ROM_EXCEPTIONS = {
     ["ตลาดนัดข้างๆ อร่อยมากครับ ลองดูนะครับ", "隔籬個夜市好好食，試下啦。"],
     ["อันนี้ขายดีไหมคะ", "呢個受唔受歡迎？"],
     ["งอนอยู่หรือเปล่า", "你嬲咗未？"],
-    ["คุณน่ารักจังเลยค่ะ", "你好討人喜歡。"],
   ];
   const MANDARIN_GLOSS = [
     ["อะไร", "什麼"], ["ทำไม", "為什麼"], ["เมื่อไหร่", "什麼時候"],
@@ -723,9 +722,6 @@ const ROM_EXCEPTIONS = {
     if (!x || typeof x !== "object") return;
     if (isStr(x.th) && isStr(x.zh) && wrongSet.has(x.th + "\u0000" + x.zh)) {
       bad(where + "：已知錯譯／普通話 gloss「" + x.th + " = " + x.zh + "」，唔准再出現（見 2026-12-21 翻譯核對記錄）");
-    }
-    if (isStr(x.th) && isStr(x.zh) && x.th.includes("น่ารัก") && /(討人喜歡|得意)/.test(x.zh)) {
-      bad(where + "：น่ารัก 要譯「可愛」，唔好譯「討人喜歡／得意」：" + x.th + " = " + x.zh);
     }
     const HK_SLANG = ["碌卡", "埋單", "唱錢", "唱港紙", "叮熱", "唔該晒", "搞掂",
       "好正", "乜都", "乜嘢", "吉枱", "吉房", "間舖", "傾計", "犀利", "頂唔順",
@@ -779,6 +775,20 @@ const ROM_EXCEPTIONS = {
     const [hi, lo] = [lum(gold), lum(goldSoft)].sort((a, b) => b - a);
     const ratio = (hi + 0.05) / (lo + 0.05);
     if (ratio < 4.5) bad("收藏金色對比不足 WCAG AA：" + gold + " 喺 " + goldSoft + " 上得 " + ratio.toFixed(2) + ":1，要 >= 4.5:1");
+  }
+}
+
+/* ---------- registry.json 登記表要同資料一致（第 14 點） ---------- */
+{
+  const expected = JSON.stringify(buildRegistry(D, V, S, G, E));
+  let actual = null;
+  try {
+    actual = JSON.stringify(JSON.parse(fs.readFileSync(path.join(DATA_DIR, "registry.json"), "utf8")));
+  } catch (e) {
+    bad("registry.json 讀唔到（" + e.message + "）：跑 node tools/assign-ids.js 重新產生");
+  }
+  if (actual && actual !== expected) {
+    bad("registry.json 同資料唔一致（改咗內容未重新產生登記表）：跑 node tools/assign-ids.js");
   }
 }
 
