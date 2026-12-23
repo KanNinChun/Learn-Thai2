@@ -722,7 +722,8 @@ const ROM_EXCEPTIONS = {
       "好正", "乜都", "乜嘢", "吉枱", "吉房", "間舖", "傾計", "犀利", "頂唔順",
       "呷醋", "死撐", "唔係好", "唔係幾", "夾錢", "幫幫手", "早抖", "早唞",
       "銀包", "噚晚", "噚日", "琴晚", "琴日", "街市", "舊年", "出年", "恭喜晒",
-      "跳錶", "check-in", "攬", "錫啖", "拖吓手", "吖", "㗎啦", "真㗎", "嚟㗎"];
+      "跳錶", "check-in", "攬", "錫啖", "拖吓手", "吖", "㗎啦", "真㗎", "嚟㗎",
+      "嘢食", "㗎，"]; /* 2026-12-23 新 audit 捉到漏網：煮嘢食、句尾不必要㗎 */
     for (const k of ["zh", "zh_m", "example_zh", "answer_zh", "prompt_zh"]) {
       const v = x[k];
       if (!isStr(v)) continue;
@@ -749,6 +750,27 @@ const ROM_EXCEPTIONS = {
     for (const [k, v] of Object.entries(x)) scan(v, where + "." + k);
   };
   scan([D, V, S, G, E], "data");
+}
+
+/* ---------- 收藏金色對比（WCAG AA，2026-12-23 新 audit） ----------
+   淺色版 --gold 字放喺 --gold-soft 底（未收藏掣）對比要 >= 4.5:1；
+   舊值 #8f6214 得 4.49，改 #8a5e13（4.77）。改色之前先計。 */
+{
+  const css = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const light = css.split("@media (prefers-color-scheme: dark)")[0];
+  const grab = (name) => { const m = light.match(new RegExp(name + ":\\s*(#[0-9a-fA-F]{6})")); return m && m[1]; };
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.substr(i, 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const gold = grab("--gold"), goldSoft = grab("--gold-soft");
+  if (!gold || !goldSoft) bad("index.html 搵唔到淺色版 --gold／--gold-soft，收藏掣對比驗證唔到");
+  else {
+    const [hi, lo] = [lum(gold), lum(goldSoft)].sort((a, b) => b - a);
+    const ratio = (hi + 0.05) / (lo + 0.05);
+    if (ratio < 4.5) bad("收藏金色對比不足 WCAG AA：" + gold + " 喺 " + goldSoft + " 上得 " + ratio.toFixed(2) + ":1，要 >= 4.5:1");
+  }
 }
 
 /* ---------- 總結 ---------- */
