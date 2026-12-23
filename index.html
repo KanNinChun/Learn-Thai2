@@ -4029,10 +4029,78 @@
         '<div class="detail" id="' + did + '" style="display:none">' + wordsHtml(e.words, "逐詞拆解（撳卡朗讀，撳星收藏）") + exampleHtml(e.example, e.th) +
         (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</div></article>";
     }
+    /* 俚語分類：分類表喺 extras.json 嘅 slang.categories，
+       每則俚語用 cat 指明屬邊組（2026-12-23 用戶要求加分類，
+       唔使成版一直 scroll）。冇 cat／cat 對唔返分類表嘅條目
+       入「其他」組，唔好靜靜消失；validate-data.js 會捉漏填
+       cat，正常唔應該出現「其他」。收藏頁分組共用呢個函數，
+       兩邊分類一致。 */
+    function slangGroups(s) {
+      var groups = (s.categories || []).map(function (c) {
+        return { id: c.id, title_zh: c.title_zh, desc_zh: c.desc_zh, entries: [] };
+      });
+      var byId = {};
+      groups.forEach(function (g) { byId[g.id] = g; });
+      var other = { id: "_other", title_zh: "其他", desc_zh: "", entries: [] };
+      (s.entries || []).forEach(function (e) { (byId[e.cat] || other).entries.push(e); });
+      if (other.entries.length) groups.push(other);
+      return groups.filter(function (g) { return g.entries.length; });
+    }
+    /* 俚語頁分類篩選：同詞語頁一樣，頁頂一排 chip（sticky，
+       觸控／拖拉／滾輪由全站 chip 行 handler 包），撳邊組就
+       淨係出嗰組，唔使 scroll 晒 45 則。入頁預設第一組；
+       「全部」就逐組出標題列晒。揀過邊組記喺 slangState，
+       離開再返嚟保持（同 vocabState 一樣）。 */
+    var slangState = { cat: null }; /* null=未揀過；"all"=全部；其他=分類 id */
     function renderSlang(extras) {
       var s = extras.slang;
+      var groups = slangGroups(s);
+      var known = slangState.cat === "all" || groups.some(function (g) { return g.id === slangState.cat; });
+      if (!known) slangState.cat = groups.length ? groups[0].id : "all";
+      function groupHtml(g) {
+        return "<h3 class='sec'>" + esc(g.title_zh) + "（" + g.entries.length + "）</h3>" +
+          (g.desc_zh ? '<p class="lead">' + esc(g.desc_zh) + "</p>" : "") +
+          g.entries.map(slangCard).join("");
+      }
+      function listHtml() {
+        if (slangState.cat === "all") return groups.map(groupHtml).join("");
+        var cur = groups.filter(function (g) { return g.id === slangState.cat; })[0];
+        return cur ? groupHtml(cur) : "";
+      }
+      var chips = '<button class="chip' + (slangState.cat === "all" ? " on" : "") +
+        '" data-slang-cat="all" aria-pressed="' + (slangState.cat === "all") + '">全部（' + s.entries.length + "）</button>" +
+        groups.map(function (g) {
+          var on = g.id === slangState.cat;
+          return '<button class="chip' + (on ? " on" : "") + '" data-slang-cat="' + esc(g.id) +
+            '" aria-pressed="' + on + '">' + esc(g.title_zh) + "（" + g.entries.length + "）</button>";
+        }).join("");
       viewEl().innerHTML = '<h2 class="page">' + esc(s.title_zh) + '</h2><p class="lead">' + esc(s.desc_zh) + "</p>" +
-        s.entries.map(slangCard).join("");
+        '<div class="chiprowwrap"><div class="chiprow" id="slangRow">' + chips + "</div></div>" +
+        '<div id="slangList">' + listHtml() + "</div>";
+      /* 之前揀嘅組喺 chip 行右邊嗰陣，入頁捲到俾人見到粒 chip */
+      var onChip = $("#slangRow .chip.on");
+      if (onChip && onChip.scrollIntoView) onChip.scrollIntoView({ inline: "center", block: "nearest", behavior: smoothBehavior() });
+      $("#slangRow").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-slang-cat]");
+        if (!b || b.getAttribute("data-slang-cat") === slangState.cat) return;
+        slangState.cat = b.getAttribute("data-slang-cat");
+        $all("#slangRow .chip").forEach(function (c) {
+          var on = c === b;
+          c.classList.toggle("on", on);
+          c.setAttribute("aria-pressed", on);
+        });
+        /* 淨係換清單，唔重 render 成頁：chip 行橫捲位置、
+           頁面捲動位置都唔跳。已經 scroll 入清單中間嗰陣
+           先捲返清單頂，唔好俾人停喺新組嘅中間。 */
+        var wrap = $(".chiprowwrap"), list = $("#slangList");
+        var wrapRect = wrap.getBoundingClientRect(), listRect = list.getBoundingClientRect();
+        var scrolledIntoList = listRect.top < wrapRect.bottom - 1;
+        list.innerHTML = listHtml();
+        if (scrolledIntoList) {
+          stopPageScrollAnim();
+          window.scrollTo({ top: window.scrollY + listRect.top - wrapRect.bottom, behavior: smoothBehavior() });
+        }
+      });
     }
     function renderSongs(extras) {
       var s = extras.songs;
@@ -4636,15 +4704,12 @@
                   return entFx("ex", ex, "answer_th", "answer_zh", function () { return favExerciseCard(ex); });
                 }) }
             ]) },
-          { title: "俚語", groups: (function () {
-              var levels = [];
-              extras.slang.entries.forEach(function (e) { if (levels.indexOf(e.severity) < 0) levels.push(e.severity); });
-              return levels.map(function (lv) {
-                return { title: lv, entries: extras.slang.entries.filter(function (e) { return e.severity === lv; }).map(function (e) {
-                  return entFx("sg", e, null, null, function () { return slangCard(e); });
-                }) };
-              });
-            })() },
+          /* 俚語收藏跟返俚語頁分類分組（slangGroups），唔再齋分俚語／粗口 */
+          { title: "俚語", groups: slangGroups(extras.slang).map(function (g) {
+              return { title: g.title_zh, entries: g.entries.map(function (e) {
+                return entFx("sg", e, null, null, function () { return slangCard(e); });
+              }) };
+            }) },
           { title: "歌曲", groups: extras.songs.songs.map(function (song) {
               var entries = (song.chorus_lines || []).concat(song.lines || []).map(function (l) {
                 return entFx("sn", l, null, null, function () { return favSongLineCard(song, l); });

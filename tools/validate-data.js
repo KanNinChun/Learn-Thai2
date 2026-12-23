@@ -444,9 +444,19 @@ for (const ex of G.exercises || []) {
   }
   if (!isStr(q.explain_zh)) bad(ctx + "：缺 explain_zh");
 });
+/* 俚語分類（slang.categories＋每則 cat）：俚語頁靠佢分組篩選，
+   漏填或者填錯 cat 嗰則會跌入「其他」組，呢度直接捉。 */
+const slangCatIds = new Set();
+for (const c of (E.slang && E.slang.categories) || []) {
+  if (!isStr(c.id) || !isStr(c.title_zh)) bad("俚語分類：缺 id/title_zh");
+  else if (slangCatIds.has(c.id)) bad("俚語分類 id 重複：" + c.id);
+  else slangCatIds.add(c.id);
+}
+if (!slangCatIds.size) bad("俚語：缺 categories 分類表");
 for (const e of E.slang.entries || []) {
   regSlugId(e.id, "俚語 " + (e.zh || "?"));
   if (!isStr(e.th) || !isStr(e.rom) || !isStr(e.zh)) bad("俚語 " + e.id + "：缺 th/rom/zh");
+  if (!slangCatIds.has(e.cat)) bad("俚語 " + e.id + "：cat「" + e.cat + "」唔喺分類表入面（加新俚語記得填 cat）");
   checkCards(e.words, e.th, null, "俚語 " + e.id);
   checkExample(e.example, "俚語 " + e.id, true);
   checkWordExample(e.th, e.example, "俚語 " + e.id);
