@@ -893,6 +893,97 @@ const ROM_EXCEPTIONS = {
   walkCards([D, V, S, G, E], "data");
 }
 
+/* ---------- 2026-12-24 全站逐條深查防再犯（第 16 點） ----------
+   嗰次逐條人手讀晒主句／例句／詞庫／分類詞／情景／對話／
+   文法／俚語／拆解卡，搵到成類拼音錯誤，呢度機械捉返：
+   1. 男女版轉換食字：khráp 唔可以黐入其他音節
+      （ข้าว khâao 寫成 khrápao、เข้า khâo 寫成 khrápo）；
+   2. aw 拼音：ออ 長音全站寫 oo（ขอ khǒo、ข้างนอก
+      khâang-nôok），唔可以寫 aw（khâang-nâawk、saawy）；
+   3. 已知錯拼音清單（ห่วง hùuang 唔係 hùang、เกิน gooen
+      唔係 goen、มื้อ mûue、สี sǐi、ยืม yuuem、ดื่ม dùuem、
+      ตอน dtoon- 唔係 ton-、มิเตอร์ mí-dtôe、สะดวก sà-dùuak、
+      เดือน duean、ซึ้ง sûeng、เรือ rûuea 等）；
+   4. ป／ต 開頭詞拼音要用 bp／dt（唔送氣），唔可以寫 p／t
+      （ไป bpai、ตอน dtoon、ปาก bpàak、เตียง dtiiang）；
+   5. 例句唔可以同主句一模一樣（例句要俾語境，唔係抄一次）；
+   6. 男女版實詞唔同（例如女版老公、男版老婆，或者名字唔同）
+      嘅，中文必須寫明男聲版講咩，唔可以淨係譯女版；
+   7. 造句練習唔可以有完全重複嘅題目＋答案；
+   8. 任何字串唔可以有 U+FFFD 亂碼或者零寬／控制字元。 */
+{
+  const ROM_FIELDS = ["rom", "rom_m", "answer_rom", "answer_rom_m", "rom_female", "rom_male"];
+  const WRONG_ROM = [
+    [/hùang(?!-)/, "ห่วง係 hùuang（長母音），唔係 hùang"],
+    [/(?<![a-zà-ÿ])goen/, "เกิน係 gooen，唔係 goen"],
+    [/múue/, "มื้อ係 mûue（降調），唔係 múue"],
+    [/sěe/, "สี係 sǐi，唔係 sěe"],
+    [/yueem/, "ยืม係 yuuem（長母音），唔係 yueem"],
+    [/dùem/, "ดื่ม係 dùuem（長母音），唔係 dùem"],
+    [/khûen-chûuea/, "ขึ้นชื่อ係 khûen-chûue，唔係 khûen-chûuea"],
+    [/baaeng/, "แบงก์係 baeng，唔係 baaeng"],
+    [/gèrt/, "เกิด係 gòet，唔係 gèrt"],
+    [/bua[ -]loi(?!i)/, "บัวลอย係 bua-looi（長母音）"],
+    [/(?<!d)ton-/, "ตอน係 dtoon（dt 唔送氣），唔係 ton-"],
+    [/mí-dtoe(?!e)/, "มิเตอร์係 mí-dtôe，唔係 mí-dtoe"],
+    [/doi-sǎan/, "โดยสาร係 dooi-sǎan，唔係 doi-sǎan"],
+    [/sà-dùak/, "สะดวก係 sà-dùuak（長母音），唔係 sà-dùak"],
+    [/duuean/, "เดือน係 duean，唔係 duuean"],
+    [/súeng/, "ซึ้ง係 sûeng（降調），唔係 súeng"],
+    [/thâa-ruea|gǔai-dtǐiao ruea/, "เรือ係 rûuea（長母音），唔係 ruea"],
+    [/khâw-muun|khâw-khwaam/, "ข้อมูล／ข้อความ係 khôo-，唔係 khâw-"],
+    [/bpáep[ -]nueng/, "แป๊บนึง係 bpáep-nùeng（นึง 低調）"],
+    [/sai yài|sai-níi/, "ไซซ์係 sái（降調），唔係 sai"],
+  ];
+  const scan = (x, where) => {
+    if (typeof x === "string") {
+      if (/�|[​-‏‪-‮﻿]/.test(x)) bad(where + "：有亂碼／隱藏字元：" + x.slice(0, 60));
+      return;
+    }
+    if (Array.isArray(x)) return x.forEach((v, i) => scan(v, where + "[" + i + "]"));
+    if (!x || typeof x !== "object") return;
+    for (const k of ROM_FIELDS) {
+      if (!isStr(x[k])) continue;
+      const rom = x[k];
+      for (const tok of rom.split(/[\s,·]+/)) {
+        if (tok.includes("khráp") && !tok.split("-").includes("khráp")) {
+          bad(where + "：" + k + "「" + rom + "」khráp 黐入其他音節（男女版轉換食字？ข้าว係 khâao、เข้า係 khâo）");
+        }
+      }
+      if (/[aàáâǎ]w/.test(rom)) bad(where + "：" + k + "「" + rom + "」有 aw 拼音，ออ 長音全站寫 oo");
+      for (const [re, msg] of WRONG_ROM) if (re.test(rom)) bad(where + "：" + k + "「" + rom + "」" + msg);
+    }
+    if (isStr(x.th) && isStr(x.rom) && !/\s/.test(x.th) && !/\s/.test(x.rom)) {
+      if (x.th.startsWith("ป") && !x.rom.startsWith("bp")) bad(where + "：「" + x.th + "」拼音「" + x.rom + "」ป 開頭要用 bp（唔送氣）");
+      if (x.th.startsWith("ต") && !x.rom.startsWith("dt")) bad(where + "：「" + x.th + "」拼音「" + x.rom + "」ต 開頭要用 dt（唔送氣）");
+    }
+    for (const [k, v] of Object.entries(x)) scan(v, where + "." + k);
+  };
+  scan([D, V, S, G, E], "data");
+
+  const stripGender = (s) => String(s || "").replace(/ดิฉัน|ฉัน|ผม|ค่ะ|ครับ|คะ|\s/g, "");
+  const checkGenderContent = (o, ctx) => {
+    if (!o || !isStr(o.th) || !isStr(o.th_m)) return;
+    if (stripGender(o.th) !== stripGender(o.th_m) && !/男聲版/.test(o.zh || "")) {
+      bad(ctx + "：男女版實詞唔同（「" + o.th + "」／「" + o.th_m + "」），中文要寫明男聲版講咩，唔可以淨譯女版");
+    }
+  };
+  for (const c of D.categories) for (const p of c.phrases) {
+    if (p.example && p.example.th === p.th) bad("分類 " + c.id + "/" + p.id + "：例句同主句一模一樣，例句要俾日常語境，唔係抄一次");
+    checkGenderContent(p, "分類 " + c.id + "/" + p.id);
+    checkGenderContent(p.example, "分類 " + c.id + "/" + p.id + " 例句");
+  }
+  for (const sc of S.scenarios) for (const ex of sc.exchanges) for (const a of ex.answers) {
+    checkGenderContent(a, "情景 " + sc.id + "/" + a.id);
+  }
+  const seenEx = new Map();
+  for (const e of G.exercises) {
+    const k = e.prompt_zh + "|" + e.answer_th;
+    if (seenEx.has(k)) bad("造句練習 " + e.id + " 同 " + seenEx.get(k) + " 題目＋答案完全重複");
+    seenEx.set(k, e.id);
+  }
+}
+
 /* ---------- registry.json 登記表要同資料一致（第 14 點） ---------- */
 {
   const expected = JSON.stringify(buildRegistry(D, V, S, G, E));
