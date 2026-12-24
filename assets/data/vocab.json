@@ -439,7 +439,7 @@
      "example": {
       "th": "มันอยู่ที่บ้าน",
       "rom": "man yùu thîi bâan",
-      "zh": "佢（隻狗）喺屋企。",
+      "zh": "佢喺屋企。",
       "words": [
        {
         "th": "มัน",
@@ -449,7 +449,7 @@
         "example": {
          "th": "มันอยู่ที่บ้าน",
          "rom": "man yùu thîi bâan",
-         "zh": "佢（隻狗）喺屋企。"
+         "zh": "佢喺屋企。"
         },
         "note_zh": "指物件、動物正常；指人好粗俗，唔好用嚟講人。"
        },
@@ -1834,12 +1834,12 @@
     {
      "id": "w-0036",
      "th": "ตอนไหน",
-     "rom": "ton-nǎi",
+     "rom": "dtoon-nǎi",
      "zh": "幾時（口語）",
      "pos_zh": "疑問詞",
      "example": {
       "th": "เจอกันตอนไหนดี",
-      "rom": "joe gan ton-nǎi dii",
+      "rom": "joe gan dtoon-nǎi dii",
       "zh": "幾時見面好？",
       "words": [
        {
@@ -1868,12 +1868,12 @@
        },
        {
         "th": "ตอนไหน",
-        "rom": "ton-nǎi",
+        "rom": "dtoon-nǎi",
         "zh": "幾時（口語）",
         "pos_zh": "疑問詞",
         "example": {
          "th": "เจอกันตอนไหนดี",
-         "rom": "joe gan ton-nǎi dii",
+         "rom": "joe gan dtoon-nǎi dii",
          "zh": "幾時見面好？"
         },
         "note_zh": "約人時好常用，ตอน = 時段。"
@@ -3696,9 +3696,9 @@
      "pos_zh": "介系詞",
      "example": {
       "th": "ไปโดยรถไฟค่ะ",
-      "rom": "bpai doi rót-fai khâ",
+      "rom": "bpai dooi rót-fai khâ",
       "th_m": "ไปโดยรถไฟครับ",
-      "rom_m": "bpai doi rót-fai khráp",
+      "rom_m": "bpai dooi rót-fai khráp",
       "zh": "搭火車去。",
       "words": [
        {
@@ -3713,7 +3713,7 @@
         "pos_zh": "介系詞",
         "example": {
          "th": "ไปโดยรถไฟค่ะ",
-         "rom": "bpai doi rót-fai khâ",
+         "rom": "bpai dooi rót-fai khâ",
          "zh": "搭火車去。"
         },
         "note_zh": "較正式；口語常直接講搭咩車。"
@@ -3725,7 +3725,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "รถไฟออกกี่โมง",
-         "rom": "rót-fai òk gìi moong",
+         "rom": "rót-fai òok gìi moong",
          "zh": "火車幾點開？"
         },
         "note_zh": "ถาม班次好常用。"
@@ -3912,7 +3912,7 @@
         "pos_zh": "動詞",
         "example": {
          "th": "รอแป๊บนึงค่ะ",
-         "rom": "roo bpáep-nueng khâ",
+         "rom": "roo bpáep-nùeng khâ",
          "zh": "等一陣。"
         },
         "note_zh": "รอ+人/時間；รอแป๊บนึง=等陣，本地人成日講，唔好講รอคอย咁書面。"
@@ -3961,7 +3961,7 @@
      "id": "w-0075",
      "th": "พอ",
      "rom": "phoo",
-     "zh": "夠",
+     "zh": "夠；พอ＋動詞＝一…就…（พอถึงบ้าน＝一返到屋企）",
      "pos_zh": "連接詞",
      "example": {
       "th": "พอถึงบ้านก็โทรนะ",
@@ -4039,42 +4039,41 @@
      "zh": "當……嗰陣",
      "pos_zh": "連接詞",
      "example": {
-      "th": "เมื่อวานฝนตกค่ะ",
-      "rom": "mûuea-waan fǒn dtòk khâ",
-      "th_m": "เมื่อวานฝนตกครับ",
-      "rom_m": "mûuea-waan fǒn dtòk khráp",
-      "zh": "尋日落雨。",
+      "th": "เมื่อฝนตก ฉันอยู่บ้านค่ะ",
+      "rom": "mûuea fǒn dtòk chǎn yùu bâan khâ",
+      "zh": "落雨嗰陣，我喺屋企。",
       "words": [
        {
-        "th": "เมื่อวาน",
-        "rom": "mûuea-waan",
-        "zh": "尋日",
-        "pos_zh": "副詞",
-        "example": {
-         "th": "เมื่อวานไปตลาดค่ะ",
-         "rom": "mûuea-waan bpai dtà-làat khâ",
-         "zh": "尋日去咗市場。"
-        },
-        "note_zh": "放句頭講尋日發生嘅事，動詞唔使變過去式，加เมื่อวาน就明。"
+        "th": "เมื่อ",
+        "rom": "mûuea",
+        "zh": "當…嗰陣"
        },
        {
-        "th": "ฝน",
-        "rom": "fǒn",
-        "zh": "雨",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ฝนตกแล้ว",
-         "rom": "fǒn dtòk láew",
-         "zh": "落雨啦。"
-        },
-        "note_zh": "ฝนตก 係落雨，固定講法。"
+        "th": "ฝนตก",
+        "rom": "fǒn dtòk",
+        "zh": "落雨"
        },
        {
-        "th": "ตก",
-        "rom": "dtòk",
-        "zh": "跌"
+        "th": "ฉัน",
+        "rom": "chǎn",
+        "zh": "我（女講）",
+        "th_m": "ผม",
+        "rom_m": "phǒm",
+        "zh_m": "我（男講）"
+       },
+       {
+        "th": "อยู่",
+        "rom": "yùu",
+        "zh": "喺"
+       },
+       {
+        "th": "บ้าน",
+        "rom": "bâan",
+        "zh": "屋企"
        }
-      ]
+      ],
+      "th_m": "เมื่อฝนตก ผมอยู่บ้านครับ",
+      "rom_m": "mûuea fǒn dtòk phǒm yùu bâan khráp"
      },
      "note_zh": "เมื่อวาน = 尋日；เมื่อ = 當...嘅時候。"
     },
@@ -4166,22 +4165,22 @@
     {
      "id": "w-0078",
      "th": "นอกจากนี้",
-     "rom": "nâwk-jàak-níi",
+     "rom": "nôok-jàak-níi",
      "zh": "除此之外",
      "pos_zh": "連接詞",
      "example": {
       "th": "นอกจากนี้ยังมีของหวานด้วยนะ",
-      "rom": "nâwk-jàak-níi yang mii khǒong wǎan dûai ná",
+      "rom": "nôok-jàak-níi yang mii khǒong wǎan dûai ná",
       "zh": "除此之外，仲有甜品。",
       "words": [
        {
         "th": "นอกจากนี้",
-        "rom": "nâwk-jàak-níi",
+        "rom": "nôok-jàak-níi",
         "zh": "除此之外",
         "pos_zh": "連接詞",
         "example": {
          "th": "นอกจากนี้ยังมีของหวานด้วยนะ",
-         "rom": "nâwk-jàak-níi yang mii khǒong wǎan dûai ná",
+         "rom": "nôok-jàak-níi yang mii khǒong wǎan dûai ná",
          "zh": "除此之外，仲有甜品。"
         },
         "note_zh": "較書面；口語講แล้วก็…ด้วย自然啲，例：แล้วก็มีของหวานด้วย。"
@@ -4680,12 +4679,12 @@
      "pos_zh": "連接詞",
      "example": {
       "th": "ตอนเช้าคนน้อย กลับกันตอนเย็นคนเยอะมาก",
-      "rom": "ton-cháao khon nói glàp gan ton-yen khon yóe mâak",
-      "zh": "朝早少人，傍晚返嗰陣好多人。",
+      "rom": "dtoon-cháao khon nói glàp gan dtoon-yen khon yóe mâak",
+      "zh": "朝早少人，相反，傍晚好多人。",
       "words": [
        {
         "th": "ตอนเช้า",
-        "rom": "ton-cháao",
+        "rom": "dtoon-cháao",
         "zh": "朝早"
        },
        {
@@ -4705,7 +4704,7 @@
        },
        {
         "th": "ตอนเย็น",
-        "rom": "ton-yen",
+        "rom": "dtoon-yen",
         "zh": "傍晚"
        },
        {
@@ -5949,48 +5948,46 @@
      "zh": "俾／令",
      "pos_zh": "功能詞",
      "example": {
-      "th": "ให้ฉันหน่อยค่ะ",
-      "rom": "hâi chǎn nòi khâ",
-      "th_m": "ให้ผมหน่อยครับ",
-      "rom_m": "hâi phǒm nòi khráp",
-      "zh": "俾我啦。",
+      "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+      "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+      "zh": "唔該傳餐牌俾我。",
       "words": [
+       {
+        "th": "ช่วย",
+        "rom": "chûai",
+        "zh": "幫忙／唔該"
+       },
+       {
+        "th": "ส่ง",
+        "rom": "sòng",
+        "zh": "傳／遞"
+       },
+       {
+        "th": "เมนู",
+        "rom": "mee-nuu",
+        "zh": "餐牌"
+       },
        {
         "th": "ให้",
         "rom": "hâi",
-        "zh": "俾／令",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
-        },
-        "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
+        "zh": "俾"
        },
        {
         "th": "ฉัน",
         "rom": "chǎn",
+        "zh": "我（女講）",
         "th_m": "ผม",
         "rom_m": "phǒm",
-        "zh": "我（女講，日常）",
-        "zh_m": "我（男講，日常）",
-        "pos_zh": "代詞",
-        "example": {
-         "th": "ฉันชื่อออมค่ะ",
-         "rom": "chǎn chûue oom khâ",
-         "zh": "我叫 Aom。"
-        },
-        "note_zh": "女講者日常最常用，親切自然；正式場合可用 ดิฉัน。"
+        "zh_m": "我（男講）"
        },
        {
-        "th": "หน่อยค่ะ",
-        "rom": "nòi khâ",
-        "th_m": "หน่อยครับ",
-        "rom_m": "nòi khráp",
-        "zh": "下啦（女聲禮貌）",
-        "zh_m": "下啦（男聲禮貌）"
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "少少"
        }
-      ]
+      ],
+      "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+      "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
      },
      "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。動詞+ให้หน่อย＝幫我做（เรียกรถให้หน่อย＝幫我叫車）；ขอให้มีความสุข＝祝你開心（祝福句式）；ให้ยืม＝借俾人。"
     },
@@ -8604,59 +8601,33 @@
      "zh": "十二",
      "pos_zh": "數字",
      "example": {
-      "th": "เที่ยงวันคือสิบสองโมง",
-      "rom": "thîiang-wan khuue sìp-sǒong moong",
-      "zh": "正午就是十二點。",
+      "th": "นัดกันสิบสองโมงเที่ยงค่ะ",
+      "rom": "nát gan sìp-sǒong moong thîiang khâ",
+      "zh": "約中午十二點見。",
       "words": [
        {
-        "th": "เที่ยงวัน",
-        "rom": "thîiang-wan",
-        "zh": "中午12點",
-        "pos_zh": "時間名詞",
-        "example": {
-         "th": "เที่ยงวันแดดแรงมากครับ",
-         "rom": "thîiang-wan dàet raeng mâak khráp",
-         "zh": "正午太陽好猛。"
-        },
-        "note_zh": "เที่ยง單獨講都係中午；เที่ยงวัน強調正午12點。"
-       },
-       {
-        "th": "คือ",
-        "rom": "khuue",
-        "zh": "係",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "นี่คืออะไรคะ",
-         "rom": "nîi khuue à-rai khá",
-         "zh": "呢個係咩呀？"
-        },
-        "note_zh": "用嚟解釋定義；問「呢個係咩」常用。"
+        "th": "นัดกัน",
+        "rom": "nát gan",
+        "zh": "約見"
        },
        {
         "th": "สิบสอง",
         "rom": "sìp-sǒong",
-        "zh": "十二",
-        "pos_zh": "數字",
-        "example": {
-         "th": "เที่ยงวันคือสิบสองโมง",
-         "rom": "thîiang-wan khuue sìp-sǒong moong",
-         "zh": "正午就是十二點。"
-        },
-        "note_zh": "สิบ＝十，สิบสอง＝12；12點講เที่ยง（中午）或者สิบสองโมง。"
+        "zh": "十二"
        },
        {
         "th": "โมง",
         "rom": "moong",
-        "zh": "量詞：點鐘",
-        "pos_zh": "量詞",
-        "example": {
-         "th": "กี่โมงคะ",
-         "rom": "gìi moong khá",
-         "zh": "幾點呀？"
-        },
-        "note_zh": "問時間：กี่โมง；答：สามโมง = 三點。"
+        "zh": "點（鐘點）"
+       },
+       {
+        "th": "เที่ยง",
+        "rom": "thîiang",
+        "zh": "中午"
        }
-      ]
+      ],
+      "th_m": "นัดกันสิบสองโมงเที่ยงครับ",
+      "rom_m": "nát gan sìp-sǒong moong thîiang khráp"
      },
      "note_zh": "สิบ＝十，สิบสอง＝12；12點講เที่ยง（中午）或者สิบสองโมง。"
     },
@@ -8833,45 +8804,38 @@
      "zh": "九十",
      "pos_zh": "數字",
      "example": {
-      "th": "เก้าสิบเปอร์เซ็นต์พร้อมแล้ว",
-      "rom": "gâao-sìp bpoe-sen phróom láew",
-      "zh": "九成準備好喇。",
+      "th": "งานเสร็จเก้าสิบเปอร์เซ็นต์แล้วค่ะ",
+      "rom": "ngaan sèt gâao-sìp bpoe-sen láew khâ",
+      "zh": "工作完成咗九成啦。",
       "words": [
+       {
+        "th": "งาน",
+        "rom": "ngaan",
+        "zh": "工作"
+       },
+       {
+        "th": "เสร็จ",
+        "rom": "sèt",
+        "zh": "完成"
+       },
        {
         "th": "เก้าสิบ",
         "rom": "gâao-sìp",
-        "zh": "九十",
-        "pos_zh": "數字",
-        "example": {
-         "th": "เก้าสิบเปอร์เซ็นต์พร้อมแล้ว",
-         "rom": "gâao-sìp bpoe-sen phróom láew",
-         "zh": "九成準備好喇。"
-        },
-        "note_zh": "เก้าสิบ＝90；百分之九十講เก้าสิบเปอร์เซ็นต์。"
+        "zh": "九十"
        },
        {
-        "rom": "bpoe-sen",
         "th": "เปอร์เซ็นต์",
-        "zh": "百分比（英文借詞）"
-       },
-       {
-        "rom": "phróom",
-        "th": "พร้อม",
-        "zh": "準備好"
+        "rom": "bpoe-sen",
+        "zh": "百分比"
        },
        {
         "th": "แล้ว",
         "rom": "láew",
-        "zh": "然後／已經",
-        "pos_zh": "連接詞",
-        "example": {
-         "th": "กินข้าวแล้วไปเดินเล่น",
-         "rom": "gin khâao láew bpai doen-lên",
-         "zh": "食完飯去行下。"
-        },
-        "note_zh": "亦可表示「已經」：กินแล้ว = 食咗。"
+        "zh": "啦"
        }
-      ]
+      ],
+      "th_m": "งานเสร็จเก้าสิบเปอร์เซ็นต์แล้วครับ",
+      "rom_m": "ngaan sèt gâao-sìp bpoe-sen láew khráp"
      },
      "note_zh": "เก้าสิบ＝90；百分之九十講เก้าสิบเปอร์เซ็นต์。"
     }
@@ -9490,7 +9454,7 @@
         "pos_zh": "動詞",
         "example": {
          "th": "รอแป๊บนึงค่ะ",
-         "rom": "roo bpáep-nueng khâ",
+         "rom": "roo bpáep-nùeng khâ",
          "zh": "等一陣。"
         },
         "note_zh": "รอ+人/時間；รอแป๊บนึง=等陣，本地人成日講，唔好講รอคอย咁書面。"
@@ -10443,9 +10407,9 @@
      "pos_zh": "動詞",
      "example": {
       "th": "รอแป๊บนึงค่ะ",
-      "rom": "roo bpáep-nueng khâ",
+      "rom": "roo bpáep-nùeng khâ",
       "th_m": "รอแป๊บนึงครับ",
-      "rom_m": "roo bpáep-nueng khráp",
+      "rom_m": "roo bpáep-nùeng khráp",
       "zh": "等一陣。",
       "words": [
        {
@@ -10455,14 +10419,14 @@
         "pos_zh": "動詞",
         "example": {
          "th": "รอแป๊บนึงค่ะ",
-         "rom": "roo bpáep-nueng khâ",
+         "rom": "roo bpáep-nùeng khâ",
          "zh": "等一陣。"
         },
         "note_zh": "รอ+人/時間；รอแป๊บนึง=等陣，本地人成日講，唔好講รอคอย咁書面。"
        },
        {
         "th": "แป๊บนึง",
-        "rom": "bpáep-nueng",
+        "rom": "bpáep-nùeng",
         "zh": "一陣、一陣間（口語）"
        }
       ]
@@ -11513,9 +11477,11 @@
         "zh": "手",
         "pos_zh": "名詞",
         "example": {
-         "th": "มือเล็กค่ะ",
-         "rom": "muue lék khâ",
-         "zh": "隻手好細。"
+         "th": "ล้างมือก่อนกินข้าวค่ะ",
+         "rom": "láang muue gòon gin khâao khâ",
+         "zh": "食飯之前洗手。",
+         "th_m": "ล้างมือก่อนกินข้าวครับ",
+         "rom_m": "láang muue gòon gin khâao khráp"
         },
         "note_zh": "洗手講 ล้างมือ。"
        }
@@ -12817,24 +12783,24 @@
     {
      "id": "w-0255",
      "th": "ต่ำ",
-     "rom": "tàm",
+     "rom": "dtàm",
      "zh": "低",
      "pos_zh": "形容詞",
      "example": {
       "th": "ต่ำไปค่ะ",
-      "rom": "tàm bpai khâ",
+      "rom": "dtàm bpai khâ",
       "th_m": "ต่ำไปครับ",
-      "rom_m": "tàm bpai khráp",
+      "rom_m": "dtàm bpai khráp",
       "zh": "太低。",
       "words": [
        {
         "th": "ต่ำ",
-        "rom": "tàm",
+        "rom": "dtàm",
         "zh": "低",
         "pos_zh": "形容詞",
         "example": {
          "th": "ต่ำไปค่ะ",
-         "rom": "tàm bpai khâ",
+         "rom": "dtàm bpai khâ",
          "zh": "太低。"
         },
         "note_zh": "ต่ำ+ไป/มาก；เสียงต่ำ=低音，ราคาต่ำ=價低。"
@@ -12971,24 +12937,24 @@
     {
      "id": "w-0259",
      "th": "สกปรก",
-     "rom": "sòk-gà-pròk",
+     "rom": "sòk-gà-bpròk",
      "zh": "污糟",
      "pos_zh": "形容詞",
      "example": {
       "th": "สกปรกมากค่ะ",
-      "rom": "sòk-gà-pròk mâak khâ",
+      "rom": "sòk-gà-bpròk mâak khâ",
       "th_m": "สกปรกมากครับ",
-      "rom_m": "sòk-gà-pròk mâak khráp",
+      "rom_m": "sòk-gà-bpròk mâak khráp",
       "zh": "好污糟。",
       "words": [
        {
         "th": "สกปรก",
-        "rom": "sòk-gà-pròk",
+        "rom": "sòk-gà-bpròk",
         "zh": "污糟",
         "pos_zh": "形容詞",
         "example": {
          "th": "สกปรกมากค่ะ",
-         "rom": "sòk-gà-pròk mâak khâ",
+         "rom": "sòk-gà-bpròk mâak khâ",
          "zh": "好污糟。"
         },
         "note_zh": "สกปรก+มาก；講地方污糟，語氣較重，讚人唔好用。"
@@ -13128,7 +13094,7 @@
      "id": "w-0263",
      "th": "ดัง",
      "rom": "dang",
-     "zh": "響／大聲",
+     "zh": "響／大聲；出名（นักแสดงดัง＝出名演員）",
      "pos_zh": "形容詞",
      "example": {
       "th": "ดังไปค่ะ",
@@ -13332,24 +13298,24 @@
     {
      "id": "w-0268",
      "th": "ป่วย",
-     "rom": "pùai",
+     "rom": "bpùai",
      "zh": "病咗",
      "pos_zh": "形容詞",
      "example": {
       "th": "ป่วยค่ะ",
-      "rom": "pùai khâ",
+      "rom": "bpùai khâ",
       "th_m": "ป่วยครับ",
-      "rom_m": "pùai khráp",
+      "rom_m": "bpùai khráp",
       "zh": "我病咗。",
       "words": [
        {
         "th": "ป่วย",
-        "rom": "pùai",
+        "rom": "bpùai",
         "zh": "病咗",
         "pos_zh": "形容詞",
         "example": {
          "th": "ป่วยค่ะ",
-         "rom": "pùai khâ",
+         "rom": "bpùai khâ",
          "zh": "我病咗。"
         },
         "note_zh": "ป่วย+อาการ；ไม่สบาย=唔舒服，本地人講唔舒服多數用ไม่สบาย。"
@@ -13748,14 +13714,14 @@
     {
      "id": "w-0279",
      "th": "สะดวก",
-     "rom": "sà-dùak",
+     "rom": "sà-dùuak",
      "zh": "方便",
      "pos_zh": "形容詞",
      "example": {
       "th": "เดินทางสะดวกมากเลยค่ะ",
-      "rom": "doen-thaang sà-dùak mâak loei khâ",
+      "rom": "doen-thaang sà-dùuak mâak loei khâ",
       "th_m": "เดินทางสะดวกมากเลยครับ",
-      "rom_m": "doen-thaang sà-dùak mâak loei khráp",
+      "rom_m": "doen-thaang sà-dùuak mâak loei khráp",
       "zh": "出行好方便。",
       "words": [
        {
@@ -13765,12 +13731,12 @@
        },
        {
         "th": "สะดวก",
-        "rom": "sà-dùak",
+        "rom": "sà-dùuak",
         "zh": "方便（เดินทางสะดวก＝交通方便）",
         "pos_zh": "形容詞",
         "example": {
          "th": "เดินทางสะดวกมากเลยครับ",
-         "rom": "doen-thaang sà-dùak mâak loei khráp",
+         "rom": "doen-thaang sà-dùuak mâak loei khráp",
          "zh": "出行好方便。"
         },
         "note_zh": "เดินทางสะดวก＝交通方便；สะดวกมาก＝好方便。"
@@ -14246,24 +14212,24 @@
     {
      "id": "w-0287",
      "th": "ตอนนี้",
-     "rom": "ton-níi",
+     "rom": "dtoon-níi",
      "zh": "而家",
      "pos_zh": "副詞",
      "example": {
       "th": "ตอนนี้อยู่ไหนคะ",
-      "rom": "ton-níi yùu nǎi khá",
+      "rom": "dtoon-níi yùu nǎi khá",
       "th_m": "ตอนนี้อยู่ไหนครับ",
-      "rom_m": "ton-níi yùu nǎi khráp",
+      "rom_m": "dtoon-níi yùu nǎi khráp",
       "zh": "而家喺邊？",
       "words": [
        {
         "th": "ตอนนี้",
-        "rom": "ton-níi",
+        "rom": "dtoon-níi",
         "zh": "而家",
         "pos_zh": "副詞",
         "example": {
          "th": "ตอนนี้อยู่ไหนคะ",
-         "rom": "ton-níi yùu nǎi khá",
+         "rom": "dtoon-níi yùu nǎi khá",
          "zh": "而家喺邊？"
         },
         "note_zh": "放句頭或句中；ตอนนี้+做緊咩，問人位置好常用。"
@@ -15239,24 +15205,24 @@
     {
      "id": "w-0307",
      "th": "ตอนนี้",
-     "rom": "ton-níi",
+     "rom": "dtoon-níi",
      "zh": "而家",
      "pos_zh": "名詞",
      "example": {
       "th": "ตอนนี้อยู่ไหนคะ",
-      "rom": "ton-níi yùu nǎi khá",
+      "rom": "dtoon-níi yùu nǎi khá",
       "th_m": "ตอนนี้อยู่ไหนครับ",
-      "rom_m": "ton-níi yùu nǎi khráp",
+      "rom_m": "dtoon-níi yùu nǎi khráp",
       "zh": "而家喺邊？",
       "words": [
        {
         "th": "ตอนนี้",
-        "rom": "ton-níi",
+        "rom": "dtoon-níi",
         "zh": "而家",
         "pos_zh": "副詞",
         "example": {
          "th": "ตอนนี้อยู่ไหนคะ",
-         "rom": "ton-níi yùu nǎi khá",
+         "rom": "dtoon-níi yùu nǎi khá",
          "zh": "而家喺邊？"
         },
         "note_zh": "放句頭或句中；ตอนนี้+做緊咩，問人位置好常用。"
@@ -15647,7 +15613,7 @@
         "pos_zh": "動詞",
         "example": {
          "th": "รอแป๊บนึงค่ะ",
-         "rom": "roo bpáep-nueng khâ",
+         "rom": "roo bpáep-nùeng khâ",
          "zh": "等一陣。"
         },
         "note_zh": "รอ+人/時間；รอแป๊บนึง=等陣，本地人成日講，唔好講รอคอย咁書面。"
@@ -16307,19 +16273,19 @@
     {
      "id": "w-0328",
      "th": "วันพฤหัสบดี",
-     "rom": "wan-phá-rúe-hàt-sà-bor-dii",
+     "rom": "wan-phá-rúe-hàt-sà-bòo-dii",
      "zh": "星期四",
      "pos_zh": "名詞",
      "example": {
       "th": "วันพฤหัสบดีเจอกันค่ะ",
-      "rom": "wan-phá-rúe-hàt-sà-bor-dii joe gan khâ",
+      "rom": "wan-phá-rúe-hàt-sà-bòo-dii joe gan khâ",
       "th_m": "วันพฤหัสบดีเจอกันครับ",
-      "rom_m": "wan-phá-rúe-hàt-sà-bor-dii joe gan khráp",
+      "rom_m": "wan-phá-rúe-hàt-sà-bòo-dii joe gan khráp",
       "zh": "星期四見。",
       "words": [
        {
         "th": "วันพฤหัสบดี",
-        "rom": "wan-phá-rúe-hàt-sà-bor-dii",
+        "rom": "wan-phá-rúe-hàt-sà-bòo-dii",
         "zh": "星期四"
        },
        {
@@ -17059,14 +17025,14 @@
     {
      "id": "w-0341",
      "th": "ตุลาคม",
-     "rom": "tù-laa-khom",
+     "rom": "dtù-laa-khom",
      "zh": "十月",
      "pos_zh": "名詞",
      "example": {
       "th": "เดือนตุลาคมอากาศดีขึ้นค่ะ",
-      "rom": "duean tù-laa-khom aa-gàat dii khûen khâ",
+      "rom": "duean dtù-laa-khom aa-gàat dii khûen khâ",
       "th_m": "เดือนตุลาคมอากาศดีขึ้นครับ",
-      "rom_m": "duean tù-laa-khom aa-gàat dii khûen khráp",
+      "rom_m": "duean dtù-laa-khom aa-gàat dii khûen khráp",
       "zh": "十月天氣好返啲。",
       "words": [
        {
@@ -17083,12 +17049,12 @@
        },
        {
         "th": "ตุลาคม",
-        "rom": "tù-laa-khom",
+        "rom": "dtù-laa-khom",
         "zh": "十月",
         "pos_zh": "名詞",
         "example": {
          "th": "เดือนตุลาคมอากาศดีขึ้นค่ะ",
-         "rom": "duean tù-laa-khom aa-gàat dii khûen khâ",
+         "rom": "duean dtù-laa-khom aa-gàat dii khûen khâ",
          "zh": "十月天氣好返啲。"
         },
         "note_zh": "十月雨季就嚟完，天氣轉涼爽。"
@@ -17297,9 +17263,11 @@
         "zh": "時間",
         "pos_zh": "名詞",
         "example": {
-         "th": "เวลาไม่พอ",
-         "rom": "wee-laa mâi phoo",
-         "zh": "時間唔夠。"
+         "th": "เวลาไม่พอค่ะ รีบหน่อยค่ะ",
+         "rom": "wee-laa mâi phoo khâ rîip nòi khâ",
+         "zh": "時間唔夠，快啲啦。",
+         "th_m": "เวลาไม่พอครับ รีบหน่อยครับ",
+         "rom_m": "wee-laa mâi phoo khráp rîip nòi khráp"
         },
         "note_zh": "มีเวลา 係有時間。"
        },
@@ -17414,9 +17382,11 @@
         "zh": "下（呢度係下一個，唔係面）",
         "pos_zh": "名詞",
         "example": {
-         "th": "หน้าแดงเลย",
-         "rom": "nâa daeng loei",
-         "zh": "塊面紅晒啦。"
+         "th": "ล้างหน้าแล้วค่ะ สดชื่นดีค่ะ",
+         "rom": "láang nâa láew khâ sòt-chûuen dii khâ",
+         "zh": "洗咗面啦，好清爽。",
+         "th_m": "ล้างหน้าแล้วครับ สดชื่นดีครับ",
+         "rom_m": "láang nâa láew khráp sòt-chûuen dii khráp"
         },
         "note_zh": "日常講面色、面紅都用 หน้า。"
        }
@@ -17499,78 +17469,43 @@
      "zh": "入夜、夜晚初段",
      "pos_zh": "時間名詞",
      "example": {
-      "th": "คืนนี้จะกลับบ้านค่ำหน่อยค่ะ",
-      "rom": "khuuen-níi jà glàp bâan khâm nòi khâ",
-      "th_m": "คืนนี้จะกลับบ้านค่ำหน่อยครับ",
-      "rom_m": "khuuen-níi jà glàp bâan khâm nòi khráp",
-      "zh": "今晚會夜少少返屋企。",
+      "th": "ค่ำนี้ไปกินข้าวกันไหมคะ",
+      "rom": "khâm-níi bpai gin khâao gan mǎi khá",
+      "zh": "今晚一齊去食飯好唔好？",
       "words": [
        {
-        "th": "คืนนี้",
-        "rom": "khuuen-níi",
-        "zh": "今晚"
+        "th": "ค่ำนี้",
+        "rom": "khâm-níi",
+        "zh": "今晚（入夜）"
        },
        {
-        "th": "จะ",
-        "rom": "jà",
-        "zh": "將會／要（未來）",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "พรุ่งนี้จะไปค่ะ",
-         "rom": "phrûng-níi jà bpai khâ",
-         "zh": "聽日會去。"
-        },
-        "note_zh": "講未來、打算。"
+        "th": "ไป",
+        "rom": "bpai",
+        "zh": "去"
        },
        {
-        "th": "กลับ",
-        "rom": "glàp",
-        "zh": "返去",
-        "pos_zh": "動詞",
-        "example": {
-         "th": "กลับบ้านค่ะ",
-         "rom": "glàp bâan khâ",
-         "zh": "返屋企。"
-        },
-        "note_zh": "กลับ+地方；กลับมา=返嚟，กลับก่อนนะ=走先啦。"
+        "th": "กิน",
+        "rom": "gin",
+        "zh": "食"
        },
        {
-        "th": "บ้าน",
-        "rom": "bâan",
-        "zh": "屋企／屋",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "บ้านอยู่ใกล้ตลาดค่ะ",
-         "rom": "bâan yùu glâi dtà-làat khâ",
-         "zh": "屋企近市場。"
-        },
-        "note_zh": "กลับบ้าน＝返屋企，อยู่บ้าน＝喺屋企。"
+        "th": "ข้าว",
+        "rom": "khâao",
+        "zh": "飯"
        },
        {
-        "th": "ค่ำ",
-        "rom": "khâm",
-        "zh": "入夜、夜晚初段",
-        "pos_zh": "時間名詞",
-        "example": {
-         "th": "คืนนี้จะกลับบ้านค่ำหน่อยครับ",
-         "rom": "khuuen-níi jà glàp bâan khâm nòi khráp",
-         "zh": "今晚會夜少少返屋企。"
-        },
-        "note_zh": "天黑之後嗰段時間；講「夜晚時段」可以講ตอนค่ำ，傍晚黃昏講เย็น或者หัวค่ำ。"
+        "th": "กัน",
+        "rom": "gan",
+        "zh": "一齊"
        },
        {
-        "th": "หน่อย",
-        "rom": "nòi",
-        "zh": "少少（令請求柔和）",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "รอหน่อยนะคะ",
-         "rom": "roo nòi ná khá",
-         "zh": "等一下啦。"
-        },
-        "note_zh": "หน่อย放動詞後面令請求柔和：รอหน่อย＝等一下。少甜係หวานน้อย，น้อย先係「少」，唔好撈亂。"
+        "th": "ไหม",
+        "rom": "mǎi",
+        "zh": "嗎"
        }
-      ]
+      ],
+      "th_m": "ค่ำนี้ไปกินข้าวกันไหมครับ",
+      "rom_m": "khâm-níi bpai gin khâao gan mǎi khráp"
      },
      "note_zh": "天黑之後嗰段時間；講「夜晚時段」可以講ตอนค่ำ，傍晚黃昏講เย็น或者หัวค่ำ。"
     },
@@ -18082,9 +18017,11 @@
         "zh": "下（呢度係下一個，唔係面）",
         "pos_zh": "名詞",
         "example": {
-         "th": "หน้าแดงเลย",
-         "rom": "nâa daeng loei",
-         "zh": "塊面紅晒啦。"
+         "th": "ล้างหน้าแล้วค่ะ สดชื่นดีค่ะ",
+         "rom": "láang nâa láew khâ sòt-chûuen dii khâ",
+         "zh": "洗咗面啦，好清爽。",
+         "th_m": "ล้างหน้าแล้วครับ สดชื่นดีครับ",
+         "rom_m": "láang nâa láew khráp sòt-chûuen dii khráp"
         },
         "note_zh": "日常講面色、面紅都用 หน้า。"
        },
@@ -18152,9 +18089,11 @@
         "zh": "下（呢度係下一個，唔係面）",
         "pos_zh": "名詞",
         "example": {
-         "th": "หน้าแดงเลย",
-         "rom": "nâa daeng loei",
-         "zh": "塊面紅晒啦。"
+         "th": "ล้างหน้าแล้วค่ะ สดชื่นดีค่ะ",
+         "rom": "láang nâa láew khâ sòt-chûuen dii khâ",
+         "zh": "洗咗面啦，好清爽。",
+         "th_m": "ล้างหน้าแล้วครับ สดชื่นดีครับ",
+         "rom_m": "láang nâa láew khráp sòt-chûuen dii khráp"
         },
         "note_zh": "日常講面色、面紅都用 หน้า。"
        },
@@ -18449,7 +18388,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "รถไฟออกกี่โมง",
-         "rom": "rót-fai òk gìi moong",
+         "rom": "rót-fai òok gìi moong",
          "zh": "火車幾點開？"
         },
         "note_zh": "ถาม班次好常用。"
@@ -20046,22 +19985,22 @@
     {
      "id": "w-0389",
      "th": "ปีเกิด",
-     "rom": "bpii gèrt",
+     "rom": "bpii gòet",
      "zh": "出生年份",
      "pos_zh": "時間名詞",
      "example": {
       "th": "ปีเกิดของคุณคือปีอะไร",
-      "rom": "bpii gèrt khǒong khun khuue bpii à-rai",
+      "rom": "bpii gòet khǒong khun khuue bpii à-rai",
       "zh": "你邊一年出生？",
       "words": [
        {
         "th": "ปีเกิด",
-        "rom": "bpii gèrt",
+        "rom": "bpii gòet",
         "zh": "出生年份",
         "pos_zh": "時間名詞",
         "example": {
          "th": "ปีเกิดของคุณคือปีอะไร",
-         "rom": "bpii gèrt khǒong khun khuue bpii à-rai",
+         "rom": "bpii gòet khǒong khun khuue bpii à-rai",
          "zh": "你邊一年出生？"
         },
         "note_zh": "填表、問年齡嗰陣用；問人幾歲直接講อายุเท่าไหร่。"
@@ -21267,24 +21206,24 @@
     {
      "id": "w-0409",
      "th": "ปู่",
-     "rom": "pùu",
+     "rom": "bpùu",
      "zh": "爺爺（父系）",
      "pos_zh": "名詞",
      "example": {
       "th": "ปู่อายุแปดสิบค่ะ",
-      "rom": "pùu aa-yú bpàaet-sìp khâ",
+      "rom": "bpùu aa-yú bpàaet-sìp khâ",
       "th_m": "ปู่อายุแปดสิบครับ",
-      "rom_m": "pùu aa-yú bpàaet-sìp khráp",
+      "rom_m": "bpùu aa-yú bpàaet-sìp khráp",
       "zh": "爺爺八十歲。",
       "words": [
        {
         "th": "ปู่",
-        "rom": "pùu",
+        "rom": "bpùu",
         "zh": "爺爺（父系）",
         "pos_zh": "名詞",
         "example": {
          "th": "ปู่อายุแปดสิบค่ะ",
-         "rom": "pùu aa-yú bpàaet-sìp khâ",
+         "rom": "bpùu aa-yú bpàaet-sìp khâ",
          "zh": "爺爺八十歲。"
         },
         "note_zh": "泰文分父系母系：ปู่ 係爸爸嗰邊嘅爺爺。"
@@ -22863,7 +22802,7 @@
         "example": {
          "th": "รถไฟฟ้าเร็วดี",
          "rom": "rót-fai-fáa reo dii",
-         "zh": "輕鐵好快。"
+         "zh": "電車（BTS／MRT）好快。"
         },
         "note_zh": "BTS 同 MRT 都係รถไฟฟ้า。"
        },
@@ -23569,7 +23508,7 @@
         "pos_zh": "動詞",
         "example": {
          "th": "รอแป๊บนึงค่ะ",
-         "rom": "roo bpáep-nueng khâ",
+         "rom": "roo bpáep-nùeng khâ",
          "zh": "等一陣。"
         },
         "note_zh": "รอ+人/時間；รอแป๊บนึง=等陣，本地人成日講，唔好講รอคอย咁書面。"
@@ -23605,14 +23544,14 @@
     {
      "id": "w-0453",
      "th": "ท่าเรือ",
-     "rom": "thâa-ruea",
+     "rom": "thâa-rûuea",
      "zh": "碼頭",
      "pos_zh": "名詞",
      "example": {
       "th": "ไปท่าเรือค่ะ",
-      "rom": "bpai thâa-ruea khâ",
+      "rom": "bpai thâa-rûuea khâ",
       "th_m": "ไปท่าเรือครับ",
-      "rom_m": "bpai thâa-ruea khráp",
+      "rom_m": "bpai thâa-rûuea khráp",
       "zh": "去碼頭。",
       "words": [
        {
@@ -23629,12 +23568,12 @@
        },
        {
         "th": "ท่าเรือ",
-        "rom": "thâa-ruea",
+        "rom": "thâa-rûuea",
         "zh": "碼頭",
         "pos_zh": "名詞",
         "example": {
          "th": "ไปท่าเรือค่ะ",
-         "rom": "bpai thâa-ruea khâ",
+         "rom": "bpai thâa-rûuea khâ",
          "zh": "去碼頭。"
         },
         "note_zh": "เรือ＝船，ท่าเรือ 係上船嘅地方。"
@@ -24151,19 +24090,19 @@
      "pos_zh": "名詞",
      "example": {
       "th": "ไข่เจียวค่ะ",
-      "rom": "khài-jiao khâ",
+      "rom": "khài-jiiao khâ",
       "th_m": "ไข่เจียวครับ",
-      "rom_m": "khài-jiao khráp",
+      "rom_m": "khài-jiiao khráp",
       "zh": "泰式煎蛋。",
       "words": [
        {
         "th": "ไข่เจียว",
-        "rom": "khài-jiao",
+        "rom": "khài-jiiao",
         "zh": "泰式煎蛋",
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวกรอบค่ะ",
-         "rom": "khài-jiao gròop khâ",
+         "rom": "khài-jiiao gròop khâ",
          "zh": "煎蛋好脆。"
         },
         "note_zh": "เจียว＝煎炸，泰式煎蛋要脆邊先正。"
@@ -24567,24 +24506,24 @@
     {
      "id": "w-0475",
      "th": "ต้มข่าไก่",
-     "rom": "tôm-khàa-gài",
+     "rom": "dtôm-khàa-gài",
      "zh": "椰奶雞湯",
      "pos_zh": "名詞",
      "example": {
       "th": "ต้มข่าไก่ไม่เผ็ดค่ะ",
-      "rom": "tôm-khàa-gài mâi phèt khâ",
+      "rom": "dtôm-khàa-gài mâi phèt khâ",
       "th_m": "ต้มข่าไก่ไม่เผ็ดครับ",
-      "rom_m": "tôm-khàa-gài mâi phèt khráp",
+      "rom_m": "dtôm-khàa-gài mâi phèt khráp",
       "zh": "椰奶雞湯唔辣。",
       "words": [
        {
         "th": "ต้มข่าไก่",
-        "rom": "tôm-khàa-gài",
+        "rom": "dtôm-khàa-gài",
         "zh": "椰奶雞湯",
         "pos_zh": "名詞",
         "example": {
          "th": "ต้มข่าไก่ไม่เผ็ดค่ะ",
-         "rom": "tôm-khàa-gài mâi phèt khâ",
+         "rom": "dtôm-khàa-gài mâi phèt khâ",
          "zh": "椰奶雞湯唔辣。"
         },
         "note_zh": "ข่า＝南薑，ต้มข่า 係椰奶湯底。"
@@ -24661,24 +24600,24 @@
     {
      "id": "w-0477",
      "th": "ไข่เจียว",
-     "rom": "khài-jiao",
+     "rom": "khài-jiiao",
      "zh": "泰式煎蛋",
      "pos_zh": "名詞",
      "example": {
       "th": "ไข่เจียวกรอบค่ะ",
-      "rom": "khài-jiao gròop khâ",
+      "rom": "khài-jiiao gròop khâ",
       "th_m": "ไข่เจียวกรอบครับ",
-      "rom_m": "khài-jiao gròop khráp",
+      "rom_m": "khài-jiiao gròop khráp",
       "zh": "煎蛋好脆。",
       "words": [
        {
         "th": "ไข่เจียว",
-        "rom": "khài-jiao",
+        "rom": "khài-jiiao",
         "zh": "泰式煎蛋",
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวกรอบค่ะ",
-         "rom": "khài-jiao gròop khâ",
+         "rom": "khài-jiiao gròop khâ",
          "zh": "煎蛋好脆。"
         },
         "note_zh": "เจียว＝煎炸，泰式煎蛋要脆邊先正。"
@@ -24695,24 +24634,24 @@
     {
      "id": "w-0478",
      "th": "หมูปิ้ง",
-     "rom": "mǔu-pîng",
+     "rom": "mǔu-bpîng",
      "zh": "燒豬肉串",
      "pos_zh": "名詞",
      "example": {
       "th": "หมูปิ้งอร่อยค่ะ",
-      "rom": "mǔu-pîng à-ròi khâ",
+      "rom": "mǔu-bpîng à-ròi khâ",
       "th_m": "หมูปิ้งอร่อยครับ",
-      "rom_m": "mǔu-pîng à-ròi khráp",
+      "rom_m": "mǔu-bpîng à-ròi khráp",
       "zh": "燒豬肉串好食。",
       "words": [
        {
         "th": "หมูปิ้ง",
-        "rom": "mǔu-pîng",
+        "rom": "mǔu-bpîng",
         "zh": "燒豬肉串",
         "pos_zh": "名詞",
         "example": {
          "th": "หมูปิ้งอร่อยค่ะ",
-         "rom": "mǔu-pîng à-ròi khâ",
+         "rom": "mǔu-bpîng à-ròi khâ",
          "zh": "燒豬肉串好食。"
         },
         "note_zh": "ปิ้ง＝燒烤，街邊小食代表。"
@@ -24741,9 +24680,9 @@
      "pos_zh": "名詞",
      "example": {
       "th": "ลูกชิ้นปิ้งค่ะ",
-      "rom": "lûuk-chín pîng khâ",
+      "rom": "lûuk-chín bpîng khâ",
       "th_m": "ลูกชิ้นปิ้งครับ",
-      "rom_m": "lûuk-chín pîng khráp",
+      "rom_m": "lûuk-chín bpîng khráp",
       "zh": "燒肉丸。",
       "words": [
        {
@@ -24753,13 +24692,13 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ลูกชิ้นปิ้งค่ะ",
-         "rom": "lûuk-chín pîng khâ",
+         "rom": "lûuk-chín bpîng khâ",
          "zh": "燒肉丸。"
         },
         "note_zh": "ลูกชิ้น 有豬牛魚丸，街邊串燒常見。"
        },
        {
-        "rom": "pîng",
+        "rom": "bpîng",
         "th": "ปิ้ง",
         "zh": "燒／烤"
        }
@@ -25107,9 +25046,9 @@
      "pos_zh": "名詞",
      "example": {
       "th": "ขนมปังปิ้งค่ะ",
-      "rom": "khà-nǒm-pang pîng khâ",
+      "rom": "khà-nǒm-pang bpîng khâ",
       "th_m": "ขนมปังปิ้งครับ",
-      "rom_m": "khà-nǒm-pang pîng khráp",
+      "rom_m": "khà-nǒm-pang bpîng khráp",
       "zh": "多士。",
       "words": [
        {
@@ -25119,13 +25058,13 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ขนมปังปิ้งค่ะ",
-         "rom": "khà-nǒm-pang pîng khâ",
+         "rom": "khà-nǒm-pang bpîng khâ",
          "zh": "多士。"
         },
         "note_zh": "ปัง 嚟自法文 pain，泰國麵包店好常見。"
        },
        {
-        "rom": "pîng",
+        "rom": "bpîng",
         "th": "ปิ้ง",
         "zh": "燒／烤"
        }
@@ -25402,24 +25341,24 @@
     {
      "id": "w-0495",
      "th": "แตงโม",
-     "rom": "taaeng-moo",
+     "rom": "dtaaeng-moo",
      "zh": "西瓜",
      "pos_zh": "名詞",
      "example": {
       "th": "แตงโมเย็นค่ะ",
-      "rom": "taaeng-moo yen khâ",
+      "rom": "dtaaeng-moo yen khâ",
       "th_m": "แตงโมเย็นครับ",
-      "rom_m": "taaeng-moo yen khráp",
+      "rom_m": "dtaaeng-moo yen khráp",
       "zh": "西瓜好凍。",
       "words": [
        {
         "th": "แตงโม",
-        "rom": "taaeng-moo",
+        "rom": "dtaaeng-moo",
         "zh": "西瓜",
         "pos_zh": "名詞",
         "example": {
          "th": "แตงโมเย็นค่ะ",
-         "rom": "taaeng-moo yen khâ",
+         "rom": "dtaaeng-moo yen khâ",
          "zh": "西瓜好凍。"
         },
         "note_zh": "แตงโมปั่น＝西瓜冰沙，泰國消暑必飲。"
@@ -26543,24 +26482,24 @@
     {
      "id": "w-0516",
      "th": "แตงกวา",
-     "rom": "taaeng-gwaa",
+     "rom": "dtaaeng-gwaa",
      "zh": "青瓜",
      "pos_zh": "名詞",
      "example": {
       "th": "แตงกวาสดค่ะ",
-      "rom": "taaeng-gwaa sòt khâ",
+      "rom": "dtaaeng-gwaa sòt khâ",
       "th_m": "แตงกวาสดครับ",
-      "rom_m": "taaeng-gwaa sòt khráp",
+      "rom_m": "dtaaeng-gwaa sòt khráp",
       "zh": "青瓜好新鮮。",
       "words": [
        {
         "th": "แตงกวา",
-        "rom": "taaeng-gwaa",
+        "rom": "dtaaeng-gwaa",
         "zh": "青瓜",
         "pos_zh": "名詞",
         "example": {
          "th": "แตงกวาสดค่ะ",
-         "rom": "taaeng-gwaa sòt khâ",
+         "rom": "dtaaeng-gwaa sòt khâ",
          "zh": "青瓜好新鮮。"
         },
         "note_zh": "泰國食飯成日配青瓜解辣。"
@@ -27509,24 +27448,24 @@
     {
      "id": "w-0531",
      "th": "เป็ด",
-     "rom": "pèt",
+     "rom": "bpèt",
      "zh": "鴨",
      "pos_zh": "名詞",
      "example": {
       "th": "เป็ดว่ายน้ำค่ะ",
-      "rom": "pèt wâai-náam khâ",
+      "rom": "bpèt wâai-náam khâ",
       "th_m": "เป็ดว่ายน้ำครับ",
-      "rom_m": "pèt wâai-náam khráp",
+      "rom_m": "bpèt wâai-náam khráp",
       "zh": "鴨游水。",
       "words": [
        {
         "th": "เป็ด",
-        "rom": "pèt",
+        "rom": "bpèt",
         "zh": "鴨",
         "pos_zh": "名詞",
         "example": {
          "th": "เป็ดว่ายน้ำค่ะ",
-         "rom": "pèt wâai-náam khâ",
+         "rom": "bpèt wâai-náam khâ",
          "zh": "鴨游水。"
         },
         "note_zh": "เป็ดย่าง＝燒鴨，泰國唐人街名菜。"
@@ -27959,24 +27898,24 @@
     {
      "id": "w-0542",
      "th": "ตุ๊กแก",
-     "rom": "túk-gaae",
+     "rom": "dtúk-gaae",
      "zh": "大壁虎",
      "pos_zh": "名詞",
      "example": {
       "th": "ตุ๊กแกร้องค่ะ",
-      "rom": "túk-gaae róong khâ",
+      "rom": "dtúk-gaae róong khâ",
       "th_m": "ตุ๊กแกร้องครับ",
-      "rom_m": "túk-gaae róong khráp",
+      "rom_m": "dtúk-gaae róong khráp",
       "zh": "大壁虎叫。",
       "words": [
        {
         "th": "ตุ๊กแก",
-        "rom": "túk-gaae",
+        "rom": "dtúk-gaae",
         "zh": "大壁虎",
         "pos_zh": "名詞",
         "example": {
          "th": "ตุ๊กแกร้องค่ะ",
-         "rom": "túk-gaae róong khâ",
+         "rom": "dtúk-gaae róong khâ",
          "zh": "大壁虎叫。"
         },
         "note_zh": "ตุ๊กแก 叫聲就係 tuk-gaae，泰國人用叫聲嚟命名。"
@@ -28039,24 +27978,24 @@
     {
      "id": "w-0544",
      "th": "ปู",
-     "rom": "puu",
+     "rom": "bpuu",
      "zh": "蟹",
      "pos_zh": "名詞",
      "example": {
       "th": "ปูตัวใหญ่ค่ะ",
-      "rom": "puu dtua yài khâ",
+      "rom": "bpuu dtua yài khâ",
       "th_m": "ปูตัวใหญ่ครับ",
-      "rom_m": "puu dtua yài khráp",
+      "rom_m": "bpuu dtua yài khráp",
       "zh": "蟹好大隻。",
       "words": [
        {
         "th": "ปู",
-        "rom": "puu",
+        "rom": "bpuu",
         "zh": "蟹",
         "pos_zh": "名詞",
         "example": {
          "th": "ปูตัวใหญ่ค่ะ",
-         "rom": "puu dtua yài khâ",
+         "rom": "bpuu dtua yài khâ",
          "zh": "蟹好大隻。"
         },
         "note_zh": "ปูผัดผงกะหรี่＝咖喱炒蟹，泰國名菜。"
@@ -28092,27 +28031,27 @@
     {
      "id": "w-0545",
      "th": "กระต่าย",
-     "rom": "grà-tàai",
+     "rom": "grà-dtàai",
      "zh": "兔仔",
      "pos_zh": "名詞",
      "example": {
       "th": "กระต่ายน่ารักค่ะ",
-      "rom": "grà-tàai nâa-rák khâ",
+      "rom": "grà-dtàai nâa-rák khâ",
       "th_m": "กระต่ายน่ารักครับ",
-      "rom_m": "grà-tàai nâa-rák khráp",
+      "rom_m": "grà-dtàai nâa-rák khráp",
       "zh": "兔仔好可愛。",
       "words": [
        {
         "th": "กระต่าย",
-        "rom": "grà-tàai",
+        "rom": "grà-dtàai",
         "zh": "兔仔",
         "pos_zh": "名詞",
         "example": {
          "th": "กระต่ายน่ารักค่ะ",
-         "rom": "grà-tàai nâa-rák khâ",
+         "rom": "grà-dtàai nâa-rák khâ",
          "zh": "兔仔好可愛。"
         },
-        "note_zh": "กระต่าย 讀 grà-tàai，兩個音節都係低／跌聲。"
+        "note_zh": "กระต่าย 讀 grà-dtàai，兩個音節都係低／跌聲。"
        },
        {
         "th": "น่ารัก",
@@ -28128,29 +28067,29 @@
        }
       ]
      },
-     "note_zh": "กระต่าย 讀 grà-tàai，兩個音節都係低／跌聲。"
+     "note_zh": "กระต่าย 讀 grà-dtàai，兩個音節都係低／跌聲。"
     },
     {
      "id": "w-0546",
      "th": "เต่า",
-     "rom": "tào",
+     "rom": "dtào",
      "zh": "烏龜",
      "pos_zh": "名詞",
      "example": {
       "th": "เต่าเดินช้าค่ะ",
-      "rom": "tào doen cháa khâ",
+      "rom": "dtào doen cháa khâ",
       "th_m": "เต่าเดินช้าครับ",
-      "rom_m": "tào doen cháa khráp",
+      "rom_m": "dtào doen cháa khráp",
       "zh": "烏龜行得慢。",
       "words": [
        {
         "th": "เต่า",
-        "rom": "tào",
+        "rom": "dtào",
         "zh": "烏龜",
         "pos_zh": "名詞",
         "example": {
          "th": "เต่าเดินช้าค่ะ",
-         "rom": "tào doen cháa khâ",
+         "rom": "dtào doen cháa khâ",
          "zh": "烏龜行得慢。"
         },
         "note_zh": "เต่า 係跌聲 tào，同 เก่า gào 舊要分清。"
@@ -28455,41 +28394,43 @@
      "zh": "頭",
      "pos_zh": "名詞",
      "example": {
-      "th": "หัวเล็กจัง",
-      "rom": "hǔa lék jang",
-      "zh": "個頭好細呀。",
+      "th": "ปวดหัวมากค่ะ ขอยาแก้ปวดหน่อยค่ะ",
+      "rom": "bpùat hǔa mâak khâ khǒo yaa gâe-bpùat nòi khâ",
+      "zh": "好頭痛，唔該俾止痛藥我。",
       "words": [
+       {
+        "th": "ปวด",
+        "rom": "bpùat",
+        "zh": "痛"
+       },
        {
         "th": "หัว",
         "rom": "hǔa",
-        "zh": "頭",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "หัวเล็กจัง",
-         "rom": "hǔa lék jang",
-         "zh": "個頭好細呀。"
-        },
-        "note_zh": "หัว 單用係「頭」；講頭痛用 ปวดหัว。"
+        "zh": "頭"
        },
        {
-        "th": "เล็ก",
-        "rom": "lék",
-        "zh": "細",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "อันเล็กค่ะ",
-         "rom": "an lék khâ",
-         "zh": "細嗰個。"
-        },
-        "note_zh": "名詞+เล็ก；เล็กๆ=細細哋，ตัวเล็ก=身型細。"
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
        },
        {
-        "th": "จัง",
-        "rom": "jang",
-        "zh": "好、真係（加強感情）",
-        "example_zh": "คิดถึงจัง = 好掛住呀"
+        "th": "ขอ",
+        "rom": "khǒo",
+        "zh": "請"
+       },
+       {
+        "th": "ยาแก้ปวด",
+        "rom": "yaa gâe-bpùat",
+        "zh": "止痛藥"
+       },
+       {
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "少少"
        }
-      ]
+      ],
+      "th_m": "ปวดหัวมากครับ ขอยาแก้ปวดหน่อยครับ",
+      "rom_m": "bpùat hǔa mâak khráp khǒo yaa gâe-bpùat nòi khráp"
      },
      "note_zh": "หัว 單用係「頭」；講頭痛用 ปวดหัว。"
     },
@@ -28500,41 +28441,43 @@
      "zh": "頭髮",
      "pos_zh": "名詞",
      "example": {
-      "th": "ผมสวยจัง",
-      "rom": "phǒm sǔai jang",
-      "zh": "啲頭髮好靚呀。",
+      "th": "ผมยาวมากค่ะ อยากตัดผมค่ะ",
+      "rom": "phǒm yaao mâak khâ yàak dtàt phǒm khâ",
+      "zh": "頭髮好長，想剪頭髮。",
       "words": [
        {
         "th": "ผม",
         "rom": "phǒm",
-        "zh": "我（男講）",
-        "pos_zh": "代詞",
-        "example": {
-         "th": "ผมชื่อต้นครับ",
-         "rom": "phǒm chûue dtôn khráp",
-         "zh": "我叫 Ton。"
-        },
-        "note_zh": "男講者最常用嘅「我」，禮貌自然，句尾加 ครับ。"
+        "zh": "頭髮"
        },
        {
-        "th": "สวย",
-        "rom": "sǔai",
-        "zh": "靚",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "สวยมากค่ะ",
-         "rom": "sǔai mâak khâ",
-         "zh": "好靚。"
-        },
-        "note_zh": "讚女仔/景/嘢靚用สวย；สวยจังเลย=好靚呀，本地讚人常用。"
+        "th": "ยาว",
+        "rom": "yaao",
+        "zh": "長"
        },
        {
-        "th": "จัง",
-        "rom": "jang",
-        "zh": "好、真係（加強感情）",
-        "example_zh": "คิดถึงจัง = 好掛住呀"
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
+       },
+       {
+        "th": "อยาก",
+        "rom": "yàak",
+        "zh": "想"
+       },
+       {
+        "th": "ตัด",
+        "rom": "dtàt",
+        "zh": "剪"
+       },
+       {
+        "th": "ผม",
+        "rom": "phǒm",
+        "zh": "頭髮"
        }
-      ]
+      ],
+      "th_m": "ผมยาวมากครับ อยากตัดผมครับ",
+      "rom_m": "phǒm yaao mâak khráp yàak dtàt phǒm khráp"
      },
      "note_zh": "ผม 亦係男士講「我」；講頭髮時睇語境。"
     },
@@ -28545,40 +28488,38 @@
      "zh": "面／臉",
      "pos_zh": "名詞",
      "example": {
-      "th": "หน้าแดงเลย",
-      "rom": "nâa daeng loei",
-      "zh": "塊面紅晒啦。",
+      "th": "ล้างหน้าแล้วค่ะ สดชื่นดีค่ะ",
+      "rom": "láang nâa láew khâ sòt-chûuen dii khâ",
+      "zh": "洗咗面啦，好清爽。",
       "words": [
+       {
+        "th": "ล้าง",
+        "rom": "láang",
+        "zh": "洗"
+       },
        {
         "th": "หน้า",
         "rom": "nâa",
-        "zh": "面／臉",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "หน้าแดงเลย",
-         "rom": "nâa daeng loei",
-         "zh": "塊面紅晒啦。"
-        },
-        "note_zh": "日常講面色、面紅都用 หน้า。"
+        "zh": "面"
        },
        {
-        "th": "แดง",
-        "rom": "daeng",
-        "zh": "紅"
+        "th": "แล้ว",
+        "rom": "láew",
+        "zh": "啦"
        },
        {
-        "th": "เลย",
-        "rom": "loei",
-        "zh": "就／真係（加強語氣）",
-        "pos_zh": "副詞",
-        "example": {
-         "th": "ไม่เผ็ดเลยค่ะ",
-         "rom": "mâi phèt loei khâ",
-         "zh": "一啲都唔辣。"
-        },
-        "note_zh": "ไม่...เลย即係完全唔。"
+        "th": "สดชื่น",
+        "rom": "sòt-chûuen",
+        "zh": "清爽"
+       },
+       {
+        "th": "ดี",
+        "rom": "dii",
+        "zh": "好"
        }
-      ]
+      ],
+      "th_m": "ล้างหน้าแล้วครับ สดชื่นดีครับ",
+      "rom_m": "láang nâa láew khráp sòt-chûuen dii khráp"
      },
      "note_zh": "日常講面色、面紅都用 หน้า。สัปดาห์หน้า＝下星期，ป้ายหน้า＝下一站，หน้าคอนโด＝公寓門口，เจอหน้า＝見面，呢啲唔係「面」。"
     },
@@ -28589,37 +28530,43 @@
      "zh": "眼",
      "pos_zh": "名詞",
      "example": {
-      "th": "ตาสวยค่ะ",
-      "rom": "dtaa sǔai khâ",
-      "th_m": "ตาสวยครับ",
-      "rom_m": "dtaa sǔai khráp",
-      "zh": "對眼好靚。",
+      "th": "ตาเจ็บค่ะ มองไม่ค่อยชัดค่ะ",
+      "rom": "dtaa jèp khâ moong mâi khôi chát khâ",
+      "zh": "眼痛，睇得唔太清楚。",
       "words": [
        {
         "th": "ตา",
         "rom": "dtaa",
-        "zh": "眼",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ตาไปวัดค่ะ",
-         "rom": "dtaa bpai wát khâ",
-         "zh": "公公去寺廟。"
-        },
-        "note_zh": "ตา 亦解眼睛，睇上文下理分。"
+        "zh": "眼"
        },
        {
-        "th": "สวย",
-        "rom": "sǔai",
-        "zh": "靚",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "สวยมากค่ะ",
-         "rom": "sǔai mâak khâ",
-         "zh": "好靚。"
-        },
-        "note_zh": "讚女仔/景/嘢靚用สวย；สวยจังเลย=好靚呀，本地讚人常用。"
+        "th": "เจ็บ",
+        "rom": "jèp",
+        "zh": "痛"
+       },
+       {
+        "th": "มอง",
+        "rom": "moong",
+        "zh": "睇"
+       },
+       {
+        "th": "ไม่",
+        "rom": "mâi",
+        "zh": "唔"
+       },
+       {
+        "th": "ค่อย",
+        "rom": "khôi",
+        "zh": "太（ไม่ค่อย＝唔太）"
+       },
+       {
+        "th": "ชัด",
+        "rom": "chát",
+        "zh": "清楚"
        }
-      ]
+      ],
+      "th_m": "ตาเจ็บครับ มองไม่ค่อยชัดครับ",
+      "rom_m": "dtaa jèp khráp moong mâi khôi chát khráp"
      },
      "note_zh": "ตา 係眼；眼鏡叫 แว่นตา。"
     },
@@ -28675,98 +28622,80 @@
      "zh": "鼻",
      "pos_zh": "名詞",
      "example": {
-      "th": "จมูกเล็กดี",
-      "rom": "jà-mùuk lék dii",
-      "zh": "個鼻幾細。",
+      "th": "เป็นหวัดค่ะ จมูกตันมากค่ะ",
+      "rom": "bpen-wàt khâ jà-mùuk dtan mâak khâ",
+      "zh": "感冒，鼻好塞。",
       "words": [
+       {
+        "th": "เป็นหวัด",
+        "rom": "bpen-wàt",
+        "zh": "感冒"
+       },
        {
         "th": "จมูก",
         "rom": "jà-mùuk",
-        "zh": "鼻",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "จมูกเล็กดี",
-         "rom": "jà-mùuk lék dii",
-         "zh": "個鼻幾細。"
-        },
-        "note_zh": "傷風鼻塞可以講 คัดจมูก。"
+        "zh": "鼻"
        },
        {
-        "th": "เล็ก",
-        "rom": "lék",
-        "zh": "細",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "อันเล็กค่ะ",
-         "rom": "an lék khâ",
-         "zh": "細嗰個。"
-        },
-        "note_zh": "名詞+เล็ก；เล็กๆ=細細哋，ตัวเล็ก=身型細。"
+        "th": "ตัน",
+        "rom": "dtan",
+        "zh": "塞"
        },
        {
-        "th": "ดี",
-        "rom": "dii",
-        "zh": "好",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ดีมากค่ะ",
-         "rom": "dii mâak khâ",
-         "zh": "好好。"
-        },
-        "note_zh": "形容詞放名詞後面：ของดี=好嘢；ดีมาก=好好，มาก放後面加強。"
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
        }
-      ]
+      ],
+      "th_m": "เป็นหวัดครับ จมูกตันมากครับ",
+      "rom_m": "bpen-wàt khráp jà-mùuk dtan mâak khráp"
      },
      "note_zh": "傷風鼻塞可以講 คัดจมูก。"
     },
     {
      "id": "w-0553",
      "th": "ปาก",
-     "rom": "pàak",
+     "rom": "bpàak",
      "zh": "口／嘴",
      "pos_zh": "名詞",
      "example": {
-      "th": "ปากแห้งมาก",
-      "rom": "pàak hâeng mâak",
-      "zh": "個口好乾。",
+      "th": "ปากแห้งมากค่ะ ขอน้ำหน่อยค่ะ",
+      "rom": "bpàak hâeng mâak khâ khǒo náam nòi khâ",
+      "zh": "個口好乾，唔該俾杯水我。",
       "words": [
        {
         "th": "ปาก",
-        "rom": "pàak",
-        "zh": "口／嘴",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ปากแห้งมาก",
-         "rom": "pàak hâeng mâak",
-         "zh": "個口好乾。"
-        },
-        "note_zh": "ปากแห้ง 係口乾，飲水前好常用。"
+        "rom": "bpàak",
+        "zh": "口"
        },
        {
         "th": "แห้ง",
         "rom": "hâeng",
-        "zh": "乾（麵檔แห้ง＝撈麵）",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "บะหมี่แห้งค่ะ",
-         "rom": "bà-mii hâeng khâ",
-         "zh": "撈蛋麵。"
-        },
-        "note_zh": "麵檔講แห้ง即係撈麵，唔要湯。"
+        "zh": "乾"
        },
        {
         "th": "มาก",
         "rom": "mâak",
-        "zh": "好／多",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ร้อนมากค่ะ",
-         "rom": "róon mâak khâ",
-         "zh": "好熱呀。"
-        },
-        "note_zh": "放形容詞後加強程度。"
+        "zh": "好（程度）"
+       },
+       {
+        "th": "ขอ",
+        "rom": "khǒo",
+        "zh": "請"
+       },
+       {
+        "th": "น้ำ",
+        "rom": "náam",
+        "zh": "水"
+       },
+       {
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "少少"
        }
-      ]
+      ],
+      "th_m": "ปากแห้งมากครับ ขอน้ำหน่อยครับ",
+      "rom_m": "bpàak hâeng mâak khráp khǒo náam nòi khráp"
      },
      "note_zh": "ปากแห้ง 係口乾，飲水前好常用。"
     },
@@ -28777,47 +28706,43 @@
      "zh": "牙",
      "pos_zh": "名詞",
      "example": {
-      "th": "ฟันขาวมาก",
-      "rom": "fan khǎao mâak",
-      "zh": "啲牙好白。",
+      "th": "ปวดฟันมากค่ะ ไปหาหมอฟันค่ะ",
+      "rom": "bpùat fan mâak khâ bpai hǎa mǒo-fan khâ",
+      "zh": "好牙痛，去睇牙醫。",
       "words": [
+       {
+        "th": "ปวด",
+        "rom": "bpùat",
+        "zh": "痛"
+       },
        {
         "th": "ฟัน",
         "rom": "fan",
-        "zh": "牙",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ฟันขาวมาก",
-         "rom": "fan khǎao mâak",
-         "zh": "啲牙好白。"
-        },
-        "note_zh": "睇牙醫講 หมอฟัน。"
-       },
-       {
-        "th": "ขาว",
-        "rom": "khǎao",
-        "zh": "白",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "เสื้อสีขาวค่ะ",
-         "rom": "sûuea sǐi-khǎao khâ",
-         "zh": "白色衫。"
-        },
-        "note_zh": "聲調對比：ขาว 升調 khǎao（白）對 ข้าว 跌調 khâao（飯）；講顏色嗰陣升調。"
+        "zh": "牙"
        },
        {
         "th": "มาก",
         "rom": "mâak",
-        "zh": "好／非常（อร่อยมาก＝好好食，ขอบคุณมาก＝好多謝）",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ร้อนมากค่ะ",
-         "rom": "róon mâak khâ",
-         "zh": "好熱呀。"
-        },
-        "note_zh": "放形容詞後加強程度。"
+        "zh": "好（程度）"
+       },
+       {
+        "th": "ไป",
+        "rom": "bpai",
+        "zh": "去"
+       },
+       {
+        "th": "หา",
+        "rom": "hǎa",
+        "zh": "搵／睇（醫生）"
+       },
+       {
+        "th": "หมอฟัน",
+        "rom": "mǒo-fan",
+        "zh": "牙醫"
        }
-      ]
+      ],
+      "th_m": "ปวดฟันมากครับ ไปหาหมอฟันครับ",
+      "rom_m": "bpùat fan mâak khráp bpai hǎa mǒo-fan khráp"
      },
      "note_zh": "睇牙醫講 หมอฟัน。"
     },
@@ -28828,31 +28753,38 @@
      "zh": "脷／舌頭",
      "pos_zh": "名詞",
      "example": {
-      "th": "ลิ้นเจ็บค่ะ",
-      "rom": "lín jèp khâ",
-      "th_m": "ลิ้นเจ็บครับ",
-      "rom_m": "lín jèp khráp",
-      "zh": "條脷痛。",
+      "th": "ลิ้นเจ็บค่ะ กินเผ็ดไม่ได้ค่ะ",
+      "rom": "lín jèp khâ gin phèt mâi dâi khâ",
+      "zh": "條脷痛，食唔到辣。",
       "words": [
        {
         "th": "ลิ้น",
         "rom": "lín",
-        "zh": "脷／舌頭",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ลิ้นเจ็บค่ะ",
-         "rom": "lín jèp khâ",
-         "zh": "條脷痛。"
-        },
-        "note_zh": "食辣嘢脷痛都可以咁講。"
+        "zh": "脷"
        },
        {
-        "example_zh": "เจ็บคอ係喉嚨痛。",
-        "rom": "jèp",
         "th": "เจ็บ",
-        "zh": "痛（外傷／刺痛）"
+        "rom": "jèp",
+        "zh": "痛"
+       },
+       {
+        "th": "กิน",
+        "rom": "gin",
+        "zh": "食"
+       },
+       {
+        "th": "เผ็ด",
+        "rom": "phèt",
+        "zh": "辣"
+       },
+       {
+        "th": "ไม่ได้",
+        "rom": "mâi dâi",
+        "zh": "唔得"
        }
-      ]
+      ],
+      "th_m": "ลิ้นเจ็บครับ กินเผ็ดไม่ได้ครับ",
+      "rom_m": "lín jèp khráp gin phèt mâi dâi khráp"
      },
      "note_zh": "食辣嘢脷痛都可以咁講。"
     },
@@ -28863,47 +28795,43 @@
      "zh": "喉嚨／頸（เจ็บคอ＝喉嚨痛）",
      "pos_zh": "名詞",
      "example": {
-      "th": "คอยาวดี",
-      "rom": "khoo yaao dii",
-      "zh": "條頸幾長。",
+      "th": "เจ็บคอมากค่ะ ขอน้ำอุ่นหน่อยค่ะ",
+      "rom": "jèp khoo mâak khâ khǒo náam ùn nòi khâ",
+      "zh": "喉嚨好痛，唔該俾杯暖水我。",
       "words": [
+       {
+        "th": "เจ็บ",
+        "rom": "jèp",
+        "zh": "痛"
+       },
        {
         "th": "คอ",
         "rom": "khoo",
-        "zh": "喉嚨／頸（เจ็บคอ＝喉嚨痛）",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "คอยาวดี",
-         "rom": "khoo yaao dii",
-         "zh": "條頸幾長。"
-        },
-        "note_zh": "เจ็บคอ 係喉嚨痛，คอ 亦指喉嚨一帶。"
+        "zh": "喉嚨"
        },
        {
-        "th": "ยาว",
-        "rom": "yaao",
-        "zh": "長",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ถนนเส้นนี้ยาวมาก",
-         "rom": "thà-nǒn sên-níi yaao mâak",
-         "zh": "呢條路好長。"
-        },
-        "note_zh": "ถนนยาว＝條路好長；頭髮長都講ผมยาว。"
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
        },
        {
-        "th": "ดี",
-        "rom": "dii",
-        "zh": "好",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ดีมากค่ะ",
-         "rom": "dii mâak khâ",
-         "zh": "好好。"
-        },
-        "note_zh": "形容詞放名詞後面：ของดี=好嘢；ดีมาก=好好，มาก放後面加強。"
+        "th": "ขอ",
+        "rom": "khǒo",
+        "zh": "請"
+       },
+       {
+        "th": "น้ำอุ่น",
+        "rom": "náam ùn",
+        "zh": "暖水"
+       },
+       {
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "少少"
        }
-      ]
+      ],
+      "th_m": "เจ็บคอมากครับ ขอน้ำอุ่นหน่อยครับ",
+      "rom_m": "jèp khoo mâak khráp khǒo náam ùn nòi khráp"
      },
      "note_zh": "เจ็บคอ 係喉嚨痛，คอ 亦指喉嚨一帶。"
     },
@@ -28914,41 +28842,48 @@
      "zh": "膊頭",
      "pos_zh": "名詞",
      "example": {
-      "th": "ไหล่ปวดมาก",
-      "rom": "lài bpùat mâak",
-      "zh": "膊頭好痛。",
+      "th": "ไหล่ปวดมากค่ะ นวดให้หน่อยได้ไหมคะ",
+      "rom": "lài bpùat mâak khâ nûat hâi nòi dâi mǎi khá",
+      "zh": "膊頭好痛，可唔可以幫我按一下？",
       "words": [
        {
         "th": "ไหล่",
         "rom": "lài",
-        "zh": "膊頭",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ไหล่ปวดมาก",
-         "rom": "lài bpùat mâak",
-         "zh": "膊頭好痛。"
-        },
-        "note_zh": "攰到膊頭痛本地人成日講 ไหล่ปวด。"
+        "zh": "膊頭"
        },
        {
-        "example_zh": "ปวดหัว係頭痛，ปวดท้อง係肚痛。",
-        "rom": "bpùat",
         "th": "ปวด",
-        "zh": "痛（內在痛）"
+        "rom": "bpùat",
+        "zh": "痛"
        },
        {
         "th": "มาก",
         "rom": "mâak",
-        "zh": "好／非常（อร่อยมาก＝好好食，ขอบคุณมาก＝好多謝）",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ร้อนมากค่ะ",
-         "rom": "róon mâak khâ",
-         "zh": "好熱呀。"
-        },
-        "note_zh": "放形容詞後加強程度。"
+        "zh": "好（程度）"
+       },
+       {
+        "th": "นวด",
+        "rom": "nûat",
+        "zh": "按摩"
+       },
+       {
+        "th": "ให้",
+        "rom": "hâi",
+        "zh": "俾／幫"
+       },
+       {
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "少少"
+       },
+       {
+        "th": "ได้ไหม",
+        "rom": "dâi mǎi",
+        "zh": "得唔得"
        }
-      ]
+      ],
+      "th_m": "ไหล่ปวดมากครับ นวดให้หน่อยได้ไหมครับ",
+      "rom_m": "lài bpùat mâak khráp nûat hâi nòi dâi mǎi khráp"
      },
      "note_zh": "攰到膊頭痛本地人成日講 ไหล่ปวด。"
     },
@@ -28959,41 +28894,43 @@
      "zh": "手臂",
      "pos_zh": "名詞",
      "example": {
-      "th": "แขนยาวจัง",
-      "rom": "khǎen yaao jang",
-      "zh": "隻手臂好長呀。",
+      "th": "แขนเจ็บค่ะ ยกของหนักไม่ได้ค่ะ",
+      "rom": "khǎen jèp khâ yók khǒong nàk mâi dâi khâ",
+      "zh": "手臂痛，拎唔到重嘢。",
       "words": [
        {
         "th": "แขน",
         "rom": "khǎen",
-        "zh": "手臂",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "แขนยาวจัง",
-         "rom": "khǎen yaao jang",
-         "zh": "隻手臂好長呀。"
-        },
-        "note_zh": "แขน 係成隻手臂，手掌用 มือ。"
+        "zh": "手臂"
        },
        {
-        "th": "ยาว",
-        "rom": "yaao",
-        "zh": "長",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ถนนเส้นนี้ยาวมาก",
-         "rom": "thà-nǒn sên-níi yaao mâak",
-         "zh": "呢條路好長。"
-        },
-        "note_zh": "ถนนยาว＝條路好長；頭髮長都講ผมยาว。"
+        "th": "เจ็บ",
+        "rom": "jèp",
+        "zh": "痛"
        },
        {
-        "th": "จัง",
-        "rom": "jang",
-        "zh": "好、真係（加強感情）",
-        "example_zh": "คิดถึงจัง = 好掛住呀"
+        "th": "ยก",
+        "rom": "yók",
+        "zh": "拎／抬"
+       },
+       {
+        "th": "ของ",
+        "rom": "khǒong",
+        "zh": "嘢／物件"
+       },
+       {
+        "th": "หนัก",
+        "rom": "nàk",
+        "zh": "重"
+       },
+       {
+        "th": "ไม่ได้",
+        "rom": "mâi dâi",
+        "zh": "唔得"
        }
-      ]
+      ],
+      "th_m": "แขนเจ็บครับ ยกของหนักไม่ได้ครับ",
+      "rom_m": "khǎen jèp khráp yók khǒong nàk mâi dâi khráp"
      },
      "note_zh": "แขน 係成隻手臂，手掌用 มือ。"
     },
@@ -29004,37 +28941,38 @@
      "zh": "手",
      "pos_zh": "名詞",
      "example": {
-      "th": "มือเล็กค่ะ",
-      "rom": "muue lék khâ",
-      "th_m": "มือเล็กครับ",
-      "rom_m": "muue lék khráp",
-      "zh": "隻手好細。",
+      "th": "ล้างมือก่อนกินข้าวค่ะ",
+      "rom": "láang muue gòon gin khâao khâ",
+      "zh": "食飯之前洗手。",
       "words": [
+       {
+        "th": "ล้าง",
+        "rom": "láang",
+        "zh": "洗"
+       },
        {
         "th": "มือ",
         "rom": "muue",
-        "zh": "手",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "มือเล็กค่ะ",
-         "rom": "muue lék khâ",
-         "zh": "隻手好細。"
-        },
-        "note_zh": "洗手講 ล้างมือ。"
+        "zh": "手"
        },
        {
-        "th": "เล็ก",
-        "rom": "lék",
-        "zh": "細",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "อันเล็กค่ะ",
-         "rom": "an lék khâ",
-         "zh": "細嗰個。"
-        },
-        "note_zh": "名詞+เล็ก；เล็กๆ=細細哋，ตัวเล็ก=身型細。"
+        "th": "ก่อน",
+        "rom": "gòon",
+        "zh": "之前／先"
+       },
+       {
+        "th": "กิน",
+        "rom": "gin",
+        "zh": "食"
+       },
+       {
+        "th": "ข้าว",
+        "rom": "khâao",
+        "zh": "飯"
        }
-      ]
+      ],
+      "th_m": "ล้างมือก่อนกินข้าวครับ",
+      "rom_m": "láang muue gòon gin khâao khráp"
      },
      "note_zh": "洗手講 ล้างมือ。"
     },
@@ -29045,41 +28983,43 @@
      "zh": "手指",
      "pos_zh": "名詞",
      "example": {
-      "th": "นิ้วเจ็บนิดหน่อย",
-      "rom": "níu jèp nít-nòi",
-      "zh": "手指有少少痛。",
+      "th": "นิ้วเจ็บนิดหน่อยค่ะ โดนประตูหนีบค่ะ",
+      "rom": "níu jèp nít-nòi khâ doon bprà-dtuu nìip khâ",
+      "zh": "手指有少少痛，俾門夾到。",
       "words": [
        {
         "th": "นิ้ว",
         "rom": "níu",
-        "zh": "手指",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "นิ้วเจ็บนิดหน่อย",
-         "rom": "níu jèp nít-nòi",
-         "zh": "手指有少少痛。"
-        },
-        "note_zh": "นิ้วมือ 係手指，นิ้วเท้า 係腳趾。"
+        "zh": "手指"
        },
        {
-        "example_zh": "เจ็บคอ係喉嚨痛。",
-        "rom": "jèp",
         "th": "เจ็บ",
-        "zh": "痛（外傷／刺痛）"
+        "rom": "jèp",
+        "zh": "痛"
        },
        {
         "th": "นิดหน่อย",
         "rom": "nít-nòi",
-        "zh": "少少／一啲",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "พูดได้นิดหน่อยค่ะ",
-         "rom": "phûut dâi nít-nòi khâ",
-         "zh": "識講少少。"
-        },
-        "note_zh": "講「少少」；หน่อย 單用亦可作軟化語氣。"
+        "zh": "少少"
+       },
+       {
+        "th": "โดน",
+        "rom": "doon",
+        "zh": "俾／被"
+       },
+       {
+        "th": "ประตู",
+        "rom": "bprà-dtuu",
+        "zh": "門"
+       },
+       {
+        "th": "หนีบ",
+        "rom": "nìip",
+        "zh": "夾"
        }
-      ]
+      ],
+      "th_m": "นิ้วเจ็บนิดหน่อยครับ โดนประตูหนีบครับ",
+      "rom_m": "níu jèp nít-nòi khráp doon bprà-dtuu nìip khráp"
      },
      "note_zh": "นิ้วมือ 係手指，นิ้วเท้า 係腳趾。"
     },
@@ -29090,31 +29030,38 @@
      "zh": "胸口",
      "pos_zh": "名詞",
      "example": {
-      "th": "อกเจ็บค่ะ",
-      "rom": "òk jèp khâ",
-      "th_m": "อกเจ็บครับ",
-      "rom_m": "òk jèp khráp",
-      "zh": "胸口痛。",
+      "th": "อกเจ็บค่ะ หายใจไม่สะดวกค่ะ",
+      "rom": "òk jèp khâ hǎai-jai mâi sà-dùuak khâ",
+      "zh": "胸口痛，唞氣唔舒服。",
       "words": [
        {
         "th": "อก",
         "rom": "òk",
-        "zh": "胸口",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "อกเจ็บค่ะ",
-         "rom": "òk jèp khâ",
-         "zh": "胸口痛。"
-        },
-        "note_zh": "胸口唔舒服要認真講清楚，唔好忍。"
+        "zh": "胸口"
        },
        {
-        "example_zh": "เจ็บคอ係喉嚨痛。",
-        "rom": "jèp",
         "th": "เจ็บ",
-        "zh": "痛（外傷／刺痛）"
+        "rom": "jèp",
+        "zh": "痛"
+       },
+       {
+        "th": "หายใจ",
+        "rom": "hǎai-jai",
+        "zh": "唞氣／呼吸"
+       },
+       {
+        "th": "ไม่",
+        "rom": "mâi",
+        "zh": "唔"
+       },
+       {
+        "th": "สะดวก",
+        "rom": "sà-dùuak",
+        "zh": "方便／舒服"
        }
-      ]
+      ],
+      "th_m": "อกเจ็บครับ หายใจไม่สะดวกครับ",
+      "rom_m": "òk jèp khráp hǎai-jai mâi sà-dùuak khráp"
      },
      "note_zh": "胸口唔舒服要認真講清楚，唔好忍。"
     },
@@ -29125,47 +29072,43 @@
      "zh": "肚",
      "pos_zh": "名詞",
      "example": {
-      "th": "ท้องอิ่มแล้ว",
-      "rom": "thóong ìm láew",
-      "zh": "肚飽啦。",
+      "th": "ท้องอิ่มแล้วค่ะ กินต่อไม่ได้ค่ะ",
+      "rom": "thóong ìm láew khâ gin dtòo mâi dâi khâ",
+      "zh": "肚飽啦，食唔落啦。",
       "words": [
        {
         "th": "ท้อง",
         "rom": "thóong",
-        "zh": "肚",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ท้องอิ่มแล้ว",
-         "rom": "thóong ìm láew",
-         "zh": "肚飽啦。"
-        },
-        "note_zh": "ท้องอิ่ม 係食飽；ปวดท้อง 係肚痛。"
+        "zh": "肚"
        },
        {
         "th": "อิ่ม",
         "rom": "ìm",
-        "zh": "飽",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "อิ่มแล้วค่ะ",
-         "rom": "ìm láew khâ",
-         "zh": "飽啦。"
-        },
-        "note_zh": "อิ่มแล้ว=飽啦；อิ่มมาก=好飽，食完飯講。"
+        "zh": "飽"
        },
        {
         "th": "แล้ว",
         "rom": "láew",
-        "zh": "然後／已經",
-        "pos_zh": "連接詞",
-        "example": {
-         "th": "กินข้าวแล้วไปเดินเล่น",
-         "rom": "gin khâao láew bpai doen-lên",
-         "zh": "食完飯去行下。"
-        },
-        "note_zh": "亦可表示「已經」：กินแล้ว = 食咗。"
+        "zh": "啦"
+       },
+       {
+        "th": "กิน",
+        "rom": "gin",
+        "zh": "食"
+       },
+       {
+        "th": "ต่อ",
+        "rom": "dtòo",
+        "zh": "繼續"
+       },
+       {
+        "th": "ไม่ได้",
+        "rom": "mâi dâi",
+        "zh": "唔得"
        }
-      ]
+      ],
+      "th_m": "ท้องอิ่มแล้วครับ กินต่อไม่ได้ครับ",
+      "rom_m": "thóong ìm láew khráp gin dtòo mâi dâi khráp"
      },
      "note_zh": "ท้องอิ่ม 係食飽；ปวดท้อง 係肚痛。"
     },
@@ -29176,41 +29119,43 @@
      "zh": "背",
      "pos_zh": "名詞",
      "example": {
-      "th": "หลังปวดมาก",
-      "rom": "lǎng bpùat mâak",
-      "zh": "背部好痛。",
+      "th": "หลังปวดมากค่ะ นั่งนานเกินไปค่ะ",
+      "rom": "lǎng bpùat mâak khâ nâng naan gooen-bpai khâ",
+      "zh": "背部好痛，坐得太耐。",
       "words": [
        {
         "th": "หลัง",
         "rom": "lǎng",
-        "zh": "背脊（呢度係背脊，唔係之後）",
-        "pos_zh": "介系詞",
-        "example": {
-         "th": "หลังกินข้าว ไปเดินกัน",
-         "rom": "lǎng gin khâao bpai doen gan",
-         "zh": "食完飯之後去行下。"
-        },
-        "note_zh": "亦可解「背脊」；呢度係「之後」。"
+        "zh": "背"
        },
        {
-        "example_zh": "ปวดหัว係頭痛，ปวดท้อง係肚痛。",
-        "rom": "bpùat",
         "th": "ปวด",
-        "zh": "痛（內在痛）"
+        "rom": "bpùat",
+        "zh": "痛"
        },
        {
         "th": "มาก",
         "rom": "mâak",
-        "zh": "好／非常（อร่อยมาก＝好好食，ขอบคุณมาก＝好多謝）",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ร้อนมากค่ะ",
-         "rom": "róon mâak khâ",
-         "zh": "好熱呀。"
-        },
-        "note_zh": "放形容詞後加強程度。"
+        "zh": "好（程度）"
+       },
+       {
+        "th": "นั่ง",
+        "rom": "nâng",
+        "zh": "坐"
+       },
+       {
+        "th": "นาน",
+        "rom": "naan",
+        "zh": "耐"
+       },
+       {
+        "th": "เกินไป",
+        "rom": "gooen-bpai",
+        "zh": "太（過份）"
        }
-      ]
+      ],
+      "th_m": "หลังปวดมากครับ นั่งนานเกินไปครับ",
+      "rom_m": "lǎng bpùat mâak khráp nâng naan gooen-bpai khráp"
      },
      "note_zh": "後面都叫 หลัง，睇語境。ปวดหลัง＝背痛，เน้นหลัง＝集中按背；หลังอาหาร＝飯後（之後）。"
     },
@@ -29221,31 +29166,38 @@
      "zh": "腳（大髀至腳）",
      "pos_zh": "名詞",
      "example": {
-      "th": "ขาเจ็บค่ะ",
-      "rom": "khǎa jèp khâ",
-      "th_m": "ขาเจ็บครับ",
-      "rom_m": "khǎa jèp khráp",
-      "zh": "隻腳痛。",
+      "th": "ขาเจ็บค่ะ วันนี้เดินเยอะค่ะ",
+      "rom": "khǎa jèp khâ wan-níi doen yóe khâ",
+      "zh": "隻腳痛，今日行咗好多。",
       "words": [
        {
         "th": "ขา",
         "rom": "khǎa",
-        "zh": "腳（大髀至腳）",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ขาเจ็บค่ะ",
-         "rom": "khǎa jèp khâ",
-         "zh": "隻腳痛。"
-        },
-        "note_zh": "ขา 包括大髀同小腿。"
+        "zh": "腳"
        },
        {
-        "example_zh": "เจ็บคอ係喉嚨痛。",
-        "rom": "jèp",
         "th": "เจ็บ",
-        "zh": "痛（外傷／刺痛）"
+        "rom": "jèp",
+        "zh": "痛"
+       },
+       {
+        "th": "วันนี้",
+        "rom": "wan-níi",
+        "zh": "今日"
+       },
+       {
+        "th": "เดิน",
+        "rom": "doen",
+        "zh": "行"
+       },
+       {
+        "th": "เยอะ",
+        "rom": "yóe",
+        "zh": "多"
        }
-      ]
+      ],
+      "th_m": "ขาเจ็บครับ วันนี้เดินเยอะครับ",
+      "rom_m": "khǎa jèp khráp wan-níi doen yóe khráp"
      },
      "note_zh": "ขา 包括大髀同小腿。"
     },
@@ -29256,41 +29208,43 @@
      "zh": "膝頭",
      "pos_zh": "名詞",
      "example": {
-      "th": "เข่าเจ็บนิดหน่อย",
-      "rom": "khào jèp nít-nòi",
-      "zh": "膝頭有少少痛。",
+      "th": "เข่าเจ็บนิดหน่อยค่ะ ขึ้นบันไดยากค่ะ",
+      "rom": "khào jèp nít-nòi khâ khûen ban-dai yâak khâ",
+      "zh": "膝頭有少少痛，上樓梯好難。",
       "words": [
        {
         "th": "เข่า",
         "rom": "khào",
-        "zh": "膝頭",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "เข่าเจ็บนิดหน่อย",
-         "rom": "khào jèp nít-nòi",
-         "zh": "膝頭有少少痛。"
-        },
-        "note_zh": "行得多膝頭痛好常用。"
+        "zh": "膝頭"
        },
        {
-        "example_zh": "เจ็บคอ係喉嚨痛。",
-        "rom": "jèp",
         "th": "เจ็บ",
-        "zh": "痛（外傷／刺痛）"
+        "rom": "jèp",
+        "zh": "痛"
        },
        {
         "th": "นิดหน่อย",
         "rom": "nít-nòi",
-        "zh": "少少／一啲",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "พูดได้นิดหน่อยค่ะ",
-         "rom": "phûut dâi nít-nòi khâ",
-         "zh": "識講少少。"
-        },
-        "note_zh": "講「少少」；หน่อย 單用亦可作軟化語氣。"
+        "zh": "少少"
+       },
+       {
+        "th": "ขึ้น",
+        "rom": "khûen",
+        "zh": "上"
+       },
+       {
+        "th": "บันได",
+        "rom": "ban-dai",
+        "zh": "樓梯"
+       },
+       {
+        "th": "ยาก",
+        "rom": "yâak",
+        "zh": "難"
        }
-      ]
+      ],
+      "th_m": "เข่าเจ็บนิดหน่อยครับ ขึ้นบันไดยากครับ",
+      "rom_m": "khào jèp nít-nòi khráp khûen ban-dai yâak khráp"
      },
      "note_zh": "行得多膝頭痛好常用。"
     },
@@ -29301,47 +29255,38 @@
      "zh": "腳掌",
      "pos_zh": "名詞",
      "example": {
-      "th": "เท้าเล็กดี",
-      "rom": "tháao lék dii",
-      "zh": "腳掌幾細。",
+      "th": "เท้าเจ็บค่ะ รองเท้าคับไปค่ะ",
+      "rom": "tháao jèp khâ roong-tháao kháp bpai khâ",
+      "zh": "腳痛，隻鞋太緊。",
       "words": [
        {
         "th": "เท้า",
         "rom": "tháao",
-        "zh": "腳掌",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "เท้าเล็กดี",
-         "rom": "tháao lék dii",
-         "zh": "腳掌幾細。"
-        },
-        "note_zh": "買鞋講ขนาดเท้า 係腳嘅大細。"
+        "zh": "腳掌"
        },
        {
-        "th": "เล็ก",
-        "rom": "lék",
-        "zh": "細",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "อันเล็กค่ะ",
-         "rom": "an lék khâ",
-         "zh": "細嗰個。"
-        },
-        "note_zh": "名詞+เล็ก；เล็กๆ=細細哋，ตัวเล็ก=身型細。"
+        "th": "เจ็บ",
+        "rom": "jèp",
+        "zh": "痛"
        },
        {
-        "th": "ดี",
-        "rom": "dii",
-        "zh": "好",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ดีมากค่ะ",
-         "rom": "dii mâak khâ",
-         "zh": "好好。"
-        },
-        "note_zh": "形容詞放名詞後面：ของดี=好嘢；ดีมาก=好好，มาก放後面加強。"
+        "th": "รองเท้า",
+        "rom": "roong-tháao",
+        "zh": "鞋"
+       },
+       {
+        "th": "คับ",
+        "rom": "kháp",
+        "zh": "緊"
+       },
+       {
+        "th": "ไป",
+        "rom": "bpai",
+        "zh": "太（…ไป＝太…）"
        }
-      ]
+      ],
+      "th_m": "เท้าเจ็บครับ รองเท้าคับไปครับ",
+      "rom_m": "tháao jèp khráp roong-tháao kháp bpai khráp"
      },
      "note_zh": "買鞋講ขนาดเท้า 係腳嘅大細。"
     },
@@ -29352,41 +29297,43 @@
      "zh": "皮膚",
      "pos_zh": "名詞",
      "example": {
-      "th": "ผิวดีจัง",
-      "rom": "phǐu dii jang",
-      "zh": "皮膚好好呀。",
+      "th": "ผิวแห้งมากค่ะ ทาครีมทุกวันค่ะ",
+      "rom": "phǐu hâeng mâak khâ thaa khriim thúk-wan khâ",
+      "zh": "皮膚好乾，每日搽面霜。",
       "words": [
        {
         "th": "ผิว",
         "rom": "phǐu",
-        "zh": "皮膚",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ผิวดีจัง",
-         "rom": "phǐu dii jang",
-         "zh": "皮膚好好呀。"
-        },
-        "note_zh": "讚人皮膚好本地人講 ผิวดี。"
+        "zh": "皮膚"
        },
        {
-        "th": "ดี",
-        "rom": "dii",
-        "zh": "好",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ดีมากค่ะ",
-         "rom": "dii mâak khâ",
-         "zh": "好好。"
-        },
-        "note_zh": "形容詞放名詞後面：ของดี=好嘢；ดีมาก=好好，มาก放後面加強。"
+        "th": "แห้ง",
+        "rom": "hâeng",
+        "zh": "乾"
        },
        {
-        "th": "จัง",
-        "rom": "jang",
-        "zh": "好、真係（加強感情）",
-        "example_zh": "คิดถึงจัง = 好掛住呀"
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
+       },
+       {
+        "th": "ทา",
+        "rom": "thaa",
+        "zh": "搽"
+       },
+       {
+        "th": "ครีม",
+        "rom": "khriim",
+        "zh": "面霜／乳霜"
+       },
+       {
+        "th": "ทุกวัน",
+        "rom": "thúk-wan",
+        "zh": "每日"
        }
-      ]
+      ],
+      "th_m": "ผิวแห้งมากครับ ทาครีมทุกวันครับ",
+      "rom_m": "phǐu hâeng mâak khráp thaa khriim thúk-wan khráp"
      },
      "note_zh": "讚人皮膚好本地人講 ผิวดี。"
     },
@@ -29397,28 +29344,43 @@
      "zh": "骨",
      "pos_zh": "名詞",
      "example": {
-      "th": "กระดูกแข็งแรง",
-      "rom": "grà-dùuk khǎeng-raeng",
-      "zh": "啲骨好強壯。",
+      "th": "หมอบอกว่ากระดูกแข็งแรงดีค่ะ",
+      "rom": "mǒo bòok wâa grà-dùuk khǎeng-raeng dii khâ",
+      "zh": "醫生話啲骨好強壯。",
       "words": [
+       {
+        "th": "หมอ",
+        "rom": "mǒo",
+        "zh": "醫生"
+       },
+       {
+        "th": "บอก",
+        "rom": "bòok",
+        "zh": "話／講"
+       },
+       {
+        "th": "ว่า",
+        "rom": "wâa",
+        "zh": "話（引述）"
+       },
        {
         "th": "กระดูก",
         "rom": "grà-dùuk",
-        "zh": "骨",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "กระดูกแข็งแรง",
-         "rom": "grà-dùuk khǎeng-raeng",
-         "zh": "啲骨好強壯。"
-        },
-        "note_zh": "กระดูกหัก 係骨折。"
+        "zh": "骨"
        },
        {
         "th": "แข็งแรง",
         "rom": "khǎeng-raeng",
         "zh": "強壯"
+       },
+       {
+        "th": "ดี",
+        "rom": "dii",
+        "zh": "好"
        }
-      ]
+      ],
+      "th_m": "หมอบอกว่ากระดูกแข็งแรงดีครับ",
+      "rom_m": "mǒo bòok wâa grà-dùuk khǎeng-raeng dii khráp"
      },
      "note_zh": "กระดูกหัก 係骨折。"
     },
@@ -29429,30 +29391,38 @@
      "zh": "血",
      "pos_zh": "名詞",
      "example": {
-      "th": "เลือดออกค่ะ",
-      "rom": "lûueat òok khâ",
-      "th_m": "เลือดออกครับ",
-      "rom_m": "lûueat òok khráp",
-      "zh": "流血呀。",
+      "th": "เลือดออกค่ะ ต้องไปโรงพยาบาลค่ะ",
+      "rom": "lûueat òok khâ dtông bpai roong-phá-yaa-baan khâ",
+      "zh": "流血呀，要去醫院。",
       "words": [
        {
         "th": "เลือด",
         "rom": "lûueat",
-        "zh": "血",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "เลือดออกค่ะ",
-         "rom": "lûueat òk khâ",
-         "zh": "流血呀。"
-        },
-        "note_zh": "เลือดออก 係流血，緊急時要講。"
+        "zh": "血"
        },
        {
         "th": "ออก",
         "rom": "òok",
-        "zh": "出嚟／開出（เลือดออก＝流血；รถไฟออก＝開車；เงินเดือนออก＝出糧）"
+        "zh": "出／流出"
+       },
+       {
+        "th": "ต้อง",
+        "rom": "dtông",
+        "zh": "要"
+       },
+       {
+        "th": "ไป",
+        "rom": "bpai",
+        "zh": "去"
+       },
+       {
+        "th": "โรงพยาบาล",
+        "rom": "roong-phá-yaa-baan",
+        "zh": "醫院"
        }
-      ]
+      ],
+      "th_m": "เลือดออกครับ ต้องไปโรงพยาบาลครับ",
+      "rom_m": "lûueat òok khráp dtông bpai roong-phá-yaa-baan khráp"
      },
      "note_zh": "เลือดออก 係流血，緊急時要講。"
     },
@@ -29463,91 +29433,80 @@
      "zh": "心臟／心",
      "pos_zh": "名詞",
      "example": {
-      "th": "หัวใจเต้นเร็ว",
-      "rom": "hǔa-jai dtên reo",
-      "zh": "心跳好快。",
+      "th": "หัวใจเต้นเร็วค่ะ ตื่นเต้นมากค่ะ",
+      "rom": "hǔa-jai dtên reo khâ dtùuen-dtên mâak khâ",
+      "zh": "心跳好快，好緊張。",
       "words": [
        {
         "th": "หัวใจ",
         "rom": "hǔa-jai",
-        "zh": "心臟／心",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "หัวใจเต้นเร็ว",
-         "rom": "hǔa-jai dtên reo",
-         "zh": "心跳好快。"
-        },
-        "note_zh": "หัวใจ 既係心臟，亦可講心意。"
+        "zh": "心臟"
        },
        {
-        "rom": "dtên",
         "th": "เต้น",
-        "zh": "跳（หัวใจเต้น＝心跳）"
+        "rom": "dtên",
+        "zh": "跳"
        },
        {
         "th": "เร็ว",
         "rom": "reo",
-        "zh": "快",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "เร็วหน่อยค่ะ",
-         "rom": "reo nòi khâ",
-         "zh": "快啲。"
-        },
-        "note_zh": "เร็วๆ=快快哋；เร็วหน่อย=快少少，催人時加หน่อย軟啲。"
+        "zh": "快"
+       },
+       {
+        "th": "ตื่นเต้น",
+        "rom": "dtùuen-dtên",
+        "zh": "緊張／興奮"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
        }
-      ]
+      ],
+      "th_m": "หัวใจเต้นเร็วครับ ตื่นเต้นมากครับ",
+      "rom_m": "hǔa-jai dtên reo khráp dtùuen-dtên mâak khráp"
      },
      "note_zh": "หัวใจ 既係心臟，亦可講心意。"
     },
     {
      "id": "w-0571",
      "th": "สมอง",
-     "rom": "sà-mǒng",
+     "rom": "sà-mǒong",
      "zh": "腦",
      "pos_zh": "名詞",
      "example": {
-      "th": "สมองเหนื่อยแล้ว",
-      "rom": "sà-mǒng nùueai láew",
-      "zh": "個腦攰啦。",
+      "th": "ทำงานทั้งวัน สมองเหนื่อยแล้วค่ะ",
+      "rom": "tham-ngaan tháng-wan sà-mǒong nùueai láew khâ",
+      "zh": "工作咗全日，個腦攰啦。",
       "words": [
        {
+        "th": "ทำงาน",
+        "rom": "tham-ngaan",
+        "zh": "工作"
+       },
+       {
+        "th": "ทั้งวัน",
+        "rom": "tháng-wan",
+        "zh": "全日"
+       },
+       {
         "th": "สมอง",
-        "rom": "sà-mǒng",
-        "zh": "腦",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "สมองเหนื่อยแล้ว",
-         "rom": "sà-mǒng nùueai láew",
-         "zh": "個腦攰啦。"
-        },
-        "note_zh": "諗嘢諗到攰可以咁講，好口語。"
+        "rom": "sà-mǒong",
+        "zh": "腦"
        },
        {
         "th": "เหนื่อย",
         "rom": "nùueai",
-        "zh": "攰",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "วันนี้เหนื่อยไหมครับ",
-         "rom": "wan-níi nùueai mǎi khráp",
-         "zh": "今日攰唔攰呀？"
-        },
-        "note_zh": "問攰唔攰係最日常嘅關心；答เหนื่อยนิดหน่อย（少少攰）好本地。"
+        "zh": "攰"
        },
        {
         "th": "แล้ว",
         "rom": "láew",
-        "zh": "然後／已經",
-        "pos_zh": "連接詞",
-        "example": {
-         "th": "กินข้าวแล้วไปเดินเล่น",
-         "rom": "gin khâao láew bpai doen-lên",
-         "zh": "食完飯去行下。"
-        },
-        "note_zh": "亦可表示「已經」：กินแล้ว = 食咗。"
+        "zh": "啦"
        }
-      ]
+      ],
+      "th_m": "ทำงานทั้งวัน สมองเหนื่อยแล้วครับ",
+      "rom_m": "tham-ngaan tháng-wan sà-mǒong nùueai láew khráp"
      },
      "note_zh": "諗嘢諗到攰可以咁講，好口語。"
     },
@@ -29558,99 +29517,55 @@
      "zh": "眼神、目光；視力",
      "pos_zh": "身體部位",
      "example": {
-      "th": "สายตาแบบนี้ ตั้งใจให้ใจสั่นใช่ไหม",
-      "rom": "sǎai-dtaa bàaep-níi dtâng-jai hâi jai sân châi mǎi",
-      "zh": "呢種眼神，係咪特登令我心跳加速？",
+      "th": "สายตาไม่ดีค่ะ ต้องใส่แว่นค่ะ",
+      "rom": "sǎai-dtaa mâi dii khâ dtông sài wâen khâ",
+      "zh": "視力唔好，要戴眼鏡。",
       "words": [
        {
         "th": "สายตา",
         "rom": "sǎai-dtaa",
-        "zh": "眼神、目光；視力",
-        "pos_zh": "身體部位",
-        "example": {
-         "th": "สายตาแบบนี้ ตั้งใจให้ใจสั่นใช่ไหม",
-         "rom": "sǎai-dtaa bàaep-níi dtâng-jai hâi jai sân châi mǎi",
-         "zh": "呢種眼神，係咪特登令我心跳加速？"
-        },
-        "note_zh": "สายตา有兩個意思：眼神同視力。สายตาสั้น＝近視，สายตาแบบนี้＝呢種眼神。"
+        "zh": "視力"
        },
        {
-        "th": "แบบนี้",
-        "rom": "bàaep-níi",
-        "zh": "咁樣"
+        "th": "ไม่",
+        "rom": "mâi",
+        "zh": "唔"
        },
        {
-        "th": "ตั้งใจ",
-        "rom": "dtâng-jai",
-        "zh": "有心／專心"
+        "th": "ดี",
+        "rom": "dii",
+        "zh": "好"
        },
        {
-        "th": "ให้",
-        "rom": "hâi",
-        "zh": "俾／令",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
-        },
-        "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
+        "th": "ต้อง",
+        "rom": "dtông",
+        "zh": "要"
        },
        {
-        "th": "ใจ",
-        "rom": "jai",
-        "zh": "心（呢度係心／情緒）",
-        "example_zh": "每次見到你，我個心都跳得好快。"
+        "th": "ใส่",
+        "rom": "sài",
+        "zh": "戴／著"
        },
        {
-        "th": "สั่น",
-        "rom": "sân",
-        "zh": "震、顫",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "มือสั่นค่ะ",
-         "rom": "muue sân khâ",
-         "zh": "隻手震緊。"
-        },
-        "note_zh": "สั่น＝震；สั้น（短）聲調唔同，唔好撈亂。"
-       },
-       {
-        "th": "ใช่",
-        "rom": "châi",
-        "zh": "係／啱（ใช่ไหม＝係咪呀；ไหม先係問句尾）",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "อันนี้ใช่ไหม",
-         "rom": "an-níi châi mǎi",
-         "zh": "呢樣係唔係呀？"
-        },
-        "note_zh": "ใช่ไหม＝係唔係/啱唔啱；答「係」講ใช่ครับ／ค่ะ。"
-       },
-       {
-        "th": "ไหม",
-        "rom": "mǎi",
-        "zh": "嗎（是非問句尾）",
-        "pos_zh": "疑問詞",
-        "example": {
-         "th": "กินไหมคะ",
-         "rom": "gin mǎi khá",
-         "zh": "食唔食呀？"
-        },
-        "note_zh": "放句尾變是非問句；女講者問句尾音讀 khá。"
+        "th": "แว่น",
+        "rom": "wâen",
+        "zh": "眼鏡"
        }
-      ]
+      ],
+      "th_m": "สายตาไม่ดีครับ ต้องใส่แว่นครับ",
+      "rom_m": "sǎai-dtaa mâi dii khráp dtông sài wâen khráp"
      },
      "note_zh": "สายตา有兩個意思：眼神同視力。สายตาสั้น＝近視，สายตาแบบนี้＝呢種眼神。"
     },
     {
      "id": "w-0573",
      "th": "เสียงหัวเราะ",
-     "rom": "sǐiang hǔa-ráw",
+     "rom": "sǐiang hǔa-ró",
      "zh": "笑聲",
      "pos_zh": "身體部位",
      "example": {
       "th": "ชอบฟังเสียงหัวเราะของเธอมากเลยนะ",
-      "rom": "chôop fang sǐiang hǔa-ráw khǒong thoe mâak loei ná",
+      "rom": "chôop fang sǐiang hǔa-ró khǒong thoe mâak loei ná",
       "zh": "我好鍾意聽你笑聲。",
       "words": [
        {
@@ -29672,12 +29587,12 @@
        },
        {
         "th": "เสียงหัวเราะ",
-        "rom": "sǐiang hǔa-ráw",
+        "rom": "sǐiang hǔa-ró",
         "zh": "笑聲",
         "pos_zh": "身體部位",
         "example": {
          "th": "ชอบฟังเสียงหัวเราะของเธอมากเลยนะ",
-         "rom": "chôop fang sǐiang hǔa-ráw khǒong thoe mâak loei ná",
+         "rom": "chôop fang sǐiang hǔa-ró khǒong thoe mâak loei ná",
          "zh": "我好鍾意聽你笑聲。"
         },
         "note_zh": "เสียง＝聲音，หัวเราะ＝大笑；ชอบฟังเสียงหัวเราะของเธอ＝鍾意聽你笑。"
@@ -29740,21 +29655,14 @@
      "zh": "面珠",
      "pos_zh": "身體部位",
      "example": {
-      "th": "แก้มแดงแบบนี้ น่ารักเกินไปแล้วนะ",
-      "rom": "gâem daeng bàaep-níi nâa-rák goen bpai láew ná",
-      "zh": "塊面紅成咁，太可愛啦。",
+      "th": "แก้มแดงค่ะ อายจังเลยค่ะ",
+      "rom": "gâem daeng khâ aai jang loei khâ",
+      "zh": "塊面紅晒，好怕醜呀。",
       "words": [
        {
         "th": "แก้ม",
         "rom": "gâem",
-        "zh": "面珠",
-        "pos_zh": "身體部位",
-        "example": {
-         "th": "แก้มแดงแบบนี้ น่ารักเกินไปแล้วนะ",
-         "rom": "gâem daeng bàaep-níi nâa-rák goen bpai láew ná",
-         "zh": "塊面紅成咁，太可愛啦。"
-        },
-        "note_zh": "แก้มแดง＝面紅；讚人可愛成日講แก้ม。"
+        "zh": "面珠"
        },
        {
         "th": "แดง",
@@ -29762,58 +29670,18 @@
         "zh": "紅"
        },
        {
-        "th": "แบบนี้",
-        "rom": "bàaep-níi",
-        "zh": "咁樣"
+        "th": "อาย",
+        "rom": "aai",
+        "zh": "怕醜"
        },
        {
-        "th": "น่ารัก",
-        "rom": "nâa-rák",
-        "zh": "可愛",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "น่ารักจังค่ะ",
-         "rom": "nâa-rák jang khâ",
-         "zh": "好可愛呀。"
-        },
-        "note_zh": "น่ารัก+จัง/มาก；讚小朋友、動物、女仔都常用。"
-       },
-       {
-        "rom": "goen",
-        "th": "เกิน",
-        "zh": "太過（…เกินไป＝太…啦）"
-       },
-       {
-        "th": "ไป",
-        "rom": "bpai",
-        "zh": "去",
-        "pos_zh": "動詞",
-        "example": {
-         "th": "ไปไหนคะ",
-         "rom": "bpai nǎi khá",
-         "zh": "去邊呀？"
-        },
-        "note_zh": "去+地方；問人去邊就係ไปไหน，本地人成日省略主語直接問。"
-       },
-       {
-        "th": "แล้ว",
-        "rom": "láew",
-        "zh": "然後／已經",
-        "pos_zh": "連接詞",
-        "example": {
-         "th": "กินข้าวแล้วไปเดินเล่น",
-         "rom": "gin khâao láew bpai doen-lên",
-         "zh": "食完飯去行下。"
-        },
-        "note_zh": "亦可表示「已經」：กินแล้ว = 食咗。"
-       },
-       {
-        "example_zh": "ขอบคุณนะ係多謝呀。",
-        "rom": "ná",
-        "th": "นะ",
-        "zh": "呀（親切柔和）"
+        "th": "จังเลย",
+        "rom": "jang loei",
+        "zh": "真係…呀"
        }
-      ]
+      ],
+      "th_m": "แก้มแดงครับ อายจังเลยครับ",
+      "rom_m": "gâem daeng khráp aai jang loei khráp"
      },
      "note_zh": "แก้มแดง＝面紅；讚人可愛成日講แก้ม。"
     },
@@ -29825,9 +29693,9 @@
      "pos_zh": "身體部位",
      "example": {
       "th": "บ่าแข็งไปหมดเลยค่ะ นั่งนานเกินไป",
-      "rom": "bàa khǎeng bpai mòt loei khâ nâng naan goen bpai",
+      "rom": "bàa khǎeng bpai mòt loei khâ nâng naan gooen bpai",
       "th_m": "บ่าแข็งไปหมดเลยครับ นั่งนานเกินไป",
-      "rom_m": "bàa khǎeng bpai mòt loei khráp nâng naan goen bpai",
+      "rom_m": "bàa khǎeng bpai mòt loei khráp nâng naan gooen bpai",
       "zh": "膊頭硬晒，坐得太耐。",
       "words": [
        {
@@ -29837,7 +29705,7 @@
         "pos_zh": "身體部位",
         "example": {
          "th": "บ่าแข็งไปหมดเลยครับ นั่งนานเกินไป",
-         "rom": "bàa khǎeng bpai mòt loei khráp nâng naan goen bpai",
+         "rom": "bàa khǎeng bpai mòt loei khráp nâng naan gooen bpai",
          "zh": "膊頭硬晒，坐得太耐。"
         },
         "note_zh": "บ่า係肩膊上面嗰part；ไหล่係肩關節，兩個都指膊頭，บ่าแข็ง＝膊頭硬晒。"
@@ -29895,7 +29763,7 @@
         "example_zh": "ไม่เจอกันนานเลย = 好耐冇見啦"
        },
        {
-        "rom": "goen",
+        "rom": "gooen",
         "th": "เกิน",
         "zh": "太過（…เกินไป＝太…啦）"
        },
@@ -30134,22 +30002,22 @@
     {
      "id": "w-0579",
      "th": "เตียง",
-     "rom": "tiang",
+     "rom": "dtiiang",
      "zh": "床",
      "pos_zh": "名詞",
      "example": {
       "th": "เตียงนุ่มมาก",
-      "rom": "tiang nûm mâak",
+      "rom": "dtiiang nûm mâak",
       "zh": "張床好軟。",
       "words": [
        {
         "th": "เตียง",
-        "rom": "tiang",
+        "rom": "dtiiang",
         "zh": "床",
         "pos_zh": "名詞",
         "example": {
          "th": "เตียงนุ่มมาก",
-         "rom": "tiang nûm mâak",
+         "rom": "dtiiang nûm mâak",
          "zh": "張床好軟。"
         },
         "note_zh": "酒店講เตียงใหญ่ 係大床。"
@@ -31019,14 +30887,14 @@
     {
      "id": "w-0596",
      "th": "ส้อม",
-     "rom": "sôm",
+     "rom": "sôom",
      "zh": "叉",
      "pos_zh": "名詞",
      "example": {
       "th": "ขอส้อมหน่อยค่ะ",
-      "rom": "khǒo sôm nòi khâ",
+      "rom": "khǒo sôom nòi khâ",
       "th_m": "ขอส้อมหน่อยครับ",
-      "rom_m": "khǒo sôm nòi khráp",
+      "rom_m": "khǒo sôom nòi khráp",
       "zh": "唔該俾隻叉我。",
       "words": [
        {
@@ -31036,12 +30904,12 @@
        },
        {
         "th": "ส้อม",
-        "rom": "sôm",
+        "rom": "sôom",
         "zh": "叉",
         "pos_zh": "名詞",
         "example": {
          "th": "ขอส้อมหน่อยค่ะ",
-         "rom": "khǒo sôm nòi khâ",
+         "rom": "khǒo sôom nòi khâ",
          "zh": "唔該俾隻叉我。"
         },
         "note_zh": "ส้อม＝叉；ส้ม（橙）聲調唔同，唔好撈亂。"
@@ -31112,14 +30980,14 @@
     {
      "id": "w-0598",
      "th": "ตะเกียบ",
-     "rom": "tà-gìiap",
+     "rom": "dtà-gìiap",
      "zh": "筷子",
      "pos_zh": "名詞",
      "example": {
       "th": "ขอตะเกียบหน่อยค่ะ",
-      "rom": "khǒo tà-gìiap nòi khâ",
+      "rom": "khǒo dtà-gìiap nòi khâ",
       "th_m": "ขอตะเกียบหน่อยครับ",
-      "rom_m": "khǒo tà-gìiap nòi khráp",
+      "rom_m": "khǒo dtà-gìiap nòi khráp",
       "zh": "唔該俾對筷子我。",
       "words": [
        {
@@ -31129,13 +30997,15 @@
        },
        {
         "th": "ตะเกียบ",
-        "rom": "tà-gìiap",
+        "rom": "dtà-gìiap",
         "zh": "筷子",
         "pos_zh": "名詞",
         "example": {
-         "th": "ขอตะเกียบหน่อยค่ะ",
-         "rom": "khǒo tà-gìiap nòi khâ",
-         "zh": "唔該俾對筷子我。"
+         "th": "กินก๋วยเตี๋ยวค่ะ ขอตะเกียบหน่อยค่ะ",
+         "rom": "gin gǔai-dtǐiao khâ khǒo dtà-gìiap nòi khâ",
+         "zh": "食粉麵，唔該俾對筷子我。",
+         "th_m": "กินก๋วยเตี๋ยวครับ ขอตะเกียบหน่อยครับ",
+         "rom_m": "gin gǔai-dtǐiao khráp khǒo dtà-gìiap nòi khráp"
         },
         "note_zh": "食麵嗰陣好常用。"
        },
@@ -31280,22 +31150,22 @@
     {
      "id": "w-0601",
      "th": "ปากกา",
-     "rom": "pàak-gaa",
+     "rom": "bpàak-gaa",
      "zh": "原子筆",
      "pos_zh": "名詞",
      "example": {
       "th": "ปากกาอยู่ไหน",
-      "rom": "pàak-gaa yùu nǎi",
+      "rom": "bpàak-gaa yùu nǎi",
       "zh": "支筆喺邊？",
       "words": [
        {
         "th": "ปากกา",
-        "rom": "pàak-gaa",
+        "rom": "bpàak-gaa",
         "zh": "原子筆",
         "pos_zh": "名詞",
         "example": {
          "th": "ปากกาอยู่ไหน",
-         "rom": "pàak-gaa yùu nǎi",
+         "rom": "bpàak-gaa yùu nǎi",
          "zh": "支筆喺邊？"
         },
         "note_zh": "借筆講 ขอปากกา。"
@@ -31444,9 +31314,9 @@
     },
     {
      "id": "w-0604",
-     "th": "ขอทิชชู่หน่อย",
-     "rom": "khǒo thít-chûu nòi",
-     "zh": "唔該俾紙巾我。",
+     "th": "ทิชชู่",
+     "rom": "thít-chûu",
+     "zh": "紙巾",
      "pos_zh": "家居物品",
      "example": {
       "th": "ขอทิชชู่หน่อยได้ไหมคะ",
@@ -32753,12 +32623,12 @@
     {
      "id": "w-0616",
      "th": "รองเท้าแตะ",
-     "rom": "roong-tháao tàe",
+     "rom": "roong-tháao dtàe",
      "zh": "拖鞋／涼鞋",
      "pos_zh": "名詞",
      "example": {
       "th": "รองเท้าแตะใส่สบายดี",
-      "rom": "roong-tháao tàe sài sà-baai dii",
+      "rom": "roong-tháao dtàe sài sà-baai dii",
       "zh": "拖鞋着得好舒服。",
       "words": [
        {
@@ -33156,22 +33026,22 @@
     {
      "id": "w-0623",
      "th": "กระเป๋าสตางค์",
-     "rom": "grà-bpǎo sà-taang",
+     "rom": "grà-bpǎo sà-dtaang",
      "zh": "錢包",
      "pos_zh": "名詞",
      "example": {
       "th": "กระเป๋าสตางค์อยู่ไหน",
-      "rom": "grà-bpǎo sà-taang yùu nǎi",
+      "rom": "grà-bpǎo sà-dtaang yùu nǎi",
       "zh": "個錢包喺邊？",
       "words": [
        {
         "th": "กระเป๋าสตางค์",
-        "rom": "grà-bpǎo sà-taang",
+        "rom": "grà-bpǎo sà-dtaang",
         "zh": "錢包",
         "pos_zh": "名詞",
         "example": {
          "th": "กระเป๋าสตางค์อยู่ไหน",
-         "rom": "grà-bpǎo sà-taang yùu nǎi",
+         "rom": "grà-bpǎo sà-dtaang yùu nǎi",
          "zh": "個錢包喺邊？"
         },
         "note_zh": "สตางค์ 係舊時講錢，銀包固定咁叫。"
@@ -34101,7 +33971,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "รถไฟออกกี่โมง",
-         "rom": "rót-fai òk gìi moong",
+         "rom": "rót-fai òok gìi moong",
          "zh": "火車幾點開？"
         },
         "note_zh": "ถาม班次好常用。"
@@ -34148,7 +34018,7 @@
      "example": {
       "th": "รถไฟฟ้าเร็วดี",
       "rom": "rót-fai-fáa reo dii",
-      "zh": "輕鐵好快。",
+      "zh": "電車（BTS／MRT）好快。",
       "words": [
        {
         "th": "รถไฟฟ้า",
@@ -34158,7 +34028,7 @@
         "example": {
          "th": "รถไฟฟ้าเร็วดี",
          "rom": "rót-fai-fáa reo dii",
-         "zh": "輕鐵好快。"
+         "zh": "電車（BTS／MRT）好快。"
         },
         "note_zh": "BTS 同 MRT 都係รถไฟฟ้า。"
        },
@@ -34508,7 +34378,7 @@
      "pos_zh": "名詞",
      "example": {
       "th": "เรือลำนี้ใหญ่ดี",
-      "rom": "ruea lam níi yài dii",
+      "rom": "rûuea lam níi yài dii",
       "zh": "呢艘船幾大。",
       "words": [
        {
@@ -34518,7 +34388,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "เรือลำนี้ใหญ่ดี",
-         "rom": "ruea lam níi yài dii",
+         "rom": "rûuea lam níi yài dii",
          "zh": "呢艘船幾大。"
         },
         "note_zh": "船嘅量詞用 ลำ。"
@@ -34571,22 +34441,22 @@
     {
      "id": "w-0636",
      "th": "ตุ๊กตุ๊ก",
-     "rom": "túk-túk",
+     "rom": "dtúk-dtúk",
      "zh": "篤篤車",
      "pos_zh": "名詞",
      "example": {
       "th": "ตุ๊กตุ๊กแพงไปหน่อย",
-      "rom": "túk-túk phaaeng bpai nòi",
+      "rom": "dtúk-dtúk phaaeng bpai nòi",
       "zh": "篤篤車有少少貴。",
       "words": [
        {
         "th": "ตุ๊กตุ๊ก",
-        "rom": "túk-túk",
+        "rom": "dtúk-dtúk",
         "zh": "篤篤車",
         "pos_zh": "名詞",
         "example": {
          "th": "ตุ๊กตุ๊กแพงไปหน่อย",
-         "rom": "túk-túk phaaeng bpai nòi",
+         "rom": "dtúk-dtúk phaaeng bpai nòi",
          "zh": "篤篤車有少少貴。"
         },
         "note_zh": "搭篤篤記得先講價。"
@@ -35049,7 +34919,7 @@
      "pos_zh": "交通詞",
      "example": {
       "th": "ชั่วโมงเร่งด่วนรถติดมากเลย",
-      "rom": "chûa-moong rêng-dùan rót dtìt mâak loei",
+      "rom": "chûa-moong rêng-dùuan rót dtìt mâak loei",
       "zh": "繁忙時間好塞車。",
       "words": [
        {
@@ -35059,7 +34929,7 @@
         "example_zh": "我想做一小時泰式按摩。"
        },
        {
-        "rom": "rêng-dùan",
+        "rom": "rêng-dùuan",
         "th": "เร่งด่วน",
         "zh": "繁忙／緊急（ชั่วโมงเร่งด่วน＝繁忙時間）"
        },
@@ -35111,24 +34981,24 @@
     {
      "id": "w-0645",
      "th": "รอบรถ",
-     "rom": "râwp rót",
+     "rom": "rôop rót",
      "zh": "班次、車次",
      "pos_zh": "交通詞",
      "example": {
       "th": "รอบรถต่อไปออกกี่โมงคะ",
-      "rom": "râwp rót dtòo-bpai òok gìi moong khá",
+      "rom": "rôop rót dtòo-bpai òok gìi moong khá",
       "th_m": "รอบรถต่อไปออกกี่โมงครับ",
-      "rom_m": "râwp rót dtòo-bpai òok gìi moong khráp",
+      "rom_m": "rôop rót dtòo-bpai òok gìi moong khráp",
       "zh": "下一班車幾點開？",
       "words": [
        {
         "th": "รอบรถ",
-        "rom": "râwp rót",
+        "rom": "rôop rót",
         "zh": "班次、車次",
         "pos_zh": "交通詞",
         "example": {
          "th": "รอบรถต่อไปออกกี่โมงครับ",
-         "rom": "râwp rót dtòo-bpai òok gìi moong khráp",
+         "rom": "rôop rót dtòo-bpai òok gìi moong khráp",
          "zh": "下一班車幾點開？"
         },
         "note_zh": "รอบ＝班次；問下一班車：รถรอบต่อไปออกกี่โมงครับ？"
@@ -35519,28 +35389,28 @@
     },
     {
      "id": "w-0651",
-     "th": "จอดหน้านี้ได้ไหม",
-     "rom": "jòot nâa-níi dâi mǎi",
+     "th": "จอดข้างหน้านี้ได้ไหม",
+     "rom": "jòot khâang-nâa-níi dâi mǎi",
      "zh": "可唔可以停喺前面呢度？",
      "pos_zh": "交通詞",
      "example": {
-      "th": "จอดหน้านี้ได้ไหมคะ ตรงป้ายนี้",
-      "rom": "jòot nâa-níi dâi mǎi khá dtrong bpâai-níi",
-      "th_m": "จอดหน้านี้ได้ไหมครับ ตรงป้ายนี้",
-      "rom_m": "jòot nâa-níi dâi mǎi khráp dtrong bpâai-níi",
+      "th": "จอดข้างหน้านี้ได้ไหมคะ ตรงป้ายนี้",
+      "rom": "jòot khâang-nâa-níi dâi mǎi khá dtrong bpâai-níi",
+      "th_m": "จอดข้างหน้านี้ได้ไหมครับ ตรงป้ายนี้",
+      "rom_m": "jòot khâang-nâa-níi dâi mǎi khráp dtrong bpâai-níi",
       "zh": "可唔可以停喺前面呢度？就係呢個牌前面。",
       "words": [
        {
-        "th": "จอดหน้านี้ได้ไหม",
-        "rom": "jòot nâa-níi dâi mǎi",
+        "th": "จอดข้างหน้านี้ได้ไหม",
+        "rom": "jòot khâang-nâa-níi dâi mǎi",
         "zh": "可唔可以停喺前面呢度？",
         "pos_zh": "交通詞",
         "example": {
-         "th": "จอดหน้านี้ได้ไหมครับ ตรงป้ายนี้",
-         "rom": "jòot nâa-níi dâi mǎi khráp dtrong bpâai-níi",
+         "th": "จอดข้างหน้านี้ได้ไหมครับ ตรงป้ายนี้",
+         "rom": "jòot khâang-nâa-níi dâi mǎi khráp dtrong bpâai-níi",
          "zh": "可唔可以停喺前面呢度？就係呢個牌前面。"
         },
-        "note_zh": "หน้านี้＝前面呢度；問司機可唔可以喺呢度停。"
+        "note_zh": "ข้างหน้านี้＝前面呢度；問司機可唔可以喺呢度停。"
        },
        {
         "example_zh": "直行係「ตรงไป」。",
@@ -35618,14 +35488,14 @@
     {
      "id": "w-0653",
      "th": "ปากซอย",
-     "rom": "bpàak sâwy",
+     "rom": "bpàak sooi",
      "zh": "巷口、街口",
      "pos_zh": "交通詞",
      "example": {
       "th": "รอที่ปากซอยนะคะ",
-      "rom": "roo thîi bpàak sâwy ná khá",
+      "rom": "roo thîi bpàak sooi ná khá",
       "th_m": "รอที่ปากซอยนะครับ",
-      "rom_m": "roo thîi bpàak sâwy ná khráp",
+      "rom_m": "roo thîi bpàak sooi ná khráp",
       "zh": "喺巷口等啦。",
       "words": [
        {
@@ -35647,12 +35517,12 @@
        },
        {
         "th": "ปากซอย",
-        "rom": "bpàak sâwy",
+        "rom": "bpàak sooi",
         "zh": "巷口、街口",
         "pos_zh": "交通詞",
         "example": {
          "th": "รอที่ปากซอยนะครับ",
-         "rom": "roo thîi bpàak sâwy ná khráp",
+         "rom": "roo thîi bpàak sooi ná khráp",
          "zh": "喺巷口等啦。"
         },
         "note_zh": "ซอย＝巷、橫街；ปากซอย＝巷口。等車、約人成日約喺ปากซอย。"
@@ -35722,24 +35592,24 @@
     {
      "id": "w-0655",
      "th": "วินมอเตอร์ไซค์",
-     "rom": "win maw-dtoe-sai",
+     "rom": "win moo-tôoe-sai",
      "zh": "電單車的士（站）",
      "pos_zh": "交通詞",
      "example": {
       "th": "วินมอเตอร์ไซค์อยู่ปากซอยค่ะ",
-      "rom": "win maw-dtoe-sai yùu bpàak sâwy khâ",
+      "rom": "win moo-tôoe-sai yùu bpàak sooi khâ",
       "th_m": "วินมอเตอร์ไซค์อยู่ปากซอยครับ",
-      "rom_m": "win maw-dtoe-sai yùu bpàak sâwy khráp",
+      "rom_m": "win moo-tôoe-sai yùu bpàak sooi khráp",
       "zh": "電單車的士站喺巷口。",
       "words": [
        {
         "th": "วินมอเตอร์ไซค์",
-        "rom": "win maw-dtoe-sai",
+        "rom": "win moo-tôoe-sai",
         "zh": "電單車的士（站）",
         "pos_zh": "交通詞",
         "example": {
          "th": "วินมอเตอร์ไซค์อยู่ปากซอยครับ",
-         "rom": "win maw-dtoe-sai yùu bpàak sâwy khráp",
+         "rom": "win moo-tôoe-sai yùu bpàak sooi khráp",
          "zh": "電單車的士站喺巷口。"
         },
         "note_zh": "วิน係電單車的士站/司機；มอเตอร์ไซค์單獨講係電單車本身。巷口最常見。"
@@ -35758,12 +35628,12 @@
        },
        {
         "th": "ปากซอย",
-        "rom": "bpàak sâwy",
+        "rom": "bpàak sooi",
         "zh": "巷口、街口",
         "pos_zh": "交通詞",
         "example": {
          "th": "รอที่ปากซอยนะครับ",
-         "rom": "roo thîi bpàak sâwy ná khráp",
+         "rom": "roo thîi bpàak sooi ná khráp",
          "zh": "喺巷口等啦。"
         },
         "note_zh": "ซอย＝巷、橫街；ปากซอย＝巷口。等車、約人成日約喺ปากซอย。"
@@ -36652,7 +36522,7 @@
      "pos_zh": "名詞",
      "example": {
       "th": "ดินเปียกแล้ว",
-      "rom": "din pìiak láew",
+      "rom": "din bpìiak láew",
       "zh": "啲泥濕晒啦。",
       "words": [
        {
@@ -36662,14 +36532,14 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ดินเปียกแล้ว",
-         "rom": "din pìiak láew",
+         "rom": "din bpìiak láew",
          "zh": "啲泥濕晒啦。"
         },
         "note_zh": "落完雨泥濕好常用。"
        },
        {
         "th": "เปียก",
-        "rom": "pìiak",
+        "rom": "bpìiak",
         "zh": "濕"
        },
        {
@@ -38432,22 +38302,22 @@
     {
      "id": "w-0702",
      "th": "เงินเดือน",
-     "rom": "ngoen-duuean",
+     "rom": "ngoen-duean",
      "zh": "月薪",
      "pos_zh": "名詞",
      "example": {
       "th": "เงินเดือนออกแล้ว",
-      "rom": "ngoen-duuean òok láew",
+      "rom": "ngoen-duean òok láew",
       "zh": "出糧啦。",
       "words": [
        {
         "th": "เงินเดือน",
-        "rom": "ngoen-duuean",
+        "rom": "ngoen-duean",
         "zh": "月薪",
         "pos_zh": "名詞",
         "example": {
          "th": "เงินเดือนออกแล้ว",
-         "rom": "ngoen-duuean òk láew",
+         "rom": "ngoen-duean òk láew",
          "zh": "出糧啦。"
         },
         "note_zh": "เงินเดือนออก 係出糧，固定講法。"
@@ -38770,14 +38640,14 @@
     {
      "id": "w-0709",
      "th": "ตรวจสอบ",
-     "rom": "trùat-sòop",
+     "rom": "dtrùat-sòop",
      "zh": "檢查、核對",
      "pos_zh": "工作詞",
      "example": {
       "th": "ช่วยตรวจสอบข้อมูลอีกครั้งนะคะ",
-      "rom": "chûai trùat-sòop khâw-muun ìik khráng ná khá",
+      "rom": "chûai dtrùat-sòop khôo-muun ìik khráng ná khá",
       "th_m": "ช่วยตรวจสอบข้อมูลอีกครั้งนะครับ",
-      "rom_m": "chûai trùat-sòop khâw-muun ìik khráng ná khráp",
+      "rom_m": "chûai dtrùat-sòop khôo-muun ìik khráng ná khráp",
       "zh": "唔該再核對一次資料。",
       "words": [
        {
@@ -38794,24 +38664,24 @@
        },
        {
         "th": "ตรวจสอบ",
-        "rom": "trùat-sòop",
+        "rom": "dtrùat-sòop",
         "zh": "檢查、核對",
         "pos_zh": "工作詞",
         "example": {
          "th": "ช่วยตรวจสอบข้อมูลอีกครั้งนะครับ",
-         "rom": "chûai trùat-sòop khâw-muun ìik khráng ná khráp",
+         "rom": "chûai dtrùat-sòop khôo-muun ìik khráng ná khráp",
          "zh": "唔該再核對一次資料。"
         },
         "note_zh": "ตรวจสอบข้อมูล＝核對資料；ช่วยตรวจสอบอีกครั้ง＝唔該再check多次。"
        },
        {
         "th": "ข้อมูล",
-        "rom": "khâw-muun",
+        "rom": "khôo-muun",
         "zh": "資料、資訊",
         "pos_zh": "口語詞",
         "example": {
          "th": "ขอข้อมูลอีกหน่อย",
-         "rom": "khǒo khâw-muun ìik nòi",
+         "rom": "khǒo khôo-muun ìik nòi",
          "zh": "唔該俾多啲資料我。"
         },
         "note_zh": "ขอข้อมูลอีกหน่อย＝唔該俾多啲資料我。"
@@ -38884,9 +38754,11 @@
         "zh": "俾／令",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -39027,9 +38899,11 @@
         "zh": "俾／令",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -39247,9 +39121,11 @@
         "zh": "俾／令",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -40054,12 +39930,12 @@
     {
      "id": "w-0732",
      "th": "ประกันสุขภาพ",
-     "rom": "prà-gan sùk-khà-phâap",
+     "rom": "bprà-gan sùk-khà-phâap",
      "zh": "健康保險",
      "pos_zh": "名詞",
      "example": {
       "th": "มีประกันสุขภาพไหม",
-      "rom": "mii prà-gan sùk-khà-phâap mǎi",
+      "rom": "mii bprà-gan sùk-khà-phâap mǎi",
       "zh": "有冇健康保險？",
       "words": [
        {
@@ -40076,12 +39952,12 @@
        },
        {
         "th": "ประกันสุขภาพ",
-        "rom": "prà-gan sùk-khà-phâap",
+        "rom": "bprà-gan sùk-khà-phâap",
         "zh": "健康保險",
         "pos_zh": "名詞",
         "example": {
          "th": "มีประกันสุขภาพไหม",
-         "rom": "mii prà-gan sùk-khà-phâap mǎi",
+         "rom": "mii bprà-gan sùk-khà-phâap mǎi",
          "zh": "有冇健康保險？"
         },
         "note_zh": "สุขภาพ 係健康。"
@@ -40714,14 +40590,14 @@
     {
      "id": "w-0746",
      "th": "เช็กบิล",
-     "rom": "chék bin",
+     "rom": "chék-bin",
      "zh": "結賬",
      "pos_zh": "購物詞",
      "example": {
       "th": "เช็กบิลด้วยค่ะ",
-      "rom": "chék bin dûai khâ",
+      "rom": "chék-bin dûai khâ",
       "th_m": "เช็กบิลด้วยครับ",
-      "rom_m": "chék bin dûai khráp",
+      "rom_m": "chék-bin dûai khráp",
       "zh": "唔該結賬。",
       "words": [
        {
@@ -41198,15 +41074,15 @@
      "zh": "有冇貨？",
      "pos_zh": "購物詞",
      "example": {
-      "th": "ไซส์นี้ยังมีของไหมคะ",
-      "rom": "sai-níi yang mii khǒong mǎi khá",
-      "th_m": "ไซส์นี้ยังมีของไหมครับ",
-      "rom_m": "sai-níi yang mii khǒong mǎi khráp",
+      "th": "ไซซ์นี้ยังมีของไหมคะ",
+      "rom": "sái-níi yang mii khǒong mǎi khá",
+      "th_m": "ไซซ์นี้ยังมีของไหมครับ",
+      "rom_m": "sái-níi yang mii khǒong mǎi khráp",
       "zh": "呢個碼仲有冇貨？",
       "words": [
        {
-        "rom": "sai-níi",
-        "th": "ไซส์นี้",
+        "rom": "sái-níi",
+        "th": "ไซซ์นี้",
         "zh": "呢個碼"
        },
        {
@@ -41252,7 +41128,7 @@
        }
       ]
      },
-     "note_zh": "問有冇現貨；ไซส์นี้มีของไหม＝呢個碼有冇貨。"
+     "note_zh": "問有冇現貨；ไซซ์นี้มีของไหม＝呢個碼有冇貨。"
     },
     {
      "id": "w-0754",
@@ -41321,9 +41197,11 @@
         "zh": "俾／令",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        }
@@ -41434,15 +41312,15 @@
     },
     {
      "id": "w-0756",
-     "th": "มีไซส์ใหญ่ไหม",
-     "rom": "mii sai yài mǎi",
+     "th": "มีไซซ์ใหญ่ไหม",
+     "rom": "mii sái yài mǎi",
      "zh": "有冇大碼？",
      "pos_zh": "購物詞",
      "example": {
-      "th": "เสื้อตัวนี้มีไซส์ใหญ่ไหมคะ",
-      "rom": "sûuea dtua-níi mii sai yài mǎi khá",
-      "th_m": "เสื้อตัวนี้มีไซส์ใหญ่ไหมครับ",
-      "rom_m": "sûuea dtua-níi mii sai yài mǎi khráp",
+      "th": "เสื้อตัวนี้มีไซซ์ใหญ่ไหมคะ",
+      "rom": "sûuea dtua-níi mii sái yài mǎi khá",
+      "th_m": "เสื้อตัวนี้มีไซซ์ใหญ่ไหมครับ",
+      "rom_m": "sûuea dtua-níi mii sái yài mǎi khráp",
       "zh": "呢件衫有冇大碼？",
       "words": [
        {
@@ -41463,20 +41341,20 @@
         "zh": "呢件（ตัว＝件，衫嘅量詞）"
        },
        {
-        "th": "มีไซส์ใหญ่ไหม",
-        "rom": "mii sai yài mǎi",
+        "th": "มีไซซ์ใหญ่ไหม",
+        "rom": "mii sái yài mǎi",
         "zh": "有冇大碼？",
         "pos_zh": "購物詞",
         "example": {
-         "th": "เสื้อตัวนี้มีไซส์ใหญ่ไหมครับ",
-         "rom": "sûuea dtua-níi mii sai yài mǎi khráp",
+         "th": "เสื้อตัวนี้มีไซซ์ใหญ่ไหมครับ",
+         "rom": "sûuea dtua-níi mii sái yài mǎi khráp",
          "zh": "呢件衫有冇大碼？"
         },
-        "note_zh": "ไซส์係英文size；細碼講ไซส์เล็ก，中碼講ไซส์กลาง。"
+        "note_zh": "ไซซ์係英文size；細碼講ไซซ์เล็ก，中碼講ไซซ์กลาง。"
        }
       ]
      },
-     "note_zh": "ไซส์係英文size；細碼講ไซส์เล็ก，中碼講ไซส์กลาง。"
+     "note_zh": "ไซซ์係英文size；細碼講ไซซ์เล็ก，中碼講ไซซ์กลาง。"
     },
     {
      "id": "w-0757",
@@ -42426,28 +42304,33 @@
      "zh": "愛情",
      "pos_zh": "名詞",
      "example": {
-      "th": "ความรักสวยงาม",
-      "rom": "khwaam-rák sǔai-ngaam",
-      "zh": "愛情好美好。",
+      "th": "ขอบคุณสำหรับความรักนะคะ",
+      "rom": "khòop-khun sǎm-ràp khwaam-rák ná khá",
+      "zh": "多謝你嘅愛。",
       "words": [
+       {
+        "th": "ขอบคุณ",
+        "rom": "khòop-khun",
+        "zh": "多謝"
+       },
+       {
+        "th": "สำหรับ",
+        "rom": "sǎm-ràp",
+        "zh": "為／對於"
+       },
        {
         "th": "ความรัก",
         "rom": "khwaam-rák",
-        "zh": "愛情",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ความรักสวยงาม",
-         "rom": "khwaam-rák sǔai-ngaam",
-         "zh": "愛情好美好。"
-        },
-        "note_zh": "ความ 加形容詞/動詞變抽象名詞。"
+        "zh": "愛情"
        },
        {
-        "rom": "sǔai-ngaam",
-        "th": "สวยงาม",
-        "zh": "美麗"
+        "th": "นะ",
+        "rom": "ná",
+        "zh": "呀"
        }
-      ]
+      ],
+      "th_m": "ขอบคุณสำหรับความรักนะครับ",
+      "rom_m": "khòop-khun sǎm-ràp khwaam-rák ná khráp"
      },
      "note_zh": "ความ 加形容詞/動詞變抽象名詞。"
     },
@@ -42458,28 +42341,48 @@
      "zh": "幸福／快樂",
      "pos_zh": "名詞",
      "example": {
-      "th": "ความสุขเล็กๆ",
-      "rom": "khwaam-sùk lék-lék",
-      "zh": "小小嘅幸福。",
+      "th": "อยู่กับครอบครัวแล้วมีความสุขมากค่ะ",
+      "rom": "yùu gàp khrôop-khrua láew mii khwaam-sùk mâak khâ",
+      "zh": "同屋企人一齊好幸福。",
       "words": [
+       {
+        "th": "อยู่",
+        "rom": "yùu",
+        "zh": "喺／一齊"
+       },
+       {
+        "th": "กับ",
+        "rom": "gàp",
+        "zh": "同"
+       },
+       {
+        "th": "ครอบครัว",
+        "rom": "khrôop-khrua",
+        "zh": "屋企人"
+       },
+       {
+        "th": "แล้ว",
+        "rom": "láew",
+        "zh": "就／之後"
+       },
+       {
+        "th": "มี",
+        "rom": "mii",
+        "zh": "有"
+       },
        {
         "th": "ความสุข",
         "rom": "khwaam-sùk",
-        "zh": "幸福／快樂",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ความสุขเล็กๆ",
-         "rom": "khwaam-sùk lék-lék",
-         "zh": "小小嘅幸福。"
-        },
-        "note_zh": "สุข 係快樂，ความสุข 係幸福感。"
+        "zh": "幸福"
        },
        {
-        "th": "เล็กๆ",
-        "rom": "lék-lék",
-        "zh": "細細嘅（เรื่องเล็กๆ = 小事）"
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
        }
-      ]
+      ],
+      "th_m": "อยู่กับครอบครัวแล้วมีความสุขมากครับ",
+      "rom_m": "yùu gàp khrôop-khrua láew mii khwaam-sùk mâak khráp"
      },
      "note_zh": "สุข 係快樂，ความสุข 係幸福感。"
     },
@@ -42490,45 +42393,46 @@
      "zh": "夢想／夢",
      "pos_zh": "名詞",
      "example": {
-      "th": "ความฝันของฉัน",
-      "rom": "khwaam-fǎn khǒong chǎn",
-      "th_m": "ความฝันของผม",
-      "rom_m": "khwaam-fǎn khǒong phǒm",
-      "zh": "我嘅夢想。",
+      "th": "ความฝันของฉันคือเปิดร้านกาแฟค่ะ",
+      "rom": "khwaam-fǎn khǒong chǎn khuue bpòet ráan gaa-faae khâ",
+      "zh": "我嘅夢想係開咖啡店。",
       "words": [
        {
         "th": "ความฝัน",
         "rom": "khwaam-fǎn",
-        "zh": "夢想／夢",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ความฝันของฉัน",
-         "rom": "khwaam-fǎn khǒong chǎn",
-         "zh": "我嘅夢想。"
-        },
-        "note_zh": "ฝัน 既係發夢，亦係夢想。"
+        "zh": "夢想"
        },
        {
         "th": "ของ",
         "rom": "khǒong",
-        "zh": "嘅（所屬）"
+        "zh": "嘅"
        },
        {
         "th": "ฉัน",
         "rom": "chǎn",
+        "zh": "我（女講）",
         "th_m": "ผม",
         "rom_m": "phǒm",
-        "zh": "我（女講，日常）",
-        "zh_m": "我（男講，日常）",
-        "pos_zh": "代詞",
-        "example": {
-         "th": "ฉันชื่อออมค่ะ",
-         "rom": "chǎn chûue oom khâ",
-         "zh": "我叫 Aom。"
-        },
-        "note_zh": "女講者日常最常用，親切自然；正式場合可用 ดิฉัน。"
+        "zh_m": "我（男講）"
+       },
+       {
+        "th": "คือ",
+        "rom": "khuue",
+        "zh": "係（即係）"
+       },
+       {
+        "th": "เปิด",
+        "rom": "bpòet",
+        "zh": "開"
+       },
+       {
+        "th": "ร้านกาแฟ",
+        "rom": "ráan gaa-faae",
+        "zh": "咖啡店"
        }
-      ]
+      ],
+      "th_m": "ความฝันของผมคือเปิดร้านกาแฟครับ",
+      "rom_m": "khwaam-fǎn khǒong phǒm khuue bpòet ráan gaa-faae khráp"
      },
      "note_zh": "ฝัน 既係發夢，亦係夢想。"
     },
@@ -42584,47 +42488,43 @@
      "zh": "事／故事",
      "pos_zh": "名詞",
      "example": {
-      "th": "เรื่องนี้สนุก",
-      "rom": "rûueang níi sà-nùk",
-      "zh": "呢件事好有趣。",
+      "th": "เรื่องนี้สำคัญมากค่ะ คุยกันก่อนค่ะ",
+      "rom": "rûueang-níi sǎm-khan mâak khâ khui gan gòon khâ",
+      "zh": "呢件事好重要，先傾下。",
       "words": [
        {
-        "th": "เรื่อง",
-        "rom": "rûueang",
-        "zh": "事／故事",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "เรื่องนี้สนุก",
-         "rom": "rûueang níi sà-nùk",
-         "zh": "呢件事好有趣。"
-        },
-        "note_zh": "เรื่อง 泛指一件事、一個故事。"
+        "th": "เรื่องนี้",
+        "rom": "rûueang-níi",
+        "zh": "呢件事"
        },
        {
-        "th": "นี้",
-        "rom": "níi",
-        "zh": "呢（放名詞後面）",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "อันนี้ราคาเท่าไหร่",
-         "rom": "an-níi raa-khaa thâo-rài",
-         "zh": "呢樣幾多錢？"
-        },
-        "note_zh": "นี้放名詞後面：อันนี้＝呢個，วันนี้＝今日。單獨指「呢度」講ที่นี่，唔好搞亂。"
+        "th": "สำคัญ",
+        "rom": "sǎm-khan",
+        "zh": "重要"
        },
        {
-        "th": "สนุก",
-        "rom": "sà-nùk",
-        "zh": "好玩／開心",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "สนุกมากค่ะ",
-         "rom": "sà-nùk mâak khâ",
-         "zh": "好好玩。"
-        },
-        "note_zh": "สนุก+มาก/จัง；講活動好玩、傾偈開心都用สนุก。"
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
+       },
+       {
+        "th": "คุย",
+        "rom": "khui",
+        "zh": "傾"
+       },
+       {
+        "th": "กัน",
+        "rom": "gan",
+        "zh": "一齊"
+       },
+       {
+        "th": "ก่อน",
+        "rom": "gòon",
+        "zh": "先"
        }
-      ]
+      ],
+      "th_m": "เรื่องนี้สำคัญมากครับ คุยกันก่อนครับ",
+      "rom_m": "rûueang-níi sǎm-khan mâak khráp khui gan gòon khráp"
      },
      "note_zh": "เรื่อง 泛指一件事、一個故事。"
     },
@@ -42635,47 +42535,38 @@
      "zh": "生活／人生",
      "pos_zh": "名詞",
      "example": {
-      "th": "ชีวิตดีขึ้น",
-      "rom": "chii-wít dii khûen",
-      "zh": "生活變好。",
+      "th": "ชีวิตในกรุงเทพฯ สะดวกมากค่ะ",
+      "rom": "chii-wít nai grung-thêep sà-dùuak mâak khâ",
+      "zh": "喺曼谷生活好方便。",
       "words": [
        {
         "th": "ชีวิต",
         "rom": "chii-wít",
-        "zh": "生活／人生",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ชีวิตดีขึ้น",
-         "rom": "chii-wít dii khûen",
-         "zh": "生活變好。"
-        },
-        "note_zh": "ชีวิตประจำวัน 係日常生活。"
+        "zh": "生活"
        },
        {
-        "th": "ดี",
-        "rom": "dii",
-        "zh": "好（ดีขึ้น＝好返啲）",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ดีมากค่ะ",
-         "rom": "dii mâak khâ",
-         "zh": "好好。"
-        },
-        "note_zh": "形容詞放名詞後面：ของดี=好嘢；ดีมาก=好好，มาก放後面加強。"
+        "th": "ใน",
+        "rom": "nai",
+        "zh": "喺…入面"
        },
        {
-        "th": "ขึ้น",
-        "rom": "khûen",
-        "zh": "上／起（呢度係變好：ดีขึ้น＝好返啲）",
-        "pos_zh": "動詞",
-        "example": {
-         "th": "ขึ้นรถค่ะ",
-         "rom": "khûen rót khâ",
-         "zh": "上車。"
-        },
-        "note_zh": "ขึ้น+車/樓梯/飛機；ตื่นขึ้นมา=瞓醒起身。"
+        "th": "กรุงเทพฯ",
+        "rom": "grung-thêep",
+        "zh": "曼谷"
+       },
+       {
+        "th": "สะดวก",
+        "rom": "sà-dùuak",
+        "zh": "方便"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
        }
-      ]
+      ],
+      "th_m": "ชีวิตในกรุงเทพฯ สะดวกมากครับ",
+      "rom_m": "chii-wít nai grung-thêep sà-dùuak mâak khráp"
      },
      "note_zh": "ชีวิตประจำวัน 係日常生活。"
     },
@@ -42686,47 +42577,38 @@
      "zh": "時間",
      "pos_zh": "名詞",
      "example": {
-      "th": "เวลาไม่พอ",
-      "rom": "wee-laa mâi phoo",
-      "zh": "時間唔夠。",
+      "th": "เวลาไม่พอค่ะ รีบหน่อยค่ะ",
+      "rom": "wee-laa mâi phoo khâ rîip nòi khâ",
+      "zh": "時間唔夠，快啲啦。",
       "words": [
        {
         "th": "เวลา",
         "rom": "wee-laa",
-        "zh": "時間",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "เวลาไม่พอ",
-         "rom": "wee-laa mâi phoo",
-         "zh": "時間唔夠。"
-        },
-        "note_zh": "มีเวลา 係有時間。"
+        "zh": "時間"
        },
        {
         "th": "ไม่",
         "rom": "mâi",
-        "zh": "唔",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ไม่ไปค่ะ",
-         "rom": "mâi bpai khâ",
-         "zh": "唔去。"
-        },
-        "note_zh": "否定最基本，放動詞前面。"
+        "zh": "唔"
        },
        {
         "th": "พอ",
         "rom": "phoo",
-        "zh": "夠",
-        "pos_zh": "連接詞",
-        "example": {
-         "th": "พอถึงบ้านก็โทรนะ",
-         "rom": "phoo thǔeng bâan gôo thoo ná",
-         "zh": "一返到屋企就打俾我。"
-        },
-        "note_zh": "พอ...ก็ = 一...就...，好口語。"
+        "zh": "夠"
+       },
+       {
+        "th": "รีบ",
+        "rom": "rîip",
+        "zh": "趕／快啲"
+       },
+       {
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "少少"
        }
-      ]
+      ],
+      "th_m": "เวลาไม่พอครับ รีบหน่อยครับ",
+      "rom_m": "wee-laa mâi phoo khráp rîip nòi khráp"
      },
      "note_zh": "มีเวลา 係有時間。"
     },
@@ -42737,28 +42619,38 @@
      "zh": "真相",
      "pos_zh": "名詞",
      "example": {
-      "th": "พูดความจริง",
-      "rom": "phûut khwaam-jing",
-      "zh": "講真話。",
+      "th": "พูดความจริงนะคะ ไม่โกรธค่ะ",
+      "rom": "phûut khwaam-jing ná khá mâi gròot khâ",
+      "zh": "講真話啦，我唔嬲。",
       "words": [
        {
-        "rom": "phûut",
         "th": "พูด",
+        "rom": "phûut",
         "zh": "講"
        },
        {
         "th": "ความจริง",
         "rom": "khwaam-jing",
-        "zh": "真相",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "พูดความจริง",
-         "rom": "phûut khwaam-jing",
-         "zh": "講真話。"
-        },
-        "note_zh": "จริง 係真，ความจริง 係真相。"
+        "zh": "真相／真話"
+       },
+       {
+        "th": "นะ",
+        "rom": "ná",
+        "zh": "呀"
+       },
+       {
+        "th": "ไม่",
+        "rom": "mâi",
+        "zh": "唔"
+       },
+       {
+        "th": "โกรธ",
+        "rom": "gròot",
+        "zh": "嬲"
        }
-      ]
+      ],
+      "th_m": "พูดความจริงนะครับ ไม่โกรธครับ",
+      "rom_m": "phûut khwaam-jing ná khráp mâi gròot khráp"
      },
      "note_zh": "จริง 係真，ความจริง 係真相。"
     },
@@ -42769,40 +42661,38 @@
      "zh": "原因／理由",
      "pos_zh": "名詞",
      "example": {
-      "th": "เหตุผลคืออะไร",
-      "rom": "hèet-phǒn khuue à-rai",
-      "zh": "原因係咩？",
+      "th": "เหตุผลคือรถติดมากค่ะ",
+      "rom": "hèet-phǒn khuue rót dtìt mâak khâ",
+      "zh": "原因係好塞車。",
       "words": [
        {
         "th": "เหตุผล",
         "rom": "hèet-phǒn",
-        "zh": "原因／理由",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "เหตุผลคืออะไร",
-         "rom": "hèet-phǒn khuue à-rai",
-         "zh": "原因係咩？"
-        },
-        "note_zh": "因為所以嘅「原因」就係呢個詞。"
+        "zh": "原因"
        },
        {
-        "rom": "khuue",
         "th": "คือ",
+        "rom": "khuue",
         "zh": "係"
        },
        {
-        "th": "อะไร",
-        "rom": "à-rai",
-        "zh": "咩",
-        "pos_zh": "疑問詞",
-        "example": {
-         "th": "นี่อะไรคะ",
-         "rom": "nîi à-rai khá",
-         "zh": "呢個係咩呀？"
-        },
-        "note_zh": "問事物最基本；口語亦會講 ไร (rai) 縮略。"
+        "th": "รถ",
+        "rom": "rót",
+        "zh": "車"
+       },
+       {
+        "th": "ติด",
+        "rom": "dtìt",
+        "zh": "塞（塞車）"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "好（程度）"
        }
-      ]
+      ],
+      "th_m": "เหตุผลคือรถติดมากครับ",
+      "rom_m": "hèet-phǒn khuue rót dtìt mâak khráp"
      },
      "note_zh": "因為所以嘅「原因」就係呢個詞。"
     },
@@ -42813,47 +42703,43 @@
      "zh": "機會",
      "pos_zh": "名詞",
      "example": {
-      "th": "โอกาสดีมาก",
-      "rom": "oo-gàat dii mâak",
-      "zh": "機會好好。",
+      "th": "ขอบคุณสำหรับโอกาสค่ะ จะตั้งใจทำงานค่ะ",
+      "rom": "khòop-khun sǎm-ràp oo-gàat khâ jà dtâng-jai tham-ngaan khâ",
+      "zh": "多謝俾機會我，我會認真工作。",
       "words": [
+       {
+        "th": "ขอบคุณ",
+        "rom": "khòop-khun",
+        "zh": "多謝"
+       },
+       {
+        "th": "สำหรับ",
+        "rom": "sǎm-ràp",
+        "zh": "為／對於"
+       },
        {
         "th": "โอกาส",
         "rom": "oo-gàat",
-        "zh": "機會",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "โอกาสดีมาก",
-         "rom": "oo-gàat dii mâak",
-         "zh": "機會好好。"
-        },
-        "note_zh": "มีโอกาส 係有機會。"
+        "zh": "機會"
        },
        {
-        "th": "ดี",
-        "rom": "dii",
-        "zh": "好",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ดีมากค่ะ",
-         "rom": "dii mâak khâ",
-         "zh": "好好。"
-        },
-        "note_zh": "形容詞放名詞後面：ของดี=好嘢；ดีมาก=好好，มาก放後面加強。"
+        "th": "จะ",
+        "rom": "jà",
+        "zh": "會"
        },
        {
-        "th": "มาก",
-        "rom": "mâak",
-        "zh": "好／非常（อร่อยมาก＝好好食，ขอบคุณมาก＝好多謝）",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ร้อนมากค่ะ",
-         "rom": "róon mâak khâ",
-         "zh": "好熱呀。"
-        },
-        "note_zh": "放形容詞後加強程度。"
+        "th": "ตั้งใจ",
+        "rom": "dtâng-jai",
+        "zh": "認真／專心"
+       },
+       {
+        "th": "ทำงาน",
+        "rom": "tham-ngaan",
+        "zh": "工作"
        }
-      ]
+      ],
+      "th_m": "ขอบคุณสำหรับโอกาสครับ จะตั้งใจทำงานครับ",
+      "rom_m": "khòop-khun sǎm-ràp oo-gàat khráp jà dtâng-jai tham-ngaan khráp"
      },
      "note_zh": "มีโอกาส 係有機會。"
     },
@@ -42864,47 +42750,38 @@
      "zh": "希望",
      "pos_zh": "名詞",
      "example": {
-      "th": "มีความหวังเสมอ",
-      "rom": "mii khwaam-wǎng sà-mǒoe",
-      "zh": "一直有希望。",
+      "th": "ยังมีความหวังค่ะ สู้ต่อไปค่ะ",
+      "rom": "yang mii khwaam-wǎng khâ sûu dtòo-bpai khâ",
+      "zh": "仲有希望，繼續努力。",
       "words": [
+       {
+        "th": "ยัง",
+        "rom": "yang",
+        "zh": "仲"
+       },
        {
         "th": "มี",
         "rom": "mii",
-        "zh": "有",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "มีน้ำไหมคะ",
-         "rom": "mii náam mǎi khá",
-         "zh": "有冇水呀？"
-        },
-        "note_zh": "講擁有/存在。"
+        "zh": "有"
        },
        {
         "th": "ความหวัง",
         "rom": "khwaam-wǎng",
-        "zh": "希望",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "มีความหวังเสมอ",
-         "rom": "mii khwaam-wǎng sà-mǒoe",
-         "zh": "一直有希望。"
-        },
-        "note_zh": "หวัง 係希望/期望。"
+        "zh": "希望"
        },
        {
-        "th": "เสมอ",
-        "rom": "sà-mǒoe",
-        "zh": "一直（มีความหวังเสมอ＝一直有希望）",
-        "pos_zh": "副詞",
-        "example": {
-         "th": "มาสายเสมอค่ะ",
-         "rom": "maa sǎai sà-mǒoe khâ",
-         "zh": "次次都遲到。"
-        },
-        "note_zh": "放句尾表總是；口語亦常用ตลอด/ประจำ，เสมอ稍正式但日常都明。"
+        "th": "สู้",
+        "rom": "sûu",
+        "zh": "努力／加油"
+       },
+       {
+        "th": "ต่อไป",
+        "rom": "dtòo-bpai",
+        "zh": "繼續落去"
        }
-      ]
+      ],
+      "th_m": "ยังมีความหวังครับ สู้ต่อไปครับ",
+      "rom_m": "yang mii khwaam-wǎng khráp sûu dtòo-bpai khráp"
      },
      "note_zh": "หวัง 係希望/期望。"
     },
@@ -42915,47 +42792,41 @@
      "zh": "恐懼",
      "pos_zh": "名詞",
      "example": {
-      "th": "ความกลัวหายไป",
-      "rom": "khwaam-glua hǎai bpai",
-      "zh": "恐懼消失咗。",
+      "th": "ความกลัวของฉันคือความสูงค่ะ",
+      "rom": "khwaam-glua khǒong chǎn khuue khwaam-sǔung khâ",
+      "zh": "我最驚嘅係高。",
       "words": [
        {
         "th": "ความกลัว",
         "rom": "khwaam-glua",
-        "zh": "恐懼",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ความกลัวหายไป",
-         "rom": "khwaam-glua hǎai bpai",
-         "zh": "恐懼消失咗。"
-        },
-        "note_zh": "กลัว 係驚，ความกลัว 係恐懼感。"
+        "zh": "恐懼"
        },
        {
-        "th": "หาย",
-        "rom": "hǎai",
-        "zh": "消失／冇咗（呢度係消失咗）",
-        "pos_zh": "動詞",
-        "example": {
-         "th": "กระเป๋าตังค์หายครับ",
-         "rom": "grà-bpǎo dtang hǎai khráp",
-         "zh": "錢包唔見咗。"
-        },
-        "note_zh": "หาย係口語講法：กระเป๋าตังค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
+        "th": "ของ",
+        "rom": "khǒong",
+        "zh": "嘅"
        },
        {
-        "th": "ไป",
-        "rom": "bpai",
-        "zh": "去",
-        "pos_zh": "動詞",
-        "example": {
-         "th": "ไปไหนคะ",
-         "rom": "bpai nǎi khá",
-         "zh": "去邊呀？"
-        },
-        "note_zh": "去+地方；問人去邊就係ไปไหน，本地人成日省略主語直接問。"
+        "th": "ฉัน",
+        "rom": "chǎn",
+        "zh": "我（女講）",
+        "th_m": "ผม",
+        "rom_m": "phǒm",
+        "zh_m": "我（男講）"
+       },
+       {
+        "th": "คือ",
+        "rom": "khuue",
+        "zh": "係"
+       },
+       {
+        "th": "ความสูง",
+        "rom": "khwaam-sǔung",
+        "zh": "高度／高處"
        }
-      ]
+      ],
+      "th_m": "ความกลัวของผมคือความสูงครับ",
+      "rom_m": "khwaam-glua khǒong phǒm khuue khwaam-sǔung khráp"
      },
      "note_zh": "กลัว 係驚，ความกลัว 係恐懼感。"
     },
@@ -42966,47 +42837,48 @@
      "zh": "憤怒",
      "pos_zh": "名詞",
      "example": {
-      "th": "ความโกรธไม่ดี",
-      "rom": "khwaam-gròot mâi dii",
-      "zh": "憤怒唔好。",
+      "th": "อย่าเก็บความโกรธไว้ค่ะ คุยกันดีๆ ค่ะ",
+      "rom": "yàa gèp khwaam-gròot wái khâ khui gan dii-dii khâ",
+      "zh": "唔好收埋啲嬲，好好傾下。",
       "words": [
+       {
+        "th": "อย่า",
+        "rom": "yàa",
+        "zh": "唔好"
+       },
+       {
+        "th": "เก็บ",
+        "rom": "gèp",
+        "zh": "收埋"
+       },
        {
         "th": "ความโกรธ",
         "rom": "khwaam-gròot",
-        "zh": "憤怒",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ความโกรธไม่ดี",
-         "rom": "khwaam-gròot mâi dii",
-         "zh": "憤怒唔好。"
-        },
-        "note_zh": "โกรธ 係嬲，講感受用得着。"
+        "zh": "憤怒／嬲"
        },
        {
-        "th": "ไม่",
-        "rom": "mâi",
-        "zh": "唔",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "ไม่ไปค่ะ",
-         "rom": "mâi bpai khâ",
-         "zh": "唔去。"
-        },
-        "note_zh": "否定最基本，放動詞前面。"
+        "th": "ไว้",
+        "rom": "wái",
+        "zh": "住（保留）"
        },
        {
-        "th": "ดี",
-        "rom": "dii",
-        "zh": "好",
-        "pos_zh": "形容詞",
-        "example": {
-         "th": "ดีมากค่ะ",
-         "rom": "dii mâak khâ",
-         "zh": "好好。"
-        },
-        "note_zh": "形容詞放名詞後面：ของดี=好嘢；ดีมาก=好好，มาก放後面加強。"
+        "th": "คุย",
+        "rom": "khui",
+        "zh": "傾"
+       },
+       {
+        "th": "กัน",
+        "rom": "gan",
+        "zh": "一齊"
+       },
+       {
+        "th": "ดีๆ",
+        "rom": "dii-dii",
+        "zh": "好好哋"
        }
-      ]
+      ],
+      "th_m": "อย่าเก็บความโกรธไว้ครับ คุยกันดีๆ ครับ",
+      "rom_m": "yàa gèp khwaam-gròot wái khráp khui gan dii-dii khráp"
      },
      "note_zh": "โกรธ 係嬲，講感受用得着。"
     },
@@ -43017,47 +42889,38 @@
      "zh": "疲累",
      "pos_zh": "名詞",
      "example": {
-      "th": "ความเหนื่อยหายแล้ว",
-      "rom": "khwaam-nùueai hǎai láew",
-      "zh": "疲累消失咗。",
+      "th": "พักผ่อนแล้วความเหนื่อยหายไปค่ะ",
+      "rom": "phák-phòon láew khwaam-nùueai hǎai bpai khâ",
+      "zh": "休息咗之後，疲累消失晒。",
       "words": [
        {
-        "th": "ความเหนื่อย",
-        "rom": "khwaam-nùueai",
-        "zh": "疲累",
-        "pos_zh": "名詞",
-        "example": {
-         "th": "ความเหนื่อยหายแล้ว",
-         "rom": "khwaam-nùueai hǎai láew",
-         "zh": "疲累消失咗。"
-        },
-        "note_zh": "เหนื่อย 係攰，本地人成日講 เหนื่อยจัง。"
-       },
-       {
-        "th": "หาย",
-        "rom": "hǎai",
-        "zh": "消失／冇咗（呢度係消失咗）",
-        "pos_zh": "動詞",
-        "example": {
-         "th": "กระเป๋าตังค์หายครับ",
-         "rom": "grà-bpǎo dtang hǎai khráp",
-         "zh": "錢包唔見咗。"
-        },
-        "note_zh": "หาย係口語講法：กระเป๋าตังค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
+        "th": "พักผ่อน",
+        "rom": "phák-phòon",
+        "zh": "休息"
        },
        {
         "th": "แล้ว",
         "rom": "láew",
-        "zh": "然後／已經",
-        "pos_zh": "連接詞",
-        "example": {
-         "th": "กินข้าวแล้วไปเดินเล่น",
-         "rom": "gin khâao láew bpai doen-lên",
-         "zh": "食完飯去行下。"
-        },
-        "note_zh": "亦可表示「已經」：กินแล้ว = 食咗。"
+        "zh": "之後／啦"
+       },
+       {
+        "th": "ความเหนื่อย",
+        "rom": "khwaam-nùueai",
+        "zh": "疲累"
+       },
+       {
+        "th": "หาย",
+        "rom": "hǎai",
+        "zh": "消失"
+       },
+       {
+        "th": "ไป",
+        "rom": "bpai",
+        "zh": "去（หายไป＝消失咗）"
        }
-      ]
+      ],
+      "th_m": "พักผ่อนแล้วความเหนื่อยหายไปครับ",
+      "rom_m": "phák-phòon láew khwaam-nùueai hǎai bpai khráp"
      },
      "note_zh": "เหนื่อย 係攰，本地人成日講 เหนื่อยจัง。"
     }
@@ -43451,9 +43314,11 @@
         "zh": "飲管",
         "pos_zh": "名詞",
         "example": {
-         "th": "ขอหลอดหน่อยค่ะ",
-         "rom": "khǒo lòot nòi khâ",
-         "zh": "唔該俾支飲管我。"
+         "th": "ขอน้ำส้มหนึ่งแก้วค่ะ ขอหลอดหน่อยค่ะ",
+         "rom": "khǒo náam-sôm nùeng gâaew khâ khǒo lòot nòi khâ",
+         "zh": "唔該一杯橙汁，俾埋支飲管我。",
+         "th_m": "ขอน้ำส้มหนึ่งแก้วครับ ขอหลอดหน่อยครับ",
+         "rom_m": "khǒo náam-sôm nùeng gâaew khráp khǒo lòot nòi khráp"
         },
         "note_zh": "凍飲常用。"
        },
@@ -43547,9 +43412,11 @@
         "zh": "牙籤",
         "pos_zh": "名詞",
         "example": {
-         "th": "ขอไม้จิ้มฟันหน่อยค่ะ",
-         "rom": "khǒo mái jîm fan nòi khâ",
-         "zh": "唔該俾支牙籤我。"
+         "th": "กินเสร็จแล้วค่ะ ขอไม้จิ้มฟันหน่อยค่ะ",
+         "rom": "gin sèt láew khâ khǒo mái jîm fan nòi khâ",
+         "zh": "食完啦，唔該俾支牙籤我。",
+         "th_m": "กินเสร็จแล้วครับ ขอไม้จิ้มฟันหน่อยครับ",
+         "rom_m": "gin sèt láew khráp khǒo mái jîm fan nòi khráp"
         },
         "note_zh": "食完嘢用。"
        },
@@ -43626,14 +43493,14 @@
     {
      "id": "w-0799",
      "th": "กระป๋อง",
-     "rom": "grà-pǒng",
+     "rom": "grà-bpǒng",
      "zh": "罐",
      "pos_zh": "名詞",
      "example": {
       "th": "ขอโค้กกระป๋องหนึ่งค่ะ",
-      "rom": "khǒo khóok grà-pǒng nùeng khâ",
+      "rom": "khǒo khóok grà-bpǒng nùeng khâ",
       "th_m": "ขอโค้กกระป๋องหนึ่งครับ",
-      "rom_m": "khǒo khóok grà-pǒng nùeng khráp",
+      "rom_m": "khǒo khóok grà-bpǒng nùeng khráp",
       "zh": "唔該一罐可樂。",
       "words": [
        {
@@ -43655,12 +43522,12 @@
        },
        {
         "th": "กระป๋อง",
-        "rom": "grà-pǒng",
+        "rom": "grà-bpǒng",
         "zh": "罐",
         "pos_zh": "名詞",
         "example": {
          "th": "ขอโค้กกระป๋องหนึ่งค่ะ",
-         "rom": "khǒo khóok grà-pǒng nùeng khâ",
+         "rom": "khǒo khóok grà-bpǒng nùeng khâ",
          "zh": "唔該一罐可樂。"
         },
         "note_zh": "罐裝飲品用。"
@@ -44050,7 +43917,7 @@
         "example": {
          "th": "มันอยู่ที่บ้าน",
          "rom": "man yùu thîi bâan",
-         "zh": "佢（隻狗）喺屋企。"
+         "zh": "佢喺屋企。"
         },
         "note_zh": "指物件、動物正常；指人好粗俗，唔好用嚟講人。"
        },
@@ -45066,7 +44933,7 @@
         "example": {
          "th": "มันอยู่ที่บ้าน",
          "rom": "man yùu thîi bâan",
-         "zh": "佢（隻狗）喺屋企。"
+         "zh": "佢喺屋企。"
         },
         "note_zh": "指物件、動物正常；指人好粗俗，唔好用嚟講人。"
        },
@@ -45129,9 +44996,11 @@
         "zh": "腳（大髀至腳）",
         "pos_zh": "名詞",
         "example": {
-         "th": "ขาเจ็บค่ะ",
-         "rom": "khǎa jèp khâ",
-         "zh": "隻腳痛。"
+         "th": "ขาเจ็บค่ะ วันนี้เดินเยอะค่ะ",
+         "rom": "khǎa jèp khâ wan-níi doen yóe khâ",
+         "zh": "隻腳痛，今日行咗好多。",
+         "th_m": "ขาเจ็บครับ วันนี้เดินเยอะครับ",
+         "rom_m": "khǎa jèp khráp wan-níi doen yóe khráp"
         },
         "note_zh": "ขา 包括大髀同小腿。"
        },
@@ -45158,9 +45027,9 @@
     {
      "id": "w-0828",
      "example": {
-      "rom": "ao gǔai-dtǐiao ruea khâ",
+      "rom": "ao gǔai-dtǐiao rûuea khâ",
       "th_m": "เอาก๋วยเตี๋ยวเรือครับ",
-      "rom_m": "ao gǔai-dtǐiao ruea khráp",
+      "rom_m": "ao gǔai-dtǐiao rûuea khráp",
       "th": "เอาก๋วยเตี๋ยวเรือค่ะ",
       "zh": "要船麵。",
       "words": [
@@ -45178,13 +45047,13 @@
        },
        {
         "example": {
-         "rom": "ao gǔai-dtǐiao ruea khâ",
+         "rom": "ao gǔai-dtǐiao rûuea khâ",
          "th": "เอาก๋วยเตี๋ยวเรือค่ะ",
          "zh": "要船麵。"
         },
         "note_zh": "細碗濃湯麵，本地人一次食幾碗。",
         "pos_zh": "名詞",
-        "rom": "gǔai-dtǐiao ruea",
+        "rom": "gǔai-dtǐiao rûuea",
         "th": "ก๋วยเตี๋ยวเรือ",
         "zh": "船麵（濃湯牛肉/豬肉麵，微辣）"
        }
@@ -45192,7 +45061,7 @@
      },
      "note_zh": "細碗濃湯麵，本地人一次食幾碗。",
      "pos_zh": "名詞",
-     "rom": "gǔai-dtǐiao ruea",
+     "rom": "gǔai-dtǐiao rûuea",
      "th": "ก๋วยเตี๋ยวเรือ",
      "zh": "船麵（濃湯牛肉/豬肉麵，微辣）"
     },
@@ -45498,21 +45367,21 @@
     {
      "id": "w-0834",
      "example": {
-      "rom": "sôm-dtam puu bplaa-ráa phèt mâak khâ",
+      "rom": "sôm-dtam bpuu bplaa-ráa phèt mâak khâ",
       "th_m": "ส้มตำปูปลาร้าเผ็ดมากครับ",
-      "rom_m": "sôm-dtam puu bplaa-ráa phèt mâak khráp",
+      "rom_m": "sôm-dtam bpuu bplaa-ráa phèt mâak khráp",
       "th": "ส้มตำปูปลาร้าเผ็ดมากค่ะ",
       "zh": "蟹魚露木瓜沙律好辣。",
       "words": [
        {
         "example": {
-         "rom": "sôm-dtam puu bplaa-ráa phèt mâak khâ",
+         "rom": "sôm-dtam bpuu bplaa-ráa phèt mâak khâ",
          "th": "ส้มตำปูปลาร้าเผ็ดมากค่ะ",
          "zh": "蟹魚露木瓜沙律好辣。"
         },
         "note_zh": "東北正宗版，魚露味好重，第一次食要小心。",
         "pos_zh": "名詞",
-        "rom": "sôm-dtam puu bplaa-ráa",
+        "rom": "sôm-dtam bpuu bplaa-ráa",
         "th": "ส้มตำปูปลาร้า",
         "zh": "蟹魚露木瓜沙律（辣，味濃）"
        },
@@ -45544,7 +45413,7 @@
      },
      "note_zh": "東北正宗版，魚露味好重，第一次食要小心。",
      "pos_zh": "名詞",
-     "rom": "sôm-dtam puu bplaa-ráa",
+     "rom": "sôm-dtam bpuu bplaa-ráa",
      "th": "ส้มตำปูปลาร้า",
      "zh": "蟹魚露木瓜沙律（辣，味濃）"
     },
@@ -45732,9 +45601,9 @@
     {
      "id": "w-0838",
      "example": {
-      "rom": "ao tôm khàa gài khâ",
+      "rom": "ao dtôm khàa gài khâ",
       "th_m": "เอาต้มข่าไก่ครับ",
-      "rom_m": "ao tôm khàa gài khráp",
+      "rom_m": "ao dtôm khàa gài khráp",
       "th": "เอาต้มข่าไก่ค่ะ",
       "zh": "要椰汁雞湯。",
       "words": [
@@ -45752,13 +45621,13 @@
        },
        {
         "example": {
-         "rom": "ao tôm khàa gài khâ",
+         "rom": "ao dtôm khàa gài khâ",
          "th": "เอาต้มข่าไก่ค่ะ",
          "zh": "要椰汁雞湯。"
         },
         "note_zh": "比冬蔭溫和，椰汁味濃。",
         "pos_zh": "名詞",
-        "rom": "tôm khàa gài",
+        "rom": "dtôm khàa gài",
         "th": "ต้มข่าไก่",
         "zh": "椰汁雞湯（微辣，香）"
        }
@@ -45766,7 +45635,7 @@
      },
      "note_zh": "比冬蔭溫和，椰汁味濃。",
      "pos_zh": "名詞",
-     "rom": "tôm khàa gài",
+     "rom": "dtôm khàa gài",
      "th": "ต้มข่าไก่",
      "zh": "椰汁雞湯（微辣，香）"
     },
@@ -46067,9 +45936,11 @@
         "zh": "前面／面（ราดหน้า係菜名）",
         "pos_zh": "名詞",
         "example": {
-         "th": "หน้าแดงเลย",
-         "rom": "nâa daeng loei",
-         "zh": "塊面紅晒啦。"
+         "th": "ล้างหน้าแล้วค่ะ สดชื่นดีค่ะ",
+         "rom": "láang nâa láew khâ sòt-chûuen dii khâ",
+         "zh": "洗咗面啦，好清爽。",
+         "th_m": "ล้างหน้าแล้วครับ สดชื่นดีครับ",
+         "rom_m": "láang nâa láew khráp sòt-chûuen dii khráp"
         },
         "note_zh": "日常講面色、面紅都用 หน้า。"
        },
@@ -46548,9 +46419,11 @@
         "zh": "喉嚨／頸（เจ็บคอ＝喉嚨痛）",
         "pos_zh": "名詞",
         "example": {
-         "th": "คอยาวดี",
-         "rom": "khoo yaao dii",
-         "zh": "條頸幾長。"
+         "th": "เจ็บคอมากค่ะ ขอน้ำอุ่นหน่อยค่ะ",
+         "rom": "jèp khoo mâak khâ khǒo náam ùn nòi khâ",
+         "zh": "喉嚨好痛，唔該俾杯暖水我。",
+         "th_m": "เจ็บคอมากครับ ขอน้ำอุ่นหน่อยครับ",
+         "rom_m": "jèp khoo mâak khráp khǒo náam ùn nòi khráp"
         },
         "note_zh": "เจ็บคอ 係喉嚨痛，คอ 亦指喉嚨一帶。"
        },
@@ -46717,9 +46590,9 @@
     {
      "id": "w-0857",
      "example": {
-      "rom": "ao bua loi khâ",
+      "rom": "ao bua-looi khâ",
       "th_m": "เอาบัวลอยครับ",
-      "rom_m": "ao bua loi khráp",
+      "rom_m": "ao bua-looi khráp",
       "th": "เอาบัวลอยค่ะ",
       "zh": "要椰汁湯圓。",
       "words": [
@@ -46737,13 +46610,13 @@
        },
        {
         "example": {
-         "rom": "ao bua loi khâ",
+         "rom": "ao bua-looi khâ",
          "th": "เอาบัวลอยค่ะ",
          "zh": "要椰汁湯圓。"
         },
         "note_zh": "細細粒湯圓浸椰汁，暖笠笠。",
         "pos_zh": "名詞",
-        "rom": "bua loi",
+        "rom": "bua-looi",
         "th": "บัวลอย",
         "zh": "椰汁湯圓（甜品）"
        }
@@ -46751,16 +46624,16 @@
      },
      "note_zh": "細細粒湯圓浸椰汁，暖笠笠。",
      "pos_zh": "名詞",
-     "rom": "bua loi",
+     "rom": "bua-looi",
      "th": "บัวลอย",
      "zh": "椰汁湯圓（甜品）"
     },
     {
      "id": "w-0858",
      "example": {
-      "rom": "ao tháp-thim gròp khâ",
+      "rom": "ao tháp-thim gròop khâ",
       "th_m": "เอาทับทิมกรอบครับ",
-      "rom_m": "ao tháp-thim gròp khráp",
+      "rom_m": "ao tháp-thim gròop khráp",
       "th": "เอาทับทิมกรอบค่ะ",
       "zh": "要紅寶石甜品。",
       "words": [
@@ -46778,13 +46651,13 @@
        },
        {
         "example": {
-         "rom": "ao tháp-thim gròp khâ",
+         "rom": "ao tháp-thim gròop khâ",
          "th": "เอาทับทิมกรอบค่ะ",
          "zh": "要紅寶石甜品。"
         },
         "note_zh": "馬蹄粒包紅色粉皮，爽脆清甜。",
         "pos_zh": "名詞",
-        "rom": "tháp-thim gròp",
+        "rom": "tháp-thim gròop",
         "th": "ทับทิมกรอบ",
         "zh": "紅寶石甜品（椰汁馬蹄粒）"
        }
@@ -46792,7 +46665,7 @@
      },
      "note_zh": "馬蹄粒包紅色粉皮，爽脆清甜。",
      "pos_zh": "名詞",
-     "rom": "tháp-thim gròp",
+     "rom": "tháp-thim gròop",
      "th": "ทับทิมกรอบ",
      "zh": "紅寶石甜品（椰汁馬蹄粒）"
     },
@@ -47167,12 +47040,12 @@
      "pos_zh": "菜名",
      "example": {
       "th": "มื้อนี้มีของหวานด้วยนะ",
-      "rom": "múue-níi mii khǒong wǎan dûai ná",
+      "rom": "mûue-níi mii khǒong wǎan dûai ná",
       "zh": "呢餐仲有甜品。",
       "words": [
        {
         "th": "มื้อนี้",
-        "rom": "múue-níi",
+        "rom": "mûue-níi",
         "zh": "呢餐"
        },
        {
@@ -47392,14 +47265,14 @@
      "pos_zh": "菜名",
      "example": {
       "th": "ตอนเช้าชอบกินไข่ลวกสองฟองค่ะ",
-      "rom": "ton-cháao chôop gin khài lûak sǒong faawng khâ",
+      "rom": "dtoon-cháao chôop gin khài lûak sǒong foong khâ",
       "th_m": "ตอนเช้าชอบกินไข่ลวกสองฟองครับ",
-      "rom_m": "ton-cháao chôop gin khài lûak sǒong faawng khráp",
+      "rom_m": "dtoon-cháao chôop gin khài lûak sǒong foong khráp",
       "zh": "朝早鍾意食兩隻半熟蛋。",
       "words": [
        {
         "th": "ตอนเช้า",
-        "rom": "ton-cháao",
+        "rom": "dtoon-cháao",
         "zh": "朝早"
        },
        {
@@ -47432,7 +47305,7 @@
         "pos_zh": "菜名",
         "example": {
          "th": "ตอนเช้าชอบกินไข่ลวกสองฟองครับ",
-         "rom": "ton-cháao chôop gin khài lûak sǒong faawng khráp",
+         "rom": "dtoon-cháao chôop gin khài lûak sǒong foong khráp",
          "zh": "朝早鍾意食兩隻半熟蛋。"
         },
         "note_zh": "烚到蛋白半凝固、蛋黃流心嗰種，泰國早餐常見，配โจ๊ก（粥）食。"
@@ -47445,12 +47318,12 @@
        },
        {
         "th": "ฟอง",
-        "rom": "faawng",
+        "rom": "foong",
         "zh": "隻（蛋嘅量詞）",
         "pos_zh": "量詞",
         "example": {
          "th": "ไข่สองฟอง",
-         "rom": "khài sǒong faawng",
+         "rom": "khài sǒong foong",
          "zh": "兩隻蛋。"
         },
         "note_zh": "ไข่สองฟอง＝兩隻蛋；蛋用ฟอง，唔用ผล。"
@@ -47553,7 +47426,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวค่ะ",
-         "rom": "khài-jiao khâ",
+         "rom": "khài-jiiao khâ",
          "zh": "泰式煎蛋。"
         },
         "note_zh": "ไข่ 係跌聲 khài，同 ไก่ gài 雞要分清。"
@@ -47611,9 +47484,9 @@
      "pos_zh": "菜名",
      "example": {
       "th": "ข้าวขาหมูใส่ไข่พะโล้หนึ่งฟองค่ะ",
-      "rom": "khâao khǎa-mǔu sài khài phá-lóo nùeng faawng khâ",
+      "rom": "khâao khǎa-mǔu sài khài phá-lóo nùeng foong khâ",
       "th_m": "ข้าวขาหมูใส่ไข่พะโล้หนึ่งฟองครับ",
-      "rom_m": "khâao khǎa-mǔu sài khài phá-lóo nùeng faawng khráp",
+      "rom_m": "khâao khǎa-mǔu sài khài phá-lóo nùeng foong khráp",
       "zh": "一份豬腳飯加一隻滷蛋，唔該。",
       "words": [
        {
@@ -47652,7 +47525,7 @@
         "pos_zh": "菜名",
         "example": {
          "th": "ข้าวขาหมูใส่ไข่พะโล้หนึ่งฟองครับ",
-         "rom": "khâao khǎa-mǔu sài khài phá-lóo nùeng faawng khráp",
+         "rom": "khâao khǎa-mǔu sài khài phá-lóo nùeng foong khráp",
          "zh": "一份豬腳飯加一隻滷蛋，唔該。"
         },
         "note_zh": "豬腳飯、滷味入面嗰隻滷蛋；พะโล้係五香滷水。"
@@ -47671,12 +47544,12 @@
        },
        {
         "th": "ฟอง",
-        "rom": "faawng",
+        "rom": "foong",
         "zh": "隻（蛋嘅量詞）",
         "pos_zh": "量詞",
         "example": {
          "th": "ไข่สองฟอง",
-         "rom": "khài sǒong faawng",
+         "rom": "khài sǒong foong",
          "zh": "兩隻蛋。"
         },
         "note_zh": "ไข่สองฟอง＝兩隻蛋；蛋用ฟอง，唔用ผล。"
@@ -47710,7 +47583,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวค่ะ",
-         "rom": "khài-jiao khâ",
+         "rom": "khài-jiiao khâ",
          "zh": "泰式煎蛋。"
         },
         "note_zh": "ไข่ 係跌聲 khài，同 ไก่ gài 雞要分清。"
@@ -48102,22 +47975,22 @@
     {
      "id": "w-0879",
      "th": "ข้าวเกรียบปากหม้อ",
-     "rom": "khâao-grìap bpàak-mâaw",
+     "rom": "khâao-grìap bpàak-môo",
      "zh": "泰式蒸粉皮包",
      "pos_zh": "菜名",
      "example": {
       "th": "ข้าวเกรียบปากหม้อกินร้อนๆ อร่อยมาก",
-      "rom": "khâao-grìap bpàak-mâaw gin róon-róon à-ròi mâak",
+      "rom": "khâao-grìap bpàak-môo gin róon-róon à-ròi mâak",
       "zh": "蒸粉皮包趁熱食好好食。",
       "words": [
        {
         "th": "ข้าวเกรียบปากหม้อ",
-        "rom": "khâao-grìap bpàak-mâaw",
+        "rom": "khâao-grìap bpàak-môo",
         "zh": "泰式蒸粉皮包",
         "pos_zh": "菜名",
         "example": {
          "th": "ข้าวเกรียบปากหม้อกินร้อนๆ อร่อยมาก",
-         "rom": "khâao-grìap bpàak-mâaw gin róon-róon à-ròi mâak",
+         "rom": "khâao-grìap bpàak-môo gin róon-róon à-ròi mâak",
          "zh": "蒸粉皮包趁熱食好好食。"
         },
         "note_zh": "米漿蒸成薄皮包住餡，趁熱食最好味，係街頭小食。"
@@ -48175,7 +48048,7 @@
      "pos_zh": "菜名",
      "example": {
       "th": "ทอดมันปลาก้อนนี้กรอบนอกนุ่มใน",
-      "rom": "thôot man bplaa gâwn-níi gròop nâwk nûm nai",
+      "rom": "thôot man bplaa gôon-níi gròop nôok nûm nai",
       "zh": "呢塊炸魚餅外脆內軟。",
       "words": [
        {
@@ -48191,7 +48064,7 @@
         "example": {
          "th": "มันอยู่ที่บ้าน",
          "rom": "man yùu thîi bâan",
-         "zh": "佢（隻狗）喺屋企。"
+         "zh": "佢喺屋企。"
         },
         "note_zh": "指物件、動物正常；指人好粗俗，唔好用嚟講人。"
        },
@@ -48208,7 +48081,7 @@
         "zh": "魚"
        },
        {
-        "rom": "gâwn-níi",
+        "rom": "gôon-níi",
         "th": "ก้อนนี้",
         "zh": "呢塊"
        },
@@ -48218,7 +48091,7 @@
         "zh": "脆"
        },
        {
-        "rom": "nâwk",
+        "rom": "nôok",
         "th": "นอก",
         "zh": "外面（กรอบนอก＝外脆）"
        },
@@ -48246,14 +48119,14 @@
     {
      "id": "w-0881",
      "th": "ปอเปี๊ยะทอด",
-     "rom": "bpaw-bpía thôot",
+     "rom": "bpòo-bpía thôot",
      "zh": "炸春卷",
      "pos_zh": "菜名",
      "example": {
       "th": "ขอปอเปี๊ยะทอดหนึ่งจานค่ะ",
-      "rom": "khǒo bpaw-bpía thôot nùeng jaan khâ",
+      "rom": "khǒo bpòo-bpía thôot nùeng jaan khâ",
       "th_m": "ขอปอเปี๊ยะทอดหนึ่งจานครับ",
-      "rom_m": "khǒo bpaw-bpía thôot nùeng jaan khráp",
+      "rom_m": "khǒo bpòo-bpía thôot nùeng jaan khráp",
       "zh": "唔該一份炸春卷。",
       "words": [
        {
@@ -48264,12 +48137,12 @@
        },
        {
         "th": "ปอเปี๊ยะทอด",
-        "rom": "bpaw-bpía thôot",
+        "rom": "bpòo-bpía thôot",
         "zh": "炸春卷",
         "pos_zh": "菜名",
         "example": {
          "th": "ขอปอเปี๊ยะทอดหนึ่งจานครับ",
-         "rom": "khǒo bpaw-bpía thôot nùeng jaan khráp",
+         "rom": "khǒo bpòo-bpía thôot nùeng jaan khráp",
          "zh": "唔該一份炸春卷。"
         },
         "note_zh": "ทอด＝炸；生春卷（唔炸）講ปอเปี๊ยะสด。"
@@ -48334,7 +48207,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวค่ะ",
-         "rom": "khài-jiao khâ",
+         "rom": "khài-jiiao khâ",
          "zh": "泰式煎蛋。"
         },
         "note_zh": "ไข่ 係跌聲 khài，同 ไก่ gài 雞要分清。"
@@ -48573,7 +48446,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวค่ะ",
-         "rom": "khài-jiao khâ",
+         "rom": "khài-jiiao khâ",
          "zh": "泰式煎蛋。"
         },
         "note_zh": "ไข่ 係跌聲 khài，同 ไก่ gài 雞要分清。"
@@ -50056,9 +49929,9 @@
     {
      "id": "w-0910",
      "example": {
-      "rom": "ao náam dtaeng-moo bpàn khâ",
+      "rom": "ao náam dtaaeng-moo bpàn khâ",
       "th_m": "เอาน้ำแตงโมปั่นครับ",
-      "rom_m": "ao náam dtaeng-moo bpàn khráp",
+      "rom_m": "ao náam dtaaeng-moo bpàn khráp",
       "th": "เอาน้ำแตงโมปั่นค่ะ",
       "zh": "要西瓜沙冰。",
       "words": [
@@ -50076,13 +49949,13 @@
        },
        {
         "example": {
-         "rom": "ao náam dtaeng-moo bpàn khâ",
+         "rom": "ao náam dtaaeng-moo bpàn khâ",
          "th": "เอาน้ำแตงโมปั่นค่ะ",
          "zh": "要西瓜沙冰。"
         },
         "note_zh": "ปั่น＝打成沙冰，消暑一流。",
         "pos_zh": "名詞",
-        "rom": "náam dtaeng-moo bpàn",
+        "rom": "náam dtaaeng-moo bpàn",
         "th": "น้ำแตงโมปั่น",
         "zh": "西瓜沙冰"
        }
@@ -50090,7 +49963,7 @@
      },
      "note_zh": "ปั่น＝打成沙冰，消暑一流。",
      "pos_zh": "名詞",
-     "rom": "náam dtaeng-moo bpàn",
+     "rom": "náam dtaaeng-moo bpàn",
      "th": "น้ำแตงโมปั่น",
      "zh": "西瓜沙冰"
     },
@@ -51148,12 +51021,12 @@
      "pos_zh": "飲品名",
      "example": {
       "th": "ตอนเช้ากินกาแฟร้อนหนึ่งแก้ว",
-      "rom": "ton-cháao gin gaa-faae róon nùeng gâaew",
+      "rom": "dtoon-cháao gin gaa-faae róon nùeng gâaew",
       "zh": "朝早飲一杯熱咖啡。",
       "words": [
        {
         "th": "ตอนเช้า",
-        "rom": "ton-cháao",
+        "rom": "dtoon-cháao",
         "zh": "朝早"
        },
        {
@@ -51390,14 +51263,14 @@
     {
      "id": "w-0935",
      "th": "น้ำแตงโม",
-     "rom": "náam dtaeng-moo",
+     "rom": "náam dtaaeng-moo",
      "zh": "西瓜汁",
      "pos_zh": "飲品名",
      "example": {
       "th": "ขอน้ำแตงโมหนึ่งแก้วค่ะ",
-      "rom": "khǒo náam dtaeng-moo nùeng gâaew khâ",
+      "rom": "khǒo náam dtaaeng-moo nùeng gâaew khâ",
       "th_m": "ขอน้ำแตงโมหนึ่งแก้วครับ",
-      "rom_m": "khǒo náam dtaeng-moo nùeng gâaew khráp",
+      "rom_m": "khǒo náam dtaaeng-moo nùeng gâaew khráp",
       "zh": "唔該一杯西瓜汁。",
       "words": [
        {
@@ -51408,12 +51281,12 @@
        },
        {
         "th": "น้ำแตงโม",
-        "rom": "náam dtaeng-moo",
+        "rom": "náam dtaaeng-moo",
         "zh": "西瓜汁",
         "pos_zh": "飲品名",
         "example": {
          "th": "ขอน้ำแตงโมหนึ่งแก้วครับ",
-         "rom": "khǒo náam dtaeng-moo nùeng gâaew khráp",
+         "rom": "khǒo náam dtaaeng-moo nùeng gâaew khráp",
          "zh": "唔該一杯西瓜汁。"
         },
         "note_zh": "แตงโม＝西瓜；沙冰版講น้ำแตงโมปั่น。"
@@ -51454,12 +51327,12 @@
      "pos_zh": "飲品名",
      "example": {
       "th": "ตอนเช้าชอบกินนมถั่วเหลืองอุ่นๆ",
-      "rom": "ton-cháao chôop gin nom thùua-lǔueang ùn-ùn",
+      "rom": "dtoon-cháao chôop gin nom thùua-lǔueang ùn-ùn",
       "zh": "朝早鍾意飲暖暖哋豆漿。",
       "words": [
        {
         "th": "ตอนเช้า",
-        "rom": "ton-cháao",
+        "rom": "dtoon-cháao",
         "zh": "朝早"
        },
        {
@@ -51492,7 +51365,7 @@
         "pos_zh": "飲品名",
         "example": {
          "th": "ตอนเช้าชอบกินนมถั่วเหลืองอุ่นๆ",
-         "rom": "ton-cháao chôop gin nom thùua-lǔueang ùn-ùn",
+         "rom": "dtoon-cháao chôop gin nom thùua-lǔueang ùn-ùn",
          "zh": "朝早鍾意飲暖暖哋豆漿。"
         },
         "note_zh": "ถั่วเหลือง＝黃豆；泰國豆漿早餐常見，熱飲講อุ่นๆ（暖暖哋）。"
@@ -51752,7 +51625,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวค่ะ",
-         "rom": "khài-jiao khâ",
+         "rom": "khài-jiiao khâ",
          "zh": "泰式煎蛋。"
         },
         "note_zh": "ไข่ 係跌聲 khài，同 ไก่ gài 雞要分清。"
@@ -51852,7 +51725,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวค่ะ",
-         "rom": "khài-jiao khâ",
+         "rom": "khài-jiiao khâ",
          "zh": "泰式煎蛋。"
         },
         "note_zh": "ไข่ 係跌聲 khài，同 ไก่ gài 雞要分清。"
@@ -52683,12 +52556,12 @@
     {
      "id": "w-0961",
      "th": "ซอส",
-     "rom": "sáawt",
+     "rom": "sóot",
      "zh": "醬汁",
      "pos_zh": "食材",
      "example": {
       "th": "ใส่ซอสเยอะ",
-      "rom": "sài sáawt yóe",
+      "rom": "sài sóot yóe",
       "zh": "落好多醬。",
       "words": [
        {
@@ -52705,12 +52578,12 @@
        },
        {
         "th": "ซอส",
-        "rom": "sáawt",
+        "rom": "sóot",
         "zh": "醬汁",
         "pos_zh": "食材",
         "example": {
          "th": "ใส่ซอสเยอะ",
-         "rom": "sài sáawt yóe",
+         "rom": "sài sóot yóe",
          "zh": "落好多醬。"
         },
         "note_zh": "ใส่ซอสเยอะ＝落好多醬；ซอสพริก＝辣椒醬。"
@@ -53286,9 +53159,9 @@
      "pos_zh": "名詞",
      "example": {
       "th": "ขอยืมสายชาร์จหน่อยได้ไหมคะ",
-      "rom": "khǒo yueem sǎai-cháat nòi dâi mǎi khá",
+      "rom": "khǒo yuuem sǎai-cháat nòi dâi mǎi khá",
       "th_m": "ขอยืมสายชาร์จหน่อยได้ไหมครับ",
-      "rom_m": "khǒo yueem sǎai-cháat nòi dâi mǎi khráp",
+      "rom_m": "khǒo yuuem sǎai-cháat nòi dâi mǎi khráp",
       "zh": "可唔可以借充電線俾我？",
       "words": [
        {
@@ -53298,7 +53171,7 @@
        },
        {
         "th": "ยืม",
-        "rom": "yueem",
+        "rom": "yuuem",
         "zh": "借（ขอยืม＝借嚟用）"
        },
        {
@@ -53308,7 +53181,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ขอยืมสายชาร์จหน่อยได้ไหมคะ",
-         "rom": "khǒo yueem sǎai-cháat nòi dâi mǎi khá",
+         "rom": "khǒo yuuem sǎai-cháat nòi dâi mǎi khá",
          "zh": "可唔可以借充電線俾我？"
         },
         "note_zh": "ยืม 係借；借嘢加หน่อยได้ไหม好禮貌。"
@@ -53719,7 +53592,7 @@
      "id": "w-0981",
      "th": "ขนาด",
      "rom": "khà-nàat",
-     "zh": "程度／咁多（ขนาดนี้＝咁嘅程度）",
+     "zh": "大小／尺寸；程度（ขนาดนี้＝咁嘅程度）",
      "pos_zh": "名詞",
      "example": {
       "th": "ขนาดกลางค่ะ",
@@ -55063,7 +54936,7 @@
       "rom": "chék-in oon-lai láew khâ",
       "th_m": "เช็กอินออนไลน์แล้วครับ",
       "rom_m": "chék-in oon-lai láew khráp",
-      "zh": "已經網上辦理入住啦。",
+      "zh": "已經網上辦理登機手續啦。",
       "words": [
        {
         "th": "เช็กอิน",
@@ -55073,7 +54946,7 @@
         "example": {
          "th": "เช็กอินออนไลน์แล้วค่ะ",
          "rom": "chék-in oon-lai láew khâ",
-         "zh": "已經網上辦理入住啦。"
+         "zh": "已經網上辦理登機手續啦。"
         },
         "note_zh": "外來詞，機場酒店都通用。"
        },
@@ -55255,27 +55128,27 @@
     {
      "id": "w-1014",
      "th": "ตม.",
-     "rom": "too-moo",
+     "rom": "dtoo-moo",
      "zh": "入境處（移民局）",
      "pos_zh": "名詞",
      "example": {
       "th": "ตม. อยู่ตรงไหนคะ",
-      "rom": "too-moo yùu dtrong-nǎi khá",
+      "rom": "dtoo-moo yùu dtrong-nǎi khá",
       "th_m": "ตม. อยู่ตรงไหนครับ",
-      "rom_m": "too-moo yùu dtrong-nǎi khráp",
+      "rom_m": "dtoo-moo yùu dtrong-nǎi khráp",
       "zh": "入境處喺邊呀？",
       "words": [
        {
         "th": "ตม.",
-        "rom": "too-moo",
+        "rom": "dtoo-moo",
         "zh": "入境處（移民局）",
         "pos_zh": "名詞",
         "example": {
          "th": "ตม. อยู่ตรงไหนคะ",
-         "rom": "too-moo yùu dtrong-nǎi khá",
+         "rom": "dtoo-moo yùu dtrong-nǎi khá",
          "zh": "入境處喺邊呀？"
         },
-        "note_zh": "ตม. 係ตรวจคนเข้าเมือง 嘅簡寫，本地人讀 too-moo。"
+        "note_zh": "ตม. 係ตรวจคนเข้าเมือง 嘅簡寫，本地人讀 dtoo-moo。"
        },
        {
         "th": "อยู่",
@@ -55296,7 +55169,7 @@
        }
       ]
      },
-     "note_zh": "ตม. 係ตรวจคนเข้าเมือง 嘅簡寫，本地人讀 too-moo。"
+     "note_zh": "ตม. 係ตรวจคนเข้าเมือง 嘅簡寫，本地人讀 dtoo-moo。"
     },
     {
      "id": "w-1015",
@@ -55613,14 +55486,14 @@
     {
      "id": "w-1021",
      "th": "น้ำหนักเกิน",
-     "rom": "nám-nàk goen",
+     "rom": "nám-nàk gooen",
      "zh": "超重",
      "pos_zh": "形容詞",
      "example": {
       "th": "กระเป๋าน้ำหนักเกินค่ะ",
-      "rom": "grà-bpǎo nám-nàk goen khâ",
+      "rom": "grà-bpǎo nám-nàk gooen khâ",
       "th_m": "กระเป๋าน้ำหนักเกินครับ",
-      "rom_m": "grà-bpǎo nám-nàk goen khráp",
+      "rom_m": "grà-bpǎo nám-nàk gooen khráp",
       "zh": "行李超重。",
       "words": [
        {
@@ -55637,12 +55510,12 @@
        },
        {
         "th": "น้ำหนักเกิน",
-        "rom": "nám-nàk goen",
+        "rom": "nám-nàk gooen",
         "zh": "超重",
         "pos_zh": "形容詞",
         "example": {
          "th": "กระเป๋าน้ำหนักเกินค่ะ",
-         "rom": "grà-bpǎo nám-nàk goen khâ",
+         "rom": "grà-bpǎo nám-nàk gooen khâ",
          "zh": "行李超重。"
         },
         "note_zh": "เกิน 係超過，聽到呢句即係要加錢或者拎走啲嘢。"
@@ -55810,24 +55683,24 @@
     {
      "id": "w-1025",
      "th": "ผู้โดยสาร",
-     "rom": "phûu-doi-sǎan",
+     "rom": "phûu-dooi-sǎan",
      "zh": "乘客",
      "pos_zh": "名詞",
      "example": {
       "th": "ผู้โดยสารเยอะมากค่ะ",
-      "rom": "phûu-doi-sǎan yóe mâak khâ",
+      "rom": "phûu-dooi-sǎan yóe mâak khâ",
       "th_m": "ผู้โดยสารเยอะมากครับ",
-      "rom_m": "phûu-doi-sǎan yóe mâak khráp",
+      "rom_m": "phûu-dooi-sǎan yóe mâak khráp",
       "zh": "乘客好多。",
       "words": [
        {
         "th": "ผู้โดยสาร",
-        "rom": "phûu-doi-sǎan",
+        "rom": "phûu-dooi-sǎan",
         "zh": "乘客",
         "pos_zh": "名詞",
         "example": {
          "th": "ผู้โดยสารเยอะมากค่ะ",
-         "rom": "phûu-doi-sǎan yóe mâak khâ",
+         "rom": "phûu-dooi-sǎan yóe mâak khâ",
          "zh": "乘客好多。"
         },
         "note_zh": "ผู้ 係人，โดยสาร 係乘搭。"
@@ -55863,24 +55736,24 @@
     {
      "id": "w-1026",
      "th": "จุดตรวจความปลอดภัย",
-     "rom": "jùt-trùat khwaam-bplòot-phai",
+     "rom": "jùt-dtrùat khwaam-bplòot-phai",
      "zh": "安檢處",
      "pos_zh": "名詞",
      "example": {
       "th": "จุดตรวจความปลอดภัยอยู่ตรงไหนคะ",
-      "rom": "jùt-trùat khwaam-bplòot-phai yùu dtrong-nǎi khá",
+      "rom": "jùt-dtrùat khwaam-bplòot-phai yùu dtrong-nǎi khá",
       "th_m": "จุดตรวจความปลอดภัยอยู่ตรงไหนครับ",
-      "rom_m": "jùt-trùat khwaam-bplòot-phai yùu dtrong-nǎi khráp",
+      "rom_m": "jùt-dtrùat khwaam-bplòot-phai yùu dtrong-nǎi khráp",
       "zh": "安檢喺邊呀？",
       "words": [
        {
         "th": "จุดตรวจความปลอดภัย",
-        "rom": "jùt-trùat khwaam-bplòot-phai",
+        "rom": "jùt-dtrùat khwaam-bplòot-phai",
         "zh": "安檢處",
         "pos_zh": "名詞",
         "example": {
          "th": "จุดตรวจความปลอดภัยอยู่ตรงไหนคะ",
-         "rom": "jùt-trùat khwaam-bplòot-phai yùu dtrong-nǎi khá",
+         "rom": "jùt-dtrùat khwaam-bplòot-phai yùu dtrong-nǎi khá",
          "zh": "安檢喺邊呀？"
         },
         "note_zh": "ความปลอดภัย 係安全。"
@@ -55909,24 +55782,24 @@
     {
      "id": "w-1027",
      "th": "อาคารผู้โดยสาร",
-     "rom": "aa-khaan phûu-doi-sǎan",
+     "rom": "aa-khaan phûu-dooi-sǎan",
      "zh": "航站樓",
      "pos_zh": "名詞",
      "example": {
       "th": "อาคารผู้โดยสารสองอยู่ไหนคะ",
-      "rom": "aa-khaan phûu-doi-sǎan sǒong yùu nǎi khá",
+      "rom": "aa-khaan phûu-dooi-sǎan sǒong yùu nǎi khá",
       "th_m": "อาคารผู้โดยสารสองอยู่ไหนครับ",
-      "rom_m": "aa-khaan phûu-doi-sǎan sǒong yùu nǎi khráp",
+      "rom_m": "aa-khaan phûu-dooi-sǎan sǒong yùu nǎi khráp",
       "zh": "二號航站樓喺邊呀？",
       "words": [
        {
         "th": "อาคารผู้โดยสาร",
-        "rom": "aa-khaan phûu-doi-sǎan",
+        "rom": "aa-khaan phûu-dooi-sǎan",
         "zh": "航站樓",
         "pos_zh": "名詞",
         "example": {
          "th": "อาคารผู้โดยสารสองอยู่ไหนคะ",
-         "rom": "aa-khaan phûu-doi-sǎan sǒong yùu nǎi khá",
+         "rom": "aa-khaan phûu-dooi-sǎan sǒong yùu nǎi khá",
          "zh": "二號航站樓喺邊呀？"
         },
         "note_zh": "อาคาร 係大樓。"
@@ -56073,24 +55946,24 @@
     {
      "id": "w-1030",
      "th": "อัตราแลกเปลี่ยน",
-     "rom": "àt-traa lâek-bplìian",
+     "rom": "àt-traa lâaek-bplìian",
      "zh": "匯率",
      "pos_zh": "名詞",
      "example": {
       "th": "อัตราแลกเปลี่ยนเท่าไหร่คะ",
-      "rom": "àt-traa lâek-bplìian thâo-rài khá",
+      "rom": "àt-traa lâaek-bplìian thâo-rài khá",
       "th_m": "อัตราแลกเปลี่ยนเท่าไหร่ครับ",
-      "rom_m": "àt-traa lâek-bplìian thâo-rài khráp",
+      "rom_m": "àt-traa lâaek-bplìian thâo-rài khráp",
       "zh": "匯率幾多呀？",
       "words": [
        {
         "th": "อัตราแลกเปลี่ยน",
-        "rom": "àt-traa lâek-bplìian",
+        "rom": "àt-traa lâaek-bplìian",
         "zh": "匯率",
         "pos_zh": "名詞",
         "example": {
          "th": "อัตราแลกเปลี่ยนเท่าไหร่คะ",
-         "rom": "àt-traa lâek-bplìian thâo-rài khá",
+         "rom": "àt-traa lâaek-bplìian thâo-rài khá",
          "zh": "匯率幾多呀？"
         },
         "note_zh": "แลก 係換，เปลี่ยน 係變。"
@@ -56137,9 +56010,11 @@
         "zh": "俾／令",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -56215,24 +56090,24 @@
     {
      "id": "w-1033",
      "th": "ค่าธรรมเนียม",
-     "rom": "khâa-tham-má-nîam",
+     "rom": "khâa tham-má-nii-am",
      "zh": "手續費",
      "pos_zh": "名詞",
      "example": {
       "th": "ค่าธรรมเนียมเท่าไหร่คะ",
-      "rom": "khâa-tham-má-nîam thâo-rài khá",
+      "rom": "khâa tham-má-nii-am thâo-rài khá",
       "th_m": "ค่าธรรมเนียมเท่าไหร่ครับ",
-      "rom_m": "khâa-tham-má-nîam thâo-rài khráp",
+      "rom_m": "khâa tham-má-nii-am thâo-rài khráp",
       "zh": "手續費幾多呀？",
       "words": [
        {
         "th": "ค่าธรรมเนียม",
-        "rom": "khâa-tham-má-nîam",
+        "rom": "khâa tham-má-nii-am",
         "zh": "手續費",
         "pos_zh": "名詞",
         "example": {
          "th": "ค่าธรรมเนียมเท่าไหร่คะ",
-         "rom": "khâa-tham-má-nîam thâo-rài khá",
+         "rom": "khâa tham-má-nii-am thâo-rài khá",
          "zh": "手續費幾多呀？"
         },
         "note_zh": "ค่า 係費用，ค่าธรรมเนียม 兌錢撳錢都會見到。"
@@ -56489,14 +56364,14 @@
     {
      "id": "w-1039",
      "th": "แลกเงิน",
-     "rom": "lâek ngoen",
+     "rom": "lâaek ngoen",
      "zh": "換錢",
      "pos_zh": "動詞",
      "example": {
       "th": "แลกเงินที่ไหนดีคะ",
-      "rom": "lâek ngoen thîi-nǎi dii khá",
+      "rom": "lâaek ngoen thîi-nǎi dii khá",
       "th_m": "แลกเงินที่ไหนดีครับ",
-      "rom_m": "lâek ngoen thîi-nǎi dii khráp",
+      "rom_m": "lâaek ngoen thîi-nǎi dii khráp",
       "zh": "邊度換錢好呀？",
       "words": [
        {
@@ -56622,22 +56497,22 @@
     {
      "id": "w-1042",
      "th": "ถอนเงิน",
-     "rom": "thǎawn ngoen",
+     "rom": "thǒon ngoen",
      "zh": "提款、攞錢",
      "pos_zh": "金錢詞",
      "example": {
       "th": "ถอนเงินจากตู้",
-      "rom": "thǎawn ngoen jàak dtûu",
+      "rom": "thǒon ngoen jàak dtûu",
       "zh": "喺櫃員機提款。",
       "words": [
        {
         "th": "ถอน",
-        "rom": "thǎawn",
+        "rom": "thǒon",
         "zh": "提款、拎出嚟",
         "pos_zh": "口語詞",
         "example": {
          "th": "ถอนเงินจากธนาคารค่ะ",
-         "rom": "thǎawn ngoen jàak thá-naa-khaan khâ",
+         "rom": "thǒon ngoen jàak thá-naa-khaan khâ",
          "zh": "喺銀行提款。"
         },
         "note_zh": "ถอนเงิน＝提款；ทอน（找錢）聲調唔同，唔好撈亂。"
@@ -57601,24 +57476,24 @@
     {
      "id": "w-1062",
      "th": "ประชาสัมพันธ์",
-     "rom": "prà-chaa-sǎm-phan",
+     "rom": "bprà-chaa-sǎm-phan",
      "zh": "詢問處",
      "pos_zh": "名詞",
      "example": {
       "th": "ประชาสัมพันธ์อยู่ไหนคะ",
-      "rom": "prà-chaa-sǎm-phan yùu nǎi khá",
+      "rom": "bprà-chaa-sǎm-phan yùu nǎi khá",
       "th_m": "ประชาสัมพันธ์อยู่ไหนครับ",
-      "rom_m": "prà-chaa-sǎm-phan yùu nǎi khráp",
+      "rom_m": "bprà-chaa-sǎm-phan yùu nǎi khráp",
       "zh": "詢問處喺邊呀？",
       "words": [
        {
         "th": "ประชาสัมพันธ์",
-        "rom": "prà-chaa-sǎm-phan",
+        "rom": "bprà-chaa-sǎm-phan",
         "zh": "詢問處",
         "pos_zh": "名詞",
         "example": {
          "th": "ประชาสัมพันธ์อยู่ไหนคะ",
-         "rom": "prà-chaa-sǎm-phan yùu nǎi khá",
+         "rom": "bprà-chaa-sǎm-phan yùu nǎi khá",
          "zh": "詢問處喺邊呀？"
         },
         "note_zh": "商場機場嘅服務台牌會寫呢個字。"
@@ -58509,9 +58384,11 @@
         "zh": "腳掌",
         "pos_zh": "名詞",
         "example": {
-         "th": "เท้าเล็กดี",
-         "rom": "tháao lék dii",
-         "zh": "腳掌幾細。"
+         "th": "เท้าเจ็บค่ะ รองเท้าคับไปค่ะ",
+         "rom": "tháao jèp khâ roong-tháao kháp bpai khâ",
+         "zh": "腳痛，隻鞋太緊。",
+         "th_m": "เท้าเจ็บครับ รองเท้าคับไปครับ",
+         "rom_m": "tháao jèp khráp roong-tháao kháp bpai khráp"
         },
         "note_zh": "買鞋講ขนาดเท้า 係腳嘅大細。"
        },
@@ -59385,14 +59262,14 @@
     {
      "id": "w-2303",
      "th": "เปียก",
-     "rom": "pìiak",
+     "rom": "bpìiak",
      "zh": "濕",
      "pos_zh": "形容詞",
      "example": {
       "th": "เสื้อเปียกหมดเลยค่ะ",
-      "rom": "sûuea pìiak mòt loei khâ",
+      "rom": "sûuea bpìiak mòt loei khâ",
       "th_m": "เสื้อเปียกหมดเลยครับ",
-      "rom_m": "sûuea pìiak mòt loei khráp",
+      "rom_m": "sûuea bpìiak mòt loei khráp",
       "zh": "件衫濕晒啦。",
       "words": [
        {
@@ -59402,7 +59279,7 @@
        },
        {
         "th": "เปียก",
-        "rom": "pìiak",
+        "rom": "bpìiak",
         "zh": "濕"
        },
        {
@@ -62002,14 +61879,14 @@
     {
      "id": "w-1152",
      "th": "ช้อปปิ้ง",
-     "rom": "chóp-pîng",
+     "rom": "chóp-bpîng",
      "zh": "購物",
      "pos_zh": "名詞",
      "example": {
       "th": "ชอบช้อปปิ้งที่ไหนคะ",
-      "rom": "chôop chóp-pîng thîi-nǎi khá",
+      "rom": "chôop chóp-bpîng thîi-nǎi khá",
       "th_m": "ชอบช้อปปิ้งที่ไหนครับ",
-      "rom_m": "chôop chóp-pîng thîi-nǎi khráp",
+      "rom_m": "chôop chóp-bpîng thîi-nǎi khráp",
       "zh": "鍾意去邊度買嘢？",
       "words": [
        {
@@ -62026,12 +61903,12 @@
        },
        {
         "th": "ช้อปปิ้ง",
-        "rom": "chóp-pîng",
+        "rom": "chóp-bpîng",
         "zh": "購物",
         "pos_zh": "名詞",
         "example": {
          "th": "ชอบช้อปปิ้งที่ไหนครับ",
-         "rom": "chôop chóp-pîng thîi-nǎi khráp",
+         "rom": "chôop chóp-bpîng thîi-nǎi khráp",
          "zh": "鍾意去邊度買嘢？"
         },
         "note_zh": "曼谷商場好多，可以請對方推介。"
@@ -62411,9 +62288,11 @@
         "zh": "事／故事",
         "pos_zh": "名詞",
         "example": {
-         "th": "เรื่องนี้สนุก",
-         "rom": "rûueang níi sà-nùk",
-         "zh": "呢件事好有趣。"
+         "th": "เรื่องนี้สำคัญมากค่ะ คุยกันก่อนค่ะ",
+         "rom": "rûueang-níi sǎm-khan mâak khâ khui gan gòon khâ",
+         "zh": "呢件事好重要，先傾下。",
+         "th_m": "เรื่องนี้สำคัญมากครับ คุยกันก่อนครับ",
+         "rom_m": "rûueang-níi sǎm-khan mâak khráp khui gan gòon khráp"
         },
         "note_zh": "เรื่อง 泛指一件事、一個故事。"
        },
@@ -63364,7 +63243,7 @@
      "id": "w-1175",
      "th": "เรียบร้อย",
      "rom": "rîiap-róoi",
-     "zh": "好啦／整齊得體",
+     "zh": "整齊得體；斯文有禮（คุณเรียบร้อยมาก＝你好斯文有禮）；好啦／完成（เรียบร้อยแล้ว＝完成咗）",
      "pos_zh": "形容詞",
      "example": {
       "th": "คุณเรียบร้อยมากค่ะ",
@@ -63695,24 +63574,24 @@
     {
      "id": "w-1181",
      "th": "ประหม่า",
-     "rom": "prà-màa",
+     "rom": "bprà-màa",
      "zh": "緊張（怕醜）",
      "pos_zh": "形容詞",
      "example": {
       "th": "ประหม่านิดหน่อยค่ะ",
-      "rom": "prà-màa nít-nòi khâ",
+      "rom": "bprà-màa nít-nòi khâ",
       "th_m": "ประหม่านิดหน่อยครับ",
-      "rom_m": "prà-màa nít-nòi khráp",
+      "rom_m": "bprà-màa nít-nòi khráp",
       "zh": "有少少緊張。",
       "words": [
        {
         "th": "ประหม่า",
-        "rom": "prà-màa",
+        "rom": "bprà-màa",
         "zh": "緊張（怕醜）",
         "pos_zh": "形容詞",
         "example": {
          "th": "ประหม่านิดหน่อยค่ะ",
-         "rom": "prà-màa nít-nòi khâ",
+         "rom": "bprà-màa nít-nòi khâ",
          "zh": "有少少緊張。"
         },
         "note_zh": "怕醜式緊張，講出嚟反而顯得真誠可愛。"
@@ -63779,14 +63658,14 @@
     {
      "id": "w-1183",
      "th": "ห่วง",
-     "rom": "hùang",
+     "rom": "hùuang",
      "zh": "擔心",
      "pos_zh": "動詞",
      "example": {
       "th": "เป็นห่วงนะคะ",
-      "rom": "bpen hùang ná khá",
+      "rom": "bpen hùuang ná khá",
       "th_m": "เป็นห่วงนะครับ",
-      "rom_m": "bpen hùang ná khráp",
+      "rom_m": "bpen hùuang ná khráp",
       "zh": "我擔心你呀。",
       "words": [
        {
@@ -63803,12 +63682,12 @@
        },
        {
         "th": "ห่วง",
-        "rom": "hùang",
+        "rom": "hùuang",
         "zh": "擔心",
         "pos_zh": "動詞",
         "example": {
          "th": "เป็นห่วงนะคะ",
-         "rom": "bpen hùang ná khá",
+         "rom": "bpen hùuang ná khá",
          "zh": "我擔心你呀。"
         },
         "note_zh": "多數講เป็นห่วง；病咗或者夜返嗰陣講最啱。"
@@ -64081,9 +63960,11 @@
         "zh": "幸福／快樂",
         "pos_zh": "名詞",
         "example": {
-         "th": "ความสุขเล็กๆ",
-         "rom": "khwaam-sùk lék-lék",
-         "zh": "小小嘅幸福。"
+         "th": "อยู่กับครอบครัวแล้วมีความสุขมากค่ะ",
+         "rom": "yùu gàp khrôop-khrua láew mii khwaam-sùk mâak khâ",
+         "zh": "同屋企人一齊好幸福。",
+         "th_m": "อยู่กับครอบครัวแล้วมีความสุขมากครับ",
+         "rom_m": "yùu gàp khrôop-khrua láew mii khwaam-sùk mâak khráp"
         },
         "note_zh": "สุข 係快樂，ความสุข 係幸福感。"
        },
@@ -64205,24 +64086,24 @@
     {
      "id": "w-1192",
      "th": "ซึ้ง",
-     "rom": "súeng",
+     "rom": "sûeng",
      "zh": "感動",
      "pos_zh": "形容詞",
      "example": {
       "th": "ซึ้งมากเลยค่ะ",
-      "rom": "súeng mâak loei khâ",
+      "rom": "sûeng mâak loei khâ",
       "th_m": "ซึ้งมากเลยครับ",
-      "rom_m": "súeng mâak loei khráp",
+      "rom_m": "sûeng mâak loei khráp",
       "zh": "好感動呀。",
       "words": [
        {
         "th": "ซึ้ง",
-        "rom": "súeng",
+        "rom": "sûeng",
         "zh": "感動",
         "pos_zh": "形容詞",
         "example": {
          "th": "ซึ้งมากเลยค่ะ",
-         "rom": "súeng mâak loei khâ",
+         "rom": "sûeng mâak loei khâ",
          "zh": "好感動呀。"
         },
         "note_zh": "俾人嘅心意感動嗰陣講，好真誠。"
@@ -64935,9 +64816,11 @@
         "zh": "頭",
         "pos_zh": "名詞",
         "example": {
-         "th": "หัวเล็กจัง",
-         "rom": "hǔa lék jang",
-         "zh": "個頭好細呀。"
+         "th": "ปวดหัวมากค่ะ ขอยาแก้ปวดหน่อยค่ะ",
+         "rom": "bpùat hǔa mâak khâ khǒo yaa gâe-bpùat nòi khâ",
+         "zh": "好頭痛，唔該俾止痛藥我。",
+         "th_m": "ปวดหัวมากครับ ขอยาแก้ปวดหน่อยครับ",
+         "rom_m": "bpùat hǔa mâak khráp khǒo yaa gâe-bpùat nòi khráp"
         },
         "note_zh": "หัว 單用係「頭」；講頭痛用 ปวดหัว。"
        },
@@ -64959,12 +64842,12 @@
     {
      "id": "w-1203",
      "th": "ผ่อนคลาย",
-     "rom": "phàwn-khlaai",
+     "rom": "phòon-khlaai",
      "zh": "放鬆、鬆一鬆",
      "pos_zh": "情緒詞",
      "example": {
       "th": "มานวดผ่อนคลายสักหน่อย",
-      "rom": "maa nûat phàwn-khlaai sák nòi",
+      "rom": "maa nûat phòon-khlaai sák nòi",
       "zh": "嚟按摩放鬆下啦。",
       "words": [
        {
@@ -64986,12 +64869,12 @@
        },
        {
         "th": "ผ่อนคลาย",
-        "rom": "phàwn-khlaai",
+        "rom": "phòon-khlaai",
         "zh": "放鬆、鬆一鬆",
         "pos_zh": "情緒詞",
         "example": {
          "th": "มานวดผ่อนคลายสักหน่อย",
-         "rom": "maa nûat phàwn-khlaai sák nòi",
+         "rom": "maa nûat phòon-khlaai sák nòi",
          "zh": "嚟按摩放鬆下啦。"
         },
         "note_zh": "按摩、休息嗰陣用；ผ่อนคลายสักหน่อย＝放鬆一下。"
@@ -65020,12 +64903,12 @@
     {
      "id": "w-1204",
      "th": "ท้อแท้",
-     "rom": "tháw-tháe",
+     "rom": "thóo-tháe",
      "zh": "灰心、氣餒",
      "pos_zh": "情緒詞",
      "example": {
       "th": "อย่าเพิ่งท้อแท้ ค่อยๆ ปรับไป",
-      "rom": "yàa phôeng tháw-tháe khôi-khôi pràp bpai",
+      "rom": "yàa phôeng thóo-tháe khôi-khôi bpràp bpai",
       "zh": "唔好咁快灰心，慢慢調整啦。",
       "words": [
        {
@@ -65047,12 +64930,12 @@
        },
        {
         "th": "ท้อแท้",
-        "rom": "tháw-tháe",
+        "rom": "thóo-tháe",
         "zh": "灰心、氣餒",
         "pos_zh": "情緒詞",
         "example": {
          "th": "อย่าเพิ่งท้อแท้ ค่อยๆ ปรับไป",
-         "rom": "yàa phôeng tháw-tháe khôi-khôi pràp bpai",
+         "rom": "yàa phôeng thóo-tháe khôi-khôi bpràp bpai",
          "zh": "唔好咁快灰心，慢慢調整啦。"
         },
         "note_zh": "想放棄嗰陣嘅感受；鼓勵人講อย่าเพิ่งท้อแท้（唔好咁快灰心）。"
@@ -65071,7 +64954,7 @@
        },
        {
         "th": "ปรับ",
-        "rom": "pràp",
+        "rom": "bpràp",
         "zh": "罰款",
         "example_zh": "自助餐浪費罰錢"
        },
@@ -65786,9 +65669,11 @@
         "zh": "俾／讓（มีอะไรให้ช่วยไหม＝有咩幫到你）",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -66463,9 +66348,9 @@
      "pos_zh": "名詞",
      "example": {
       "th": "ช่วยหน่อยได้ไหมคะ ยกกล่องนี้ไม่ไหว",
-      "rom": "chûai nòi dâi mǎi khá yók glàwng-níi mâi wǎi",
+      "rom": "chûai nòi dâi mǎi khá yók glòng-níi mâi wǎi",
       "th_m": "ช่วยหน่อยได้ไหมครับ ยกกล่องนี้ไม่ไหว",
-      "rom_m": "chûai nòi dâi mǎi khráp yók glàwng-níi mâi wǎi",
+      "rom_m": "chûai nòi dâi mǎi khráp yók glòng-níi mâi wǎi",
       "zh": "可唔可以幫下手？我抬唔起呢箱嘢。",
       "words": [
        {
@@ -66522,7 +66407,7 @@
         "zh": "抬／拎起"
        },
        {
-        "rom": "glàwng-níi",
+        "rom": "glòng-níi",
         "th": "กล่องนี้",
         "zh": "呢箱"
        },
@@ -66632,7 +66517,7 @@
      "example": {
       "th": "เพื่อนชวนไปกินหมูกระทะ",
       "rom": "phûuean chuan bpai gin mǔu-grà-thá",
-      "zh": "朋友約去食泰式燒肉。",
+      "zh": "朋友約去食泰式烤肉火鍋。",
       "words": [
        {
         "th": "เพื่อน",
@@ -67319,12 +67204,12 @@
     {
      "id": "w-1234",
      "th": "คอยเป็นกำลังใจ",
-     "rom": "khawy bpen gam-lang-jai",
+     "rom": "khôi bpen gam-lang-jai",
      "zh": "一直支持、打氣",
      "pos_zh": "名詞",
      "example": {
       "th": "ขอบคุณที่คอยเป็นกำลังใจให้นะ",
-      "rom": "khòop-khun thîi khawy bpen gam-lang-jai hâi ná",
+      "rom": "khòop-khun thîi khôi bpen gam-lang-jai hâi ná",
       "zh": "多謝你一直支持我。",
       "words": [
        {
@@ -67347,12 +67232,12 @@
        },
        {
         "th": "คอยเป็นกำลังใจ",
-        "rom": "khawy bpen gam-lang-jai",
+        "rom": "khôi bpen gam-lang-jai",
         "zh": "一直支持、打氣",
         "pos_zh": "名詞",
         "example": {
          "th": "ขอบคุณที่คอยเป็นกำลังใจให้นะ",
-         "rom": "khòop-khun thîi khawy bpen gam-lang-jai hâi ná",
+         "rom": "khòop-khun thîi khôi bpen gam-lang-jai hâi ná",
          "zh": "多謝你一直支持我。"
         },
         "note_zh": "กำลังใจ＝鼓勵/精神支持；ขอบคุณที่คอยเป็นกำลังใจให้＝多謝你一直支持我。"
@@ -67363,9 +67248,11 @@
         "zh": "俾／令",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -67593,11 +67480,11 @@
         "zh": "消失／冇咗（呢度係消失咗）",
         "pos_zh": "動詞",
         "example": {
-         "th": "กระเป๋าตังค์หายครับ",
-         "rom": "grà-bpǎo dtang hǎai khráp",
+         "th": "กระเป๋าสตางค์หายครับ",
+         "rom": "grà-bpǎo sà-dtaang hǎai khráp",
          "zh": "錢包唔見咗。"
         },
-        "note_zh": "หาย係口語講法：กระเป๋าตังค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
+        "note_zh": "หาย係口語講法：กระเป๋าสตางค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
        },
        {
         "th": "ไป",
@@ -67643,9 +67530,11 @@
         "zh": "時間",
         "pos_zh": "名詞",
         "example": {
-         "th": "เวลาไม่พอ",
-         "rom": "wee-laa mâi phoo",
-         "zh": "時間唔夠。"
+         "th": "เวลาไม่พอค่ะ รีบหน่อยค่ะ",
+         "rom": "wee-laa mâi phoo khâ rîip nòi khâ",
+         "zh": "時間唔夠，快啲啦。",
+         "th_m": "เวลาไม่พอครับ รีบหน่อยครับ",
+         "rom_m": "wee-laa mâi phoo khráp rîip nòi khráp"
         },
         "note_zh": "มีเวลา 係有時間。"
        },
@@ -67832,10 +67721,10 @@
         "pos_zh": "語氣詞",
         "example": {
          "th": "รอแป๊บนึงนะคะ เดี๋ยวมาเลยค่ะ",
-         "rom": "roo bpáep-nueng ná khá dǐao maa loei khâ",
+         "rom": "roo bpáep-nùeng ná khá dǐao maa loei khâ",
          "zh": "等一陣，就嚟。",
          "th_m": "รอแป๊บนึงนะครับ เดี๋ยวมาเลยครับ",
-         "rom_m": "roo bpáep-nueng ná khráp dǐao maa loei khráp"
+         "rom_m": "roo bpáep-nùeng ná khráp dǐao maa loei khráp"
         },
         "note_zh": "รอแป๊บนะ＝等一陣呀；แป๊บเดียว＝一陣間。店員成日講รอแป๊บนะครับ。"
        },
@@ -68466,9 +68355,9 @@
      "pos_zh": "名詞",
      "example": {
       "th": "ชอบนวดน้ำมันค่ะ หอมแล้วก็ผ่อนคลาย",
-      "rom": "chôop nûat nám-man khâ hǒom láew gôo phàwn-khlaai",
+      "rom": "chôop nûat nám-man khâ hǒom láew gôo phòon-khlaai",
       "th_m": "ชอบนวดน้ำมันครับ หอมแล้วก็ผ่อนคลาย",
-      "rom_m": "chôop nûat nám-man khráp hǒom láew gôo phàwn-khlaai",
+      "rom_m": "chôop nûat nám-man khráp hǒom láew gôo phòon-khlaai",
       "zh": "鍾意油壓按摩，好香，又令人放鬆。",
       "words": [
        {
@@ -68483,7 +68372,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ชอบนวดน้ำมันครับ หอมแล้วก็ผ่อนคลาย",
-         "rom": "chôop nûat nám-man khráp hǒom láew gôo phàwn-khlaai",
+         "rom": "chôop nûat nám-man khráp hǒom láew gôo phòon-khlaai",
          "zh": "鍾意油壓按摩，好香，又令人放鬆。"
         },
         "note_zh": "น้ำมัน＝油；怕痛揀นวดน้ำมัน舒服啲。"
@@ -68513,12 +68402,12 @@
        },
        {
         "th": "ผ่อนคลาย",
-        "rom": "phàwn-khlaai",
+        "rom": "phòon-khlaai",
         "zh": "放鬆、鬆一鬆",
         "pos_zh": "情緒詞",
         "example": {
          "th": "มานวดผ่อนคลายสักหน่อย",
-         "rom": "maa nûat phàwn-khlaai sák nòi",
+         "rom": "maa nûat phòon-khlaai sák nòi",
          "zh": "嚟按摩放鬆下啦。"
         },
         "note_zh": "按摩、休息嗰陣用；ผ่อนคลายสักหน่อย＝放鬆一下。"
@@ -68590,9 +68479,11 @@
         "zh": "腳掌",
         "pos_zh": "名詞",
         "example": {
-         "th": "เท้าเล็กดี",
-         "rom": "tháao lék dii",
-         "zh": "腳掌幾細。"
+         "th": "เท้าเจ็บค่ะ รองเท้าคับไปค่ะ",
+         "rom": "tháao jèp khâ roong-tháao kháp bpai khâ",
+         "zh": "腳痛，隻鞋太緊。",
+         "th_m": "เท้าเจ็บครับ รองเท้าคับไปครับ",
+         "rom_m": "tháao jèp khráp roong-tháao kháp bpai khráp"
         },
         "note_zh": "買鞋講ขนาดเท้า 係腳嘅大細。"
        },
@@ -68683,7 +68574,7 @@
         "pos_zh": "身體部位",
         "example": {
          "th": "บ่าแข็งไปหมดเลยครับ นั่งนานเกินไป",
-         "rom": "bàa khǎeng bpai mòt loei khráp nâng naan goen bpai",
+         "rom": "bàa khǎeng bpai mòt loei khráp nâng naan gooen bpai",
          "zh": "膊頭硬晒，坐得太耐。"
         },
         "note_zh": "บ่า係肩膊上面嗰part；ไหล่係肩關節，兩個都指膊頭，บ่าแข็ง＝膊頭硬晒。"
@@ -68786,24 +68677,24 @@
     {
      "id": "w-1251",
      "th": "ประคบสมุนไพร",
-     "rom": "prà-khóp sà-mǔn-phrai",
+     "rom": "bprà-khóp sà-mǔn-phrai",
      "zh": "草藥熱敷",
      "pos_zh": "名詞",
      "example": {
       "th": "ประคบสมุนไพรอุ่นๆ ดีมากเลยค่ะ",
-      "rom": "prà-khóp sà-mǔn-phrai ùn-ùn dii mâak loei khâ",
+      "rom": "bprà-khóp sà-mǔn-phrai ùn-ùn dii mâak loei khâ",
       "th_m": "ประคบสมุนไพรอุ่นๆ ดีมากเลยครับ",
-      "rom_m": "prà-khóp sà-mǔn-phrai ùn-ùn dii mâak loei khráp",
+      "rom_m": "bprà-khóp sà-mǔn-phrai ùn-ùn dii mâak loei khráp",
       "zh": "暖嘅草藥熱敷好好。",
       "words": [
        {
         "th": "ประคบสมุนไพร",
-        "rom": "prà-khóp sà-mǔn-phrai",
+        "rom": "bprà-khóp sà-mǔn-phrai",
         "zh": "草藥熱敷",
         "pos_zh": "名詞",
         "example": {
          "th": "ประคบสมุนไพรอุ่นๆ ดีมากเลยครับ",
-         "rom": "prà-khóp sà-mǔn-phrai ùn-ùn dii mâak loei khráp",
+         "rom": "bprà-khóp sà-mǔn-phrai ùn-ùn dii mâak loei khráp",
          "zh": "暖嘅草藥熱敷好好。"
         },
         "note_zh": "用草藥球（ลูกประคบ）熱敷；อุ่นๆ＝暖暖哋，好舒服。"
@@ -69393,9 +69284,9 @@
      "pos_zh": "否定詞",
      "example": {
       "th": "ออกตอนนี้ไม่ทันแล้วค่ะ รถติดมาก",
-      "rom": "òok ton-níi mâi than láew khâ rót dtìt mâak",
+      "rom": "òok dtoon-níi mâi than láew khâ rót dtìt mâak",
       "th_m": "ออกตอนนี้ไม่ทันแล้วครับ รถติดมาก",
-      "rom_m": "òok ton-níi mâi than láew khráp rót dtìt mâak",
+      "rom_m": "òok dtoon-níi mâi than láew khráp rót dtìt mâak",
       "zh": "而家出門趕唔切喇，好塞車。",
       "words": [
        {
@@ -69405,7 +69296,7 @@
        },
        {
         "th": "ตอนนี้",
-        "rom": "ton-níi",
+        "rom": "dtoon-níi",
         "zh": "而家"
        },
        {
@@ -69547,7 +69438,7 @@
      "pos_zh": "否定詞",
      "example": {
       "th": "ไม่จริงหรอกมั้ง ล้อเล่นใช่ไหมคะ",
-      "rom": "mâi jing ròok mǎng láw lên châi mǎi khá",
+      "rom": "mâi jing ròok mǎng lóo lên châi mǎi khá",
       "zh": "唔係真嘅，你講笑係咪？",
       "words": [
        {
@@ -69586,7 +69477,7 @@
        },
        {
         "th": "ล้อ",
-        "rom": "láw",
+        "rom": "lóo",
         "zh": "講笑、玩（ล้อเล่น = 講笑）"
        },
        {
@@ -69627,7 +69518,7 @@
        }
       ],
       "th_m": "ไม่จริงหรอกมั้ง ล้อเล่นใช่ไหมครับ",
-      "rom_m": "mâi jing ròok mǎng láw lên châi mǎi khráp"
+      "rom_m": "mâi jing ròok mǎng lóo lên châi mǎi khráp"
      },
      "note_zh": "ไม่จริงหรอกมั้ง＝假嘅啩；講笑嗰陣講。"
     },
@@ -70182,14 +70073,14 @@
      "pos_zh": "否定詞",
      "example": {
       "th": "ตอนนี้ยังไม่หิวค่ะ เพิ่งกินมา",
-      "rom": "ton-níi yang mâi hǐu khâ phôeng gin maa",
+      "rom": "dtoon-níi yang mâi hǐu khâ phôeng gin maa",
       "th_m": "ตอนนี้ยังไม่หิวครับ เพิ่งกินมา",
-      "rom_m": "ton-níi yang mâi hǐu khráp phôeng gin maa",
+      "rom_m": "dtoon-níi yang mâi hǐu khráp phôeng gin maa",
       "zh": "而家仲未餓，啱啱食完。",
       "words": [
        {
         "th": "ตอนนี้",
-        "rom": "ton-níi",
+        "rom": "dtoon-níi",
         "zh": "而家"
        },
        {
@@ -72408,9 +72299,11 @@
         "zh": "手",
         "pos_zh": "名詞",
         "example": {
-         "th": "มือเล็กค่ะ",
-         "rom": "muue lék khâ",
-         "zh": "隻手好細。"
+         "th": "ล้างมือก่อนกินข้าวค่ะ",
+         "rom": "láang muue gòon gin khâao khâ",
+         "zh": "食飯之前洗手。",
+         "th_m": "ล้างมือก่อนกินข้าวครับ",
+         "rom_m": "láang muue gòon gin khâao khráp"
         },
         "note_zh": "洗手講 ล้างมือ。"
        },
@@ -72800,9 +72693,11 @@
         "zh": "面珠",
         "pos_zh": "身體部位",
         "example": {
-         "th": "แก้มแดงแบบนี้ น่ารักเกินไปแล้วนะ",
-         "rom": "gâem daeng bàaep-níi nâa-rák goen bpai láew ná",
-         "zh": "塊面紅成咁，太可愛啦。"
+         "th": "แก้มแดงค่ะ อายจังเลยค่ะ",
+         "rom": "gâem daeng khâ aai jang loei khâ",
+         "zh": "塊面紅晒，好怕醜呀。",
+         "th_m": "แก้มแดงครับ อายจังเลยครับ",
+         "rom_m": "gâem daeng khráp aai jang loei khráp"
         },
         "note_zh": "แก้มแดง＝面紅；讚人可愛成日講แก้ม。"
        },
@@ -72949,12 +72844,12 @@
     {
      "id": "w-1309",
      "th": "เป็นห่วงมาก",
-     "rom": "bpen hùang mâak",
+     "rom": "bpen hùuang mâak",
      "zh": "好擔心你、好掛心",
      "pos_zh": "情侶用語",
      "example": {
       "th": "เป็นห่วงมากเลยนะ",
-      "rom": "bpen hùang mâak loei ná",
+      "rom": "bpen hùuang mâak loei ná",
       "zh": "好擔心你呀。",
       "words": [
        {
@@ -72971,12 +72866,12 @@
        },
        {
         "th": "ห่วง",
-        "rom": "hùang",
+        "rom": "hùuang",
         "zh": "擔心",
         "pos_zh": "動詞",
         "example": {
          "th": "เป็นห่วงนะคะ",
-         "rom": "bpen hùang ná khá",
+         "rom": "bpen hùuang ná khá",
          "zh": "我擔心你呀。"
         },
         "note_zh": "多數講เป็นห่วง；病咗或者夜返嗰陣講最啱。"
@@ -73216,9 +73111,11 @@
         "zh": "下（呢度係下一個，唔係面）",
         "pos_zh": "名詞",
         "example": {
-         "th": "หน้าแดงเลย",
-         "rom": "nâa daeng loei",
-         "zh": "塊面紅晒啦。"
+         "th": "ล้างหน้าแล้วค่ะ สดชื่นดีค่ะ",
+         "rom": "láang nâa láew khâ sòt-chûuen dii khâ",
+         "zh": "洗咗面啦，好清爽。",
+         "th_m": "ล้างหน้าแล้วครับ สดชื่นดีครับ",
+         "rom_m": "láang nâa láew khráp sòt-chûuen dii khráp"
         },
         "note_zh": "日常講面色、面紅都用 หน้า。"
        },
@@ -73395,9 +73292,11 @@
         "zh": "時間",
         "pos_zh": "名詞",
         "example": {
-         "th": "เวลาไม่พอ",
-         "rom": "wee-laa mâi phoo",
-         "zh": "時間唔夠。"
+         "th": "เวลาไม่พอค่ะ รีบหน่อยค่ะ",
+         "rom": "wee-laa mâi phoo khâ rîip nòi khâ",
+         "zh": "時間唔夠，快啲啦。",
+         "th_m": "เวลาไม่พอครับ รีบหน่อยครับ",
+         "rom_m": "wee-laa mâi phoo khráp rîip nòi khráp"
         },
         "note_zh": "มีเวลา 係有時間。"
        },
@@ -75198,71 +75097,47 @@
     {
      "id": "w-1343",
      "th": "ภาษาต่างประเทศ",
-     "rom": "phaa-sǎa dtàang bprà-thêet",
+     "rom": "phaa-sǎa dtàang-bprà-thêet",
      "zh": "外語（統稱）",
      "pos_zh": "名詞",
      "example": {
-      "th": "เขาพูดได้หลายภาษาต่างประเทศ",
-      "rom": "khǎo phûut dâi lǎai phaa-sǎa dtàang bprà-thêet",
+      "th": "เขาพูดภาษาต่างประเทศได้หลายภาษาค่ะ",
+      "rom": "khǎo phûut phaa-sǎa dtàang-bprà-thêet dâi lǎai phaa-sǎa khâ",
       "zh": "佢識講好多外語。",
       "words": [
        {
         "th": "เขา",
         "rom": "khǎo",
-        "zh": "佢",
-        "pos_zh": "代詞",
-        "example": {
-         "th": "เขาเป็นเพื่อนฉันค่ะ",
-         "rom": "khǎo bpen phûuean chǎn khâ",
-         "zh": "佢係我朋友。"
-        },
-        "note_zh": "男女都用得，唔分性別；泰文第三身通常唔分他/她。"
+        "zh": "佢"
        },
        {
         "th": "พูด",
         "rom": "phûut",
-        "zh": "講",
-        "pos_zh": "動詞",
-        "example": {
-         "th": "พูดช้าๆ หน่อยได้ไหมคะ",
-         "rom": "phûut cháa-cháa nòi dâi mǎi khá",
-         "zh": "講慢少少得唔得？"
-        },
-        "note_zh": "พูด+語言/ช้าๆ；พูดภาษาไทย=講泰文，พูดอีกที=再講一次。"
+        "zh": "講"
+       },
+       {
+        "th": "ภาษาต่างประเทศ",
+        "rom": "phaa-sǎa dtàang-bprà-thêet",
+        "zh": "外語"
        },
        {
         "th": "ได้",
         "rom": "dâi",
-        "zh": "可以／得到",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "พูดภาษาไทยได้นิดหน่อยค่ะ",
-         "rom": "phûut phaa-sǎa thai dâi nít-nòi khâ",
-         "zh": "識講少少泰文。"
-        },
-        "note_zh": "放動詞後 = 可以/識；放前面 = 得到。"
+        "zh": "識／可以"
        },
        {
         "th": "หลาย",
         "rom": "lǎai",
-        "zh": "好多／幾"
+        "zh": "好多"
        },
        {
-        "rom": "phaa-sǎa",
         "th": "ภาษา",
+        "rom": "phaa-sǎa",
         "zh": "語言"
-       },
-       {
-        "th": "ต่าง",
-        "rom": "dtàang",
-        "zh": "唔同、外（國）"
-       },
-       {
-        "th": "ประเทศ",
-        "rom": "bprà-thêet",
-        "zh": "國家"
        }
-      ]
+      ],
+      "th_m": "เขาพูดภาษาต่างประเทศได้หลายภาษาครับ",
+      "rom_m": "khǎo phûut phaa-sǎa dtàang-bprà-thêet dâi lǎai phaa-sǎa khráp"
      },
      "note_zh": "ต่างประเทศ＝外國；พูดได้หลายภาษาต่างประเทศ＝識講好多外語。"
     }
@@ -75628,12 +75503,12 @@
     {
      "id": "w-1351",
      "th": "ป่ะ",
-     "rom": "pà",
+     "rom": "bpà",
      "zh": "嗎、去唔去？（超口語句尾）",
      "pos_zh": "語氣詞",
      "example": {
       "th": "ไปกินข้าวกันป่ะ",
-      "rom": "bpai gin khâao gan pà",
+      "rom": "bpai gin khâao gan bpà",
       "zh": "去唔去食飯呀？",
       "words": [
        {
@@ -75660,12 +75535,12 @@
        },
        {
         "th": "ป่ะ",
-        "rom": "pà",
+        "rom": "bpà",
         "zh": "嗎、去唔去？（超口語句尾）",
         "pos_zh": "語氣詞",
         "example": {
          "th": "ไปกินข้าวกันป่ะ",
-         "rom": "bpai gin khâao gan pà",
+         "rom": "bpai gin khâao gan bpà",
          "zh": "去唔去食飯呀？"
         },
         "note_zh": "ไปกินข้าวกันป่ะ＝去唔去食飯呀？只對熟朋友講，對陌生人講ไปไหม禮貌啲。"
@@ -76137,7 +76012,7 @@
      "pos_zh": "語氣詞",
      "example": {
       "th": "รอแป๊บนึงนะคะ เดี๋ยวมาเลยค่ะ",
-      "rom": "roo bpáep-nueng ná khá dǐao maa loei khâ",
+      "rom": "roo bpáep-nùeng ná khá dǐao maa loei khâ",
       "zh": "等一陣，就嚟。",
       "words": [
        {
@@ -76152,10 +76027,10 @@
         "pos_zh": "語氣詞",
         "example": {
          "th": "รอแป๊บนึงนะคะ เดี๋ยวมาเลยค่ะ",
-         "rom": "roo bpáep-nueng ná khá dǐao maa loei khâ",
+         "rom": "roo bpáep-nùeng ná khá dǐao maa loei khâ",
          "zh": "等一陣，就嚟。",
          "th_m": "รอแป๊บนึงนะครับ เดี๋ยวมาเลยครับ",
-         "rom_m": "roo bpáep-nueng ná khráp dǐao maa loei khráp"
+         "rom_m": "roo bpáep-nùeng ná khráp dǐao maa loei khráp"
         },
         "note_zh": "รอแป๊บนะ＝等一陣呀；แป๊บเดียว＝一陣間。店員成日講รอแป๊บนะครับ。"
        },
@@ -76195,7 +76070,7 @@
        }
       ],
       "th_m": "รอแป๊บนึงนะครับ เดี๋ยวมาเลยครับ",
-      "rom_m": "roo bpáep-nueng ná khráp dǐao maa loei khráp"
+      "rom_m": "roo bpáep-nùeng ná khráp dǐao maa loei khráp"
      },
      "note_zh": "รอแป๊บนะ＝等一陣呀；แป๊บเดียว＝一陣間。店員成日講รอแป๊บนะครับ。"
     },
@@ -76625,22 +76500,22 @@
     {
      "id": "w-1369",
      "th": "บ่",
-     "rom": "bàw",
+     "rom": "bòo",
      "zh": "唔、冇（東北話）",
      "pos_zh": "口語詞",
      "example": {
       "th": "บ่เป็นไร",
-      "rom": "bàw bpen rai",
+      "rom": "bòo bpen rai",
       "zh": "冇關係（東北講法）。",
       "words": [
        {
         "th": "บ่",
-        "rom": "bàw",
+        "rom": "bòo",
         "zh": "唔、冇（東北話）",
         "pos_zh": "口語詞",
         "example": {
          "th": "บ่เป็นไร",
-         "rom": "bàw bpen rai",
+         "rom": "bòo bpen rai",
          "zh": "冇關係（東北講法）。"
         },
         "note_zh": "東北話嘅「唔」；曼谷講ไม่。บ่เป็นไร＝唔緊要（東北講法）。"
@@ -76873,62 +76748,50 @@
      "zh": "講（南部話）",
      "pos_zh": "口語詞",
      "example": {
-      "th": "แหลงไทยได้",
-      "rom": "laeng thai dâi",
+      "th": "แหลงภาษาไทยได้ค่ะ",
+      "rom": "laeng phaa-sǎa thai dâi khâ",
       "zh": "識講泰文（南部講法）。",
       "words": [
        {
         "th": "แหลง",
         "rom": "laeng",
-        "zh": "講（南部話）",
-        "pos_zh": "口語詞",
-        "example": {
-         "th": "แหลงไทยได้",
-         "rom": "laeng thai dâi",
-         "zh": "識講泰文（南部講法）。"
-        },
-        "note_zh": "南部話；曼谷講พูด。แหลงไทยได้＝識講泰文（南部講法）。"
+        "zh": "講（南部話）"
        },
        {
-        "th": "ไทย",
-        "rom": "thai",
-        "zh": "泰國／泰文"
+        "th": "ภาษาไทย",
+        "rom": "phaa-sǎa thai",
+        "zh": "泰文"
        },
        {
         "th": "ได้",
         "rom": "dâi",
-        "zh": "可以／得到",
-        "pos_zh": "功能詞",
-        "example": {
-         "th": "พูดภาษาไทยได้นิดหน่อยค่ะ",
-         "rom": "phûut phaa-sǎa thai dâi nít-nòi khâ",
-         "zh": "識講少少泰文。"
-        },
-        "note_zh": "放動詞後 = 可以/識；放前面 = 得到。"
+        "zh": "識／可以"
        }
-      ]
+      ],
+      "th_m": "แหลงภาษาไทยได้ครับ",
+      "rom_m": "laeng phaa-sǎa thai dâi khráp"
      },
      "note_zh": "南部話；曼谷講พูด。แหลงไทยได้＝識講泰文（南部講法）。"
     },
     {
      "id": "w-1376",
      "th": "เหรอย",
-     "rom": "rǎwy",
+     "rom": "rǒoi",
      "zh": "好食（南部話）",
      "pos_zh": "口語詞",
      "example": {
       "th": "เหรอยมาก",
-      "rom": "rǎwy mâak",
+      "rom": "rǒoi mâak",
       "zh": "好好食（南部講法）。",
       "words": [
        {
         "th": "เหรอย",
-        "rom": "rǎwy",
+        "rom": "rǒoi",
         "zh": "好食（南部話）",
         "pos_zh": "口語詞",
         "example": {
          "th": "เหรอยมาก",
-         "rom": "rǎwy mâak",
+         "rom": "rǒoi mâak",
          "zh": "好好食（南部講法）。"
         },
         "note_zh": "南部話；曼谷講อร่อย。หรอยมาก＝好好食（南部講法）。"
@@ -77467,9 +77330,11 @@
         "zh": "胸口",
         "pos_zh": "名詞",
         "example": {
-         "th": "อกเจ็บค่ะ",
-         "rom": "òk jèp khâ",
-         "zh": "胸口痛。"
+         "th": "อกเจ็บค่ะ หายใจไม่สะดวกค่ะ",
+         "rom": "òk jèp khâ hǎai-jai mâi sà-dùuak khâ",
+         "zh": "胸口痛，唞氣唔舒服。",
+         "th_m": "อกเจ็บครับ หายใจไม่สะดวกครับ",
+         "rom_m": "òk jèp khráp hǎai-jai mâi sà-dùuak khráp"
         },
         "note_zh": "胸口唔舒服要認真講清楚，唔好忍。"
        },
@@ -77492,22 +77357,22 @@
     {
      "id": "w-1386",
      "th": "ง้อ",
-     "rom": "ngáw",
+     "rom": "ngóo",
      "zh": "氹、求和",
      "pos_zh": "口語詞",
      "example": {
       "th": "ง้อแฟนหน่อย",
-      "rom": "ngáw faen nòi",
+      "rom": "ngóo faen nòi",
       "zh": "氹下另一半。",
       "words": [
        {
         "th": "ง้อ",
-        "rom": "ngáw",
+        "rom": "ngóo",
         "zh": "氹、求和",
         "pos_zh": "口語詞",
         "example": {
          "th": "ง้อแฟนหน่อย",
-         "rom": "ngáw faen nòi",
+         "rom": "ngóo faen nòi",
          "zh": "氹下另一半。"
         },
         "note_zh": "ง้อแฟนหน่อย＝氹下另一半；嗌完交氹返對方就係ง้อ。"
@@ -77663,12 +77528,12 @@
     {
      "id": "w-1390",
      "th": "ปัง",
-     "rom": "pang",
+     "rom": "bpang",
      "zh": "好受歡迎、好厲害（俚語）",
      "pos_zh": "口語詞",
      "example": {
       "th": "ร้านนี้ปังมาก",
-      "rom": "ráan-níi pang mâak",
+      "rom": "ráan-níi bpang mâak",
       "zh": "呢間店好受歡迎。",
       "words": [
        {
@@ -77678,12 +77543,12 @@
        },
        {
         "th": "ปัง",
-        "rom": "pang",
+        "rom": "bpang",
         "zh": "好受歡迎、好厲害（俚語）",
         "pos_zh": "口語詞",
         "example": {
          "th": "ร้านนี้ปังมาก",
-         "rom": "ráan-níi pang mâak",
+         "rom": "ráan-níi bpang mâak",
          "zh": "呢間店好受歡迎。"
         },
         "note_zh": "ร้านนี้ปังมาก＝呢間店好受歡迎；年輕人俚語，讚嘢好厲害。"
@@ -77756,7 +77621,7 @@
     {
      "id": "w-1392",
      "th": "ติ่ง",
-     "rom": "tìng",
+     "rom": "dtìng",
      "zh": "狂熱粉絲、迷（俚語）",
      "pos_zh": "口語詞",
      "example": {
@@ -77790,7 +77655,7 @@
        },
        {
         "th": "ติ่ง",
-        "rom": "tìng",
+        "rom": "dtìng",
         "zh": "狂熱粉絲、迷（俚語）",
         "pos_zh": "口語詞",
         "example": {
@@ -77894,9 +77759,11 @@
         "zh": "俾…聽（เล่าให้ฟัง＝講俾你聽）",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -78477,12 +78344,12 @@
     {
      "id": "w-1402",
      "th": "ข้อมูล",
-     "rom": "khâw-muun",
+     "rom": "khôo-muun",
      "zh": "資料、資訊",
      "pos_zh": "口語詞",
      "example": {
       "th": "ขอข้อมูลอีกหน่อย",
-      "rom": "khǒo khâw-muun ìik nòi",
+      "rom": "khǒo khôo-muun ìik nòi",
       "zh": "唔該俾多啲資料我。",
       "words": [
        {
@@ -78493,12 +78360,12 @@
        },
        {
         "th": "ข้อมูล",
-        "rom": "khâw-muun",
+        "rom": "khôo-muun",
         "zh": "資料、資訊",
         "pos_zh": "口語詞",
         "example": {
          "th": "ขอข้อมูลอีกหน่อย",
-         "rom": "khǒo khâw-muun ìik nòi",
+         "rom": "khǒo khôo-muun ìik nòi",
          "zh": "唔該俾多啲資料我。"
         },
         "note_zh": "ขอข้อมูลอีกหน่อย＝唔該俾多啲資料我。"
@@ -80013,7 +79880,7 @@
         "pos_zh": "口語詞",
         "example": {
          "th": "อย่างน้อยก็โทรมาบอกกันหน่อย",
-         "rom": "yâang-nói gôo thoo maa bòok gan nòi",
+         "rom": "yàang-nói gôo thoo maa bòok gan nòi",
          "zh": "至少打電話話我知。"
         },
         "note_zh": "อย่างน้อยก็โทรมาบอกกันหน่อย＝至少都打個電話講聲。"
@@ -80276,24 +80143,24 @@
     {
      "id": "w-1429",
      "th": "ตอนนั้น",
-     "rom": "dtawn-nân",
+     "rom": "dtoon-nân",
      "zh": "嗰陣、嗰陣時",
      "pos_zh": "口語詞",
      "example": {
       "th": "ตอนนั้นฉันยังเด็กมาก",
-      "rom": "dtawn-nân chǎn yang dèk mâak",
+      "rom": "dtoon-nân chǎn yang dèk mâak",
       "th_m": "ตอนนั้นผมยังเด็กมาก",
-      "rom_m": "dtawn-nân phǒm yang dèk mâak",
+      "rom_m": "dtoon-nân phǒm yang dèk mâak",
       "zh": "嗰陣我仲好細。",
       "words": [
        {
         "th": "ตอนนั้น",
-        "rom": "dtawn-nân",
+        "rom": "dtoon-nân",
         "zh": "嗰陣、嗰陣時",
         "pos_zh": "口語詞",
         "example": {
          "th": "ตอนนั้นฉันยังเด็กมาก",
-         "rom": "dtawn-nân chǎn yang dèk mâak",
+         "rom": "dtoon-nân chǎn yang dèk mâak",
          "zh": "嗰陣我仲好細。"
         },
         "note_zh": "ตอนนั้นฉันยังเด็กมาก＝嗰陣我仲好細。ตอนนี้＝而家，ตอนนั้น＝嗰陣。"
@@ -80893,22 +80760,22 @@
     {
      "id": "w-1438",
      "th": "ส่งข้อความ",
-     "rom": "sòng khâw-khwaam",
+     "rom": "sòng khôo-khwaam",
      "zh": "傳訊息",
      "pos_zh": "口語詞",
      "example": {
       "th": "ส่งข้อความมาบอกด้วยนะ",
-      "rom": "sòng khâw-khwaam maa bòok dûai ná",
+      "rom": "sòng khôo-khwaam maa bòok dûai ná",
       "zh": "傳訊息話我知啦。",
       "words": [
        {
         "th": "ส่งข้อความ",
-        "rom": "sòng khâw-khwaam",
+        "rom": "sòng khôo-khwaam",
         "zh": "傳訊息",
         "pos_zh": "口語詞",
         "example": {
          "th": "ส่งข้อความมาบอกด้วยนะ",
-         "rom": "sòng khâw-khwaam maa bòok dûai ná",
+         "rom": "sòng khôo-khwaam maa bòok dûai ná",
          "zh": "傳訊息話我知啦。"
         },
         "note_zh": "ส่งข้อความมาบอกด้วยนะ＝記得傳訊息話我知。ข้อความ＝訊息內容。"
@@ -80994,9 +80861,11 @@
         "zh": "俾／幫（動詞+ให้＝幫對方做／俾對方）",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -81061,9 +80930,11 @@
         "zh": "俾／令",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -81092,22 +80963,22 @@
     {
      "id": "w-1441",
      "th": "คอมเมนต์",
-     "rom": "khawm-men",
+     "rom": "khoom-men",
      "zh": "留言",
      "pos_zh": "口語詞",
      "example": {
       "th": "คอมเมนต์บอกหน่อยนะ",
-      "rom": "khawm-men bòok nòi ná",
+      "rom": "khoom-men bòok nòi ná",
       "zh": "留言話我知啦。",
       "words": [
        {
         "th": "คอมเมนต์",
-        "rom": "khawm-men",
+        "rom": "khoom-men",
         "zh": "留言",
         "pos_zh": "口語詞",
         "example": {
          "th": "คอมเมนต์บอกหน่อยนะ",
-         "rom": "khawm-men bòok nòi ná",
+         "rom": "khoom-men bòok nòi ná",
          "zh": "留言話我知啦。"
         },
         "note_zh": "คอมเมนต์บอกหน่อยนะ＝留言話我知啦。"
@@ -81461,9 +81332,11 @@
         "zh": "叫／吩咐（บอกให้＝叫人做）",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -81553,22 +81426,22 @@
     {
      "id": "w-1448",
      "th": "เมื่อวานซืน",
-     "rom": "mûuea-waan-suuuen",
+     "rom": "mûuea-waan-suuen",
      "zh": "前日",
      "pos_zh": "口語詞",
      "example": {
       "th": "เมื่อวานซืนฝนตกหนักมาก",
-      "rom": "mûuea-waan-suuuen fǒn dtòk nàk mâak",
+      "rom": "mûuea-waan-suuen fǒn dtòk nàk mâak",
       "zh": "前日雨落得好大。",
       "words": [
        {
         "th": "เมื่อวานซืน",
-        "rom": "mûuea-waan-suuuen",
+        "rom": "mûuea-waan-suuen",
         "zh": "前日",
         "pos_zh": "口語詞",
         "example": {
          "th": "เมื่อวานซืนฝนตกหนักมาก",
-         "rom": "mûuea-waan-suuuen fǒn dtòk nàk mâak",
+         "rom": "mûuea-waan-suuen fǒn dtòk nàk mâak",
          "zh": "前日雨落得好大。"
         },
         "note_zh": "เมื่อวาน＝尋日，เมื่อวานซืน＝前日；มะรืนนี้＝後日，一齊記。"
@@ -82198,9 +82071,11 @@
         "zh": "下（呢度係下一個，唔係面）",
         "pos_zh": "名詞",
         "example": {
-         "th": "หน้าแดงเลย",
-         "rom": "nâa daeng loei",
-         "zh": "塊面紅晒啦。"
+         "th": "ล้างหน้าแล้วค่ะ สดชื่นดีค่ะ",
+         "rom": "láang nâa láew khâ sòt-chûuen dii khâ",
+         "zh": "洗咗面啦，好清爽。",
+         "th_m": "ล้างหน้าแล้วครับ สดชื่นดีครับ",
+         "rom_m": "láang nâa láew khráp sòt-chûuen dii khráp"
         },
         "note_zh": "日常講面色、面紅都用 หน้า。"
        },
@@ -82783,9 +82658,11 @@
         "zh": "俾／令",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
@@ -83167,9 +83044,11 @@
         "zh": "機會",
         "pos_zh": "名詞",
         "example": {
-         "th": "โอกาสดีมาก",
-         "rom": "oo-gàat dii mâak",
-         "zh": "機會好好。"
+         "th": "ขอบคุณสำหรับโอกาสค่ะ จะตั้งใจทำงานค่ะ",
+         "rom": "khòop-khun sǎm-ràp oo-gàat khâ jà dtâng-jai tham-ngaan khâ",
+         "zh": "多謝俾機會我，我會認真工作。",
+         "th_m": "ขอบคุณสำหรับโอกาสครับ จะตั้งใจทำงานครับ",
+         "rom_m": "khòop-khun sǎm-ràp oo-gàat khráp jà dtâng-jai tham-ngaan khráp"
         },
         "note_zh": "มีโอกาส 係有機會。"
        }
@@ -84048,12 +83927,12 @@
     {
      "id": "w-1489",
      "th": "ฟอง",
-     "rom": "faawng",
+     "rom": "foong",
      "zh": "隻（蛋嘅量詞）",
      "pos_zh": "量詞",
      "example": {
       "th": "ไข่สองฟอง",
-      "rom": "khài sǒong faawng",
+      "rom": "khài sǒong foong",
       "zh": "兩隻蛋。",
       "words": [
        {
@@ -84063,7 +83942,7 @@
         "pos_zh": "名詞",
         "example": {
          "th": "ไข่เจียวค่ะ",
-         "rom": "khài-jiao khâ",
+         "rom": "khài-jiiao khâ",
          "zh": "泰式煎蛋。"
         },
         "note_zh": "ไข่ 係跌聲 khài，同 ไก่ gài 雞要分清。"
@@ -84076,12 +83955,12 @@
        },
        {
         "th": "ฟอง",
-        "rom": "faawng",
+        "rom": "foong",
         "zh": "隻（蛋嘅量詞）",
         "pos_zh": "量詞",
         "example": {
          "th": "ไข่สองฟอง",
-         "rom": "khài sǒong faawng",
+         "rom": "khài sǒong foong",
          "zh": "兩隻蛋。"
         },
         "note_zh": "ไข่สองฟอง＝兩隻蛋；蛋用ฟอง，唔用ผล。"
@@ -84098,12 +83977,12 @@
      "pos_zh": "量詞",
      "example": {
       "th": "นักท่องเที่ยวกลุ่มนี้มาจากจีน",
-      "rom": "nák-thâwng-thîiao glùm-níi maa jàak jiin",
+      "rom": "nák-thôong-thîiao glùm-níi maa jàak jiin",
       "zh": "呢團旅客嚟自中國。",
       "words": [
        {
         "th": "นักท่องเที่ยว",
-        "rom": "nák-thâwng-thîiao",
+        "rom": "nák-thôong-thîiao",
         "zh": "遊客（嚟旅行）"
        },
        {
@@ -84159,11 +84038,11 @@
      "pos_zh": "量詞",
      "example": {
       "th": "ดินสอหนึ่งแท่ง",
-      "rom": "din-sǎw nùeng thâeng",
+      "rom": "din-sǒo nùeng thâeng",
       "zh": "一支鉛筆。",
       "words": [
        {
-        "rom": "din-sǎw",
+        "rom": "din-sǒo",
         "th": "ดินสอ",
         "zh": "鉛筆"
        },
@@ -84186,7 +84065,7 @@
         "pos_zh": "量詞",
         "example": {
          "th": "ดินสอหนึ่งแท่ง",
-         "rom": "din-sǎw nùeng thâeng",
+         "rom": "din-sǒo nùeng thâeng",
          "zh": "一支鉛筆。"
         },
         "note_zh": "ดินสอหนึ่งแท่ง＝一支鉛筆；長條形嘅嘢用แท่ง。"
@@ -84198,12 +84077,12 @@
     {
      "id": "w-1492",
      "th": "ก้อน",
-     "rom": "gâwn",
+     "rom": "gôon",
      "zh": "塊、舊（量詞）",
      "pos_zh": "量詞",
      "example": {
       "th": "น้ำแข็งหนึ่งก้อน",
-      "rom": "náam-khǎeng nùeng gâwn",
+      "rom": "náam-khǎeng nùeng gôon",
       "zh": "一舊冰。",
       "words": [
        {
@@ -84232,12 +84111,12 @@
        },
        {
         "th": "ก้อน",
-        "rom": "gâwn",
+        "rom": "gôon",
         "zh": "塊、舊（量詞）",
         "pos_zh": "量詞",
         "example": {
          "th": "น้ำแข็งหนึ่งก้อน",
-         "rom": "náam-khǎeng nùeng gâwn",
+         "rom": "náam-khǎeng nùeng gôon",
          "zh": "一舊冰。"
         },
         "note_zh": "น้ำแข็งหนึ่งก้อน＝一舊冰；一嚿嚿嘅嘢用ก้อน。"
@@ -84449,10 +84328,10 @@
      "zh": "唔見咗、遺失（口語）",
      "pos_zh": "動詞",
      "example": {
-      "th": "กระเป๋าตังค์หายค่ะ",
-      "rom": "grà-bpǎo dtang hǎai khâ",
-      "th_m": "กระเป๋าตังค์หายครับ",
-      "rom_m": "grà-bpǎo dtang hǎai khráp",
+      "th": "กระเป๋าสตางค์หายค่ะ",
+      "rom": "grà-bpǎo sà-dtaang hǎai khâ",
+      "th_m": "กระเป๋าสตางค์หายครับ",
+      "rom_m": "grà-bpǎo sà-dtaang hǎai khráp",
       "zh": "錢包唔見咗。",
       "words": [
        {
@@ -84461,9 +84340,9 @@
         "zh": "袋／手袋"
        },
        {
-        "th": "ตังค์",
-        "rom": "dtang",
-        "zh": "錢（口語）"
+        "th": "สตางค์",
+        "rom": "sà-dtaang",
+        "zh": "錢（สตางค์）"
        },
        {
         "th": "หาย",
@@ -84471,15 +84350,15 @@
         "zh": "唔見咗、遺失（口語）",
         "pos_zh": "動詞",
         "example": {
-         "th": "กระเป๋าตังค์หายครับ",
-         "rom": "grà-bpǎo dtang hǎai khráp",
+         "th": "กระเป๋าสตางค์หายครับ",
+         "rom": "grà-bpǎo sà-dtaang hǎai khráp",
          "zh": "錢包唔見咗。"
         },
-        "note_zh": "หาย係口語講法：กระเป๋าตังค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
+        "note_zh": "หาย係口語講法：กระเป๋าสตางค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
        }
       ]
      },
-     "note_zh": "หาย係口語講法：กระเป๋าตังค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
+     "note_zh": "หาย係口語講法：กระเป๋าสตางค์หาย＝銀包唔見咗。正式報案講สูญหาย。หาย亦解「好返、消失」，例：ปวดหัวหายแล้ว＝頭痛好返。"
     },
     {
      "id": "w-1497",
@@ -84593,9 +84472,11 @@
         "zh": "俾／幫（動詞+ให้＝幫對方做／俾對方）",
         "pos_zh": "功能詞",
         "example": {
-         "th": "ให้ฉันหน่อยค่ะ",
-         "rom": "hâi chǎn nòi khâ",
-         "zh": "俾我啦。"
+         "th": "ช่วยส่งเมนูให้ฉันหน่อยค่ะ",
+         "rom": "chûai sòng mee-nuu hâi chǎn nòi khâ",
+         "zh": "唔該傳餐牌俾我。",
+         "th_m": "ช่วยส่งเมนูให้ผมหน่อยครับ",
+         "rom_m": "chûai sòng mee-nuu hâi phǒm nòi khráp"
         },
         "note_zh": "俾嘢、請人做嘢都用；ขอ...ให้หน่อย 好禮貌。"
        },
