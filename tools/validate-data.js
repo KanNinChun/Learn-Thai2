@@ -984,6 +984,36 @@ const ROM_EXCEPTIONS = {
   }
 }
 
+/* ---------- 例句邏輯次序（第 17 點，2026-12-24 用戶捉到） ----------
+   例句前後要合邏輯：未飲唔可以讚個湯好飲先至問人攞湯勺
+   （冇勺點飲、未飲點知好飲）；落咗單先問好唔好食、問價／
+   問新唔新鮮未答就話要、落單嗰陣講「飲完好暖」都係次序
+   倒轉。機械捉唔到全部邏輯，呢度捉已知錯法嗰幾類，寫新
+   例句要自己諗一次：邊個講、咩場景、邊句先邊句後。 */
+{
+  const ILLOGICAL = [
+    [/(好好飲|好好食|味道好好)[^。？]*唔該俾[隻對個支][^。？]*(湯勺|匙|叉|筷子|碗)/,
+     "未食未飲就讚好食好飲，之後先要餐具，次序倒轉（要餐具先食到）"],
+    [/我要呢個，呢個好唔好食/, "落咗單先問好唔好食，次序倒轉"],
+    [/唔該[^。？]*，飲完/, "落單嗰陣未飲，唔可以講飲完點點"],
+    [/(新唔新鮮|幾多錢)？要(兩|半|一)/, "問新唔新鮮／問價未答就話要，應該加條件（新鮮就…／唔貴就…）"],
+    [/ซุปอร่อย[^.]*ขอช้อนซุป/, "未飲就讚個湯好飲先至要湯勺，次序倒轉"],
+  ];
+  const checkExampleLogic = (ex, ctx) => {
+    if (!ex) return;
+    for (const [re, msg] of ILLOGICAL) {
+      if (isStr(ex.zh) && re.test(ex.zh)) bad(ctx + "：例句「" + ex.zh + "」" + msg);
+      if (isStr(ex.th) && re.test(ex.th)) bad(ctx + "：例句「" + ex.th + "」" + msg);
+    }
+  };
+  for (const c of D.categories) for (const p of c.phrases) {
+    checkExampleLogic(p.example, "分類 " + c.id + "/" + p.id);
+  }
+  for (const g of V.groups) for (const w of g.words) {
+    checkExampleLogic(w.example, "詞庫 " + w.id);
+  }
+}
+
 /* ---------- registry.json 登記表要同資料一致（第 14 點） ---------- */
 {
   const expected = JSON.stringify(buildRegistry(D, V, S, G, E));
