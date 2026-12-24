@@ -800,7 +800,7 @@ const ROM_EXCEPTIONS = {
       "毛管戙", "入晒戲", "心花開", "搏命", "一般般", "勁多",
       "塞得好勁", "吹得好勁", "撳到錢", "㩒錢", "拖手", "穿得",
       "親一啖", "吉／空", "香菜", "好廢", "作嘢", "侷促"];
-    for (const k of ["zh", "zh_m", "example_zh", "answer_zh", "prompt_zh"]) {
+    for (const k of ["zh", "zh_m", "example_zh", "answer_zh", "prompt_zh", "cn"]) {
       const v = x[k];
       if (!isStr(v)) continue;
       for (const b of HK_SLANG) {
@@ -852,7 +852,45 @@ const ROM_EXCEPTIONS = {
     const [hi, lo] = [lum(gold), lum(goldSoft)].sort((a, b) => b - a);
     const ratio = (hi + 0.05) / (lo + 0.05);
     if (ratio < 4.5) bad("收藏金色對比不足 WCAG AA：" + gold + " 喺 " + goldSoft + " 上得 " + ratio.toFixed(2) + ":1，要 >= 4.5:1");
+    /* 已收藏掣：金底上面嘅字色（2026-12-24 audit：舊 #3a2703
+       喺淺色金底得 2.51:1，唔過 AA；而家用 --on-accent） */
+    const favOn = css.match(/\.spk\.act-fav\.on\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6}|var\(--on-accent\))/);
+    const onAccent = grab("--on-accent");
+    const favColor = favOn && (favOn[1].startsWith("#") ? favOn[1] : onAccent);
+    if (!favColor) bad("index.html 搵唔到 .spk.act-fav.on 字色，已收藏掣對比驗證唔到");
+    else {
+      const [hi2, lo2] = [lum(favColor), lum(gold)].sort((a, b) => b - a);
+      const ratio2 = (hi2 + 0.05) / (lo2 + 0.05);
+      if (ratio2 < 4.5) bad("已收藏掣對比不足 WCAG AA：" + favColor + " 喺金底 " + gold + " 上得 " + ratio2.toFixed(2) + ":1，要 >= 4.5:1");
+    }
   }
+}
+
+/* ---------- 拆解卡例句要含卡詞本身（第 15 點，2026-12-24 audit） ----------
+   卡嘅 example 係由詞庫條目複製入嚟，之前靠拼音配對複製，
+   近音詞撈亂咗 35 組／213 處（หน่อย 張卡例句係หวานน้อย少甜、
+   เสื้อ 張卡例句係เสือ老虎……），張卡自相矛盾。呢度捉返：
+   卡 example.th 必須含卡 th 本身。白名單係真例外：ฉัน 卡用
+   ผม 例句（男女版）、นั้น／นั่น 寫法變體、อะ／อ่ะ、ตัวเอง
+   口語縮短做เอง、นึง／หนึ่ง、ไอศกรีม 口語ไอติม、วะ／ว่ะ，
+   同含「...」嘅句型卡。 */
+{
+  const CARD_EX_OK = new Set(["ฉัน", "นั้น", "อะ", "ตัวเอง", "นึง", "ไอศกรีม", "วะ"]);
+  const walkCards = (o, where) => {
+    if (Array.isArray(o)) { o.forEach((x, i) => walkCards(x, where + "[" + i + "]")); return; }
+    if (!o || typeof o !== "object") return;
+    if (Array.isArray(o.words)) {
+      for (const c of o.words) {
+        if (c && isStr(c.th) && c.example && isStr(c.example.th)
+            && !c.th.includes("...") && !CARD_EX_OK.has(c.th)
+            && !c.example.th.includes(c.th)) {
+          bad(where + "：拆解卡「" + c.th + "」嘅例句「" + c.example.th + "」冇呢個詞，卡同例句對唔上（近音詞撈亂？）");
+        }
+      }
+    }
+    for (const [k, x] of Object.entries(o)) walkCards(x, where + "." + k);
+  };
+  walkCards([D, V, S, G, E], "data");
 }
 
 /* ---------- registry.json 登記表要同資料一致（第 14 點） ---------- */

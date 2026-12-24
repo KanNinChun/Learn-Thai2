@@ -235,7 +235,7 @@
         background: var(--gold-soft); border-color: var(--gold); color: var(--gold);
         font-weight: 700; transition: background .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease;
       }
-      .spk.act-fav.on { background: var(--gold); border-color: var(--gold); color: #3a2703; }
+      .spk.act-fav.on { background: var(--gold); border-color: var(--gold); color: var(--on-accent); } /* 已收藏：字色要用 on-accent，舊 #3a2703 喺淺色金底得 2.51:1，唔過 WCAG AA（2026-12-24 audit） */
       @media (hover: hover) {
         .spk.act-fav:hover { box-shadow: inset 0 0 0 1px var(--gold); }
       }
