@@ -16574,9 +16574,9 @@
     {
      "id": "p-1048",
      "th": "ขอส้มโอหนึ่งลูกค่ะ ช่วยปอกให้หน่อยได้ไหมคะ",
-     "rom": "khǒo sôom-oo nùeng lûuk khâ, chûai bpòok hâi nòi dâi mǎi khá",
+     "rom": "khǒo sôm-oo nùeng lûuk khâ, chûai bpòok hâi nòi dâi mǎi khá",
      "th_m": "ขอส้มโอหนึ่งลูกครับ ช่วยปอกให้หน่อยได้ไหมครับ",
-     "rom_m": "khǒo sôom-oo nùeng lûuk khráp, chûai bpòok hâi nòi dâi mǎi khráp",
+     "rom_m": "khǒo sôm-oo nùeng lûuk khráp, chûai bpòok hâi nòi dâi mǎi khráp",
      "zh": "唔該要一個柚子，可唔可以幫我剝皮？",
      "words": [
       {
@@ -16628,9 +16628,9 @@
      "note_zh": "買水果實用句：ขอ＋水果＋數量＋ลูก，再加ช่วยปอกให้หน่อยได้ไหม請檔主幫手剝皮，泰國檔口好多都肯幫。",
      "example": {
       "th": "ขอส้มโอหนึ่งลูกค่ะ ช่วยปอกให้หน่อยได้ไหมคะ ขอบคุณค่ะ",
-      "rom": "khǒo sôom-oo nùeng lûuk khâ, chûai bpòok hâi nòi dâi mǎi khá, khòop-khun khâ",
+      "rom": "khǒo sôm-oo nùeng lûuk khâ, chûai bpòok hâi nòi dâi mǎi khá, khòop-khun khâ",
       "th_m": "ขอส้มโอหนึ่งลูกครับ ช่วยปอกให้หน่อยได้ไหมครับ ขอบคุณครับ",
-      "rom_m": "khǒo sôom-oo nùeng lûuk khráp, chûai bpòok hâi nòi dâi mǎi khráp, khòop-khun khráp",
+      "rom_m": "khǒo sôm-oo nùeng lûuk khráp, chûai bpòok hâi nòi dâi mǎi khráp, khòop-khun khráp",
       "zh": "唔該要一個柚子，可唔可以幫我剝皮？多謝。",
       "words": [
        {
@@ -51944,6 +51944,427 @@
      },
      "th_m": "เดินไปไกลไหมครับ",
      "rom_m": "doen bpai glai mǎi khráp"
+    },
+    {
+     "id": "p-1050",
+     "th": "พรุ่งนี้ฉันอยากไปดูน้ำตกค่ะ",
+     "rom": "phrûng-níi chǎn yàak bpai duu náam-dtòk khâ",
+     "th_m": "พรุ่งนี้ผมอยากไปดูน้ำตกครับ",
+     "rom_m": "phrûng-níi phǒm yàak bpai duu náam-dtòk khráp",
+     "zh": "明天我想去看瀑布。",
+     "words": [
+      {
+       "th": "พรุ่งนี้",
+       "rom": "phrûng-níi",
+       "zh": "聽日"
+      },
+      {
+       "th": "ฉัน",
+       "rom": "chǎn",
+       "th_m": "ผม",
+       "rom_m": "phǒm",
+       "zh": "我（女講）",
+       "zh_m": "我（男講）"
+      },
+      {
+       "th": "อยาก",
+       "rom": "yàak",
+       "zh": "想"
+      },
+      {
+       "th": "ไป",
+       "rom": "bpai",
+       "zh": "去"
+      },
+      {
+       "th": "ดู",
+       "rom": "duu",
+       "zh": "睇"
+      },
+      {
+       "th": "น้ำตก",
+       "rom": "náam-dtòk",
+       "zh": "瀑布"
+      }
+     ],
+     "note_zh": "อยากไป＋地方＝想去某個地方，ดูน้ำตก＝看瀑布。",
+     "example": {
+      "th": "ถ้าฝนไม่ตก พรุ่งนี้ฉันอยากไปดูน้ำตกค่ะ",
+      "rom": "thâa fǒn mâi dtòk, phrûng-níi chǎn yàak bpai duu náam-dtòk khâ",
+      "th_m": "ถ้าฝนไม่ตก พรุ่งนี้ผมอยากไปดูน้ำตกครับ",
+      "rom_m": "thâa fǒn mâi dtòk, phrûng-níi phǒm yàak bpai duu náam-dtòk khráp",
+      "zh": "如果不下雨，明天我想去看瀑布。",
+      "words": [
+       {
+        "th": "ถ้า",
+        "rom": "thâa",
+        "zh": "如果"
+       },
+       {
+        "th": "ฝน",
+        "rom": "fǒn",
+        "zh": "雨"
+       },
+       {
+        "th": "ไม่",
+        "rom": "mâi",
+        "zh": "不"
+       },
+       {
+        "th": "ตก",
+        "rom": "dtòk",
+        "zh": "下（ฝนตก＝下雨）"
+       },
+       {
+        "th": "พรุ่งนี้",
+        "rom": "phrûng-níi",
+        "zh": "聽日"
+       },
+       {
+        "th": "ฉัน",
+        "rom": "chǎn",
+        "th_m": "ผม",
+        "rom_m": "phǒm",
+        "zh": "我（女講）",
+        "zh_m": "我（男講）"
+       },
+       {
+        "th": "อยาก",
+        "rom": "yàak",
+        "zh": "想"
+       },
+       {
+        "th": "ไป",
+        "rom": "bpai",
+        "zh": "去"
+       },
+       {
+        "th": "ดู",
+        "rom": "duu",
+        "zh": "睇"
+       },
+       {
+        "th": "น้ำตก",
+        "rom": "náam-dtòk",
+        "zh": "瀑布"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p-1051",
+     "th": "ทะเลสาบนี้อยู่ใกล้ที่นี่ไหมคะ",
+     "rom": "thá-lee-sàap níi yùu glâi thîi-nîi mǎi khá",
+     "th_m": "ทะเลสาบนี้อยู่ใกล้ที่นี่ไหมครับ",
+     "rom_m": "thá-lee-sàap níi yùu glâi thîi-nîi mǎi khráp",
+     "zh": "這個湖在這附近嗎？",
+     "words": [
+      {
+       "th": "ทะเลสาบ",
+       "rom": "thá-lee-sàap",
+       "zh": "湖"
+      },
+      {
+       "th": "นี้",
+       "rom": "níi",
+       "zh": "這個"
+      },
+      {
+       "th": "อยู่",
+       "rom": "yùu",
+       "zh": "在"
+      },
+      {
+       "th": "ใกล้",
+       "rom": "glâi",
+       "zh": "附近／近"
+      },
+      {
+       "th": "ที่นี่",
+       "rom": "thîi-nîi",
+       "zh": "這裏"
+      },
+      {
+       "th": "ไหม",
+       "rom": "mǎi",
+       "zh": "嗎（是非問句尾）"
+      }
+     ],
+     "note_zh": "อยู่ใกล้ที่นี่ไหม＝在這附近嗎，問景點位置常用。",
+     "example": {
+      "th": "ทะเลสาบนี้อยู่ใกล้ที่นี่ไหมคะ เดินไปถึงไหมคะ",
+      "rom": "thá-lee-sàap níi yùu glâi thîi-nîi mǎi khá, doen bpai thǔeng mǎi khá",
+      "th_m": "ทะเลสาบนี้อยู่ใกล้ที่นี่ไหมครับ เดินไปถึงไหมครับ",
+      "rom_m": "thá-lee-sàap níi yùu glâi thîi-nîi mǎi khráp, doen bpai thǔeng mǎi khráp",
+      "zh": "這個湖在這附近嗎？走路可以到嗎？",
+      "words": [
+       {
+        "th": "ทะเลสาบ",
+        "rom": "thá-lee-sàap",
+        "zh": "湖"
+       },
+       {
+        "th": "นี้",
+        "rom": "níi",
+        "zh": "這個"
+       },
+       {
+        "th": "อยู่",
+        "rom": "yùu",
+        "zh": "在"
+       },
+       {
+        "th": "ใกล้",
+        "rom": "glâi",
+        "zh": "附近／近"
+       },
+       {
+        "th": "ที่นี่",
+        "rom": "thîi-nîi",
+        "zh": "這裏"
+       },
+       {
+        "th": "ไหม",
+        "rom": "mǎi",
+        "zh": "嗎（是非問句尾）"
+       },
+       {
+        "th": "เดิน",
+        "rom": "doen",
+        "zh": "走路"
+       },
+       {
+        "th": "ไป",
+        "rom": "bpai",
+        "zh": "去"
+       },
+       {
+        "th": "ถึง",
+        "rom": "thǔeng",
+        "zh": "到"
+       },
+       {
+        "th": "ไหม",
+        "rom": "mǎi",
+        "zh": "嗎（是非問句尾）"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p-1052",
+     "th": "ช่วยถ่ายรูปให้หน่อยได้ไหมคะ ตรงสนามหญ้าสวยมากค่ะ",
+     "rom": "chûai thàai-rûup hâi nòi dâi mǎi khá, dtrong sà-nǎam-yâa sǔai mâak khâ",
+     "th_m": "ช่วยถ่ายรูปให้หน่อยได้ไหมครับ ตรงสนามหญ้าสวยมากครับ",
+     "rom_m": "chûai thàai-rûup hâi nòi dâi mǎi khráp, dtrong sà-nǎam-yâa sǔai mâak khráp",
+     "zh": "可以幫我拍照嗎？草地那邊很漂亮。",
+     "words": [
+      {
+       "th": "ช่วย",
+       "rom": "chûai",
+       "zh": "幫忙"
+      },
+      {
+       "th": "ถ่ายรูป",
+       "rom": "thàai-rûup",
+       "zh": "拍照"
+      },
+      {
+       "th": "ให้",
+       "rom": "hâi",
+       "zh": "給（幫我拍）"
+      },
+      {
+       "th": "หน่อย",
+       "rom": "nòi",
+       "zh": "一下（軟化請求）"
+      },
+      {
+       "th": "ได้ไหม",
+       "rom": "dâi mǎi",
+       "zh": "可以嗎"
+      },
+      {
+       "th": "ตรง",
+       "rom": "dtrong",
+       "zh": "那邊／位置"
+      },
+      {
+       "th": "สนามหญ้า",
+       "rom": "sà-nǎam-yâa",
+       "zh": "草地"
+      },
+      {
+       "th": "สวย",
+       "rom": "sǔai",
+       "zh": "靚"
+      },
+      {
+       "th": "มาก",
+       "rom": "mâak",
+       "zh": "很"
+      }
+     ],
+     "note_zh": "ช่วยถ่ายรูปให้หน่อยได้ไหม＝可以幫我拍照嗎，去景點最常用。",
+     "example": {
+      "th": "ช่วยถ่ายรูปให้หน่อยได้ไหมคะ ตรงสนามหญ้าสวยมากค่ะ ขอบคุณค่ะ",
+      "rom": "chûai thàai-rûup hâi nòi dâi mǎi khá, dtrong sà-nǎam-yâa sǔai mâak khâ, khòop-khun khâ",
+      "th_m": "ช่วยถ่ายรูปให้หน่อยได้ไหมครับ ตรงสนามหญ้าสวยมากครับ ขอบคุณครับ",
+      "rom_m": "chûai thàai-rûup hâi nòi dâi mǎi khráp, dtrong sà-nǎam-yâa sǔai mâak khráp, khòop-khun khráp",
+      "zh": "可以幫我拍照嗎？草地那邊很漂亮。多謝。",
+      "words": [
+       {
+        "th": "ช่วย",
+        "rom": "chûai",
+        "zh": "幫忙"
+       },
+       {
+        "th": "ถ่ายรูป",
+        "rom": "thàai-rûup",
+        "zh": "拍照"
+       },
+       {
+        "th": "ให้",
+        "rom": "hâi",
+        "zh": "給（幫我拍）"
+       },
+       {
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "一下（軟化請求）"
+       },
+       {
+        "th": "ได้ไหม",
+        "rom": "dâi mǎi",
+        "zh": "可以嗎"
+       },
+       {
+        "th": "ตรง",
+        "rom": "dtrong",
+        "zh": "那邊／位置"
+       },
+       {
+        "th": "สนามหญ้า",
+        "rom": "sà-nǎam-yâa",
+        "zh": "草地"
+       },
+       {
+        "th": "สวย",
+        "rom": "sǔai",
+        "zh": "靚"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "很"
+       },
+       {
+        "th": "ขอบคุณ",
+        "rom": "khòop-khun",
+        "zh": "多謝"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p-1053",
+     "th": "ระวังหน่อยนะคะ หินตรงนี้ลื่นมากค่ะ",
+     "rom": "rá-wang nòi ná khá, hǐn dtrong-níi lûuen mâak khâ",
+     "th_m": "ระวังหน่อยนะครับ หินตรงนี้ลื่นมากครับ",
+     "rom_m": "rá-wang nòi ná khráp, hǐn dtrong-níi lûuen mâak khráp",
+     "zh": "小心一點，這裏的石頭很滑。",
+     "words": [
+      {
+       "th": "ระวัง",
+       "rom": "rá-wang",
+       "zh": "小心"
+      },
+      {
+       "th": "หน่อย",
+       "rom": "nòi",
+       "zh": "一點"
+      },
+      {
+       "th": "นะ",
+       "rom": "ná",
+       "zh": "（軟化語氣）"
+      },
+      {
+       "th": "หิน",
+       "rom": "hǐn",
+       "zh": "石頭"
+      },
+      {
+       "th": "ตรงนี้",
+       "rom": "dtrong-níi",
+       "zh": "這裏"
+      },
+      {
+       "th": "ลื่น",
+       "rom": "lûuen",
+       "zh": "滑"
+      },
+      {
+       "th": "มาก",
+       "rom": "mâak",
+       "zh": "很"
+      }
+     ],
+     "note_zh": "ระวังหน่อยนะ＝小心一點，提醒同行的人常用。",
+     "example": {
+      "th": "ระวังหน่อยนะคะ หินตรงนี้เปียกและลื่นมากค่ะ",
+      "rom": "rá-wang nòi ná khá, hǐn dtrong-níi bpìiak láe lûuen mâak khâ",
+      "th_m": "ระวังหน่อยนะครับ หินตรงนี้เปียกและลื่นมากครับ",
+      "rom_m": "rá-wang nòi ná khráp, hǐn dtrong-níi bpìiak láe lûuen mâak khráp",
+      "zh": "小心一點，這裏的石頭很濕，很滑。",
+      "words": [
+       {
+        "th": "ระวัง",
+        "rom": "rá-wang",
+        "zh": "小心"
+       },
+       {
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "一點"
+       },
+       {
+        "th": "นะ",
+        "rom": "ná",
+        "zh": "（軟化語氣）"
+       },
+       {
+        "th": "หิน",
+        "rom": "hǐn",
+        "zh": "石頭"
+       },
+       {
+        "th": "ตรงนี้",
+        "rom": "dtrong-níi",
+        "zh": "這裏"
+       },
+       {
+        "th": "เปียก",
+        "rom": "bpìiak",
+        "zh": "濕"
+       },
+       {
+        "th": "และ",
+        "rom": "láe",
+        "zh": "和／而且"
+       },
+       {
+        "th": "ลื่น",
+        "rom": "lûuen",
+        "zh": "滑"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "很"
+       }
+      ]
+     }
     }
    ],
    "vocab": [
@@ -64980,7 +65401,7 @@
     {
      "id": "p-0572",
      "th": "ขอแสดงความยินดีในวันแต่งงานค่ะ",
-     "rom": "khǒo sà-daeng khwaam-yin-dii nai wan dtàeng-ngaan khâ",
+     "rom": "khǒo sà-daaeng khwaam-yin-dii nai wan dtàeng-ngaan khâ",
      "zh": "恭喜你結婚。",
      "words": [
       {
@@ -64990,7 +65411,7 @@
       },
       {
        "th": "แสดงความยินดี",
-       "rom": "sà-daeng khwaam-yin-dii",
+       "rom": "sà-daaeng khwaam-yin-dii",
        "zh": "致賀"
       },
       {
@@ -65012,9 +65433,9 @@
      "note_zh": "正式少少嘅結婚恭喜講法。熟人之間簡單講ยินดีด้วยค่ะ都得。",
      "example": {
       "th": "ขอแสดงความยินดีค่ะ ขอให้รักกันนานๆ ค่ะ",
-      "rom": "khǒo sà-daeng khwaam-yin-dii khâ khǒo hâi rák gan naan-naan khâ",
+      "rom": "khǒo sà-daaeng khwaam-yin-dii khâ khǒo hâi rák gan naan-naan khâ",
       "th_m": "ขอแสดงความยินดีครับ ขอให้รักกันนานๆ ครับ",
-      "rom_m": "khǒo sà-daeng khwaam-yin-dii khráp khǒo hâi rák gan naan-naan khráp",
+      "rom_m": "khǒo sà-daaeng khwaam-yin-dii khráp khǒo hâi rák gan naan-naan khráp",
       "zh": "恭喜你哋，祝你哋一直相愛。",
       "words": [
        {
@@ -65024,7 +65445,7 @@
        },
        {
         "th": "แสดงความยินดี",
-        "rom": "sà-daeng khwaam-yin-dii",
+        "rom": "sà-daaeng khwaam-yin-dii",
         "zh": "致賀"
        },
        {
@@ -65055,7 +65476,7 @@
       ]
      },
      "th_m": "ขอแสดงความยินดีในวันแต่งงานครับ",
-     "rom_m": "khǒo sà-daeng khwaam-yin-dii nai wan dtàeng-ngaan khráp"
+     "rom_m": "khǒo sà-daaeng khwaam-yin-dii nai wan dtàeng-ngaan khráp"
     }
    ],
    "vocab": [
@@ -92849,7 +93270,7 @@
     {
      "id": "p-0789",
      "th": "ไม่ได้หึงนะ แค่ถามเฉยๆ",
-     "rom": "mâi dâi hǔeng ná kháe thǎam chǒei-chǒei",
+     "rom": "mâi dâi hǔeng ná khâe thǎam chǒei-chǒei",
      "zh": "我唔係妒忌，隨口問下。",
      "words": [
       {
@@ -92871,7 +93292,7 @@
      "note_zh": "呢句多數係呷醋嗰陣死撐嘅講法，泰國人聽到都會笑：講得出口即係有少少หึง。講嗰陣要輕鬆笑住，唔好用審問口吻；真係唔安樂就坦白講好過死撐。",
      "example": {
       "th": "ไม่ได้หึงนะ แค่ถามเฉยๆ คนนั้นเพื่อนเหรอ",
-      "rom": "mâi dâi hǔeng ná kháe thǎam chǒei-chǒei khon-nân phûuean rǒe",
+      "rom": "mâi dâi hǔeng ná khâe thǎam chǒei-chǒei khon-nân phûuean rǒe",
       "zh": "我唔係妒忌，隨口問下，嗰個人係朋友？",
       "words": [
        {
@@ -118175,7 +118596,7 @@
  },
  "stats": {
   "categories": 64,
-  "phrases": 1049,
+  "phrases": 1053,
   "vocab": 787,
   "dialogues": 64,
   "dialogue_lines": 530
