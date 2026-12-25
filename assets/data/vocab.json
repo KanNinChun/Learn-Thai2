@@ -25661,9 +25661,9 @@
      "pos_zh": "名詞",
      "example": {
       "th": "แก้วมังกรสีแดงค่ะ",
-      "rom": "gâaew-mang-goon sǐi-daaeng khâ",
+      "rom": "gâaew-mang-goon sǐi-daeng khâ",
       "th_m": "แก้วมังกรสีแดงครับ",
-      "rom_m": "gâaew-mang-goon sǐi-daaeng khráp",
+      "rom_m": "gâaew-mang-goon sǐi-daeng khráp",
       "zh": "紅肉火龍果。",
       "words": [
        {
@@ -25673,14 +25673,14 @@
         "pos_zh": "名詞",
         "example": {
          "th": "แก้วมังกรสีแดงค่ะ",
-         "rom": "gâaew-mang-goon sǐi-daaeng khâ",
+         "rom": "gâaew-mang-goon sǐi-daeng khâ",
          "zh": "紅肉火龍果。"
         },
         "note_zh": "มังกร＝龍，แก้วมังกร 直譯龍珠。"
        },
        {
         "th": "สีแดง",
-        "rom": "sǐi-daaeng",
+        "rom": "sǐi-daeng",
         "zh": "紅色"
        }
       ]
@@ -36608,6 +36608,380 @@
       ]
      },
      "note_zh": "ไฟดับ 係停電/熄燈。"
+    },
+    {
+     "id": "w-2363",
+     "th": "ทะเลสาบ",
+     "rom": "thá-lee-sàap",
+     "zh": "湖",
+     "pos_zh": "名詞",
+     "example": {
+      "th": "ทะเลสาบนี้เงียบและสวยมากค่ะ",
+      "rom": "thá-lee-sàap níi ngîiap láe sǔai mâak khâ",
+      "th_m": "ทะเลสาบนี้เงียบและสวยมากครับ",
+      "rom_m": "thá-lee-sàap níi ngîiap láe sǔai mâak khráp",
+      "zh": "這個湖很安靜，也很漂亮。",
+      "words": [
+       {
+        "th": "ทะเลสาบ",
+        "rom": "thá-lee-sàap",
+        "zh": "湖"
+       },
+       {
+        "th": "นี้",
+        "rom": "níi",
+        "zh": "這個"
+       },
+       {
+        "th": "เงียบ",
+        "rom": "ngîiap",
+        "zh": "安靜"
+       },
+       {
+        "th": "และ",
+        "rom": "láe",
+        "zh": "和／而且"
+       },
+       {
+        "th": "สวย",
+        "rom": "sǔai",
+        "zh": "靚"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "很"
+       }
+      ]
+     },
+     "note_zh": "ริมทะเลสาบ＝湖邊，散步可以講เดินเล่นริมทะเลสาบ。"
+    },
+    {
+     "id": "w-2364",
+     "th": "น้ำตก",
+     "rom": "náam-dtòk",
+     "zh": "瀑布",
+     "pos_zh": "名詞",
+     "example": {
+      "th": "น้ำตกนี้สูงมากค่ะ ระวังหินลื่นนะคะ",
+      "rom": "náam-dtòk níi sǔung mâak khâ, rá-wang hǐn lûuen ná khá",
+      "th_m": "น้ำตกนี้สูงมากครับ ระวังหินลื่นนะครับ",
+      "rom_m": "náam-dtòk níi sǔung mâak khráp, rá-wang hǐn lûuen ná khráp",
+      "zh": "這個瀑布很高。小心石頭很滑。",
+      "words": [
+       {
+        "th": "น้ำตก",
+        "rom": "náam-dtòk",
+        "zh": "瀑布"
+       },
+       {
+        "th": "นี้",
+        "rom": "níi",
+        "zh": "這個"
+       },
+       {
+        "th": "สูง",
+        "rom": "sǔung",
+        "zh": "高"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "很"
+       },
+       {
+        "th": "ระวัง",
+        "rom": "rá-wang",
+        "zh": "小心"
+       },
+       {
+        "th": "หิน",
+        "rom": "hǐn",
+        "zh": "石頭"
+       },
+       {
+        "th": "ลื่น",
+        "rom": "lûuen",
+        "zh": "滑"
+       }
+      ]
+     },
+     "note_zh": "น้ำ＝水，ตก＝掉落，合起來就是瀑布。"
+    },
+    {
+     "id": "w-2365",
+     "th": "คลอง",
+     "rom": "khloong",
+     "zh": "運河",
+     "pos_zh": "名詞",
+     "example": {
+      "th": "บ้านฉันอยู่ใกล้คลองค่ะ",
+      "rom": "bâan chǎn yùu glâi khloong khâ",
+      "th_m": "บ้านผมอยู่ใกล้คลองครับ",
+      "rom_m": "bâan phǒm yùu glâi khloong khráp",
+      "zh": "我家在運河附近。",
+      "words": [
+       {
+        "th": "บ้าน",
+        "rom": "bâan",
+        "zh": "家"
+       },
+       {
+        "th": "ฉัน",
+        "rom": "chǎn",
+        "th_m": "ผม",
+        "rom_m": "phǒm",
+        "zh": "我（女講）",
+        "zh_m": "我（男講）"
+       },
+       {
+        "th": "อยู่",
+        "rom": "yùu",
+        "zh": "在"
+       },
+       {
+        "th": "ใกล้",
+        "rom": "glâi",
+        "zh": "附近／近"
+       },
+       {
+        "th": "คลอง",
+        "rom": "khloong",
+        "zh": "運河"
+       }
+      ]
+     },
+     "note_zh": "曼谷有很多運河，坐船和問路時常常會聽到這個詞。"
+    },
+    {
+     "id": "w-2366",
+     "th": "ถ้ำ",
+     "rom": "thâm",
+     "zh": "洞穴",
+     "pos_zh": "名詞",
+     "example": {
+      "th": "ในถ้ำมืดมากค่ะ ช่วยเปิดไฟให้หน่อยได้ไหมคะ",
+      "rom": "nai thâm mûuet mâak khâ, chûai bpòet fai hâi nòi dâi mǎi khá",
+      "th_m": "ในถ้ำมืดมากครับ ช่วยเปิดไฟให้หน่อยได้ไหมครับ",
+      "rom_m": "nai thâm mûuet mâak khráp, chûai bpòet fai hâi nòi dâi mǎi khráp",
+      "zh": "洞穴裏面很黑，可以幫我開燈嗎？",
+      "words": [
+       {
+        "th": "ใน",
+        "rom": "nai",
+        "zh": "在…裏面"
+       },
+       {
+        "th": "ถ้ำ",
+        "rom": "thâm",
+        "zh": "洞穴"
+       },
+       {
+        "th": "มืด",
+        "rom": "mûuet",
+        "zh": "黑暗"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "很"
+       },
+       {
+        "th": "ช่วย",
+        "rom": "chûai",
+        "zh": "幫忙"
+       },
+       {
+        "th": "เปิด",
+        "rom": "bpòet",
+        "zh": "開"
+       },
+       {
+        "th": "ไฟ",
+        "rom": "fai",
+        "zh": "燈"
+       },
+       {
+        "th": "ให้",
+        "rom": "hâi",
+        "zh": "給（幫我開）"
+       },
+       {
+        "th": "หน่อย",
+        "rom": "nòi",
+        "zh": "一下（軟化請求）"
+       },
+       {
+        "th": "ได้ไหม",
+        "rom": "dâi mǎi",
+        "zh": "可以嗎"
+       }
+      ]
+     },
+     "note_zh": "去洞穴參觀時，มืดมาก＝很黑，เปิดไฟ＝開燈。"
+    },
+    {
+     "id": "w-2367",
+     "th": "ใบไม้",
+     "rom": "bai-máai",
+     "zh": "樹葉",
+     "pos_zh": "名詞",
+     "example": {
+      "th": "ใบไม้ร่วงเยอะมากค่ะ",
+      "rom": "bai-máai rûang yóe mâak khâ",
+      "th_m": "ใบไม้ร่วงเยอะมากครับ",
+      "rom_m": "bai-máai rûang yóe mâak khráp",
+      "zh": "很多樹葉掉下來。",
+      "words": [
+       {
+        "th": "ใบไม้",
+        "rom": "bai-máai",
+        "zh": "樹葉"
+       },
+       {
+        "th": "ร่วง",
+        "rom": "rûang",
+        "zh": "掉落"
+       },
+       {
+        "th": "เยอะ",
+        "rom": "yóe",
+        "zh": "很多"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "很"
+       }
+      ]
+     },
+     "note_zh": "ใบไม้是樹葉，ร่วง是掉落；說樹葉掉下來就是ใบไม้ร่วง。"
+    },
+    {
+     "id": "w-2368",
+     "th": "ทราย",
+     "rom": "saai",
+     "zh": "沙",
+     "pos_zh": "名詞",
+     "example": {
+      "th": "ทรายที่นี่นิ่มและสะอาดค่ะ",
+      "rom": "saai thîi-nîi nîm láe sà-àat khâ",
+      "th_m": "ทรายที่นี่นิ่มและสะอาดครับ",
+      "rom_m": "saai thîi-nîi nîm láe sà-àat khráp",
+      "zh": "這裏的沙很軟，也很乾淨。",
+      "words": [
+       {
+        "th": "ทราย",
+        "rom": "saai",
+        "zh": "沙"
+       },
+       {
+        "th": "ที่นี่",
+        "rom": "thîi-nîi",
+        "zh": "這裏"
+       },
+       {
+        "th": "นิ่ม",
+        "rom": "nîm",
+        "zh": "軟"
+       },
+       {
+        "th": "และ",
+        "rom": "láe",
+        "zh": "和／而且"
+       },
+       {
+        "th": "สะอาด",
+        "rom": "sà-àat",
+        "zh": "乾淨"
+       }
+      ]
+     },
+     "note_zh": "去海灘時常用；ชายหาด是海灘，ทราย是海灘上的沙。"
+    },
+    {
+     "id": "w-2369",
+     "th": "หิน",
+     "rom": "hǐn",
+     "zh": "石頭",
+     "pos_zh": "名詞",
+     "example": {
+      "th": "หินก้อนนี้หนักมากค่ะ",
+      "rom": "hǐn gôon níi nàk mâak khâ",
+      "th_m": "หินก้อนนี้หนักมากครับ",
+      "rom_m": "hǐn gôon níi nàk mâak khráp",
+      "zh": "這塊石頭很重。",
+      "words": [
+       {
+        "th": "หิน",
+        "rom": "hǐn",
+        "zh": "石頭"
+       },
+       {
+        "th": "ก้อน",
+        "rom": "gôon",
+        "zh": "塊（量詞）"
+       },
+       {
+        "th": "นี้",
+        "rom": "níi",
+        "zh": "這"
+       },
+       {
+        "th": "หนัก",
+        "rom": "nàk",
+        "zh": "重"
+       },
+       {
+        "th": "มาก",
+        "rom": "mâak",
+        "zh": "很"
+       }
+      ]
+     },
+     "note_zh": "หินก้อนนี้＝這塊石頭，ก้อน是塊狀東西的量詞。"
+    },
+    {
+     "id": "w-2370",
+     "th": "สนามหญ้า",
+     "rom": "sà-nǎam-yâa",
+     "zh": "草地",
+     "pos_zh": "名詞",
+     "example": {
+      "th": "เด็กๆ ชอบเล่นบนสนามหญ้าค่ะ",
+      "rom": "dèk-dèk chôop lên bon sà-nǎam-yâa khâ",
+      "th_m": "เด็กๆ ชอบเล่นบนสนามหญ้าครับ",
+      "rom_m": "dèk-dèk chôop lên bon sà-nǎam-yâa khráp",
+      "zh": "小朋友喜歡在草地上玩。",
+      "words": [
+       {
+        "th": "เด็กๆ",
+        "rom": "dèk-dèk",
+        "zh": "小朋友們"
+       },
+       {
+        "th": "ชอบ",
+        "rom": "chôop",
+        "zh": "鍾意"
+       },
+       {
+        "th": "เล่น",
+        "rom": "lên",
+        "zh": "玩"
+       },
+       {
+        "th": "บน",
+        "rom": "bon",
+        "zh": "在…上面"
+       },
+       {
+        "th": "สนามหญ้า",
+        "rom": "sà-nǎam-yâa",
+        "zh": "草地"
+       }
+      ]
+     },
+     "note_zh": "หญ้า是草，สนามหญ้า是草地；公園裏常常見到。"
     }
    ]
   },
@@ -37352,22 +37726,22 @@
     {
      "id": "w-0684",
      "th": "นักแสดง",
-     "rom": "nák-sà-daeng",
+     "rom": "nák-sà-daaeng",
      "zh": "演員",
      "pos_zh": "名詞",
      "example": {
       "th": "นักแสดงคนนี้ดัง",
-      "rom": "nák-sà-daeng khon níi dang",
+      "rom": "nák-sà-daaeng khon níi dang",
       "zh": "呢個演員好出名。",
       "words": [
        {
         "th": "นักแสดง",
-        "rom": "nák-sà-daeng",
+        "rom": "nák-sà-daaeng",
         "zh": "演員",
         "pos_zh": "名詞",
         "example": {
          "th": "นักแสดงคนนี้ดัง",
-         "rom": "nák-sà-daeng khon níi dang",
+         "rom": "nák-sà-daaeng khon níi dang",
          "zh": "呢個演員好出名。"
         },
         "note_zh": "ดัง 係出名/紅。"
@@ -76655,7 +77029,7 @@
         "pos_zh": "時間名詞",
         "example": {
          "th": "คำนี้แปลว่าอะไรคะ",
-         "rom": "kham-níi bplaae wâa à-rai khá",
+         "rom": "kham-níi bplae wâa à-rai khá",
          "zh": "呢個字係咩意思？"
         },
         "note_zh": "คำ＝字、話；ค่ำ（夜晚）聲調唔同。"
@@ -84547,9 +84921,9 @@
  ],
  "stats": {
   "groups": 59,
-  "words": 1575,
+  "words": 1583,
   "stage1": 235,
   "stage2": 138,
-  "stage3_nouns": 1202
+  "stage3_nouns": 1210
  }
 }
