@@ -41,15 +41,28 @@ function render() {
   if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderVocab(a[0]); } }).catch(loadError); return; }
   if (head === "scenarios") { loading(); loadScenarios().then(function (p) { if (stillHere()) renderScenarios(p); }).catch(loadError); return; }
   if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (stillHere()) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
-  /* 造句練習搬咗去練習頁：舊連結 #/grammar/exercises 跳去
-     練習頁造句區，收藏同進度 id 唔受影響。 */
+  /* 練習各項各自一頁（2026-12-28 用戶要求）：#/practice
+     淨係列表，撳邊項先入邊頁載邊樣。舊連結跳去對應新頁，
+     收藏同進度 id／欄位全部唔受影響：
+     #/grammar/exercises → #/practice/exercises（造句）
+     #/review → #/practice/review（今日溫習）
+     #/quiz → #/practice/quiz（詞彙測驗） */
   if (head === "grammar" && route.tail === "exercises") { location.hash = "#/practice/exercises"; return; }
+  if (head === "review") { location.hash = "#/practice/review"; return; }
+  if (head === "quiz") { location.hash = "#/practice/quiz"; return; }
   if (head === "grammar") { loading(); loadGrammar().then(function (p) { if (stillHere()) { SPK = []; renderGrammar(p, route.tail === "patterns" || route.tail === "function-words" ? route.tail : null); } }).catch(loadError); return; }
+  if (head === "practice" && route.tail === "review") { loading(); renderReview(); return; }
+  if (head === "practice" && route.tail === "quiz") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderQuiz(x); } }).catch(loadError); return; }
+  if (head === "practice" && !route.tail) {
+    /* 列表卡進度摘要要準：等進度登記／遷移好先 render，
+       唔好先出錯數字再跳。淨係 registry，唔載題池。 */
+    loading();
+    ensureProgressReady().then(function () { if (stillHere()) renderPractice(META, ""); }).catch(function () { if (stillHere()) renderPractice(META, ""); });
+    return;
+  }
   if (head === "practice") { renderPractice(META, route.tail); return; }
   if (head === "favorites") { loading(); renderFavorites(); return; }
-  if (head === "review") { loading(); renderReview(); return; }
   if (head === "backup") { renderBackup(); return; }
-  if (head === "quiz") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderQuiz(x); } }).catch(loadError); return; }
   if (head === "slang") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderSlang(x); } }).catch(loadError); return; }
   if (head === "songs") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderSongs(x); } }).catch(loadError); return; }
   if (head === "generator") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderGenerator(x); } }).catch(loadError); return; }

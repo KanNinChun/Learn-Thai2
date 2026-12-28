@@ -29,15 +29,15 @@ function setChrome(route) {
   var title = TITLES[route.head] || "泰文學習";
   if (route.head === "grammar" && route.tail === "patterns") title = "基本句型";
   if (route.head === "grammar" && route.tail === "function-words") title = "實用功能詞";
-  if (route.head === "practice" && route.tail === "exercises") title = "造句練習";
-  if (route.head === "practice" && route.tail === "match") title = "認詞配對";
-  if (route.head === "practice" && route.tail === "listen") title = "聽音揀意思";
-  if (route.head === "practice" && route.tail === "dict") title = "聽寫拼音";
+  /* 練習六項各自一頁：標題跟嗰項，返回掣一律返練習列表。
+     未知 tail 落返列表（標題「練習」），返回就返主頁。 */
+  var PRACTICE_TITLES = { review: "今日溫習", match: "認詞配對", listen: "聽音揀意思", quiz: "詞彙測驗", exercises: "造句練習", dict: "聽寫拼音" };
+  if (route.head === "practice" && PRACTICE_TITLES[route.tail]) title = PRACTICE_TITLES[route.tail];
   $("#hdrTitle").textContent = title;
   var back = $("#backBtn");
-  if (route.head === "practice" && route.tail && route.tail !== "exercises") { back.style.display = ""; back.onclick = function () { location.hash = "#/practice"; }; }
-  else if (BACKMAP[route.head]) { back.style.display = ""; back.onclick = function () { location.hash = BACKMAP[route.head]; }; }
-  else if (route.head !== "") { back.style.display = ""; back.onclick = function () { location.hash = "#/"; }; }
+  if (route.head === "practice" && PRACTICE_TITLES[route.tail]) { back.style.display = ""; back.setAttribute("aria-label", "返回練習列表"); back.onclick = function () { location.hash = "#/practice"; }; }
+  else if (BACKMAP[route.head]) { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = BACKMAP[route.head]; }; }
+  else if (route.head !== "") { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = "#/"; }; }
   else back.style.display = "none";
   var nav = NAVMAP[route.head] || "";
   $all("#bottomNav a").forEach(function (a) { var on = a.getAttribute("data-nav") === nav; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -81,7 +81,9 @@ function buildDrawer(meta) {
     "</select>" +
     '<p class="small dim" style="margin:14px 0 0">設定同學習進度（學咗／收藏／測驗成績）會存喺呢部裝置嘅瀏覽器入面，唔經任何伺服器。搬去新網址或者換手機之前，先喺舊網址備份，再喺新網址還原。</p>' +
     '<a class="btn ghost" href="#/backup" style="margin-top:10px;width:100%">進度備份／還原</a>' +
-    '<button class="spk plain" id="clearProg" style="margin-top:10px">清除全部學習進度</button>' +
+    '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">' +
+    '<button class="spk plain" id="clearProg">清除全部學習進度</button>' +
+    '<button class="spk plain" id="clearProgCancel" hidden>取消</button></div>' +
     '<p class="small" id="clearProgMsg" style="margin:6px 0 0"></p>';
   $("#drawerClose").addEventListener("click", closeDrawer);
   syncDrawerSettings();
@@ -99,18 +101,34 @@ function buildDrawer(meta) {
   });
   $("#selSpeed").addEventListener("change", function (ev) { Prefs.speed = parseFloat(ev.target.value) || 0.75; Store.savePrefs(); });
   $all("#drawer a").forEach(function (a) { a.addEventListener("click", closeDrawer); });
-  var cp = $("#clearProg");
-  if (cp) cp.addEventListener("click", function () {
+  /* 清除全部進度：兩步確認＋取消出口（同重置進度同一規矩，
+     2026-12-28 用戶要求每個確認都要有「否」掣）。
+     閂選單再開會重建選單，確認狀態自動還原。 */
+  var cp = $("#clearProg"), cpCancel = $("#clearProgCancel");
+  function disarmClearProg(msg) {
+    if (!cp) return;
+    cp.removeAttribute("data-arm");
+    cp.textContent = "清除全部學習進度";
+    if (cpCancel) cpCancel.hidden = true;
+    var m = $("#clearProgMsg"); if (m) m.textContent = msg || "";
+  }
+  if (cpCancel) cpCancel.addEventListener("click", function (ev) {
+    disarmClearProg("已取消，學習進度冇郁。");
+    if (!ev.detail && cp) cp.focus();
+  });
+  if (cp) cp.addEventListener("click", function (ev) {
     if (cp.getAttribute("data-arm")) {
       Store.clearAll();
-      cp.removeAttribute("data-arm");
-      cp.textContent = "清除全部學習進度";
-      var m = $("#clearProgMsg"); if (m) m.textContent = "已清除晒學咗、收藏同測驗記錄。";
+      disarmClearProg("已清除晒學咗、收藏同測驗記錄。");
       refreshProgressBits();
       render();
     } else {
       cp.setAttribute("data-arm", "1");
-      cp.textContent = "真係清除？再撳一次確認";
+      cp.textContent = "確認清除";
+      if (cpCancel) cpCancel.hidden = false;
+      var m = $("#clearProgMsg");
+      if (m) m.textContent = "真係清除全部學習進度？撳「確認清除」先清，撳「取消」唔清。";
+      if (!ev.detail && cpCancel) cpCancel.focus();
     }
   });
 }
