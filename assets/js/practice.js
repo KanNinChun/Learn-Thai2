@@ -1,5 +1,5 @@
 /* ================================================================
-   assets/js/practice.js — 練習列表（六張卡）同學習遊戲
+   assets/js/practice.js — 練習列表（七張卡）同學習遊戲
      （認詞配對／聽音揀意思／聽寫拼音）、造句練習獨立頁。
      今日溫習畫面喺 favourites.js、詞彙測驗畫面喺 extras.js，
      路由統一經 app.js 入 #/practice/review 同 #/practice/quiz。
@@ -14,11 +14,11 @@
 
 /* ================================================================
    練習列表：由易到難排（2026-12-28 用戶批准次序）
-   今日溫習 → 認詞配對 → 聽音揀意思 → 詞彙測驗 → 造句練習
-   → 聽寫拼音。列表淨係六張卡（每張帶進度摘要），唔預載
-   任何遊戲／題池；撳邊張先入邊頁載邊樣，唔影響其他嘢：
-   #/practice/review、/match、/listen、/quiz、/exercises、
-   /dict 各自一頁，header 返回掣／底 tab「練習」返嚟呢個列表
+   今日溫習 → 錯題本 → 認詞配對 → 聽音揀意思 → 詞彙測驗
+   → 造句練習 → 聽寫拼音。列表淨係七張卡（每張帶進度摘要），
+   唔預載任何遊戲／題池；撳邊張先入邊頁載邊樣，唔影響
+   其他嘢：#/practice/review、/mistakes、/match、/listen、
+   /quiz、/exercises、/dict 各自一頁，header 返回掣／底 tab「練習」返嚟呢個列表
    （2026-12-28 用戶要求刪走頁頂「← 返練習列表」文字掣，唔好加返）。
    ================================================================ */
 var GAME_DEFS = [
@@ -76,15 +76,26 @@ function resetButtonsHtml(armed, confirmAttr, cancelAttr, whatZh) {
     '<button class="spk plain ex-reset armed" ' + confirmAttr +
     ' aria-pressed="true" aria-label="確認清零' + esc(whatZh) + '進度">確認清零</button></span>';
 }
+function mistakeProgressText() {
+  var c = Store.mistakeCounts();
+  if (!c.total) return "・未有錯題";
+  return "・到期 " + c.due + " 項・未到期 " + c.upcoming + " 項・已畢業 " + c.grad + " 項";
+}
 function renderPractice(meta, focus) {
   if (gameDef(focus)) { renderGamePage(focus); return; }
   if (focus === "exercises") { renderExercisePage(); return; }
-  /* 列表頁：淨係六張卡，唔載任何題池／遊戲資料；
-     未知 tail 都落返列表，唔好誤載某個遊戲。 */
+  if (focus === "mistakes") { renderMistakesPage(); return; }
+  /* 列表頁：淨係七張卡，唔載任何題池／遊戲資料（錯題數字
+     直接讀進度，唔使載內容）；未知 tail 都落返列表，
+     唔好誤載某個遊戲。次序跟學習先後：今日溫習（到期錯題
+     喺嗰度溫）→ 錯題本 → 遊戲／測驗／造句由易到難。 */
+  var dueN = Store.mistakeCounts().due;
   viewEl().innerHTML = '<h2 class="page">練習</h2>' +
-    '<p class="lead">由易到難揀一項嚟練，撳入去先開始嗰項。全部冇計時、唔扣分，答錯隔幾題會再出俾你溫。</p>' +
+    '<p class="lead">由易到難揀一項嚟練，撳入去先開始嗰項。全部冇計時、唔扣分；答錯會入錯題本，隔 1、3、7、14 日再出俾你溫，答啱先升級。</p>' +
     '<div class="grid2">' +
-      navCard("#/practice/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗" + reviewProgressText(meta)) +
+      navCard("#/practice/review", "今日溫習", "先溫到期錯題，再每日抽 10 句未學／未熟嘅句子" +
+        (dueN ? "・有 " + dueN + " 項錯題到期" : "") + reviewProgressText(meta)) +
+      navCard("#/practice/mistakes", "錯題本", "全部練習答錯嘅詞同句集中一處，按到期日排" + mistakeProgressText()) +
       navCard("#/practice/match", "認詞配對", GAME_DEFS[0].desc + gameProgressText("match")) +
       navCard("#/practice/listen", "聽音揀意思", GAME_DEFS[1].desc + gameProgressText("listen")) +
       navCard("#/practice/quiz", "詞彙測驗", "睇中文揀泰文・" + meta.quizCount + " 題即時批改" + quizProgressText(meta)) +
@@ -225,7 +236,15 @@ function gamePickRound(gameId, level, count) {
       picked.push(it);
     });
   }
-  var wrong = pool.filter(function (it) { return g.wrong && g.wrong[it.key]; });
+  /* 錯詞優先：呢個遊戲嘅 wrong，加埋錯題本已經到期嘅詞
+     （喺其他遊戲錯嘅都一樣要溫，唔好等入返嗰個遊戲先出） */
+  var mb = Store.data().mb || {};
+  var today = Store.mbToday(0);
+  var wrong = pool.filter(function (it) {
+    if (g.wrong && g.wrong[it.key]) return true;
+    var e = mb[it.key];
+    return !!(e && !e.grad && e.due && e.due <= today);
+  });
   take(wrong, Math.min(4, count));
   var fresh = pool.filter(function (it) {
     return !(g.seen && g.seen[it.key]) && !gameSessionKeys[gameId + ":" + it.key];
@@ -702,7 +721,7 @@ function gameClick(ev) {
     }
     if (!st.confirmReset) {
       st.confirmReset = true;
-      toast({ type: "warning", title: "確認清零？", detail: "只會清" + gameDef(st.gameId).title + "進度（已做／答啱／錯詞記錄），收藏同其他學習進度唔郁。撳「確認清零」先清，撳「取消」唔清。" });
+      toast({ type: "warning", title: "確認清零？", detail: "只會清" + gameDef(st.gameId).title + "進度（已做／答啱／錯詞記錄），錯題本、收藏同其他學習進度唔郁。撳「確認清零」先清，撳「取消」唔清。" });
       renderGameSection(st);
       if (!ev.detail) { var cb = document.querySelector("[data-game-reset-cancel]"); if (cb) cb.focus(); }
       return;
@@ -1317,7 +1336,7 @@ function practiceClick(ev) {
     }
     if (!exerciseUi.confirmReset) {
       exerciseUi.confirmReset = true;
-      toast({ type: "warning", title: "確認清零？", detail: "只會清造句練習進度（已做／答啱／練過記錄），收藏同其他學習進度唔郁。撳「確認清零」先清，撳「取消」唔清。" });
+      toast({ type: "warning", title: "確認清零？", detail: "只會清造句練習進度（已做／答啱／練過記錄），錯題本、收藏同其他學習進度唔郁。撳「確認清零」先清，撳「取消」唔清。" });
       renderExerciseSection(true);
       if (!ev.detail) { var cb2 = document.querySelector("[data-ex-reset-cancel]"); if (cb2) cb2.focus(); }
       return;
@@ -1376,6 +1395,8 @@ function practiceClick(ev) {
       if (!st.countedDone) {
         st.countedDone = true;
         savedReveal = Store.recordExerciseDone(item.progressKey);
+        /* 顯示答案當未識入錯題本（第一次先記，重砌唔重複） */
+        savedReveal = Store.recordMistake(item.progressKey, "exercises", false) && savedReveal;
       }
       st.countedCorrect = true;
       if (!savedReveal) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
@@ -1404,6 +1425,9 @@ function practiceClick(ev) {
       if (!st.countedDone) {
         st.countedDone = true;
         saved = Store.recordExerciseDone(item.progressKey);
+        /* 第一次檢查先記錯題本：答錯入本／重置，答啱到期先升級。
+           之後拎走詞再砌啱唔會補升級（排程已經係聽日）。 */
+        saved = Store.recordMistake(item.progressKey, "exercises", right) && saved;
       }
       if (right && !st.countedCorrect) {
         st.countedCorrect = true;
@@ -1442,3 +1466,490 @@ viewEl().addEventListener("change", function (ev) {
   if (!exFilteredPool().length) exerciseUi.level = "all";
   renderExerciseSection(false);
 });
+
+/* ================================================================
+   錯題本＋間隔重複（2026-12-28 加，排程規則見 store.js
+   recordMistake）：全部練習答錯／顯示答案入本，同一項唔同
+   遊戲錯都係一條記錄。到期錯題喺今日溫習最頂先溫（出題
+   考，作答前唔顯示答案，唔自動播音）；錯題本頁（練習列表
+   第二張卡）列晒到期／未到期／已畢業，可以聽、收藏、移除。
+   內容用穩定 id 對返資料（mbIndex），條目刪走咗對唔返就
+   顯示唔到嗰項、俾用戶自己移除，唔會 crash、唔會靜靜刪。
+   ================================================================ */
+var MB_SOURCE_ZH = {
+  review: "今日溫習", match: "認詞配對", listen: "聽音揀意思",
+  quiz: "詞彙測驗", exercises: "造句練習", dict: "聽寫拼音"
+};
+var mbIndex = null;
+var mbIndexPromise = null;
+function loadMistakeIndex() {
+  if (mbIndex) return Promise.resolve(mbIndex);
+  if (mbIndexPromise) return mbIndexPromise;
+  mbIndexPromise = Promise.all([
+    loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(),
+    ensureProgressReady(), loadGamePool(), loadExercisePool()
+  ]).then(function (arr) {
+    var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3], extras = arr[4];
+    var index = {};
+    function put(key, entry) { if (key && !index[key]) index[key] = entry; }
+    function wordEntry(w, favKind, key, label) {
+      return { key: key, kind: "word", th: w.th, rom: w.rom, th_m: w.th_m || null,
+        rom_m: w.rom_m || null, zh: w.zh, zh_m: w.zh_m || null,
+        core: bdCore(w.zh), favKind: favKind, favKey: key, label: label };
+    }
+    function sentEntry(s, favKind, favKey, key, label, explainZh) {
+      return { key: key, kind: "sentence", th: s.th, rom: s.rom, th_m: s.th_m || null,
+        rom_m: s.rom_m || null, zh: s.zh, zh_m: s.zh_m || null,
+        favKind: favKind, favKey: favKey, label: label, explainZh: explainZh || "" };
+    }
+    bank.groups.forEach(function (g) {
+      g.words.forEach(function (w) {
+        put(wordKey(w), wordEntry(w, "fw", wordKey(w), "詞語・" + g.title_zh));
+        if (w.example) put(wordKey(w) + ":example",
+          sentEntry(w.example, "fw", wordKey(w), wordKey(w) + ":example", "詞語例句・" + g.title_zh));
+      });
+    });
+    data.categories.forEach(function (c) {
+      (c.vocab || []).forEach(function (w) {
+        put(wordKey(w), wordEntry(w, "fw", wordKey(w), "分類詞彙・" + c.title_zh));
+        if (w.example) put(wordKey(w) + ":example",
+          sentEntry(w.example, "fw", wordKey(w), wordKey(w) + ":example", "詞語例句・" + c.title_zh));
+      });
+      c.phrases.forEach(function (p) {
+        put(phraseKey(p), sentEntry(p, "fp", phraseKey(p), phraseKey(p), c.title_zh + "・句子", p.note_zh));
+        if (p.example) put(phraseKey(p) + ":example",
+          sentEntry(p.example, "fp", phraseKey(p), phraseKey(p) + ":example", c.title_zh + "・例句"));
+      });
+    });
+    scen.scenarios.forEach(function (sc) {
+      sc.exchanges.forEach(function (e) {
+        e.answers.forEach(function (a) {
+          put(answerKey(a), sentEntry(a, "fx", answerKey(a), answerKey(a), "情景答案・" + sc.title_zh));
+        });
+      });
+    });
+    (gram.exercises || []).forEach(function (ex) {
+      put(exerciseKey(ex), sentEntry(
+        { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m, zh: ex.answer_zh },
+        "fx", exerciseKey(ex), exerciseKey(ex), "精選造句", ex.explain_zh));
+    });
+    (gram.sentence_patterns || []).forEach(function (sp) {
+      put(patternKey(sp), sentEntry(sp, "fx", patternKey(sp), patternKey(sp),
+        "文法・基本句型", (sp.pattern_zh ? "句型：" + sp.pattern_zh + "。" : "") + (sp.note_zh || "")));
+    });
+    ((gram.function_words && gram.function_words.groups) || []).forEach(function (g) {
+      g.items.forEach(function (fw) {
+        put(funcWordKey(fw), wordEntry(fw, "fx", funcWordKey(fw), "實用功能詞"));
+        (fw.examples || []).forEach(function (e) {
+          put(funcWordKey(fw) + ":example",
+            sentEntry(e, "fx", funcWordKey(fw), funcWordKey(fw) + ":example",
+              "文法・功能詞", fw.zh + "：" + (fw.usage_zh || "")));
+        });
+      });
+    });
+    (gram.sections || []).forEach(function (sec) {
+      (sec.examples || []).forEach(function (e, ei) {
+        var k = grammarSectionKey(sec) + ":example" + ei;
+        put(k, sentEntry(e, "fx", grammarSectionKey(sec), k, "文法・" + sec.title_zh, sec.pattern_zh));
+      });
+    });
+    (extras.quiz.questions || []).forEach(function (q) {
+      var ans = q.options[q.answer_index];
+      if (!ans) return;
+      put(quizKey(q), { key: quizKey(q), kind: "quiz", th: ans.th, rom: ans.rom,
+        th_m: null, rom_m: null, zh: ans.zh, zh_m: null, questionZh: q.question_zh,
+        options: q.options, answerIndex: q.answer_index,
+        favKind: "fx", favKey: quizKey(q), label: "詞彙測驗", explainZh: q.explain_zh || "" });
+    });
+    mbIndex = index;
+    return mbIndex;
+  }).catch(function (e) { mbIndexPromise = null; throw e; });
+  return mbIndexPromise;
+}
+function mbEntryOf(key) { return (mbIndex && mbIndex[key]) || null; }
+function mbDueKeys() {
+  var today = Store.mbToday(0);
+  var mb = Store.data().mb || {};
+  return Object.keys(mb).filter(function (k) {
+    var e = mb[k];
+    return !e.grad && e.due && e.due <= today;
+  }).sort(function (a, b) {
+    if (mb[a].due !== mb[b].due) return mb[a].due < mb[b].due ? -1 : 1;
+    return (mb[b].wrong || 0) - (mb[a].wrong || 0);
+  });
+}
+function mbSourceText(e) {
+  var names = Store.MB_SOURCES.filter(function (s) { return e.src && e.src[s]; })
+    .map(function (s) { return MB_SOURCE_ZH[s]; });
+  return names.length ? names.join("、") : "練習";
+}
+function mbScheduleText(e) {
+  if (e.grad) return "已畢業";
+  var today = Store.mbToday(0);
+  if (e.due && e.due <= today) return "今日到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
+  return "下次 " + e.due + " 到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
+}
+/* 正解卡（到期溫習答完／錯題本清單共用）：中文＋泰文＋拼音＋
+   朗讀＋收藏。朗讀淨係撳掣先播，入頁／答題一律唔自動出聲。 */
+function mbTeachCardHtml(item, entry) {
+  return '<article class="card gcard game-teach">' +
+    '<div class="xs dim" style="font-weight:700">' + esc(item.label || "錯題") + "</div>" +
+    '<div class="zh game-zh">' + gText("", item.zh, item.zh_m) + "</div>" +
+    gThHtml(item) + gRomHtml(item) +
+    (item.explainZh ? '<p class="note">' + esc(item.explainZh) + "</p>" : "") +
+    '<div class="spkrow">' + spkBtn(phraseTh(item), false, "聽讀音", gPair(item)) +
+    spkBtn(phraseTh(item), true, null, gPair(item)) +
+    favBtn(item.favKind, item.favKey) + "</div>" +
+    (entry ? '<p class="note">出處：' + esc(mbSourceText(entry)) + "・錯過 " + entry.wrong +
+      " 次・" + esc(mbScheduleText(entry)) + "</p>" : "") +
+    "</article>";
+}
+
+/* ---------- 到期錯題溫習（今日溫習最頂） ---------- */
+var mbReview = null; /* { queue, total, done, skipped, cur } */
+function mbStartReview() {
+  var keys = mbDueKeys();
+  var resolvable = keys.filter(function (k) { return !!mbEntryOf(k); });
+  mbReview = {
+    queue: resolvable.slice(), total: resolvable.length, done: 0,
+    skipped: keys.length - resolvable.length, cur: null
+  };
+  mbNextQuestion();
+}
+function mbMakeOptions(item) {
+  if (item.kind === "quiz") {
+    return item.options.map(function (o, i) {
+      return { id: "q" + i, th: o.th, rom: o.rom, zh: o.zh, right: i === item.answerIndex };
+    });
+  }
+  var opts = [{ id: item.key, th: item.th, rom: item.rom, th_m: item.th_m, rom_m: item.rom_m, right: true }];
+  var usedRom = {}, usedTh = {};
+  usedRom[normalizeRom(item.rom)] = 1;
+  usedTh[item.th] = 1;
+  var pool;
+  if (item.kind === "word") {
+    pool = (gamePool || []).filter(function (it) {
+      return it.key !== item.key && it.core !== item.core;
+    }).map(function (it) { return { id: it.key, th: it.th, rom: it.rom }; });
+  } else {
+    pool = (exercisePool || []).map(function (it) {
+      return { id: it.progressKey, th: it.answer.th, rom: it.answer.rom,
+        th_m: it.answer.th_m, rom_m: it.answer.rom_m };
+    });
+  }
+  gameShuffle(pool).forEach(function (o) {
+    if (opts.length >= 4) return;
+    if (usedRom[normalizeRom(o.rom)] || usedTh[o.th]) return;
+    usedRom[normalizeRom(o.rom)] = 1;
+    usedTh[o.th] = 1;
+    o.right = false;
+    opts.push(o);
+  });
+  return gameShuffle(opts);
+}
+function mbNextQuestion() {
+  if (!mbReview || !mbReview.queue.length) {
+    if (mbReview) mbReview.cur = null;
+    mbRenderReview();
+    return;
+  }
+  var key = mbReview.queue[0];
+  var item = mbEntryOf(key);
+  mbReview.cur = {
+    key: key, item: item, options: mbMakeOptions(item),
+    picked: null, result: null, counted: false, redoAttempt: false
+  };
+  mbRenderReview();
+}
+function mbRenderReview() {
+  var box = document.getElementById("mbReviewBox");
+  if (!box || !mbReview) return;
+  var c = Store.mistakeCounts();
+  if (!mbReview.total) {
+    box.innerHTML = '<div class="card flat"><div class="zh">到期錯題</div>' +
+      '<p class="note">' + (c.total
+        ? "今日冇到期錯題。錯題本有 " + c.upcoming + " 項未到期、" + c.grad + " 項已畢業，到期嗰日會喺呢度出。"
+        : "錯題本係空嘅。練習答錯或者撳「顯示答案」，嗰項會入錯題本，隔 1、3、7、14 日再出俾你溫。") +
+      (mbReview.skipped ? "另有 " + mbReview.skipped + " 項內容已經更新、顯示唔到，去錯題本可以移除。" : "") +
+      '</p><div class="spkrow"><a class="spk plain" href="#/practice/mistakes" style="text-decoration:none">睇錯題本</a></div></div>';
+    return;
+  }
+  var pct = Math.round(mbReview.done / mbReview.total * 100);
+  var html = '<div class="ex-panel"><div class="exprogress">' +
+    '<div class="exprogress-row"><div class="exprogress-text" role="status">' +
+    '<span class="exround">到期錯題 <b>' + mbReview.done + " / " + mbReview.total + "</b> 題</span>" +
+    '<span class="exround-sub">' + (mbReview.cur ? "答啱升級，答錯聽日再溫" : "★ 今日到期錯題溫晒！") + "</span></div></div>" +
+    '<div class="exbar' + (mbReview.cur ? "" : " full") + '" role="progressbar" aria-label="到期錯題溫習進度" aria-valuemin="0" aria-valuemax="' +
+    mbReview.total + '" aria-valuenow="' + mbReview.done + '"><span style="width:' + pct + '%"></span></div>' +
+    '<div class="exprogress-total">錯題本：到期 ' + c.due + " 項・未到期 " + c.upcoming + " 項・已畢業 " + c.grad + " 項" +
+    (mbReview.skipped ? "・" + mbReview.skipped + " 項內容已更新顯示唔到" : "") + "</div></div></div>";
+  if (!mbReview.cur) {
+    html += '<div class="card flat"><div class="zh">今日到期錯題溫晒！</div>' +
+      '<p class="note">答啱嘅已經排咗下次到期日，答錯嘅聽日會再出。下面係今日嘅 10 句新句。</p></div>';
+    box.innerHTML = html;
+    return;
+  }
+  var cur = mbReview.cur, item = cur.item;
+  var prompt = item.kind === "quiz" ? item.questionZh
+    : item.kind === "word" ? "「" + (item.zh && item.zh.length <= 10 ? item.zh : item.core) + "」嘅拼音係邊個？"
+    : gText("", item.zh, item.zh_m);
+  var promptHtml = item.kind === "sentence"
+    ? '<div class="zh" style="margin:4px 0 8px">' + prompt + "</div>" +
+      '<p class="note" style="margin:0 0 8px">揀返啱嘅泰文句子（拼音）：</p>'
+    : '<div class="zh" style="margin:4px 0 8px">' + esc(prompt) + "</div>";
+  var optsHtml = cur.options.map(function (o) {
+    var cls = "optbtn game-opt";
+    if (cur.result) {
+      if (o.right) cls += " right";
+      else if (cur.picked === o.id) cls += " wrong";
+    }
+    var label = (Prefs.showThai ? gText("th", o.th, o.th_m) + " " : "") +
+      gText("romline rom", o.rom, o.rom_m) +
+      (cur.result && item.kind === "quiz" ? '<div class="small dim">' + esc(o.zh || "") + "</div>" : "");
+    return '<button class="' + cls + '" data-mb-opt="' + esc(o.id) + '"' +
+      (cur.result ? " disabled" : "") + ">" + label + "</button>";
+  }).join("");
+  var resultHtml = "";
+  if (cur.result) {
+    var entry = (Store.data().mb || {})[cur.key];
+    var msg = cur.result === "revealed"
+      ? "唔識唔緊要，睇下正解跟讀一次；呢項當未識，聽日會再出。"
+      : cur.result === "right"
+        ? (cur.redoAttempt ? "重做答啱！排程照第一次作答計，唔會重複升級。"
+          : entry && entry.grad ? "啱晒，呢項畢業啦，唔會再到期！"
+          : "啱晒！下次 " + (entry ? entry.due : "") + " 再溫。")
+        : "未啱，睇下正解，呢項聽日會再出俾你溫。";
+    resultHtml = '<p style="font-weight:700;color:' +
+      (cur.result === "right" ? "var(--accent)" : "var(--danger)") +
+      ';margin:8px 0 0" role="status">' + esc(msg) + "</p>" + mbTeachCardHtml(item, entry);
+  }
+  html += '<article class="card gcard"><div class="xs dim" style="font-weight:700">' +
+    esc(item.label || "錯題") + "・到期錯題第 " + (mbReview.done + 1) + " 題</div>" +
+    promptHtml + optsHtml + resultHtml +
+    '<div class="spkrow">' +
+    (cur.result
+      ? '<button class="spk speak" data-mb-next>' + (mbReview.queue.length > 1 ? "下一題" : "完成") + "</button>" +
+        '<button class="spk plain" data-mb-redo>↻ 重做本題</button>'
+      : '<button class="spk plain" data-mb-reveal>顯示答案</button>' +
+        '<button class="spk plain" data-mb-redo>↻ 重做本題</button>' +
+        '<button class="spk regen" data-mb-skip>↻ 換一題</button>') +
+    "</div></article>";
+  box.innerHTML = html;
+}
+function mbAnswer(right, revealed) {
+  var cur = mbReview && mbReview.cur;
+  if (!cur) return;
+  if (cur.counted) {
+    /* 重做：淨係顯示今次啱唔啱，排程照第一次，唔重複計 */
+    cur.result = revealed ? "revealed" : right ? "right" : "wrong";
+    mbRenderReview();
+    return;
+  }
+  cur.counted = true;
+  cur.result = revealed ? "revealed" : right ? "right" : "wrong";
+  if (!Store.recordMistake(cur.key, "review", right && !revealed)) {
+    toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  }
+  mbRenderReview();
+}
+
+/* ---------- 錯題本頁 ---------- */
+var mbListState = { confirmRemove: null, confirmClear: false };
+function renderMistakesPage() {
+  mbListState = { confirmRemove: null, confirmClear: false };
+  viewEl().innerHTML = '<h2 class="page">錯題本</h2>' +
+    '<p class="lead">全部練習答錯或者撳「顯示答案」嘅詞同句都喺呢度，同一項只記一次。排程：答錯聽日到期，到期答啱先升級（隔 1 → 3 → 7 → 14 日），14 日嗰次再答啱就畢業；未到期答啱唔升級，再答錯就重置聽日。</p>' +
+    '<div id="mbListBox"><div class="skel"></div><p class="dim small" style="text-align:center">載入緊錯題…</p></div>';
+  loadMistakeIndex().then(function () {
+    if (parseHash().head !== "practice" || parseHash().tail !== "mistakes") return;
+    mbRenderList();
+  }).catch(function (e) {
+    var box = document.getElementById("mbListBox");
+    if (box && parseHash().tail === "mistakes") {
+      box.innerHTML = '<div class="errbox">錯題本載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+    }
+    if (window.console && console.error) console.error(e);
+  });
+}
+function mbListCardHtml(key, entry) {
+  var item = mbEntryOf(key);
+  var armed = mbListState.confirmRemove === key;
+  var removeHtml = armed
+    ? '<span class="ex-reset-actions">' +
+      '<button class="spk plain ex-reset ex-reset-cancel" data-mb-remove-cancel aria-label="取消移除呢項錯題">取消</button>' +
+      '<button class="spk plain ex-reset armed" data-mb-remove-confirm="' + esc(key) + '" aria-label="確認移除呢項錯題">確認移除</button></span>'
+    : '<button class="spk plain" data-mb-remove="' + esc(key) + '" aria-pressed="false">移除</button>';
+  if (!item) {
+    return '<article class="card gcard"><div class="zh">內容已經更新，呢項顯示唔到</div>' +
+      '<p class="note">出處：' + esc(mbSourceText(entry)) + "・" + esc(mbScheduleText(entry)) +
+      "。記錄冇自動刪走，你可以自己移除。</p>" +
+      '<div class="spkrow">' + removeHtml + "</div></article>";
+  }
+  return '<article class="card gcard">' +
+    '<div class="xs dim" style="font-weight:700">' + esc(item.label || "錯題") + "</div>" +
+    '<div class="zh">' + gText("", item.zh, item.zh_m) + "</div>" +
+    gThHtml(item) + gRomHtml(item) +
+    '<p class="note">出處：' + esc(mbSourceText(entry)) + "・錯過 " + entry.wrong + " 次・答啱 " +
+    entry.right + " 次・" + esc(mbScheduleText(entry)) + "</p>" +
+    '<div class="spkrow">' + spkBtn(phraseTh(item), false, "聽讀音", gPair(item)) +
+    spkBtn(phraseTh(item), true, null, gPair(item)) +
+    favBtn(item.favKind, item.favKey) + removeHtml + "</div></article>";
+}
+function mbRenderList() {
+  var box = document.getElementById("mbListBox");
+  if (!box) return;
+  var mb = Store.data().mb || {};
+  var today = Store.mbToday(0);
+  var groups = [
+    { title: "到期（今日要溫）", keys: [] },
+    { title: "未到期", keys: [] },
+    { title: "已畢業", keys: [] }
+  ];
+  Object.keys(mb).forEach(function (k) {
+    var e = mb[k];
+    if (e.grad) groups[2].keys.push(k);
+    else if (e.due && e.due <= today) groups[0].keys.push(k);
+    else groups[1].keys.push(k);
+  });
+  groups.forEach(function (g) {
+    g.keys.sort(function (a, b) {
+      var ea = mb[a], eb = mb[b];
+      if ((ea.due || "") !== (eb.due || "")) return (ea.due || "") < (eb.due || "") ? -1 : 1;
+      return (eb.wrong || 0) - (ea.wrong || 0);
+    });
+  });
+  var c = Store.mistakeCounts();
+  var html = '<div class="ex-panel"><div class="exprogress">' +
+    '<div class="exprogress-row"><div class="exprogress-text" role="status">' +
+    '<span class="exround">到期 <b>' + c.due + "</b> 項</span>" +
+    '<span class="exround-sub">未到期 ' + c.upcoming + " 項・已畢業 " + c.grad + " 項</span></div>" +
+    (c.total
+      ? (mbListState.confirmClear
+        ? '<span class="ex-reset-actions"><button class="spk plain ex-reset ex-reset-cancel" data-mb-clear-cancel aria-label="取消清空錯題本">取消</button>' +
+          '<button class="spk plain ex-reset armed" data-mb-clear-confirm aria-label="確認清空錯題本">確認清空</button></span>'
+        : '<button class="spk plain ex-reset" data-mb-clear aria-pressed="false">清空錯題本</button>')
+      : "") +
+    "</div></div></div>";
+  if (!c.total) {
+    html += '<div class="card flat"><div class="zh">未有錯題</div>' +
+      '<p class="note">去練習答錯一題，或者撳「顯示答案」，嗰項就會入嚟呢度，隔日再出俾你溫。</p>' +
+      '<div class="spkrow"><a class="spk speak" href="#/practice" style="text-decoration:none">去練習</a></div></div>';
+  } else {
+    if (c.due) {
+      html += '<div class="spkrow" style="margin:0 0 10px"><a class="spk speak" href="#/practice/review" style="text-decoration:none">去今日溫習溫到期錯題（' + c.due + ' 項）</a></div>';
+    }
+    groups.forEach(function (g) {
+      if (!g.keys.length) return;
+      html += '<h3 class="sec">' + esc(g.title) + "（" + g.keys.length + "）</h3>" +
+        g.keys.map(function (k) { return mbListCardHtml(k, mb[k]); }).join("");
+    });
+  }
+  box.innerHTML = html;
+}
+/* 錯題本／到期溫習／今日溫習「唔識」掣共用 click handler，
+   開頁即綁（同 practiceClick 一樣，唔等入頁先綁）。 */
+function mistakeClick(ev) {
+  if (!ev.target.closest) return;
+  var route = parseHash();
+  if (route.head !== "practice") return;
+  /* 今日溫習句子卡下面「唔識，入錯題本」 */
+  var unknown = ev.target.closest("[data-mb-unknown]");
+  if (unknown) {
+    var ukey = unknown.getAttribute("data-mb-unknown");
+    var savedU = Store.recordMistake(ukey, "review", false);
+    unknown.disabled = true;
+    unknown.textContent = "已入錯題本，聽日再溫";
+    toast(savedU
+      ? { type: "info", title: "已入錯題本", detail: "呢句聽日會喺今日溫習到期錯題再出俾你溫。" }
+      : { type: "error", title: "儲存唔到", detail: "瀏覽器唔俾存進度，今次記錄閂咗會唔見。" });
+    return;
+  }
+  if (route.tail === "review" && mbReview && mbReview.cur) {
+    var cur = mbReview.cur;
+    var opt = ev.target.closest("[data-mb-opt]");
+    if (opt && !cur.result) {
+      cur.picked = opt.getAttribute("data-mb-opt");
+      var pickedOpt = cur.options.filter(function (o) { return o.id === cur.picked; })[0];
+      mbAnswer(!!(pickedOpt && pickedOpt.right), false);
+      return;
+    }
+    if (ev.target.closest("[data-mb-reveal]")) { mbAnswer(false, true); return; }
+    if (ev.target.closest("[data-mb-redo]")) {
+      cur.picked = null;
+      cur.result = null;
+      cur.redoAttempt = !!cur.counted;
+      cur.options = gameShuffle(cur.options);
+      mbRenderReview();
+      return;
+    }
+    if (ev.target.closest("[data-mb-skip]")) {
+      if (mbReview.queue.length <= 1) {
+        toast({ type: "info", title: "得返呢一題到期", detail: "唔識可以撳「顯示答案」，聽日會再出。" });
+        return;
+      }
+      mbReview.queue.push(mbReview.queue.shift());
+      toast({ type: "info", title: "換咗一題", detail: "唔計分，呢題排返去最後。" });
+      mbNextQuestion();
+      return;
+    }
+    if (ev.target.closest("[data-mb-next]")) {
+      mbReview.queue.shift();
+      mbReview.done += 1;
+      mbNextQuestion();
+      return;
+    }
+    return;
+  }
+  if (route.tail !== "mistakes") return;
+  var removeBtn = ev.target.closest("[data-mb-remove]");
+  if (removeBtn) {
+    mbListState.confirmRemove = removeBtn.getAttribute("data-mb-remove");
+    mbListState.confirmClear = false;
+    toast({ type: "warning", title: "確認移除？", detail: "移除之後呢項唔會再到期溫習，收藏同其他進度唔郁。撳「確認移除」先刪，撳「取消」唔刪。" });
+    mbRenderList();
+    if (!ev.detail) { var cb = document.querySelector("[data-mb-remove-cancel]"); if (cb) cb.focus(); }
+    return;
+  }
+  if (ev.target.closest("[data-mb-remove-cancel]")) {
+    mbListState.confirmRemove = null;
+    toast({ type: "info", title: "已取消移除", detail: "錯題本冇郁。" });
+    mbRenderList();
+    if (!ev.detail) { var rb = document.querySelector("[data-mb-remove]"); if (rb) rb.focus(); }
+    return;
+  }
+  var confirmRemove = ev.target.closest("[data-mb-remove-confirm]");
+  if (confirmRemove) {
+    var rkey = confirmRemove.getAttribute("data-mb-remove-confirm");
+    mbListState.confirmRemove = null;
+    var savedR = Store.removeMistake(rkey);
+    toast(savedR
+      ? { type: "error", title: "已移除錯題", detail: "收藏同其他學習進度冇郁。" }
+      : { type: "error", title: "儲存唔到", detail: "瀏覽器唔俾存進度，今次移除閂咗會唔見。" });
+    mbRenderList();
+    return;
+  }
+  if (ev.target.closest("[data-mb-clear]")) {
+    mbListState.confirmClear = true;
+    mbListState.confirmRemove = null;
+    toast({ type: "warning", title: "確認清空錯題本？", detail: "全部錯題同排程會清走，收藏、學咗同各練習成績唔郁。撳「確認清空」先清，撳「取消」唔清。" });
+    mbRenderList();
+    if (!ev.detail) { var cc = document.querySelector("[data-mb-clear-cancel]"); if (cc) cc.focus(); }
+    return;
+  }
+  if (ev.target.closest("[data-mb-clear-cancel]")) {
+    mbListState.confirmClear = false;
+    toast({ type: "info", title: "已取消清空", detail: "錯題本冇郁。" });
+    mbRenderList();
+    if (!ev.detail) { var cl = document.querySelector("[data-mb-clear]"); if (cl) cl.focus(); }
+    return;
+  }
+  if (ev.target.closest("[data-mb-clear-confirm]")) {
+    mbListState.confirmClear = false;
+    var savedC = Store.clearMistakes();
+    toast(savedC
+      ? { type: "error", title: "錯題本已清空", detail: "收藏、學咗同各練習成績冇郁。" }
+      : { type: "error", title: "儲存唔到", detail: "瀏覽器唔俾存進度，今次清空閂咗會唔見。" });
+    mbRenderList();
+  }
+}
+viewEl().addEventListener("click", mistakeClick);

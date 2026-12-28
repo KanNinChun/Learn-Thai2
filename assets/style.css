@@ -805,6 +805,13 @@ details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
 .game-teach-compact .game-teach-main { flex: 1; min-width: 0; }
 .game-teach-compact .spkrow { margin-top: 0; flex: none; }
 
+/* 錯題本＋到期溫習（2026-12-28）：跟遊戲／造句同款卡同
+   進度面板，唔另起一套色；今日溫習句子卡下面「唔識，入
+   錯題本」貼返張卡，唔好同下一張卡黐埋。 */
+.mb-unknown-row { margin: -4px 0 14px; }
+#mbReviewBox { margin-bottom: 14px; }
+#mbReviewBox .ex-panel { margin-bottom: 10px; }
+
 /* 搜尋冇結果提示（2026-12-28 用戶要求顯眼）：成句用警告金，
    淡金底＋金邊＋圓形 ! 圖示（跟 toast warning 同款），
    淺／深模式都用主題 --gold／--gold-soft，唔再白色唔突出。 */

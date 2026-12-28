@@ -86,7 +86,27 @@ var Store = (function () {
   var GAME_IDS = ["match", "listen", "dict"];
   var freshGame = function () { return { done: 0, correct: 0, seen: {}, wrong: {} }; };
   var freshGames = function () { var o = {}; GAME_IDS.forEach(function (id) { o[id] = freshGame(); }); return o; };
-  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz(), ex: freshExercise(), gm: freshGames() }; };
+  /* 錯題本＋間隔重複（2026-12-28 加）：全部練習（今日溫習／
+     認詞配對／聽音揀意思／詞彙測驗／造句練習／聽寫拼音）答錯
+     或者撳「顯示答案」，嗰項就入錯題本；同一項喺唔同遊戲錯
+     都係同一條記錄（key 係內容穩定 id，同收藏同一套，例句
+     加 :example 後綴），出處記喺 src。排程簡單易明：答錯
+     聽日到期（stage 0，隔 1 日）；到期嗰日答啱先升級，
+     間隔 1 → 3 → 7 → 14 日，14 日嗰次再答啱就畢業（grad=1，
+     唔再到期）；未到期就答啱唔升級（唔好同一日狂刷畢業）；
+     任何時候再答錯，stage 歸零、聽日再到期。後加欄位 mb：
+     舊記錄冇就由 gm 各遊戲 wrong 清單種子入嚟（今日到期），
+     唔使遷移、唔升版本；備份驗證同合併跟住行。 */
+  var MB_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict"];
+  var MB_INTERVALS = [1, 3, 7, 14];
+  var freshMistakes = function () { return {}; };
+  function mbToday(offsetDays) {
+    var d = new Date();
+    d.setDate(d.getDate() + (offsetDays || 0));
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz(), ex: freshExercise(), gm: freshGames(), mb: freshMistakes() }; };
   var data = freshData();
   /* 防呆：逐個欄位驗證形狀，壞咗嗰個就回復預設，唔好成份資料唔要 */
   function saneMap(x) {
@@ -132,6 +152,51 @@ var Store = (function () {
     if (x && typeof x === "object") GAME_IDS.forEach(function (id) { o[id] = saneGame(x[id]); });
     return o;
   }
+  /* 錯題本防呆：逐條驗形狀，壞咗嗰條唔要，唔好成份唔要。
+     key 格式喺備份驗證嗰度嚴查；呢度淨係保底唔俾怪形狀入嚟。 */
+  function saneMistakeEntry(x) {
+    if (!x || typeof x !== "object" || Object.prototype.toString.call(x) !== "[object Object]") return null;
+    var stage = Math.floor(+x.stage);
+    if (!isFinite(stage) || stage < 0) stage = 0;
+    if (stage > MB_INTERVALS.length - 1) stage = MB_INTERVALS.length - 1;
+    var src = {};
+    if (x.src && typeof x.src === "object") {
+      MB_SOURCES.forEach(function (s) { if (x.src[s]) src[s] = 1; });
+    }
+    return {
+      stage: stage,
+      due: (typeof x.due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.due)) ? x.due : "",
+      grad: x.grad ? 1 : 0,
+      wrong: isFinite(+x.wrong) && +x.wrong > 0 ? Math.floor(+x.wrong) : 0,
+      right: isFinite(+x.right) && +x.right > 0 ? Math.floor(+x.right) : 0,
+      src: src,
+      last: (typeof x.last === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.last)) ? x.last : ""
+    };
+  }
+  function saneMistakes(x) {
+    var out = {};
+    if (x && typeof x === "object" && Object.prototype.toString.call(x) === "[object Object]") {
+      Object.keys(x).forEach(function (k) {
+        if (typeof k !== "string" || !k || k.length > 80) return;
+        var e = saneMistakeEntry(x[k]);
+        if (e) out[k] = e;
+      });
+    }
+    return out;
+  }
+  /* 舊記錄冇 mb：用 gm 三個遊戲嘅 wrong 清單做種子，
+     今日到期俾用戶溫返，唔好舊錯題無聲消失。 */
+  function seedMistakesFromGames(gm) {
+    var out = {};
+    GAME_IDS.forEach(function (id) {
+      var wrong = (gm && gm[id] && gm[id].wrong) || {};
+      Object.keys(wrong).forEach(function (k) {
+        if (!out[k]) out[k] = { stage: 0, due: mbToday(0), grad: 0, wrong: 1, right: 0, src: {}, last: "" };
+        out[k].src[id] = 1;
+      });
+    });
+    return out;
+  }
   try {
     var raw = window.localStorage.getItem(PKEY);
     if (raw) {
@@ -143,6 +208,9 @@ var Store = (function () {
         data.quiz = saneQuiz(p.quiz);
         data.ex = saneExercise(p.ex); /* 舊記錄冇 ex 就係零，唔使遷移 */
         data.gm = saneGames(p.gm); /* 舊記錄冇 gm 就係零，唔使遷移 */
+        /* 舊記錄冇 mb：由 gm wrong 種子入嚟；有 mb（包括空
+           物件，用戶清過錯題本）就照用，唔好種子返出嚟。 */
+        data.mb = (p.mb === undefined) ? seedMistakesFromGames(data.gm) : saneMistakes(p.mb);
         if (p.last && typeof p.last === "object" && typeof p.last.hash === "string") {
           data.last = { hash: p.last.hash, label: typeof p.last.label === "string" ? p.last.label : "" };
         }
@@ -224,9 +292,69 @@ var Store = (function () {
     data.ex = freshExercise();
     return save();
   }
+  /* 錯題本記一次作答（全部練習共用，呼叫方負責「第一次
+     作答先記」，重做唔好再叫，唔係會重複計）：
+     - 答錯／顯示答案：入本或者重置排程，聽日到期。
+     - 答啱：本入面有、未畢業、而且已經到期，先升級
+       （1 → 3 → 7 → 14 日，14 日嗰次答啱畢業）；
+       未到期答啱淨係記 right，排程唔郁，唔俾同一日刷。
+     - 唔喺本入面答啱：唔入本，冇事發生。
+     返 save() 結果，存唔到呼叫方要提示。 */
+  function recordMistake(key, source, right) {
+    if (!key) return true;
+    if (!data.mb) data.mb = freshMistakes();
+    var today = mbToday(0);
+    var e = data.mb[key];
+    if (!right) {
+      if (!e) e = data.mb[key] = { stage: 0, due: "", grad: 0, wrong: 0, right: 0, src: {}, last: "" };
+      e.stage = 0;
+      e.grad = 0;
+      e.due = mbToday(MB_INTERVALS[0]);
+      e.wrong += 1;
+      e.last = today;
+      if (MB_SOURCES.indexOf(source) >= 0) e.src[source] = 1;
+      return save();
+    }
+    if (!e) return true;
+    e.right += 1;
+    e.last = today;
+    if (MB_SOURCES.indexOf(source) >= 0) e.src[source] = 1;
+    if (!e.grad && e.due && e.due <= today) {
+      if (e.stage >= MB_INTERVALS.length - 1) {
+        e.grad = 1;
+        e.due = "";
+      } else {
+        e.stage += 1;
+        e.due = mbToday(MB_INTERVALS[e.stage]);
+      }
+    }
+    return save();
+  }
+  /* 錯題本統計：到期／未到期／已畢業，練習列表同錯題本頁用 */
+  function mistakeCounts() {
+    var today = mbToday(0), due = 0, upcoming = 0, grad = 0;
+    var mb = data.mb || {};
+    Object.keys(mb).forEach(function (k) {
+      var e = mb[k];
+      if (e.grad) grad += 1;
+      else if (e.due && e.due <= today) due += 1;
+      else upcoming += 1;
+    });
+    return { due: due, upcoming: upcoming, grad: grad, total: due + upcoming + grad };
+  }
+  function removeMistake(key) {
+    if (!data.mb || !data.mb[key]) return true;
+    delete data.mb[key];
+    return save();
+  }
+  function clearMistakes() {
+    data.mb = freshMistakes();
+    return save();
+  }
   /* 學習遊戲記分：答完一題記 done，答啱記 correct 兼清走
      wrong 入面嗰個詞；答錯就入 wrong，下次優先再出。
-     seen 記練過邊啲詞（出題優先未練過）。 */
+     seen 記練過邊啲詞（出題優先未練過）。同時記入錯題本
+     （出處係嗰個遊戲），排程跟 recordMistake 規則。 */
   function recordGame(gameId, key, right) {
     if (!data.gm) data.gm = freshGames();
     var g = data.gm[gameId] || (data.gm[gameId] = freshGame());
@@ -236,7 +364,9 @@ var Store = (function () {
       if (g.correct < g.done) g.correct += 1;
       if (key) delete g.wrong[key];
     } else if (key) g.wrong[key] = 1;
-    return save();
+    var saved = save();
+    if (key) saved = recordMistake(key, gameId, right) && saved;
+    return saved;
   }
   /* 淨係標記見過（唔計分；遊戲而家直接考，保留俾舊流程／維護用） */
   function markGameSeen(gameId, key) {
@@ -325,6 +455,26 @@ var Store = (function () {
     };
     Object.keys(incEx.seen).forEach(function (k) { next.ex.seen[k] = 1; });
     if (next.ex.correct > next.ex.done) next.ex.done = next.ex.correct;
+    /* 錯題本合併：兩邊有嘅都保留（寧願多溫一次，唔好唔見
+       錯題，同 gm wrong 同一哲學）。同一項兩邊都有：排程跟
+       last 較新嗰邊（同日就跟較進階嗰邊，畢業優先），出處
+       兩邊合併，次數取較多。舊備份冇 mb：用佢 gm wrong
+       種子出嚟再合併，現時錯題唔會俾舊備份刪走。 */
+    var curMb = saneMistakes(next.mb);
+    var incMb = (incoming.mb === undefined)
+      ? seedMistakesFromGames(incGm) : saneMistakes(incoming.mb);
+    next.mb = curMb;
+    Object.keys(incMb).forEach(function (k) {
+      var a = next.mb[k], b = incMb[k];
+      if (!a) { next.mb[k] = b; return; }
+      var pickB = (b.last > a.last) ||
+        (b.last === a.last && ((b.grad && !a.grad) || (b.grad === a.grad && b.stage > a.stage)));
+      var keep = pickB ? b : a, other = pickB ? a : b;
+      MB_SOURCES.forEach(function (s) { if (other.src[s]) keep.src[s] = 1; });
+      keep.wrong = Math.max(a.wrong, b.wrong);
+      keep.right = Math.max(a.right, b.right);
+      next.mb[k] = keep;
+    });
     if (!next.last && incoming.last) next.last = clone(incoming.last);
     var nextPrefs = clone(Prefs);
     if (backup.prefs.gender === "m" || backup.prefs.gender === "f") nextPrefs.gender = backup.prefs.gender;
@@ -358,6 +508,9 @@ var Store = (function () {
     recordExerciseDone: recordExerciseDone, recordExerciseCorrect: recordExerciseCorrect,
     resetExercise: resetExercise,
     recordGame: recordGame, markGameSeen: markGameSeen, resetGame: resetGame,
+    recordMistake: recordMistake, mistakeCounts: mistakeCounts,
+    removeMistake: removeMistake, clearMistakes: clearMistakes,
+    mbToday: mbToday, MB_INTERVALS: MB_INTERVALS, MB_SOURCES: MB_SOURCES,
     savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
     saveFailed: function () { return saveFailed; },
     VERSION: PROGRESS_VERSION
