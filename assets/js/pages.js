@@ -24,7 +24,7 @@ function renderPractice(meta, focusExercises) {
     "</div>" +
     '<section id="sentence-exercises" style="scroll-margin-top:calc(60px + env(safe-area-inset-top, 0px))">' +
     "<h3 class='sec'>造句練習</h3>" +
-    '<p class="lead">題目直接抽全站句子同例句出：睇中文，撳詞牌按泰文語序砌返句句子。詞牌淨係泰文＋拼音，唔俾中文解釋，檢查完答案先出正解同逐詞講解。</p>' +
+    '<p class="lead ex-lead">睇中文，撳詞牌按泰文語序砌句；檢查後先出正解同講解。</p>' +
     '<div id="exerciseBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>' +
     "</section>";
   loadExercisePool().then(function () {
@@ -660,6 +660,9 @@ function exProgressHtml() {
      第一撳變紅兼講明淨清造句、收藏同其他進度唔郁，
      再撳一次先真係清零，唔怕撳錯。 */
   var armed = !!exerciseUi.confirmReset;
+  /* 版面次序（2026-12-28 用戶要求）：「練習 x／10 題」標題
+     下面即刻係進度條，累計已做／答啱細字放條下面，
+     唔好夾喺標題同條中間。 */
   return '<div class="exprogress">' +
     '<div class="exprogress-row"><div class="exprogress-text" role="status">' +
     '<span class="exround">練習 <b>' + inRound + " / " + EX_ROUND_SIZE + "</b> 題</span>" +
@@ -667,14 +670,14 @@ function exProgressHtml() {
     (roundDone ? "★ 完成第 " + roundNo + " 輪！再做一題開新一輪"
       : st.done ? "第 " + roundNo + " 輪・仲差 " + (EX_ROUND_SIZE - inRound) + " 題完成一輪"
       : "做一題升一格") +
-    "</span>" +
-    '<span class="exprogress-total">累計已做 ' + st.done + " 題・答啱 " + st.correct + " 題" +
-    (st.done ? "（" + pct + "%）" : "") +
-    "・練過 " + seenCount + " / " + (exercisePool || []).length + " 題</span></div>" +
+    "</span></div>" +
     '<button class="spk plain ex-reset' + (armed ? " armed" : "") + '" data-ex-reset-progress aria-pressed="' + armed + '">' +
     (armed ? "再撳一次確認清零" : "重置進度") + "</button></div>" +
     '<div class="exbar' + (roundDone ? " full" : "") + '" role="progressbar" aria-label="本輪練習進度" aria-valuemin="0" aria-valuemax="' +
-    EX_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="width:' + roundPct + '%"></span></div></div>';
+    EX_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="width:' + roundPct + '%"></span></div>' +
+    '<div class="exprogress-total">累計已做 ' + st.done + " 題・答啱 " + st.correct + " 題" +
+    (st.done ? "（" + pct + "%）" : "") +
+    "・練過 " + seenCount + " / " + (exercisePool || []).length + " 題</div></div>";
 }
 /* 練習頁造句區：進度（連重置掣）＋難度 chip＋分類下拉選單
    （大類分組，見 EX_CAT_GROUPS，唔再幾十粒 chip 橫掃）＋
@@ -691,9 +694,10 @@ function renderExerciseSection(keepCurrent) {
     var n = (exercisePool || []).filter(function (it) {
       return exCatMatch(it) && (lv.id === "all" || it.level === lv.id);
     }).length;
-    return '<button class="chip' + (exerciseUi.level === lv.id ? " on" : "") +
+    return '<button class="chip ex-chip' + (exerciseUi.level === lv.id ? " on" : "") +
       '" data-ex-level="' + lv.id + '" aria-pressed="' + (exerciseUi.level === lv.id) + '">' +
-      esc(lv.title) + (lv.desc ? "（" + lv.desc + "）" : "") + "・" + n + "</button>";
+      esc(lv.title) + (lv.desc ? ' <span class="ex-chip-desc">' + esc(lv.desc) + "</span>" : "") +
+      ' <span class="ex-chip-n">' + n + "</span></button>";
   }).join("");
   /* 分類下拉：全部分類喺最頂，之後逐個大類一組——組頭
      「成組全部」＋組內原本分類（跟學習先後），每項帶題數。
@@ -726,11 +730,13 @@ function renderExerciseSection(keepCurrent) {
       "</optgroup>";
   }
   var cur = exerciseCards["dyn-current"];
-  box.innerHTML = exProgressHtml() +
-    '<div class="chiprow" style="margin-top:8px">' + levelChips + "</div>" +
+  /* 頂部控制收埋一張面板（2026-12-28 用戶話呢 part 醜）：
+     進度、難度、分類同一底色同一圓角，唔再散晒喺背景上面。 */
+  box.innerHTML = '<div class="ex-panel">' + exProgressHtml() +
+    '<div class="ex-levels">' + levelChips + "</div>" +
     '<div class="ex-cat-row"><label class="ex-cat-label" for="exCatSelect">分類</label>' +
-    '<select class="sel" id="exCatSelect" data-ex-cat-select aria-label="揀造句練習分類">' +
-    catOptions + "</select></div>" +
+    '<select class="sel ex-select" id="exCatSelect" data-ex-cat-select aria-label="揀造句練習分類">' +
+    catOptions + "</select></div></div>" +
     (cur ? exerciseHtml(cur.item, "dyn-current")
       : '<div class="card flat"><p class="lead" style="margin:0">呢個分類＋難度暫時冇啱砌嘅題目，試下揀「全部難度」或者其他分類。</p>' +
         '<div class="spkrow"><button class="spk speak" data-ex-reset>睇全部題目</button></div></div>');
