@@ -220,6 +220,11 @@ var searchSeq = 0;
    （2026-12-23 audit 建議 2）。searchSectionsState 記住今次
    搜尋每區出到邊，新搜尋／清除嗰陣重置，唔會記住舊展開。 */
 var SEARCH_FIRST = 10, SEARCH_CHUNK = 20;
+/* 全域首屏上限（2026-12-28 P3）：每區頭 10 張疊埋十幾區，
+   搜「好」首屏出 71 張卡一樣窒。按區相關性次序派額，
+   首屏合共最多 30 張，其餘區出標題＋「顯示更多」，
+   撳咗先起卡；排序同每區次序唔變，全部命中去得到。 */
+var SEARCH_BUDGET = 30;
 var searchSectionsState = [];
 function renderHome(meta) {
   var st = meta.stats, vs = meta.vocabStats;
@@ -327,8 +332,8 @@ function runSearch(qRaw, meta) {
         hits: hits, renderHit: renderHit, shown: 0
       });
     }
-    function searchSectionHtml(sec, secIdx) {
-      var first = sec.hits.slice(0, SEARCH_FIRST);
+    function searchSectionHtml(sec, secIdx, budget) {
+      var first = sec.hits.slice(0, Math.max(0, Math.min(SEARCH_FIRST, budget)));
       sec.shown = first.length;
       var remain = sec.hits.length - sec.shown;
       return '<div class="search-sec">' + sec.titleHtml + sec.introHtml +
@@ -383,7 +388,7 @@ function runSearch(qRaw, meta) {
     data.categories.forEach(function (c) {
       (c.vocab || []).forEach(function (v) {
         var fields = primarySearchFields(v)
-          .concat([[v.example_zh, "example", "例句", false]]);
+          .concat([[v.example_zh, "example", "例句", false], [v.note_zh, "note", "備註", true]]);
         catVocabHits.push(hitOf(scoreSearchCached(v, fields, query), (v.zh || "").length, { c: c, v: v }));
       });
     });
@@ -613,7 +618,12 @@ function runSearch(qRaw, meta) {
       return (Math.floor(a.best) - Math.floor(b.best)) || (a.order - b.order);
     });
     searchSectionsState = sections;
-    var out = sections.map(searchSectionHtml).join("");
+    var budget = SEARCH_BUDGET;
+    var out = sections.map(function (sec, i) {
+      var html = searchSectionHtml(sec, i, budget);
+      budget -= sec.shown;
+      return html;
+    }).join("");
     box.innerHTML = out || '<p class="search-empty" role="status"><span class="search-empty-icon" aria-hidden="true">!</span><span>搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</span></p>";
     box.scrollIntoView({ block: "start", behavior: smoothBehavior() });
   }).catch(function (e) { if (seq === searchSeq) loadError(e); });
