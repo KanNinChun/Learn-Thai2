@@ -565,7 +565,8 @@ render → search → pages → practice → extras → favourites → app），
   詞彙測驗 → 造句練習 → 聽寫拼音，由易到難，每張卡顯示進度
   摘要，撳入各自一頁（`#/practice/review`／`match`／`listen`／
   `quiz`／`exercises`／`dict`）先載嗰項，列表唔預載題池；
-  每個子頁頁頂要有可見「← 返練習列表」＋header 返回掣返列表。
+  每個子頁靠 header 返回掣同底 tab「練習」返列表，頁頂唔再放
+  「← 返練習列表」文字掣（2026-12-28 用戶要求刪走，唔好加返）。
   2026-12-28 用戶要求各自一頁，唔好將任何遊戲／造句嵌返入
   列表頁。舊連結 `#/review`／`#/quiz`／`#/grammar/exercises`
   路由跳去對應新頁，進度／收藏唔郁。次序唔好亂調，
@@ -588,7 +589,7 @@ render → search → pages → practice → extras → favourites → app），
   認詞配對（`#/practice/match`）→ 聽音揀意思
   （`#/practice/listen`）→ 聽寫拼音（`#/practice/dict`，
   排造句練習之後），全部喺 `assets/js/practice.js`，
-  各自一頁、頁頂返練習列表。
+  各自一頁，header 返回掣／底 tab「練習」返列表。
   題目動態抽全站詞彙（詞庫三階段＋分類詞彙＋實用功能詞，
   `loadGamePool`，同泰文＋同意思去重），唔 hardcode。
   零基礎規矩唔好退化：入門難度先教後考（教學卡出齊

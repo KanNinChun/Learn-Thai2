@@ -330,7 +330,7 @@ function renderReview() {
     var picks = unlearned.slice(0, 10);
     if (picks.length < 10) picks = picks.concat(learned.slice(0, 10 - picks.length));
     var dateStr = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
-    viewEl().innerHTML = practiceBackHtml() + '<h2 class="page">今日溫習</h2>' +
+    viewEl().innerHTML = '<h2 class="page">今日溫習</h2>' +
       '<p class="lead">' + dateStr + "：抽咗 " + picks.length + " 句出嚟溫（優先抽未學嘅）。全站仲有 " + unlearned.length + " 句未標記學咗；學識邊句就撳嗰張卡嘅「標記學咗」，聽日會再抽過。</p>" +
       (picks.length ? picks.map(function (it) { return phraseCard(it.p, it.c.title_zh, it.key); }).join("") : '<p class="dim">冇句子可抽。</p>');
   }).catch(loadError);

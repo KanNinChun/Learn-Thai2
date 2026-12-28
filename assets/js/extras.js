@@ -21,7 +21,7 @@ function renderQuiz(extras) {
   if (quizState.idx >= total) {
     if (!quizState.recorded) { quizState.recorded = true; Store.recordQuiz(quizState.score, total); }
     var qz = Store.data().quiz;
-    viewEl().innerHTML = practiceBackHtml() + '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
+    viewEl().innerHTML = '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
       '<div class="card flat" style="text-align:center;padding:22px 12px"><div style="font-size:19px;font-weight:700">完成！你答啱 ' + quizState.score + " / " + total + ' 題</div>' +
       '<p class="note">' + (quizState.score === total ? "全對，好勁！" : "返去句子同詞語頁溫多陣，再嚟過。") + '</p>' +
       '<p class="note">最佳成績：' + qz.best + " / " + total + "・共做過 " + qz.runs + ' 次</p>' +
@@ -50,7 +50,7 @@ function renderQuiz(extras) {
       (q.explain_zh ? '<p class="note">' + esc(q.explain_zh) + "</p>" : "") +
       '<div class="spkrow">' + spkBtn(q.options[q.answer_index].th, false) + favBtnFx(quizKey(q)) + '<button class="spk" id="quizNext">' + (quizState.idx + 1 >= total ? "睇成績" : "下一題") + "</button></div>";
   }
-  viewEl().innerHTML = practiceBackHtml() + '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
+  viewEl().innerHTML = '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
     '<p class="lead">' + esc(extras.quiz.desc_zh) + "</p>" +
     '<p class="small dim">第 ' + (quizState.idx + 1) + " / " + total + " 題・目前答啱 " + quizState.score + " 題</p>" +
     (quizState.idx === 0 && Store.data().quiz.runs ? '<p class="small dim">上次成績：' + Store.data().quiz.lastScore + " / " + Store.data().quiz.total + "（" + esc(Store.data().quiz.lastDate) + "）・最佳：" + Store.data().quiz.best + " / " + Store.data().quiz.total + "</p>" : "") +

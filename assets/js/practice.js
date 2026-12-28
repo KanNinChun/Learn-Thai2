@@ -18,7 +18,8 @@
    → 聽寫拼音。列表淨係六張卡（每張帶進度摘要），唔預載
    任何遊戲／題池；撳邊張先入邊頁載邊樣，唔影響其他嘢：
    #/practice/review、/match、/listen、/quiz、/exercises、
-   /dict 各自一頁，頁頂返回掣返嚟呢個列表。
+   /dict 各自一頁，header 返回掣／底 tab「練習」返嚟呢個列表
+   （2026-12-28 用戶要求刪走頁頂「← 返練習列表」文字掣，唔好加返）。
    ================================================================ */
 var GAME_DEFS = [
   { id: "match", title: "認詞配對", desc: "先睇五個詞，再將中文同拼音配返一對" },
@@ -75,11 +76,6 @@ function resetButtonsHtml(armed, confirmAttr, cancelAttr, whatZh) {
     '<button class="spk plain ex-reset armed" ' + confirmAttr +
     ' aria-pressed="true" aria-label="確認清零' + esc(whatZh) + '進度">確認清零</button></span>';
 }
-/* 每個練習子頁頂部可見返回連結（頁頂箭咀之外再俾文字版，
-   用戶一眼知返去邊，唔使估箭咀去邊）。 */
-function practiceBackHtml() {
-  return '<p style="margin:0 0 8px"><a class="spk plain" href="#/practice" style="text-decoration:none">← 返練習列表</a></p>';
-}
 function renderPractice(meta, focus) {
   if (gameDef(focus)) { renderGamePage(focus); return; }
   if (focus === "exercises") { renderExercisePage(); return; }
@@ -102,7 +98,7 @@ function renderPractice(meta, focus) {
    返嚟唔好仲停喺「確認清零」等撳錯。 */
 function renderExercisePage() {
   exerciseUi.confirmReset = false;
-  viewEl().innerHTML = practiceBackHtml() + '<h2 class="page">造句練習</h2>' +
+  viewEl().innerHTML = '<h2 class="page">造句練習</h2>' +
     '<p class="lead ex-lead">睇中文，撳詞牌按泰文語序砌句；檢查後先出正解同講解。</p>' +
     '<div id="exerciseBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
   loadExercisePool().then(function () {
@@ -348,7 +344,7 @@ function renderGamePage(gameId) {
   var def = gameDef(gameId);
   if (!gameState[gameId]) gameState[gameId] = gameNewState(gameId);
   var st = gameState[gameId];
-  viewEl().innerHTML = practiceBackHtml() + '<h2 class="page">' + esc(def.title) + "</h2>" +
+  viewEl().innerHTML = '<h2 class="page">' + esc(def.title) + "</h2>" +
     '<p class="lead">' + esc(def.desc) + "。每輪 10 題，冇計時、唔扣分；答錯隔幾題會再出。</p>" +
     '<div id="gameBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
   loadGamePool().then(function () {
@@ -409,8 +405,7 @@ function renderGameSection(st) {
       '<p class="note">' + (wrongN
         ? "仲有 " + wrongN + " 個錯詞未溫返，下一輪會優先再出俾你練。"
         : "錯詞清晒，好勁。再嚟一輪抽新詞啦。") + "</p>" +
-      '<div class="spkrow"><button class="spk speak" data-game-again>再嚟一輪</button>' +
-      '<a class="spk plain" href="#/practice" style="text-decoration:none">返練習列表</a></div></div>';
+      '<div class="spkrow"><button class="spk speak" data-game-again>再嚟一輪</button></div></div>';
   } else if (st.gameId === "match") {
     html += gameMatchHtml(st);
   } else if (st.phase === "teach") {
