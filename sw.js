@@ -5,9 +5,11 @@
    （朗讀用裝置本身語音，本來就唔使網絡）。
 
    快取策略（按檔案類型分，唔好一刀切）：
-   - index.html 同 assets/data/*.json：network-first（有網永遠
-     攞最新，平日加詞加句即刻見到，唔會俾快取食住舊內容），
-     網絡失敗先用快取嗰份（離線開站靠佢）。
+   - index.html、assets/style.css、assets/js/*.js 同
+     assets/data/*.json：network-first（有網永遠攞最新，平日
+     加詞加句即刻見到，唔會俾快取食住舊內容；樣式同程式同
+     index 一齊攞最新，唔會新骨架配舊程式），網絡失敗先用
+     快取嗰份（離線開站靠佢）。
    - manifest 同 icon：cache-first（好少改，改咗跟下面版本號
      換新快取），背景順手更新一份。
    - 安裝嗰陣逐個檔案預載入快取（唔用 cache.addAll 一次過）：
@@ -26,7 +28,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2026-12-23-2";
+var SW_VERSION = "2026-12-28-1"; /* 2026-12-28 index.html 分拆做 style.css＋assets/js/*.js，預載清單跟住加 */
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -34,6 +36,17 @@ var CACHE_NAME = "thai-learning-" + SW_VERSION;
 var PRECACHE = [
   "./",
   "index.html",
+  "assets/style.css",
+  "assets/js/store.js",
+  "assets/js/speak.js",
+  "assets/js/data.js",
+  "assets/js/ui.js",
+  "assets/js/render.js",
+  "assets/js/search.js",
+  "assets/js/pages.js",
+  "assets/js/extras.js",
+  "assets/js/favourites.js",
+  "assets/js/app.js",
   "assets/data/meta.json",
   "assets/data/data.json",
   "assets/data/vocab.json",
@@ -85,6 +98,8 @@ self.addEventListener("message", function (event) {
 function isDataOrPage(url) {
   return url.pathname.endsWith("/") ||
     url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/assets/style.css") ||
+    url.pathname.indexOf("/assets/js/") >= 0 ||
     url.pathname.indexOf("/assets/data/") >= 0;
 }
 
