@@ -366,11 +366,15 @@ function phraseRom(p) { return Prefs.gender === "m" && p.rom_m ? p.rom_m : p.rom
 function answerTh(a) { return Prefs.gender === "m" && a.th_m ? a.th_m : a.th; }
 
 /* ---------- toast ---------- */
+/* 顯示時間按訊息長度：短訊息唔使等咁耐，長警告要夠時間睇完。
+   連續觸發：已經 show 緊就淨換字＋重置計時，唔重播入場動畫，唔閃唔疊；
+   fade out 中途再觸發，transition 會順住反方向升返上嚟。 */
 var toastTimer = null;
 function toast(msg, ms) {
   var t = $("#toast");
   t.textContent = msg;
   t.classList.add("show");
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { t.classList.remove("show"); }, ms || 6000);
+  var wait = ms || (msg.length <= 24 ? 2200 : msg.length <= 60 ? 3200 : 4500);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, wait);
 }

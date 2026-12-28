@@ -113,7 +113,9 @@ loadMeta().then(function (meta) {
       worker.postMessage({ type: "SKIP_WAITING" });
     });
     document.getElementById("swLaterBtn").addEventListener("click", function () {
-      bar.remove();
+      /* 同 toast 一樣 fade out 向下滑走先移除，唔好突然消失 */
+      bar.classList.remove("show");
+      setTimeout(function () { bar.remove(); }, 350);
     });
   }
   window.addEventListener("load", function () {
