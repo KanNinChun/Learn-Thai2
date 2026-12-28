@@ -366,18 +366,49 @@ function phraseRom(p) { return Prefs.gender === "m" && p.rom_m ? p.rom_m : p.rom
 function answerTh(a) { return Prefs.gender === "m" && a.th_m ? a.th_m : a.th; }
 
 /* ---------- toast ---------- */
-/* 顯示時間按訊息長度：短訊息唔使等咁耐，長警告要夠時間睇完。
-   連續觸發：已經 show 緊就淨換字＋重置計時，唔重播入場動畫，唔閃唔疊；
-   fade out 中途再觸發，transition 會順住反方向升返上嚟。 */
+/* 全站提示訊息同一款（2026-12-28 用戶俾參考圖）：左邊彩色直條＋
+   圓形 icon＋標題粗體＋細字說明＋右上 ✕，深色底（唔跟淺色主題
+   變白底），緊湊尺寸唔霸屏。四種類型，顏色唔可以亂用：
+   - "success" 綠 ✓：做成咗（收藏成功、安裝好）
+   - "error"   紅 ✕：取消／移除／失敗（取消收藏、取消學咗、
+     清零、存唔到、語音播唔到）——用戶要求取消類動作紅色警示
+   - "info"    藍 i：中性狀態（未有進度唔使重置）
+   - "warning" 黃 !：要留意先再行（確認清零、未砌完就檢查）
+   用法：toast({ type, title, detail, ms, corner })
+   corner:true 係右下角 app 式位置（收藏／取消收藏用，坐回頂掣
+   上面唔遮底部導覽）；唔傳就底部置中。
+   顯示時間按文字長度：短訊息唔使等咁耐，長警告要夠時間睇完，
+   亦可以撳 ✕ 即刻閂。連續觸發：已經 show 緊就淨換內容＋重置
+   計時，唔重播入場動畫，唔閃唔疊；fade out 中途再觸發，
+   transition 會順住反方向升返上嚟。 */
 var toastTimer = null;
-/* variant "fav"：收藏成功專屬右下角 app 式 toast（見 style.css #toast.fav）；
-   其他訊息唔傳 variant，照舊底部全闊。 */
-function toast(msg, ms, variant) {
+var TOAST_ICONS = {
+  success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 11v6"/><circle cx="12" cy="7.2" r="0.6" fill="currentColor"/></svg>',
+  warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v7"/><circle cx="12" cy="16.8" r="0.6" fill="currentColor"/></svg>'
+};
+function toast(opts) {
   var t = $("#toast");
-  t.classList.toggle("fav", variant === "fav");
-  t.textContent = msg;
-  t.classList.add("show");
+  var type = TOAST_ICONS[opts.type] ? opts.type : "info";
+  /* 已經 show 緊就保留 show 淨換內容：連續觸發（例如收藏完即刻
+     取消）唔重播 fade，唔閃；fade out 中途再觸發，transition
+     會順住反方向升返上嚟 */
+  var wasShow = t.classList.contains("show");
+  t.className = "t-" + type + (opts.corner ? " corner" : "") + (wasShow ? " show" : "");
+  t.querySelector(".toast-icon").innerHTML = TOAST_ICONS[type];
+  t.querySelector(".toast-title").textContent = opts.title || "";
+  var detail = t.querySelector(".toast-detail");
+  detail.textContent = opts.detail || "";
+  detail.style.display = opts.detail ? "" : "none";
+  if (!wasShow) t.classList.add("show");
   if (toastTimer) clearTimeout(toastTimer);
-  var wait = ms || (msg.length <= 24 ? 2200 : msg.length <= 60 ? 3200 : 4500);
+  var len = (opts.title || "").length + (opts.detail || "").length;
+  var wait = opts.ms || (len <= 24 ? 2200 : len <= 60 ? 3200 : 4500);
   toastTimer = setTimeout(function () { t.classList.remove("show"); }, wait);
 }
+/* 右上 ✕：即刻閂，唔使等夠鐘（長警告尤其有用） */
+$("#toast .toast-close").addEventListener("click", function () {
+  if (toastTimer) clearTimeout(toastTimer);
+  $("#toast").classList.remove("show");
+});

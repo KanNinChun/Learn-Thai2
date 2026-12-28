@@ -380,35 +380,73 @@ select.sel, input.txt {
 }
 
 /* ---------- misc ---------- */
-/* toast／warning：由底 fade in 升上嚟，夠鐘 fade out 向下滑走。
-   用 opacity＋transform transition，唔用 display 切換（display 冇得漸變）；
-   收埋時 visibility hidden＋pointer-events none，唔擋操作、唔入無障礙樹。
-   位置喺底部 tab 上面，唔遮導覽。連續觸發淨係換字同重置計時，唔重播動畫唔閃。 */
+/* toast（2026-12-28 用戶俾參考圖定款）：左邊彩色直條＋圓形 icon＋
+   標題粗體＋細字說明＋右上 ✕，緊湊尺寸唔霸屏。底色跟全站主題
+   嘅深綠炭色，淺／深模式都係深底（舊版深色模式變白底，用戶話
+   太白）；成功用全站青綠、警告用全站金，唔照抄參考圖白底。
+   四種類型顏色喺 store.js toast() 上面有說明，唔好亂用。
+   由底 fade in 升上嚟，夠鐘／撳 ✕ fade out 向下滑走；用
+   opacity＋transform transition，唔用 display 切換（冇得漸變）；
+   收埋時 visibility hidden＋pointer-events none，唔擋操作、
+   唔入無障礙樹。位置喺底部 tab 上面，唔遮導覽；連續觸發淨係
+   換內容同重置計時，唔閃唔疊。 */
 #toast {
+  --toast-c: #4a90c9; /* 提示藍（預設，info） */
+  --toast-icon-c: #fff;
   position: fixed; left: 12px; right: 12px; z-index: 60;
+  max-width: 360px; margin-inline: auto;
   bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-  background: var(--text); color: var(--bg); border-radius: var(--radius);
-  padding: 11px 13px; font-size: 13.5px; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  display: flex; align-items: flex-start; gap: 9px;
+  background: #1d2421; color: #f0f3f0;
+  border: 1px solid #35413b; border-radius: 12px;
+  padding: 9px 8px 9px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.32);
+  overflow: hidden;
   opacity: 0; transform: translateY(14px); visibility: hidden; pointer-events: none;
   transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
 }
+/* 左邊彩色直條：跟類型變色 */
+#toast::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px; background: var(--toast-c);
+}
+#toast.t-success { --toast-c: #2ea88a; --toast-icon-c: #0b231b; } /* 全站青綠 */
+#toast.t-error { --toast-c: #e05a4e; } /* 取消／移除／失敗紅色警示 */
+#toast.t-info { --toast-c: #4a90c9; }
+#toast.t-warning { --toast-c: #d9a84e; --toast-icon-c: #2c2005; } /* 全站金 */
 #toast.show {
-  opacity: 1; transform: translateY(0); visibility: visible;
+  opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto;
   transition: opacity .3s ease, transform .3s ease, visibility 0s;
 }
-/* 收藏成功專屬：好似 app 訊息咁喺右下角升上嚟再 fade out。
+.toast-icon {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--toast-c); color: var(--toast-icon-c);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.toast-icon svg { width: 15px; height: 15px; }
+.toast-body { flex: 1; min-width: 0; }
+.toast-title { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.toast-detail { display: block; font-size: 12px; line-height: 1.45; color: #aebbb3; margin-top: 1px; }
+.toast-close {
+  flex: none; width: 26px; height: 26px; min-height: 26px;
+  border: 0; border-radius: 7px; background: transparent; color: #93a39a;
+  /* toast 收埋嗰陣 ✕ 真係唔存在（唔好留粒隱形掣俾鍵盤／
+     無障礙工具撳到），show 緊先出 */
+  display: none; align-items: center; justify-content: center; padding: 0;
+}
+#toast.show .toast-close { display: flex; }
+.toast-close svg { width: 14px; height: 14px; }
+.toast-close:active { background: rgba(255,255,255,.08); }
+/* 收藏／取消收藏專屬：好似 app 訊息咁喺右下角升上嚟再 fade out。
    坐喺回頂掣（bottom 72px＋42px 高）上面、底部 tab 之上，
    兩邊都唔遮；闊度跟內容，手機最多去到螢幕邊留 14px。 */
-#toast.fav {
-  left: auto; right: 14px; width: max-content;
-  max-width: min(320px, calc(100vw - 28px));
+#toast.corner {
+  left: auto; right: 14px; width: max-content; margin-inline: 0;
+  max-width: min(300px, calc(100vw - 28px));
   bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-  border: 1px solid var(--gold); border-radius: 14px;
-  padding: 10px 14px; font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0,0,0,.28);
   transform: translateY(16px) scale(.98); transform-origin: bottom right;
 }
-#toast.fav.show { transform: translateY(0) scale(1); }
+#toast.corner.show { transform: translateY(0) scale(1); }
 @media (prefers-reduced-motion: reduce) {
   #toast, #toast.show, #swUpdate, #swUpdate.show { transition: none; transform: none; }
 }
@@ -416,16 +454,23 @@ select.sel, input.txt {
    唔好學學吓突然換版。放 toast 上面，唔遮底部導覽。 */
 #swUpdate {
   position: fixed; left: 12px; right: 12px; z-index: 61;
+  max-width: 360px; margin-inline: auto;
   bottom: calc(128px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 10px 12px; font-size: 14px;
-  display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  /* 同 toast 一款深底＋左藍條（提示類），淺色模式都唔好白底 */
+  background: #1d2421; color: #f0f3f0; border: 1px solid #35413b;
+  border-radius: 12px; padding: 9px 10px 9px 14px; font-size: 13.5px;
+  display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.32);
+  overflow: hidden;
   opacity: 0; transform: translateY(14px); visibility: hidden; pointer-events: none;
   transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
 }
 #swUpdate.show {
   opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto;
   transition: opacity .3s ease, transform .3s ease, visibility 0s;
+}
+#swUpdate::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px; background: #4a90c9;
 }
 #swUpdate .grow { flex: 1; min-width: 0; }
 #voiceHint {
