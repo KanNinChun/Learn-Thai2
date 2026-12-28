@@ -394,6 +394,43 @@ function validateBackupExercise(value, counter) {
   }
   return out;
 }
+/* 學習遊戲成績（後加欄位 gm）：舊備份冇就當零，照還原。
+   seen／wrong key 係詞語穩定 id（wd:w-####）或者功能詞
+   id（gf:f-####），格式唔啱就成份備份唔收，唔寫入。 */
+var GAME_KEY_RE = /^(wd:w-\d+|gf:f-\d+)$/;
+function validateBackupGames(value, counter) {
+  var out = {};
+  ["match", "listen", "dict"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
+  if (value === undefined) return out;
+  if (!isPlainObject(value)) backupFail("備份格式唔啱：學習遊戲成績應該係一個記錄。冇寫入任何進度。");
+  Object.keys(value).forEach(function (id) {
+    if (!out[id]) backupFail("備份格式唔啱：學習遊戲成績入面有唔識認嘅遊戲。冇寫入任何進度。");
+    var g = value[id];
+    if (!isPlainObject(g)) backupFail("備份格式唔啱：學習遊戲成績應該係一個記錄。冇寫入任何進度。");
+    ["done", "correct"].forEach(function (field) {
+      if (g[field] === undefined) return;
+      if (typeof g[field] !== "number" || !isFinite(g[field]) ||
+          Math.floor(g[field]) !== g[field] || g[field] < 0 || g[field] > 1000000) {
+        backupFail("備份格式唔啱：學習遊戲成績有唔合法數字。冇寫入任何進度。");
+      }
+      out[id][field] = g[field];
+    });
+    if (out[id].correct > out[id].done) out[id].done = out[id].correct;
+    ["seen", "wrong"].forEach(function (field) {
+      if (g[field] === undefined) return;
+      if (!isPlainObject(g[field])) backupFail("備份格式唔啱：學習遊戲記錄應該係一個清單。冇寫入任何進度。");
+      Object.keys(g[field]).forEach(function (k) {
+        counter.total += 1;
+        if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+        if (k.length > 80 || !GAME_KEY_RE.test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
+          backupFail("備份格式唔啱：學習遊戲記錄入面有唔識認嘅詞。冇寫入任何進度。");
+        }
+        out[id][field][k] = 1;
+      });
+    });
+  });
+  return out;
+}
 function validateBackupLast(value) {
   if (value === undefined || value === null) return null;
   if (!isPlainObject(value) || typeof value.hash !== "string" || value.hash.length > 200 ||
@@ -441,7 +478,8 @@ function validateProgressBackupObject(raw) {
     fx: validateBackupMap(raw.progress.fx, "fx", "其他收藏", counter),
     last: validateBackupLast(raw.progress.last),
     quiz: validateBackupQuiz(raw.progress.quiz),
-    ex: validateBackupExercise(raw.progress.ex, counter)
+    ex: validateBackupExercise(raw.progress.ex, counter),
+    gm: validateBackupGames(raw.progress.gm, counter)
   };
   var prefs = {};
   if (raw.prefs.gender !== undefined) {
@@ -474,7 +512,9 @@ function validateProgressBackupObject(raw) {
       quizRuns: progress.quiz.runs,
       quizBest: progress.quiz.best,
       exerciseDone: progress.ex.done,
-      exerciseCorrect: progress.ex.correct
+      exerciseCorrect: progress.ex.correct,
+      gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.dict.done,
+      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct
     }
   };
 }

@@ -77,7 +77,16 @@ var Store = (function () {
      （key 係出處條目穩定 id，例句加 :example 後綴）。
      同 fx 一樣係後加欄位：舊記錄冇就當零，唔使遷移、唔升版本。 */
   var freshExercise = function () { return { done: 0, correct: 0, seen: {} }; };
-  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz(), ex: freshExercise() }; };
+  /* 學習遊戲成績（2026-12-28 加認詞配對／聽音揀意思／聽寫拼音）：
+     每個遊戲一份 done（答完題數）／correct（答啱題數）／
+     seen（練過邊啲詞，key 係詞語穩定 id wd:w-#### 或者
+     功能詞 gf:f-####）／wrong（答錯未溫返嘅詞，答啱就清走，
+     下次開遊戲優先再出）。同 ex 一樣係後加欄位 gm：舊記錄
+     冇就當零，唔使遷移、唔升版本；備份驗證同合併跟住行。 */
+  var GAME_IDS = ["match", "listen", "dict"];
+  var freshGame = function () { return { done: 0, correct: 0, seen: {}, wrong: {} }; };
+  var freshGames = function () { var o = {}; GAME_IDS.forEach(function (id) { o[id] = freshGame(); }); return o; };
+  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz(), ex: freshExercise(), gm: freshGames() }; };
   var data = freshData();
   /* 防呆：逐個欄位驗證形狀，壞咗嗰個就回復預設，唔好成份資料唔要 */
   function saneMap(x) {
@@ -107,6 +116,22 @@ var Store = (function () {
     }
     return e;
   }
+  function saneGame(x) {
+    var g = freshGame();
+    if (x && typeof x === "object") {
+      if (isFinite(+x.done) && +x.done > 0) g.done = Math.floor(+x.done);
+      if (isFinite(+x.correct) && +x.correct > 0) g.correct = Math.floor(+x.correct);
+      if (g.correct > g.done) g.done = g.correct;
+      g.seen = saneMap(x.seen);
+      g.wrong = saneMap(x.wrong);
+    }
+    return g;
+  }
+  function saneGames(x) {
+    var o = freshGames();
+    if (x && typeof x === "object") GAME_IDS.forEach(function (id) { o[id] = saneGame(x[id]); });
+    return o;
+  }
   try {
     var raw = window.localStorage.getItem(PKEY);
     if (raw) {
@@ -117,6 +142,7 @@ var Store = (function () {
         data.fx = saneMap(p.fx); /* 舊記錄冇 fx 就係空，唔使遷移 */
         data.quiz = saneQuiz(p.quiz);
         data.ex = saneExercise(p.ex); /* 舊記錄冇 ex 就係零，唔使遷移 */
+        data.gm = saneGames(p.gm); /* 舊記錄冇 gm 就係零，唔使遷移 */
         if (p.last && typeof p.last === "object" && typeof p.last.hash === "string") {
           data.last = { hash: p.last.hash, label: typeof p.last.label === "string" ? p.last.label : "" };
         }
@@ -198,6 +224,36 @@ var Store = (function () {
     data.ex = freshExercise();
     return save();
   }
+  /* 學習遊戲記分：答完一題記 done，答啱記 correct 兼清走
+     wrong 入面嗰個詞；答錯就入 wrong，下次優先再出。
+     seen 記練過邊啲詞（出題優先未練過）。 */
+  function recordGame(gameId, key, right) {
+    if (!data.gm) data.gm = freshGames();
+    var g = data.gm[gameId] || (data.gm[gameId] = freshGame());
+    g.done += 1;
+    if (key) g.seen[key] = 1;
+    if (right) {
+      if (g.correct < g.done) g.correct += 1;
+      if (key) delete g.wrong[key];
+    } else if (key) g.wrong[key] = 1;
+    return save();
+  }
+  /* 淨係標記見過（先教後考嗰陣教過但未答）：唔計分 */
+  function markGameSeen(gameId, key) {
+    if (!key) return true;
+    if (!data.gm) data.gm = freshGames();
+    var g = data.gm[gameId] || (data.gm[gameId] = freshGame());
+    if (g.seen[key]) return true;
+    g.seen[key] = 1;
+    return save();
+  }
+  /* 單個遊戲進度清零：淨清嗰個遊戲，學咗／收藏／測驗／
+     造句同其他遊戲全部唔郁。 */
+  function resetGame(gameId) {
+    if (!data.gm) data.gm = freshGames();
+    data.gm[gameId] = freshGame();
+    return save();
+  }
   function clearAll() {
     data = freshData();
     save();
@@ -243,6 +299,22 @@ var Store = (function () {
       (typeof incoming.v === "number" && isFinite(incoming.v)) ? incoming.v : 1
     );
     next.quiz = mergeQuiz(next.quiz, incoming.quiz);
+    /* 學習遊戲成績合併：同造句一樣，題數取較多嗰邊、
+       練過清單兩邊合併；wrong 兩邊合併（寧願多溫一次，
+       唔好唔見錯題）。舊備份冇 gm 就保留現時嘅。 */
+    var curGm = saneGames(next.gm), incGm = saneGames(incoming.gm);
+    next.gm = freshGames();
+    GAME_IDS.forEach(function (id) {
+      var merged = {
+        done: Math.max(curGm[id].done, incGm[id].done),
+        correct: Math.max(curGm[id].correct, incGm[id].correct),
+        seen: curGm[id].seen, wrong: curGm[id].wrong
+      };
+      Object.keys(incGm[id].seen).forEach(function (k) { merged.seen[k] = 1; });
+      Object.keys(incGm[id].wrong).forEach(function (k) { merged.wrong[k] = 1; });
+      if (merged.correct > merged.done) merged.done = merged.correct;
+      next.gm[id] = merged;
+    });
     /* 造句成績合併：題數取較多嗰邊、練過清單兩邊合併，
        撳錯舊備份都唔會倒退。舊備份冇 ex 就保留現時嘅。 */
     var curEx = saneExercise(next.ex), incEx = saneExercise(incoming.ex);
@@ -285,6 +357,7 @@ var Store = (function () {
     setLast: setLast, recordQuiz: recordQuiz, clearAll: clearAll,
     recordExerciseDone: recordExerciseDone, recordExerciseCorrect: recordExerciseCorrect,
     resetExercise: resetExercise,
+    recordGame: recordGame, markGameSeen: markGameSeen, resetGame: resetGame,
     savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
     saveFailed: function () { return saveFailed; },
     VERSION: PROGRESS_VERSION

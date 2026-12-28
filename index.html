@@ -49,8 +49,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
     <!-- toast 堆疊容器：全部提示訊息統一右下角，好似 app 訊息咁
-         疊起，新訊息喺最底升入嚟、舊嘅俾佢向上推，逐個淡出。
-         每個 toast 由 store.js 嘅 toast() 即場砌，四種類型見嗰度說明 -->
+         疊起，新訊息喺最底由右滑入、舊嘅俾佢向上推，逐個向右
+         滑出淡出。每個 toast 由 store.js 嘅 toast() 即場砌，
+         四種類型見嗰度說明 -->
     <div id="toastStack"></div>
 
     <nav class="bottom" id="bottomNav">
@@ -64,7 +65,7 @@
 
     <!-- 功能邏輯分拆喺 assets/js/（2026-12-28 由呢份檔拆出，行為冇改）。
          次序唔好調：store → speak → data → ui → render → search →
-         pages → extras → favourites → app，後面嘅檔案靠前面定義嘅嘢。
+         pages → practice → extras → favourites → app，後面嘅檔案靠前面定義嘅嘢。
          邊樣功能改邊份檔，見 README「檔案結構」同 AGENTS.md。 -->
     <script src="assets/js/store.js"></script>
     <script src="assets/js/speak.js"></script>
@@ -73,6 +74,7 @@
     <script src="assets/js/render.js"></script>
     <script src="assets/js/search.js"></script>
     <script src="assets/js/pages.js"></script>
+    <script src="assets/js/practice.js"></script>
     <script src="assets/js/extras.js"></script>
     <script src="assets/js/favourites.js"></script>
     <script src="assets/js/app.js"></script>

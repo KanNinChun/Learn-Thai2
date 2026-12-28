@@ -30,9 +30,13 @@ function setChrome(route) {
   if (route.head === "grammar" && route.tail === "patterns") title = "基本句型";
   if (route.head === "grammar" && route.tail === "function-words") title = "實用功能詞";
   if (route.head === "practice" && route.tail === "exercises") title = "造句練習";
+  if (route.head === "practice" && route.tail === "match") title = "認詞配對";
+  if (route.head === "practice" && route.tail === "listen") title = "聽音揀意思";
+  if (route.head === "practice" && route.tail === "dict") title = "聽寫拼音";
   $("#hdrTitle").textContent = title;
   var back = $("#backBtn");
-  if (BACKMAP[route.head]) { back.style.display = ""; back.onclick = function () { location.hash = BACKMAP[route.head]; }; }
+  if (route.head === "practice" && route.tail && route.tail !== "exercises") { back.style.display = ""; back.onclick = function () { location.hash = "#/practice"; }; }
+  else if (BACKMAP[route.head]) { back.style.display = ""; back.onclick = function () { location.hash = BACKMAP[route.head]; }; }
   else if (route.head !== "") { back.style.display = ""; back.onclick = function () { location.hash = "#/"; }; }
   else back.style.display = "none";
   var nav = NAVMAP[route.head] || "";
@@ -53,7 +57,7 @@ function buildDrawer(meta) {
     '<a class="ditem" href="#/sentences">句子<span class="n">' + meta.stats.phrases + ' 句</span></a>' +
     '<a class="ditem" href="#/grammar">文法教室<span class="n">' + meta.grammarSectionCount + ' 節</span></a>' +
     '<a class="ditem" href="#/scenarios">情景問答<span class="n">' + meta.scenarios.length + ' 個</span></a>' +
-    '<a class="ditem" href="#/practice">練習<span class="n">溫習・測驗・造句</span></a>' +
+    '<a class="ditem" href="#/practice">練習<span class="n">溫習・遊戲・測驗・造句</span></a>' +
     '<a class="ditem" href="#/path">學習路線<span class="n">新手次序</span></a>' +
     '<a class="ditem" href="#/favorites">我嘅收藏<span class="n">' + favTotalCount() + ' 項</span></a>' +
     "<h4>探索</h4>" +

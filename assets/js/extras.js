@@ -321,6 +321,9 @@ var ICON_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function currentProgressSummary() {
   var q = Store.data().quiz;
   var ex = Store.data().ex || { done: 0, correct: 0 };
+  var gm = Store.data().gm || {};
+  var gameDone = ["match", "listen", "dict"].reduce(function (n, id) { return n + ((gm[id] && gm[id].done) || 0); }, 0);
+  var gameCorrect = ["match", "listen", "dict"].reduce(function (n, id) { return n + ((gm[id] && gm[id].correct) || 0); }, 0);
   return {
     learnedPhrases: Store.count("lp"),
     learnedWords: Store.count("lw"),
@@ -328,7 +331,9 @@ function currentProgressSummary() {
     quizRuns: q.runs,
     quizBest: q.best,
     exerciseDone: ex.done,
-    exerciseCorrect: ex.correct
+    exerciseCorrect: ex.correct,
+    gameDone: gameDone,
+    gameCorrect: gameCorrect
   };
 }
 function backupSummaryHtml(s) {
@@ -338,6 +343,7 @@ function backupSummaryHtml(s) {
     "<span>收藏 <b>" + s.favorites + "</b> 項</span>" +
     "<span>測驗 <b>" + s.quizRuns + "</b> 次・最佳 <b>" + s.quizBest + "</b> 分</span>" +
     "<span>造句 <b>" + (s.exerciseDone || 0) + "</b> 題・答啱 <b>" + (s.exerciseCorrect || 0) + "</b> 題</span>" +
+    "<span>遊戲 <b>" + (s.gameDone || 0) + "</b> 題・答啱 <b>" + (s.gameCorrect || 0) + "</b> 題</span>" +
     "</div>";
 }
 function formatBackupDate(iso) {
@@ -410,7 +416,7 @@ function renderBackup() {
     '<p class="lead">搬去新網址或者換手機之前，先喺舊網址備份，再喺新網址還原。進度跟住網址分開存，所以唔備份就帶唔過去。</p>' +
     '<div class="card flat"><div class="zh">而家呢個網址嘅進度</div>' +
       '<div id="backupCurrentSummary">' + backupSummaryHtml(currentProgressSummary()) + "</div>" +
-      '<p class="note" style="margin-top:0">備份會包含學咗、收藏、測驗成績、「繼續學習」位置，同埋男女聲、顯示泰文字、朗讀語速設定。</p></div>' +
+      '<p class="note" style="margin-top:0">備份會包含學咗、收藏、測驗／造句／遊戲成績、「繼續學習」位置，同埋男女聲、顯示泰文字、朗讀語速設定。</p></div>' +
     '<h3 class="sec">1. 備份進度（喺舊網址做）</h3>' +
     '<div class="card flat"><p style="margin:0">下載一個 JSON 備份檔，或者複製備份碼，之後去新網址還原。手機唔想處理檔案，就用備份碼。</p>' +
       '<div class="backup-actions">' +
@@ -480,7 +486,9 @@ function renderBackup() {
       quizRuns: s.quizRuns,
       quizBest: s.quizBest,
       exerciseDone: s.exerciseDone || 0,
-      exerciseCorrect: s.exerciseCorrect || 0
+      exerciseCorrect: s.exerciseCorrect || 0,
+      gameDone: s.gameDone || 0,
+      gameCorrect: s.gameCorrect || 0
     };
     var box = document.getElementById("backupConfirm");
     if (!box) return;
