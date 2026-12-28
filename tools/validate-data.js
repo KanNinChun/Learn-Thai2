@@ -1138,6 +1138,32 @@ const ROM_EXCEPTIONS = {
   }
 }
 
+/* ---------- 中文翻譯唔准泰中夾雜（2026-12-28 用戶截圖捉到
+   example_zh「อันนี้เนี่ย係呢個呀」泰文黐入中文文法） ----------
+   翻譯欄 zh／zh_m／example_zh 入面嘅泰文只可以係清楚引用：
+   「泰文」引號、（泰文＝中文）括號、泰文 = 中文、中文：泰文。
+   剝走引號同括號之後，剩低仲有泰文＋中文又冇 =／：分隔，
+   就係夾雜（例如「ขอบคุณนะ係多謝呀」），要改做
+   「ขอบคุณนะ = 多謝呀」。note_zh 係備註，引用泰文講解合法，
+   唔受呢條管。 */
+{
+  const mixedZh = (v) => {
+    const s = v.replace(/「[^」]*」/g, "").replace(/（[^）]*）/g, "");
+    return /[\u0e00-\u0e7f]/.test(s) && /[\u4e00-\u9fff]/.test(s) && !/[=＝：:]/.test(s);
+  };
+  const scan = (o, ctx) => {
+    if (Array.isArray(o)) { o.forEach((x, i) => scan(x, ctx + "[" + i + "]")); return; }
+    if (!o || typeof o !== "object") return;
+    for (const [k, v] of Object.entries(o)) {
+      if ((k === "example_zh" || k === "zh" || k === "zh_m") && isStr(v) && mixedZh(v)) {
+        bad(ctx + "：" + k + " 泰中夾雜，泰文要清楚引用（「泰文」／泰文 = 中文）：" + v.slice(0, 50));
+      }
+      scan(v, ctx + "." + k);
+    }
+  };
+  scan(D, "data"); scan(V, "vocab"); scan(S, "scenarios"); scan(G, "grammar"); scan(E, "extras");
+}
+
 /* ---------- 總結 ---------- */
 console.log("驗證範圍：句子 " + phraseCount + "、詞庫詞 " + vocabCount + "、分類詞 " + catVocabCount + "、情景答案 " + answerCount + "、id 共 " + ids.size + " 個");
 if (problems.length) {
