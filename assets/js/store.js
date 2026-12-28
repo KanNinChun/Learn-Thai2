@@ -238,7 +238,7 @@ var Store = (function () {
     } else if (key) g.wrong[key] = 1;
     return save();
   }
-  /* 淨係標記見過（先教後考嗰陣教過但未答）：唔計分 */
+  /* 淨係標記見過（唔計分；遊戲而家直接考，保留俾舊流程／維護用） */
   function markGameSeen(gameId, key) {
     if (!key) return true;
     if (!data.gm) data.gm = freshGames();

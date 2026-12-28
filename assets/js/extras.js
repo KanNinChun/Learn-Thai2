@@ -8,6 +8,10 @@
 
 /* ================================================================
    測驗（選擇題，即時批改；完成成績記錄存 localStorage）
+   同其他遊戲統一（2026-12-28）：作答前唔顯示答案（選項
+   中文意思答完先出）；唔識撳「顯示答案」當未識唔計分，
+   「換一題」跳去下一題唔計分，答完可以「重做本題」
+   練習（成績照第一次，唔重複計分）。
    ================================================================ */
 var quizState = null;
 function renderQuiz(extras) {
@@ -15,7 +19,7 @@ function renderQuiz(extras) {
   if (!quizState) {
     var order = qs.map(function (_, i) { return i; });
     for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
-    quizState = { order: order, idx: 0, score: 0, picked: -1, recorded: false };
+    quizState = { order: order, idx: 0, score: 0, picked: -1, revealed: false, counted: false, recorded: false };
   }
   var total = qs.length;
   if (quizState.idx >= total) {
@@ -30,7 +34,7 @@ function renderQuiz(extras) {
     return;
   }
   var q = qs[quizState.order[quizState.idx]];
-  var answered = quizState.picked >= 0;
+  var answered = quizState.picked >= 0 || quizState.revealed;
   var opts = q.options.map(function (o, i) {
     var cls = "optbtn";
     if (answered) {
@@ -46,9 +50,17 @@ function renderQuiz(extras) {
   var fb = "";
   if (answered) {
     var right = quizState.picked === q.answer_index;
-    fb = '<p style="font-weight:700;color:' + (right ? "var(--accent)" : "var(--danger)") + '">' + (right ? "啱！" : "唔啱，正解係第 " + (q.answer_index + 1) + " 個。") + "</p>" +
+    var fbMsg = quizState.revealed && quizState.picked < 0
+      ? "唔識唔緊要，正解係第 " + (q.answer_index + 1) + " 個，睇下解釋記住佢。"
+      : right ? "啱！" : "唔啱，正解係第 " + (q.answer_index + 1) + " 個。";
+    fb = '<p style="font-weight:700;color:' + (right ? "var(--accent)" : "var(--danger)") + '">' + esc(fbMsg) + "</p>" +
       (q.explain_zh ? '<p class="note">' + esc(q.explain_zh) + "</p>" : "") +
-      '<div class="spkrow">' + spkBtn(q.options[q.answer_index].th, false) + favBtnFx(quizKey(q)) + '<button class="spk" id="quizNext">' + (quizState.idx + 1 >= total ? "睇成績" : "下一題") + "</button></div>";
+      '<div class="spkrow">' + spkBtn(q.options[q.answer_index].th, false) + favBtnFx(quizKey(q)) +
+      '<button class="spk" id="quizNext">' + (quizState.idx + 1 >= total ? "睇成績" : "下一題") + "</button>" +
+      '<button class="spk plain" id="quizRedo">↻ 重做本題</button></div>';
+  } else {
+    fb = '<div class="spkrow"><button class="spk plain" id="quizReveal">顯示答案</button>' +
+      '<button class="spk regen" id="quizSkip">↻ 換一題</button></div>';
   }
   viewEl().innerHTML = '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
     '<p class="lead">' + esc(extras.quiz.desc_zh) + "</p>" +
@@ -58,14 +70,31 @@ function renderQuiz(extras) {
     '<p class="small dim">做完測驗，去<a href="#/practice/exercises">造句練習</a>自己砌句，題目抽全站例句出，砌完即刻對答案。</p>';
   $all("[data-opt]").forEach(function (b) {
     b.addEventListener("click", function () {
-      if (quizState.picked >= 0) return;
+      if (quizState.picked >= 0 || quizState.revealed) return;
       quizState.picked = parseInt(b.getAttribute("data-opt"), 10);
-      if (quizState.picked === q.answer_index) quizState.score += 1;
+      if (!quizState.counted && quizState.picked === q.answer_index) quizState.score += 1;
+      quizState.counted = true;
       renderQuiz(extras);
     });
   });
+  var rv = $("#quizReveal");
+  if (rv) rv.addEventListener("click", function () {
+    quizState.revealed = true;
+    quizState.counted = true;
+    renderQuiz(extras);
+  });
+  var sk = $("#quizSkip");
+  if (sk) sk.addEventListener("click", function () {
+    quizState.idx += 1; quizState.picked = -1; quizState.revealed = false; quizState.counted = false;
+    renderQuiz(extras); window.scrollTo(0, 0);
+  });
+  var rd = $("#quizRedo");
+  if (rd) rd.addEventListener("click", function () {
+    quizState.picked = -1; quizState.revealed = false;
+    renderQuiz(extras);
+  });
   var nx = $("#quizNext");
-  if (nx) nx.addEventListener("click", function () { quizState.idx += 1; quizState.picked = -1; renderQuiz(extras); window.scrollTo(0, 0); });
+  if (nx) nx.addEventListener("click", function () { quizState.idx += 1; quizState.picked = -1; quizState.revealed = false; quizState.counted = false; renderQuiz(extras); window.scrollTo(0, 0); });
 }
 
 /* ================================================================
