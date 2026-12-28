@@ -403,9 +403,11 @@ var SCENARIO_KEY_RE = /^sa:a-\d+$/;
    數字價錢係生成題，key 係 pr:<金額>（金額本身就係身份，
    唔靠位置／文字，內容點改都對得返，見 practice.js）。 */
 var PRICE_KEY_RE = /^pr:\d{1,7}$/;
+/* 點餐模擬 key 係菜式／飲品詞 id（wd:）或者辣度甜度冰度句 id（ph:）。 */
+var ORDER_KEY_RE = /^(wd:w-\d+|ph:p-\d+)$/;
 function validateBackupGames(value, counter) {
   var out = {};
-  ["match", "listen", "dict", "scenario", "fill", "price"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
+  ["match", "listen", "dict", "scenario", "fill", "price", "order"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
   if (value === undefined) return out;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：學習遊戲成績應該係一個記錄。冇寫入任何進度。");
   Object.keys(value).forEach(function (id) {
@@ -427,7 +429,7 @@ function validateBackupGames(value, counter) {
       Object.keys(g[field]).forEach(function (k) {
         counter.total += 1;
         if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
-        if (k.length > 80 || !(id === "scenario" ? SCENARIO_KEY_RE : id === "fill" ? EXERCISE_SEEN_RE : id === "price" ? PRICE_KEY_RE : GAME_KEY_RE).test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
+        if (k.length > 80 || !(id === "scenario" ? SCENARIO_KEY_RE : id === "fill" ? EXERCISE_SEEN_RE : id === "price" ? PRICE_KEY_RE : id === "order" ? ORDER_KEY_RE : GAME_KEY_RE).test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
           backupFail("備份格式唔啱：學習遊戲記錄入面有唔識認嘅詞。冇寫入任何進度。");
         }
         out[id][field][k] = 1;
@@ -442,7 +444,7 @@ function validateBackupGames(value, counter) {
    ex:／句型 gp:／測驗 qz:，例句加 :example，文法講解例句
    gs:<slug>:example<序號>），格式唔啱成份備份唔收。 */
 var MISTAKE_KEY_RE = /^((wd:w-\d+|gf:f-\d+|ph:p-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+)(:example)?|qz:[a-z0-9]+(-[a-z0-9]+)*|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+|pr:\d{1,7})$/;
-var MISTAKE_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario", "fill", "price"];
+var MISTAKE_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario", "fill", "price", "order"];
 function validateBackupMistakes(value, counter) {
   if (value === undefined) return undefined;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：錯題本應該係一個清單。冇寫入任何進度。");
@@ -579,8 +581,8 @@ function validateProgressBackupObject(raw) {
       quizBest: progress.quiz.best,
       exerciseDone: progress.ex.done,
       exerciseCorrect: progress.ex.correct,
-      gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.dict.done + progress.gm.scenario.done + progress.gm.fill.done + progress.gm.price.done,
-      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct + progress.gm.scenario.correct + progress.gm.fill.correct + progress.gm.price.correct,
+      gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.dict.done + progress.gm.scenario.done + progress.gm.fill.done + progress.gm.price.done + progress.gm.order.done,
+      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct + progress.gm.scenario.correct + progress.gm.fill.correct + progress.gm.price.correct + progress.gm.order.correct,
       mistakeTotal: progress.mb ? Object.keys(progress.mb).length : 0
     }
   };
