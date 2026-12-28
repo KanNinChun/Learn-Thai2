@@ -563,10 +563,10 @@ render → search → pages → practice → extras → favourites → app），
   tab 跟學習次序排——主頁 → 詞語 → 句子 → 文法 → 情景 → 練習
   （`#/practice` 淨係列表：今日溫習 → 錯題本 → 認詞配對 →
   聽音揀意思 → 數字價錢 → 詞彙測驗 → 填空功能詞 → 造句練習
-  → 情景對話 → 聽寫拼音，由易到難，
+  → 情景對話 → 點餐模擬 → 聽寫拼音，由易到難，
   每張卡顯示進度摘要，撳入各自一頁（`#/practice/review`／
   `mistakes`／`match`／`listen`／`price`／`quiz`／`fill`／
-  `exercises`／`scenario`／`dict`）
+  `exercises`／`scenario`／`order`／`dict`）
   先載嗰項，列表唔預載題池（錯題數字直接讀進度）；
   每個子頁靠 header 返回掣同底 tab「練習」返列表，頁頂唔再放
   「← 返練習列表」文字掣（2026-12-28 用戶要求刪走，唔好加返）。
@@ -591,7 +591,7 @@ render → search → pages → practice → extras → favourites → app），
   排喺邊個難度／學習位置，唔好隨意加卡。
 - **錯題本＋間隔重複**（2026-12-28 用戶授權效益優先加）：
   全部練習（今日溫習唔識掣／認詞配對／聽音揀意思／
-  數字價錢／詞彙測驗／填空功能詞／造句練習／情景對話／
+  數字價錢／詞彙測驗／填空功能詞／造句練習／情景對話／點餐模擬／
   聽寫拼音）第一次作答答錯或者撳
   「顯示答案」，嗰項入進度 `mb` 欄（`Store.recordMistake`，
   store.js）；重做唔再記，唔重複計。key 係內容穩定 id
@@ -618,8 +618,7 @@ render → search → pages → practice → extras → favourites → app），
   錯題詞；遊戲／造句重置淨清自己成績，錯題本唔郁，
   確認文字要講明。備份包 `mb`，驗證嚴查 key／排程／
   出處，合併保留兩邊（排程跟 `last` 較新嗰邊），舊備份
-  冇 `mb` 照還原唔刪現有錯題。搜尋「錯題／溫習／情景對話／
-  填空／價錢／數字」要搵到錯題本同今日溫習入口。
+  冇 `mb` 照還原唔刪現有錯題。搜尋「錯題／溫習／情景對話／填空／價錢／數字／點餐」要搵到錯題本同今日溫習入口。
 - **學習遊戲套裝**（2026-12-28 用戶授權效益優先加）：
   認詞配對（`#/practice/match`）→ 聽音揀意思
   （`#/practice/listen`）→ 聽寫拼音（`#/practice/dict`，
@@ -709,6 +708,23 @@ render → search → pages → practice → extras → favourites → app），
   錯題本出處 `fill`／`price`；備份驗證要收呢兩個遊戲
   同各自 key 格式，舊備份冇就當零。搜尋「填空／價錢／
   數字」要有入口。
+- **點餐模擬**（2026-12-28 加，`#/practice/order` 排情景
+  對話之後、聽寫拼音之前）：一步步砌 order（菜式／飲品
+  → 辣度或者甜度＋冰度 → 份量／杯量 → 堂食外賣），
+  材料全部嚟自現有數據（dish-names／drink-names 詞條、
+  spice-sweet-ice 句子、sizes-portions 詞條、情景店員
+  問句），`ORDER_MENU` 張表淨係記 id 同分類，唔准作新
+  菜式／新句。組合要合場景：辣度淨係調得辣嘅餸、甜度
+  冰度杯量淨係飲品、份量淨係食物，唔合嘅步驟唔出。
+  題目中文講明目標，選項淨拼音唔准帶中文解釋（probe
+  assert 選項 DOM 冇中文）；揀錯唔扣分，糾正兼入錯題本
+  出處 `order`（key 係嗰步正解穩定 id `wd:`／`ph:`），
+  照行落去。完成砌完整禮貌句（ขอ＋菜式＋份量＋辣度／
+  甜度＋冰度＋杯量＋ค่ะ／ครับ，堂食外賣另起一句）連
+  逐詞拆解，朗讀 pass 成句原文一次、唔自動播音，男女
+  版淨差禮貌尾，收藏用菜式詞 key。成績 `gm.order`
+  每步一題；備份驗證收 `order` 同 `wd:`／`ph:` key，
+  舊備份冇就當零。搜尋「點餐／落單」要有入口。
 - **造句練習動態出題**（2026-12-28 用戶要求，唔好 hardcode）：
   造句頁（`#/practice/exercises`）入頁先載全站資料即場
   抽題（`loadExercisePool`，`assets/js/practice.js`，
