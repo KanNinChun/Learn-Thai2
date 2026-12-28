@@ -57,8 +57,8 @@ function favQuizCard(q) {
 }
 function favExerciseCard(ex) {
   var ans = { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m };
-  return '<article class="card"><div class="zh">砌句：' + esc(ex.prompt_zh) + "</div>" +
-    gThHtml(ans) + gRomHtml(ans) + '<div class="small">' + esc(ex.answer_zh) + "</div>" +
+  return '<article class="card"><div class="zh">' + esc(ex.answer_zh) + "</div>" +
+    gThHtml(ans) + gRomHtml(ans) +
     (ex.explain_zh ? '<p class="note">' + esc(ex.explain_zh) + "</p>" : "") +
     '<div class="spkrow">' + spkBtn(phraseTh(ans), false, null, gPair(ans)) + spkBtn(phraseTh(ans), true, null, gPair(ans)) + favBtnFx(exerciseKey(ex)) + "</div></article>";
 }

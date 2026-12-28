@@ -55,7 +55,7 @@ function renderQuiz(extras) {
     '<p class="small dim">第 ' + (quizState.idx + 1) + " / " + total + " 題・目前答啱 " + quizState.score + " 題</p>" +
     (quizState.idx === 0 && Store.data().quiz.runs ? '<p class="small dim">上次成績：' + Store.data().quiz.lastScore + " / " + Store.data().quiz.total + "（" + esc(Store.data().quiz.lastDate) + "）・最佳：" + Store.data().quiz.best + " / " + Store.data().quiz.total + "</p>" : "") +
     '<article class="card flat"><div class="zh" style="margin-bottom:10px">' + esc(q.question_zh) + "</div>" + opts + fb + "</article>" +
-    '<p class="small dim">另外 ' + (META ? META.grammarExerciseCount : "") + ' 題造句練習喺「文法」頁下面，砌完即刻對答案。</p>';
+    '<p class="small dim">做完測驗，去「練習」頁下面嘅造句練習自己砌句，題目抽全站例句出，砌完即刻對答案。</p>';
   $all("[data-opt]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (quizState.picked >= 0) return;
@@ -320,12 +320,15 @@ var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 var ICON_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 21h16"/></svg>';
 function currentProgressSummary() {
   var q = Store.data().quiz;
+  var ex = Store.data().ex || { done: 0, correct: 0 };
   return {
     learnedPhrases: Store.count("lp"),
     learnedWords: Store.count("lw"),
     favorites: favTotalCount(),
     quizRuns: q.runs,
-    quizBest: q.best
+    quizBest: q.best,
+    exerciseDone: ex.done,
+    exerciseCorrect: ex.correct
   };
 }
 function backupSummaryHtml(s) {
@@ -334,6 +337,7 @@ function backupSummaryHtml(s) {
     "<span>已學詞語 <b>" + s.learnedWords + "</b></span>" +
     "<span>收藏 <b>" + s.favorites + "</b> 項</span>" +
     "<span>測驗 <b>" + s.quizRuns + "</b> 次・最佳 <b>" + s.quizBest + "</b> 分</span>" +
+    "<span>造句 <b>" + (s.exerciseDone || 0) + "</b> 題・答啱 <b>" + (s.exerciseCorrect || 0) + "</b> 題</span>" +
     "</div>";
 }
 function formatBackupDate(iso) {
@@ -474,7 +478,9 @@ function renderBackup() {
       learnedWords: s.learnedWords,
       favorites: s.favoritePhrases + s.favoriteWords + (s.favoriteExtra || 0),
       quizRuns: s.quizRuns,
-      quizBest: s.quizBest
+      quizBest: s.quizBest,
+      exerciseDone: s.exerciseDone || 0,
+      exerciseCorrect: s.exerciseCorrect || 0
     };
     var box = document.getElementById("backupConfirm");
     if (!box) return;

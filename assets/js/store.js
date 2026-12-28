@@ -72,7 +72,12 @@ var Store = (function () {
   var PKEY = "thai-progress-v1", SKEY = "thai-prefs-v1";
   var PROGRESS_VERSION = 3;
   var freshQuiz = function () { return { best: 0, total: 0, lastScore: null, lastDate: "", runs: 0 }; };
-  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz() }; };
+  /* 造句練習成績（2026-12-28 動態出題後加）：done 係檢查過答案
+     嘅題數、correct 係最終砌啱嘅題數、seen 係練過邊啲題
+     （key 係出處條目穩定 id，例句加 :example 後綴）。
+     同 fx 一樣係後加欄位：舊記錄冇就當零，唔使遷移、唔升版本。 */
+  var freshExercise = function () { return { done: 0, correct: 0, seen: {} }; };
+  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz(), ex: freshExercise() }; };
   var data = freshData();
   /* 防呆：逐個欄位驗證形狀，壞咗嗰個就回復預設，唔好成份資料唔要 */
   function saneMap(x) {
@@ -92,6 +97,16 @@ var Store = (function () {
     }
     return q;
   }
+  function saneExercise(x) {
+    var e = freshExercise();
+    if (x && typeof x === "object") {
+      if (isFinite(+x.done) && +x.done > 0) e.done = Math.floor(+x.done);
+      if (isFinite(+x.correct) && +x.correct > 0) e.correct = Math.floor(+x.correct);
+      if (e.correct > e.done) e.done = e.correct;
+      e.seen = saneMap(x.seen);
+    }
+    return e;
+  }
   try {
     var raw = window.localStorage.getItem(PKEY);
     if (raw) {
@@ -101,6 +116,7 @@ var Store = (function () {
         data.fp = saneMap(p.fp); data.fw = saneMap(p.fw);
         data.fx = saneMap(p.fx); /* 舊記錄冇 fx 就係空，唔使遷移 */
         data.quiz = saneQuiz(p.quiz);
+        data.ex = saneExercise(p.ex); /* 舊記錄冇 ex 就係零，唔使遷移 */
         if (p.last && typeof p.last === "object" && typeof p.last.hash === "string") {
           data.last = { hash: p.last.hash, label: typeof p.last.label === "string" ? p.last.label : "" };
         }
@@ -161,6 +177,20 @@ var Store = (function () {
     q.lastDate = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
     save();
   }
+  /* 造句練習記分：檢查答案嗰下記 done（同一題重砌再檢查
+     唔重複計，呼叫方用旗控制），最終砌啱先記 correct。
+     seen 用出處穩定 id，內容加刪調位都唔會認錯題。 */
+  function recordExerciseDone(key) {
+    if (!data.ex) data.ex = freshExercise();
+    data.ex.done += 1;
+    if (key) data.ex.seen[key] = 1;
+    return save();
+  }
+  function recordExerciseCorrect() {
+    if (!data.ex) data.ex = freshExercise();
+    if (data.ex.correct < data.ex.done) data.ex.correct += 1;
+    return save();
+  }
   function clearAll() {
     data = freshData();
     save();
@@ -206,6 +236,16 @@ var Store = (function () {
       (typeof incoming.v === "number" && isFinite(incoming.v)) ? incoming.v : 1
     );
     next.quiz = mergeQuiz(next.quiz, incoming.quiz);
+    /* 造句成績合併：題數取較多嗰邊、練過清單兩邊合併，
+       撳錯舊備份都唔會倒退。舊備份冇 ex 就保留現時嘅。 */
+    var curEx = saneExercise(next.ex), incEx = saneExercise(incoming.ex);
+    next.ex = {
+      done: Math.max(curEx.done, incEx.done),
+      correct: Math.max(curEx.correct, incEx.correct),
+      seen: curEx.seen
+    };
+    Object.keys(incEx.seen).forEach(function (k) { next.ex.seen[k] = 1; });
+    if (next.ex.correct > next.ex.done) next.ex.done = next.ex.correct;
     if (!next.last && incoming.last) next.last = clone(incoming.last);
     var nextPrefs = clone(Prefs);
     if (backup.prefs.gender === "m" || backup.prefs.gender === "f") nextPrefs.gender = backup.prefs.gender;
@@ -236,6 +276,7 @@ var Store = (function () {
     data: function () { return data; },
     has: has, toggle: toggle, set: set, count: count,
     setLast: setLast, recordQuiz: recordQuiz, clearAll: clearAll,
+    recordExerciseDone: recordExerciseDone, recordExerciseCorrect: recordExerciseCorrect,
     savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
     saveFailed: function () { return saveFailed; },
     VERSION: PROGRESS_VERSION

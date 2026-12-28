@@ -41,8 +41,11 @@ function render() {
   if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderVocab(a[0]); } }).catch(loadError); return; }
   if (head === "scenarios") { loading(); loadScenarios().then(function (p) { if (stillHere()) renderScenarios(p); }).catch(loadError); return; }
   if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (stillHere()) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
-  if (head === "grammar") { loading(); loadGrammar().then(function (p) { if (stillHere()) { SPK = []; renderGrammar(p, route.tail === "patterns" || route.tail === "function-words" || route.tail === "exercises" ? route.tail : null); } }).catch(loadError); return; }
-  if (head === "practice") { renderPractice(META); return; }
+  /* 造句練習搬咗去練習頁：舊連結 #/grammar/exercises 跳去
+     練習頁造句區，收藏同進度 id 唔受影響。 */
+  if (head === "grammar" && route.tail === "exercises") { location.hash = "#/practice/exercises"; return; }
+  if (head === "grammar") { loading(); loadGrammar().then(function (p) { if (stillHere()) { SPK = []; renderGrammar(p, route.tail === "patterns" || route.tail === "function-words" ? route.tail : null); } }).catch(loadError); return; }
+  if (head === "practice") { renderPractice(META, route.tail === "exercises"); return; }
   if (head === "favorites") { loading(); renderFavorites(); return; }
   if (head === "review") { loading(); renderReview(); return; }
   if (head === "backup") { renderBackup(); return; }

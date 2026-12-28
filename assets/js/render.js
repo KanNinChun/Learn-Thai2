@@ -364,7 +364,7 @@ function buildBreakdownIndex(data, bank, scen, gram, extras) {
      掃埋，唔係收藏咗會變成認唔到出處嘅 bw: 記錄（2026-12-21
      最強 audit 搵到）。日後新增有拆詞卡嘅入口，呢度要跟住加。 */
   (gram.exercises || []).forEach(function (ex) {
-    scan(ex.words, "文法・造句練習",
+    scan(ex.words, "造句練習・精選題",
       { th: ex.answer_th, rom: ex.answer_rom, zh: ex.answer_zh, th_m: ex.answer_th_m || null, rom_m: ex.answer_rom_m || null });
   });
   (extras.slang.entries || []).forEach(function (e) {
