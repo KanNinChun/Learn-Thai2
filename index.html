@@ -38,7 +38,7 @@
     <div id="voiceHint"></div>
 
     <div id="scrim"></div>
-    <aside id="drawer" aria-label="選單"></aside>
+    <aside id="drawer" aria-label="選單" aria-hidden="true" inert></aside>
 
     <main id="view">
       <div class="skel"></div><div class="skel"></div><div class="skel"></div>
@@ -48,18 +48,10 @@
     <button id="toTop" aria-label="返去頂部">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
-    <!-- toast 骨架：左彩條＋圓形 icon＋標題／說明兩行＋右上 ✕，
-         內容由 store.js 嘅 toast() 填，四種類型見嗰度說明 -->
-    <div id="toast" role="status">
-      <span class="toast-icon" aria-hidden="true"></span>
-      <span class="toast-body">
-        <span class="toast-title"></span>
-        <span class="toast-detail"></span>
-      </span>
-      <button type="button" class="toast-close" aria-label="關閉提示">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
+    <!-- toast 堆疊容器：全部提示訊息統一右下角，好似 app 訊息咁
+         疊起，新訊息喺最底升入嚟、舊嘅俾佢向上推，逐個淡出。
+         每個 toast 由 store.js 嘅 toast() 即場砌，四種類型見嗰度說明 -->
+    <div id="toastStack"></div>
 
     <nav class="bottom" id="bottomNav">
       <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>主頁</a>

@@ -366,49 +366,118 @@ function phraseRom(p) { return Prefs.gender === "m" && p.rom_m ? p.rom_m : p.rom
 function answerTh(a) { return Prefs.gender === "m" && a.th_m ? a.th_m : a.th; }
 
 /* ---------- toast ---------- */
-/* 全站提示訊息同一款（2026-12-28 用戶俾參考圖）：左邊彩色直條＋
-   圓形 icon＋標題粗體＋細字說明＋右上 ✕，深色底（唔跟淺色主題
-   變白底），緊湊尺寸唔霸屏。四種類型，顏色唔可以亂用：
+/* 全站提示訊息同一款（2026-12-28 用戶俾參考圖定款，同日再改
+   位置同堆疊）：左邊彩色直條＋圓形 icon＋標題粗體＋細字說明＋
+   右上 ✕，深色底（唔跟淺色主題變白底），緊湊尺寸唔霸屏。
+   四種類型，顏色唔可以亂用：
    - "success" 綠 ✓：做成咗（收藏成功、安裝好）
    - "error"   紅 ✕：取消／移除／失敗（取消收藏、取消學咗、
      清零、存唔到、語音播唔到）——用戶要求取消類動作紅色警示
    - "info"    藍 i：中性狀態（未有進度唔使重置）
    - "warning" 黃 !：要留意先再行（確認清零、未砌完就檢查）
-   用法：toast({ type, title, detail, ms, corner })
-   corner:true 係右下角 app 式位置（收藏／取消收藏用，坐回頂掣
-   上面唔遮底部導覽）；唔傳就底部置中。
-   顯示時間按文字長度：短訊息唔使等咁耐，長警告要夠時間睇完，
-   亦可以撳 ✕ 即刻閂。連續觸發：已經 show 緊就淨換內容＋重置
-   計時，唔重播入場動畫，唔閃唔疊；fade out 中途再觸發，
-   transition 會順住反方向升返上嚟。 */
-var toastTimer = null;
+   用法：toast({ type, title, detail, ms })
+   全部 toast 統一右下角（坐回頂掣上面，唔遮底部導覽），好似
+   app 訊息咁疊起：新訊息喺最底淡入升上嚟，舊嘅俾佢平滑向上
+   推；每個各自計時，夠鐘（或者撳 ✕）慢慢淡出向下滑，同時
+   收起自己佔嘅高度，下面／上面嘅訊息順住滑返埋，唔跳位。
+   同時最多 4 個，超出就最舊嗰個即刻開始淡出讓位，唔會疊到
+   霸屏。顯示時間按文字長度：短訊息唔使等咁耐，長警告要夠
+   時間睇完。系統開咗「減少動態」就即出即收，唔做動畫。 */
+var TOAST_MAX = 4;        /* 同時最多疊幾多個 */
+var TOAST_FADE_MS = 380;  /* 入場／退場動畫時間，要同 style.css 一致 */
 var TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
   info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 11v6"/><circle cx="12" cy="7.2" r="0.6" fill="currentColor"/></svg>',
   warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v7"/><circle cx="12" cy="16.8" r="0.6" fill="currentColor"/></svg>'
 };
+function toastReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+/* 閂一個 toast：淡出＋向下滑，同時將高度／間距慢慢收起，
+   其他 toast 跟住平滑滑埋嚟，唔會突然跳位或者閃。 */
+function dismissToast(el) {
+  if (!el || el.classList.contains("leaving")) return;
+  if (el._toastTimer) { clearTimeout(el._toastTimer); el._toastTimer = null; }
+  if (el.contains(document.activeElement)) document.activeElement.blur();
+  if (toastReducedMotion()) { el.remove(); return; }
+  /* 先定實而家高度，下一幀先收到 0，transition 先有得行 */
+  el.style.height = el.offsetHeight + "px";
+  void el.offsetHeight;
+  el.classList.add("leaving");
+  el.style.height = "0px";
+  el.style.marginTop = "0px";
+  el.style.paddingTop = "0px";
+  el.style.paddingBottom = "0px";
+  el.style.borderTopWidth = "0px";
+  el.style.borderBottomWidth = "0px";
+  el._toastTimer = setTimeout(function () { el.remove(); }, TOAST_FADE_MS + 40);
+}
 function toast(opts) {
-  var t = $("#toast");
+  opts = opts || {};
+  var stack = $("#toastStack");
+  if (!stack) return;
+  /* 超出上限：最舊嗰個即刻開始淡出讓位（連續撳幾下都唔霸屏）。
+     退場中嘅唔計入上限，但總數太多就直接清走最舊退場嗰啲。 */
+  var active = $all(".toast:not(.leaving)", stack);
+  while (active.length >= TOAST_MAX) { dismissToast(active.shift()); }
+  while (stack.children.length >= TOAST_MAX + 2) {
+    var oldest = stack.firstElementChild;
+    if (oldest._toastTimer) clearTimeout(oldest._toastTimer);
+    oldest.remove();
+  }
   var type = TOAST_ICONS[opts.type] ? opts.type : "info";
-  /* 已經 show 緊就保留 show 淨換內容：連續觸發（例如收藏完即刻
-     取消）唔重播 fade，唔閃；fade out 中途再觸發，transition
-     會順住反方向升返上嚟 */
-  var wasShow = t.classList.contains("show");
-  t.className = "t-" + type + (opts.corner ? " corner" : "") + (wasShow ? " show" : "");
-  t.querySelector(".toast-icon").innerHTML = TOAST_ICONS[type];
-  t.querySelector(".toast-title").textContent = opts.title || "";
-  var detail = t.querySelector(".toast-detail");
-  detail.textContent = opts.detail || "";
-  detail.style.display = opts.detail ? "" : "none";
-  if (!wasShow) t.classList.add("show");
-  if (toastTimer) clearTimeout(toastTimer);
+  var el = document.createElement("div");
+  el.className = "toast t-" + type;
+  el.setAttribute("role", "status");
+  var icon = document.createElement("span");
+  icon.className = "toast-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = TOAST_ICONS[type];
+  var body = document.createElement("span");
+  body.className = "toast-body";
+  var title = document.createElement("span");
+  title.className = "toast-title";
+  title.textContent = opts.title || "";
+  body.appendChild(title);
+  if (opts.detail) {
+    var detail = document.createElement("span");
+    detail.className = "toast-detail";
+    detail.textContent = opts.detail;
+    body.appendChild(detail);
+  }
+  var close = document.createElement("button");
+  close.type = "button";
+  close.className = "toast-close";
+  close.setAttribute("aria-label", "關閉提示");
+  close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  close.addEventListener("click", function () { dismissToast(el); });
+  el.appendChild(icon);
+  el.appendChild(body);
+  el.appendChild(close);
+  stack.appendChild(el);
+  if (toastReducedMotion()) {
+    el.classList.add("show");
+  } else {
+    /* 入場：高度由 0 慢慢撐開＋淡入升上，舊 toast 俾佢平滑
+       向上推（唔係一下跳上去）；撐完先放返自動高度，
+       之後文字換行／轉向都唔會俾寫死嘅高度困住。 */
+    var h = el.offsetHeight;
+    el.style.height = "0px";
+    el.style.marginTop = "0px";
+    el.style.paddingTop = "0px";
+    el.style.paddingBottom = "0px";
+    void el.offsetHeight;
+    el.classList.add("show");
+    el.style.height = h + "px";
+    el.style.marginTop = "";
+    el.style.paddingTop = "";
+    el.style.paddingBottom = "";
+    setTimeout(function () {
+      if (!el.classList.contains("leaving")) el.style.height = "";
+    }, TOAST_FADE_MS + 40);
+  }
   var len = (opts.title || "").length + (opts.detail || "").length;
   var wait = opts.ms || (len <= 24 ? 2200 : len <= 60 ? 3200 : 4500);
-  toastTimer = setTimeout(function () { t.classList.remove("show"); }, wait);
+  el._toastTimer = setTimeout(function () { dismissToast(el); }, wait);
 }
-/* 右上 ✕：即刻閂，唔使等夠鐘（長警告尤其有用） */
-$("#toast .toast-close").addEventListener("click", function () {
-  if (toastTimer) clearTimeout(toastTimer);
-  $("#toast").classList.remove("show");
-});

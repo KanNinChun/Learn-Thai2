@@ -355,15 +355,41 @@ nav.bottom a.on { color: var(--accent); }
 #toTop svg { width: 20px; height: 20px; }
 
 /* ---------- drawer ---------- */
-#scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50; display: none; }
-#scrim.show { display: block; }
+/* 漢堡選單開合（2026-12-28 用戶話 fade out 好硬、一下 snap 走）：
+   唔用 display 切換（冇得漸變，閂嗰下即刻消失），改用
+   opacity＋translateX transition，遮罩同步淡入淡出，開同閂
+   都平滑。收埋時 visibility hidden（延遲到動畫完先生效）＋
+   pointer-events none，唔擋撳、唔入鍵盤 Tab 次序；JS 另外
+   加 inert＋aria-hidden，退場途中都撳唔到入面啲掣。 */
+#scrim {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+#scrim.show {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity .3s ease, visibility 0s;
+}
 #drawer {
   position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 51;
-  background: var(--surface); display: none;
+  background: var(--surface); box-shadow: -8px 0 24px rgba(0,0,0,.18);
   overflow-y: auto; overscroll-behavior: contain; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  opacity: 0; transform: translateX(56px);
+  visibility: hidden; pointer-events: none;
+  transition: opacity .3s ease,
+    transform .3s cubic-bezier(.22, .61, .36, 1),
+    visibility 0s linear .3s;
 }
-#drawer.show { display: block; animation: drawer-in .18s ease-out; }
-@keyframes drawer-in { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+#drawer.show {
+  opacity: 1; transform: translateX(0);
+  visibility: visible; pointer-events: auto;
+  transition: opacity .3s ease,
+    transform .3s cubic-bezier(.22, .61, .36, 1),
+    visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #scrim, #scrim.show, #drawer, #drawer.show { transition: none; transform: none; }
+}
 #drawer h4 { font-size: 13px; color: var(--dim); margin: 16px 0 6px; }
 #drawer a.ditem {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -380,43 +406,58 @@ select.sel, input.txt {
 }
 
 /* ---------- misc ---------- */
-/* toast（2026-12-28 用戶俾參考圖定款）：左邊彩色直條＋圓形 icon＋
-   標題粗體＋細字說明＋右上 ✕，緊湊尺寸唔霸屏。底色跟全站主題
-   嘅深綠炭色，淺／深模式都係深底（舊版深色模式變白底，用戶話
-   太白）；成功用全站青綠、警告用全站金，唔照抄參考圖白底。
-   四種類型顏色喺 store.js toast() 上面有說明，唔好亂用。
-   由底 fade in 升上嚟，夠鐘／撳 ✕ fade out 向下滑走；用
-   opacity＋transform transition，唔用 display 切換（冇得漸變）；
-   收埋時 visibility hidden＋pointer-events none，唔擋操作、
-   唔入無障礙樹。位置喺底部 tab 上面，唔遮導覽；連續觸發淨係
-   換內容同重置計時，唔閃唔疊。 */
-#toast {
+/* toast（2026-12-28 用戶俾參考圖定款，同日改堆疊）：左邊彩色
+   直條＋圓形 icon＋標題粗體＋細字說明＋右上 ✕，緊湊尺寸唔霸屏。
+   底色跟全站主題嘅深綠炭色，淺／深模式都係深底（舊版深色模式
+   變白底，用戶話太白）；成功用全站青綠、警告用全站金，唔照抄
+   參考圖白底。四種類型顏色喺 store.js toast() 上面有說明。
+   全部 toast 統一右下角堆疊容器（#toastStack），坐回頂掣上面、
+   底部 tab 之上，兩邊都唔遮；好似 app 訊息咁新嘅喺最底升入
+   嚟、舊嘅向上推（高度慢慢撐開，唔跳位），逐個淡出向下滑
+   同時收起高度，其他順住滑埋。opacity＋transform＋height
+   一齊 transition，唔用 display／visibility 切換（嗰啲會令
+   fade out 中途突然縮細／消失，係舊版「fade 得奇怪」嘅原因；
+   ✕ 亦唔再喺 fade 開始嗰下消失）。退場完即刻由 JS 移除，
+   唔擋操作、唔留喺無障礙樹。 */
+#toastStack {
+  position: fixed; right: 14px; z-index: 60;
+  width: min(320px, calc(100vw - 28px));
+  bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  display: flex; flex-direction: column; align-items: flex-end;
+  pointer-events: none; /* 容器唔擋撳，淨係 toast 本身撳得 */
+}
+.toast {
   --toast-c: #4a90c9; /* 提示藍（預設，info） */
   --toast-icon-c: #fff;
-  position: fixed; left: 12px; right: 12px; z-index: 60;
-  max-width: 360px; margin-inline: auto;
-  bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  position: relative; pointer-events: auto;
+  max-width: 100%; margin-top: 8px;
   display: flex; align-items: flex-start; gap: 9px;
   background: #1d2421; color: #f0f3f0;
   border: 1px solid #35413b; border-radius: 12px;
   padding: 9px 8px 9px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.32);
   overflow: hidden;
-  opacity: 0; transform: translateY(14px); visibility: hidden; pointer-events: none;
-  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .38s ease,
+    transform .38s cubic-bezier(.22, .61, .36, 1),
+    height .38s cubic-bezier(.22, .61, .36, 1),
+    margin-top .38s cubic-bezier(.22, .61, .36, 1),
+    padding-top .38s ease, padding-bottom .38s ease,
+    border-top-width .38s ease, border-bottom-width .38s ease;
 }
+#toastStack .toast:first-child { margin-top: 0; }
 /* 左邊彩色直條：跟類型變色 */
-#toast::before {
+.toast::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;
   width: 4px; background: var(--toast-c);
 }
-#toast.t-success { --toast-c: #2ea88a; --toast-icon-c: #0b231b; } /* 全站青綠 */
-#toast.t-error { --toast-c: #e05a4e; } /* 取消／移除／失敗紅色警示 */
-#toast.t-info { --toast-c: #4a90c9; }
-#toast.t-warning { --toast-c: #d9a84e; --toast-icon-c: #2c2005; } /* 全站金 */
-#toast.show {
-  opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto;
-  transition: opacity .3s ease, transform .3s ease, visibility 0s;
-}
+.toast.t-success { --toast-c: #2ea88a; --toast-icon-c: #0b231b; } /* 全站青綠 */
+.toast.t-error { --toast-c: #e05a4e; } /* 取消／移除／失敗紅色警示 */
+.toast.t-info { --toast-c: #4a90c9; }
+.toast.t-warning { --toast-c: #d9a84e; --toast-icon-c: #2c2005; } /* 全站金 */
+.toast.show { opacity: 1; transform: translateY(0); }
+/* 退場：淡出＋輕輕向下滑，高度同步收起（JS 設定），
+   其他 toast 平滑滑埋嚟，唔跳唔閃 */
+.toast.leaving { opacity: 0; transform: translateY(8px); pointer-events: none; }
 .toast-icon {
   flex: none; width: 26px; height: 26px; border-radius: 50%;
   background: var(--toast-c); color: var(--toast-icon-c);
@@ -430,43 +471,30 @@ select.sel, input.txt {
 .toast-close {
   flex: none; width: 26px; height: 26px; min-height: 26px;
   border: 0; border-radius: 7px; background: transparent; color: #93a39a;
-  /* toast 收埋嗰陣 ✕ 真係唔存在（唔好留粒隱形掣俾鍵盤／
-     無障礙工具撳到），show 緊先出 */
-  display: none; align-items: center; justify-content: center; padding: 0;
+  display: flex; align-items: center; justify-content: center; padding: 0;
 }
-#toast.show .toast-close { display: flex; }
 .toast-close svg { width: 14px; height: 14px; }
 .toast-close:active { background: rgba(255,255,255,.08); }
-/* 收藏／取消收藏專屬：好似 app 訊息咁喺右下角升上嚟再 fade out。
-   坐喺回頂掣（bottom 72px＋42px 高）上面、底部 tab 之上，
-   兩邊都唔遮；闊度跟內容，手機最多去到螢幕邊留 14px。 */
-#toast.corner {
-  left: auto; right: 14px; width: max-content; margin-inline: 0;
-  max-width: min(300px, calc(100vw - 28px));
-  bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-  transform: translateY(16px) scale(.98); transform-origin: bottom right;
-}
-#toast.corner.show { transform: translateY(0) scale(1); }
 @media (prefers-reduced-motion: reduce) {
-  #toast, #toast.show, #swUpdate, #swUpdate.show { transition: none; transform: none; }
+  .toast, .toast.show, .toast.leaving, #swUpdate, #swUpdate.show { transition: none; transform: none; }
 }
 /* service worker 更新提示：有新版等緊先出，用戶撳更新先 reload，
-   唔好學學吓突然換版。放 toast 上面，唔遮底部導覽。 */
+   唔好學學吓突然換版。同 toast 一樣右下角，唔遮底部導覽。 */
 #swUpdate {
-  position: fixed; left: 12px; right: 12px; z-index: 61;
-  max-width: 360px; margin-inline: auto;
-  bottom: calc(128px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  position: fixed; right: 14px; z-index: 61;
+  width: min(320px, calc(100vw - 28px));
+  bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   /* 同 toast 一款深底＋左藍條（提示類），淺色模式都唔好白底 */
   background: #1d2421; color: #f0f3f0; border: 1px solid #35413b;
   border-radius: 12px; padding: 9px 10px 9px 14px; font-size: 13.5px;
   display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.32);
   overflow: hidden;
   opacity: 0; transform: translateY(14px); visibility: hidden; pointer-events: none;
-  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+  transition: opacity .38s ease, transform .38s cubic-bezier(.22, .61, .36, 1), visibility 0s linear .38s;
 }
 #swUpdate.show {
   opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto;
-  transition: opacity .3s ease, transform .3s ease, visibility 0s;
+  transition: opacity .38s ease, transform .38s cubic-bezier(.22, .61, .36, 1), visibility 0s;
 }
 #swUpdate::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;
@@ -723,4 +751,3 @@ details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
     .chiprow { scrollbar-width: thin; }
   }
 }
-@media (prefers-reduced-motion: reduce) { #drawer.show { animation: none; } }

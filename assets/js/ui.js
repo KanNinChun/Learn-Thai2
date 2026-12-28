@@ -116,8 +116,29 @@ function syncDrawerSettings() {
   var sel = $("#selSpeed"); if (sel) sel.value = String(Prefs.speed);
 }
 function syncGenderBtn() { var b = $("#genderBtn"); b.textContent = Prefs.gender === "m" ? "男聲 ครับ" : "女聲 ค่ะ"; b.setAttribute("aria-pressed", Prefs.gender === "m" ? "true" : "false"); }
-function openDrawer() { if (META) buildDrawer(META); $("#drawer").classList.add("show"); $("#scrim").classList.add("show"); $("#menuBtn").setAttribute("aria-expanded", "true"); }
-function closeDrawer() { $("#drawer").classList.remove("show"); $("#scrim").classList.remove("show"); $("#menuBtn").setAttribute("aria-expanded", "false"); }
+/* 開合選單：CSS transition 做 fade＋slide（見 style.css），
+   呢度只切 class 同無障礙狀態。閂嗰陣即刻 inert＋aria-hidden，
+   退場途中入面啲掣撳唔到、Tab 唔到；focus 喺選單入面就先
+   還返俾漢堡掣，唔好俾 focus 跌去隱形元素或者成頁唔見。 */
+function openDrawer() {
+  if (META) buildDrawer(META);
+  var d = $("#drawer");
+  d.removeAttribute("inert");
+  d.setAttribute("aria-hidden", "false");
+  d.classList.add("show");
+  $("#scrim").classList.add("show");
+  $("#menuBtn").setAttribute("aria-expanded", "true");
+}
+function closeDrawer() {
+  var d = $("#drawer");
+  if (!d.classList.contains("show")) return;
+  if (d.contains(document.activeElement)) $("#menuBtn").focus();
+  d.setAttribute("inert", "");
+  d.setAttribute("aria-hidden", "true");
+  d.classList.remove("show");
+  $("#scrim").classList.remove("show");
+  $("#menuBtn").setAttribute("aria-expanded", "false");
+}
 $("#menuBtn").addEventListener("click", openDrawer);
 $("#scrim").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", function (ev) {
