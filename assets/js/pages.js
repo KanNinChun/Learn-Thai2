@@ -45,8 +45,8 @@ function renderCategory(meta, data, id) {
     cat.phrases.map(function (p) { return phraseCard(p, null, phraseKey(p)); }).join("") +
     "<h3 class='sec'>本分類詞彙（" + cat.vocab.length + "）</h3>" + vocabHtml +
     dialogueHtml(cat.dialogue, true);
-  var chip = $('.chiprow .chip.on');
-  if (chip && chip.scrollIntoView) chip.scrollIntoView({ inline: "center", block: "nearest", behavior: smoothBehavior() });
+  /* active chip 可見就唔郁條 bar（唔好 center 亂跳，見 ui.js） */
+  ensureActiveChipsVisible();
 }
 
 /* ---------- 全部對話 ---------- */
@@ -161,15 +161,23 @@ function renderVocab(bank, focusGroupId) {
     (cur ? '<h3 class="sec">' + esc(cur.title_zh) + '</h3><p class="lead">' + esc(cur.desc_zh) + "</p>" + cur.words.map(function (w) { return bankWordCard(w, null, wordKey(w)); }).join("") : "");
   $("#stageRow").addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-stage]"); if (!b) return;
+    var keep = captureChipState();
     vocabState.stage = parseInt(b.getAttribute("data-stage"), 10);
     vocabState.groupId = null;
     renderVocab(bank);
-    window.scrollTo(0, 0);
+    /* 同頁切換唔跳頂、stage bar 唔 snap 返開頭；group 行係
+       新一組分類，由開頭睇起（capture 嘅 groupRow 唔還原） */
+    keep.rows.groupRow = 0;
+    keep.y = Math.min(keep.y, keep.contentStart);
+    restoreChipState(keep);
   });
   $("#groupRow").addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-group]"); if (!b) return;
+    var keep = captureChipState();
     vocabState.groupId = b.getAttribute("data-group");
     renderVocab(bank);
+    keep.y = Math.min(keep.y, keep.contentStart);
+    restoreChipState(keep);
   });
 }
 

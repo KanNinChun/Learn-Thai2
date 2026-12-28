@@ -395,6 +395,64 @@ function runChipAnim(row) {
   };
   st.raf = requestAnimationFrame(step);
 }
+
+/* ---------- 分類 bar 位置保留（2026-12-28 用戶 bug） ----------
+   手機橫掃分類 bar 去到後面分類，撳完 re-render 唔准將 bar
+   snap 返開頭（scrollLeft 重置 0），亦唔准 scrollIntoView
+   center 亂跳：active chip 本來可見就完全唔郁條 bar，唔可見
+   先用最少移動捲到啱啱可見。同頁切換分類同時保留頁面
+   垂直位置；真換頁先去頁頂（app.js render 分辨）。 */
+function captureChipState() {
+  var rows = {};
+  $all(".chiprow").forEach(function (row, i) { rows[row.id || ("row" + i)] = row.scrollLeft; });
+  var wrap = $(".chiprowwrap");
+  /* chip bar 係 sticky，捲到好深都撳到分類；切換後停喺內容
+     開頭（bar 下面）先即刻睇到新分類，唔好停喺新內容中間 */
+  var contentStart = wrap ? Math.max(0, wrap.offsetTop - 56) : window.scrollY;
+  return { y: window.scrollY, rows: rows, contentStart: contentStart };
+}
+function restoreChipState(state) {
+  if (!state) return;
+  $all(".chiprow").forEach(function (row, i) {
+    var v = state.rows[row.id || ("row" + i)];
+    if (typeof v === "number") { stopChipAnim(row); row.scrollLeft = v; }
+  });
+  window.scrollTo(0, state.y);
+  ensureActiveChipsVisible();
+}
+function ensureActiveChipsVisible() {
+  $all(".chiprow").forEach(function (row) {
+    var chip = row.querySelector(".chip.on");
+    if (!chip) return;
+    var left = chip.offsetLeft, right = left + chip.offsetWidth;
+    if (left >= row.scrollLeft && right <= row.scrollLeft + row.clientWidth) return; /* 已可見：唔郁 */
+    stopChipAnim(row);
+    row.scrollLeft = left < row.scrollLeft ? Math.max(0, left - 8) : right - row.clientWidth + 8;
+  });
+}
+/* 非同步 render（分類頁等數據）完成前內容未夠高，捲唔到目標
+   位置：短時間內逐幀重試，內容夠高即停；用戶一掂即取消，
+   唔同用戶搶捲動。 */
+var pendingScrollCancel = null;
+function restoreChipStateSoon(state) {
+  if (!state) return;
+  if (pendingScrollCancel) pendingScrollCancel();
+  var frames = 0, done = false;
+  var cancel = function () { done = true; window.removeEventListener("touchstart", cancel); window.removeEventListener("wheel", cancel); window.removeEventListener("pointerdown", cancel); };
+  pendingScrollCancel = cancel;
+  window.addEventListener("touchstart", cancel, { passive: true });
+  window.addEventListener("wheel", cancel, { passive: true });
+  window.addEventListener("pointerdown", cancel);
+  var tick = function () {
+    if (done) return;
+    restoreChipState(state);
+    frames += 1;
+    var tallEnough = document.documentElement.scrollHeight >= state.y + window.innerHeight * 0.5;
+    if ((tallEnough && Math.abs(window.scrollY - state.y) < 2) || frames > 40) { cancel(); return; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 function chipRowOf(ev) {
   var t = ev.target;
   return t && t.closest ? t.closest(".chiprow") : null;

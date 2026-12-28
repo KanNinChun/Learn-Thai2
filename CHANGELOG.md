@@ -3,6 +3,9 @@
 俾學習者睇嘅網站更新記錄，按日期由新到舊。改動嗰陣即刻寫，
 唔好事後由 commit 記錄拼湊。
 
+## 2026-12-28 分類 bar 唔再 snap 返開頭
+- 修用戶手機 bug：橫掃分類 bar 去後面分類撳完，bar 唔再重置去開頭、頁面唔再跳頂；active chip 可見就唔郁 bar。原因係 render() 無條件 scrollTo(0,0) 加 re-render 新 bar scrollLeft 歸零，同 scrollIntoView center 亂跳。句子分類、詞語 stage/group、俚語分類同一修法；真換頁照去頁頂，返回還原位置。
+
 ## 2026-12-28
 
 ### Fixed（修正）
