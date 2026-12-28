@@ -45,7 +45,7 @@ function render() {
      練習頁造句區，收藏同進度 id 唔受影響。 */
   if (head === "grammar" && route.tail === "exercises") { location.hash = "#/practice/exercises"; return; }
   if (head === "grammar") { loading(); loadGrammar().then(function (p) { if (stillHere()) { SPK = []; renderGrammar(p, route.tail === "patterns" || route.tail === "function-words" ? route.tail : null); } }).catch(loadError); return; }
-  if (head === "practice") { renderPractice(META, route.tail === "exercises"); return; }
+  if (head === "practice") { renderPractice(META, route.tail); return; }
   if (head === "favorites") { loading(); renderFavorites(); return; }
   if (head === "review") { loading(); renderReview(); return; }
   if (head === "backup") { renderBackup(); return; }

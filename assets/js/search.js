@@ -227,13 +227,13 @@ function renderHome(meta) {
     '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
     '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋句子、詞語、情景" placeholder="搜尋：中文／泰文／拼音" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
     '<div id="searchResults"></div>' +
-    '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span><span>造句練習抽全站例句</span></div>" +
+    '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span></div>" +
     '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
     continueHtml() +
     '<div class="grid2">' +
       navCard("#/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
       navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
-      navCard("#/practice", "練習", "今日溫習、詞彙測驗同造句練習，由易到難") +
+      navCard("#/practice", "練習", "今日溫習、認詞配對、聽音揀意思、測驗、造句同聽寫拼音，由易到難") +
       navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、拆詞、情景、文法同俚語，按分類自動分組，集中練最想講嗰啲") +
     "</div>" +
     "<h3 class='sec'>探索</h3>" +
@@ -591,12 +591,22 @@ function runSearch(qRaw, meta) {
         "</span>" + ICON_CHEV + "</a>", quizHits[0].score, true);
     }
 
+    /* 學習遊戲入口：搜「遊戲／配對／聽音／聽寫／練習」要搵得到，
+       唔好有功能但搜尋唔到（同測驗入口同一做法）。 */
+    if (/遊戲|配對|聽音|聽寫|練習/.test(qRaw)) {
+      addSection(13, [], "<h3 class='sec'>學習遊戲</h3>", null,
+        '<a class="rowlink" href="#/practice/match"><span class="grow"><span class="t">認詞配對</span><br><span class="d">先睇五個詞，再將中文同拼音配返一對</span></span>' + ICON_CHEV + "</a>" +
+        '<a class="rowlink" href="#/practice/listen"><span class="grow"><span class="t">聽音揀意思</span><br><span class="d">聽泰文讀音，揀返啱嘅中文意思</span></span>' + ICON_CHEV + "</a>" +
+        '<a class="rowlink" href="#/practice/dict"><span class="grow"><span class="t">聽寫拼音</span><br><span class="d">聽泰文讀音，揀或者打返羅馬拼音</span></span>' + ICON_CHEV + "</a>",
+        1, true);
+    }
+
     sections.sort(function (a, b) {
       return (Math.floor(a.best) - Math.floor(b.best)) || (a.order - b.order);
     });
     searchSectionsState = sections;
     var out = sections.map(searchSectionHtml).join("");
-    box.innerHTML = out || '<p class="dim">搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</p>";
+    box.innerHTML = out || '<p class="search-empty" role="status"><span class="search-empty-icon" aria-hidden="true">!</span><span>搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</span></p>";
     box.scrollIntoView({ block: "start", behavior: smoothBehavior() });
   }).catch(function (e) { if (seq === searchSeq) loadError(e); });
 }

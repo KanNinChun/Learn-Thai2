@@ -28,7 +28,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2026-12-28-1"; /* 2026-12-28 index.html 分拆做 style.css＋assets/js/*.js，預載清單跟住加 */
+var SW_VERSION = "2026-12-28-2"; /* 2026-12-28 加 practice.js（練習模組＋學習遊戲），預載清單跟住加 */
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -44,6 +44,7 @@ var PRECACHE = [
   "assets/js/render.js",
   "assets/js/search.js",
   "assets/js/pages.js",
+  "assets/js/practice.js",
   "assets/js/extras.js",
   "assets/js/favourites.js",
   "assets/js/app.js",
