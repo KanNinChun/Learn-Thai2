@@ -597,9 +597,9 @@ function runSearch(qRaw, meta) {
     }
 
     /* 練習入口：搜「遊戲／配對／聽音／聽寫／練習」要搵得到
-       七項各自一頁（由易到難同練習列表同一次序），
+       八項各自一頁（由易到難同練習列表同一次序），
        唔好有功能但搜尋唔到（同測驗入口同一做法）。 */
-    if (/遊戲|配對|聽音|聽寫|練習|錯題|溫習/.test(qRaw)) {
+    if (/遊戲|配對|聽音|聽寫|練習|錯題|溫習|情景對話/.test(qRaw)) {
       var practiceRows = [
         ["#/practice/review", "今日溫習", "先溫到期錯題，再每日抽 10 句未學／未熟嘅句子出嚟練"],
         ["#/practice/mistakes", "錯題本", "全部練習答錯嘅詞同句，隔 1、3、7、14 日再溫"],
@@ -607,6 +607,7 @@ function runSearch(qRaw, meta) {
         ["#/practice/listen", "聽音揀意思", "聽泰文讀音，揀返啱嘅中文意思"],
         ["#/practice/quiz", "詞彙測驗", "睇中文揀泰文，即時批改"],
         ["#/practice/exercises", "造句練習", "睇中文，撳詞牌按泰文語序砌句"],
+        ["#/practice/scenario", "情景對話", "對方問，你揀啱嘅回覆"],
         ["#/practice/dict", "聽寫拼音", "聽泰文讀音，揀或者打返羅馬拼音"]
       ].map(function (r) {
         return '<a class="rowlink" href="' + r[0] + '"><span class="grow"><span class="t">' + r[1] +
