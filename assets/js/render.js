@@ -522,6 +522,11 @@ function refreshProgressBits() {
     el.textContent = "已學 " + catLearned(el.getAttribute("data-prog-cat")) + " / " + el.getAttribute("data-prog-total") + " 句";
   });
   $all("[data-prog-home]").forEach(function (el) { el.innerHTML = homeProgressHtml(); });
+  /* 弱項分析面板：登記表（分類索引）載好或者進度有變嗰陣
+     原地更新，唔好停喺「分類計緊…」或者舊數字。 */
+  if (typeof META !== "undefined" && META && typeof weakPanelHtml === "function") {
+    $all("[data-weak-panel]").forEach(function (el) { el.innerHTML = weakPanelHtml(META); });
+  }
 }
 function continueHtml() {
   var last = Store.data().last;

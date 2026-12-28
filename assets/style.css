@@ -99,17 +99,17 @@ button, a, summary, [role="button"] { touch-action: manipulation; } /* 撳掣唔
 }
 .spk:active, .chip:active, .toggle:active, .btn:active, .genderbtn:active, .iconbtn:active, #toTop:active { transform: scale(.96); }
 .spk:active, .chip:active, .btn:active, .genderbtn:active { filter: brightness(.94); }
-.navcard, .rowlink, .optbtn, .wchip { transition: background-color .12s ease, border-color .12s ease; }
+.navcard, .rowlink, .weak-row, .optbtn, .wchip { transition: background-color .12s ease, border-color .12s ease; }
 .navcard:active, .rowlink:active, .optbtn:active, nav.bottom a:active,
 #drawer a.ditem:active, .seg button:active { background: var(--surface-alt); }
 .wchip:active { background: var(--accent-soft); }
 a:active, details > summary:active { opacity: .75; }
 /* 卡／chip／掣形連結已經有上面嘅底色／縮放回饋，唔好再疊 opacity 變淡成嚿 */
-.navcard:active, .rowlink:active, nav.bottom a:active, #drawer a.ditem:active,
+.navcard:active, .rowlink:active, .weak-row:active, nav.bottom a:active, #drawer a.ditem:active,
 .chip:active, .btn:active { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .spk, .chip, .toggle, .btn, .genderbtn, .iconbtn, #toTop,
-  .navcard, .rowlink, .optbtn, .wchip { transition: none; }
+  .navcard, .rowlink, .weak-row, .optbtn, .wchip { transition: none; }
   .spk:active, .chip:active, .toggle:active, .btn:active, .genderbtn:active, .iconbtn:active, #toTop:active { transform: none; }
 }
 .rom { font-family: var(--font-rom); letter-spacing: -0.01em; }
@@ -168,6 +168,29 @@ p.lead { margin: 0 0 10px; color: var(--dim); font-size: 14px; }
 .navcard { display: block; text-decoration: none; color: var(--text); }
 .navcard .t { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
 .navcard .d { font-size: 13px; color: var(--dim); line-height: 1.45; }
+
+/* 主頁弱項分析＋學習進度面板：緊湊三行，唔好推走搜尋同
+   進度數字；每一行成行撳得（去練嗰類／嗰項／嗰一步），
+   標籤＋數值＋依據三層字，唔淨靠顏色分。 */
+.weakpanel { padding: 10px 12px 4px; scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
+.card[id] { scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
+.weak-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
+.weak-title { font-size: 15px; font-weight: 700; color: var(--accent); }
+.weak-pathlink { font-size: 13px; font-weight: 600; text-decoration: none; flex: none; }
+.weak-row {
+  display: flex; align-items: center; gap: 8px; padding: 7px 0;
+  border-top: 1px solid var(--border); text-decoration: none; color: var(--text);
+  min-height: 44px;
+}
+.weak-row .grow { flex: 1; min-width: 0; }
+.weak-row svg { width: 18px; height: 18px; color: var(--dim); flex: none; }
+.weak-label { display: block; font-size: 11px; font-weight: 700; color: var(--dim); }
+.weak-value { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.weak-value a { color: var(--accent); }
+.weak-detail { display: block; font-size: 12.5px; color: var(--dim); line-height: 1.4; }
+.weak-empty { margin: 2px 0 10px; font-size: 13.5px; color: var(--dim); line-height: 1.55; }
+.weak-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+.weak-actions .btn { text-decoration: none; }
 
 /* ---------- chips row (categories in one row) ---------- */
 .chiprow {

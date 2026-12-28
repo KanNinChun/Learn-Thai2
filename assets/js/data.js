@@ -113,7 +113,7 @@ function loadExtras() {
    清單，等「分類已學 X／Y 句」同主頁統計唔使靠 key 前綴數。
    ================================================================ */
 var LEGACY_KEY_RE = /^([pwv]):([^:]+):(\d+)$/;
-var PROGRESS_INDEX = { catKeys: null, bankKeys: null };
+var PROGRESS_INDEX = { catKeys: null, bankKeys: null, weakCats: null };
 function buildProgressIndex(data, bank) {
   if (data && !PROGRESS_INDEX.catKeys) {
     var ck = {};
@@ -133,10 +133,42 @@ function buildProgressIndex(data, bank) {
     PROGRESS_INDEX.bankKeys = list;
   }
 }
+/* 登記表行唔到、退返舊路載大份資料嗰陣，順手用手上嘅
+   data＋vocab 砌返弱項分析分類索引嘅句子／詞語部分，
+   同 registry.json weakCats 同一格式（見 tools/registry-lib.js）。
+   情景／文法嗰部分冇載入就唔估：嗰啲錯題主頁會老實計入
+   「對唔返分類」數，唔會亂塞去第二個分類。 */
+function buildWeakCatsFallback(data, bank) {
+  if (PROGRESS_INDEX.weakCats || !data || !bank) return;
+  var labels = [], at = {}, byKey = { p: [], w: [] };
+  function labelOf(label, href) {
+    var k = label + "\u0001" + href;
+    if (at[k] === undefined) { at[k] = labels.length; labels.push([label, href]); }
+    return at[k];
+  }
+  function put(kind, id, li) {
+    var m = /-(\d+)$/.exec(String(id || ""));
+    if (!m) return;
+    var i = parseInt(m[1], 10) - 1;
+    while (byKey[kind].length <= i) byKey[kind].push(null);
+    byKey[kind][i] = li;
+  }
+  data.categories.forEach(function (c) {
+    var li = labelOf(c.title_zh, "#/category/" + c.id);
+    c.phrases.forEach(function (p) { put("p", p.id, li); });
+    (c.vocab || []).forEach(function (w) { put("w", w.id, li); });
+  });
+  bank.groups.forEach(function (g) {
+    var li = labelOf("詞語・" + g.title_zh, "#/vocab/" + g.id);
+    g.words.forEach(function (w) { put("w", w.id, li); });
+  });
+  PROGRESS_INDEX.weakCats = { labels: labels, byKey: byKey };
+}
 function migrateProgress(data, bank) {
   try {
     if (!data || !bank) return;
     buildProgressIndex(data, bank);
+    buildWeakCatsFallback(data, bank);
     var d = Store.data();
     var catById = {}, groupById = {};
     data.categories.forEach(function (c) { catById[c.id] = c; });
@@ -224,7 +256,7 @@ function migrateProgress(data, bank) {
 
    兩條路（2026-12-23 audit 建議 3）：
    - 已經係 v3 進度（絕大多數用戶）：淨係載 registry.json
-     （約 33KB，assign-ids 自動產生）登記收藏去重分組同
+     （約 58KB，assign-ids 自動產生）登記收藏去重分組同
      詞庫 key 清單，主頁數字即刻計得準，唔使開頁就背景載
      data.json＋vocab.json 幾 MB。大份資料入到嗰頁先按需載。
    - 舊格式進度（v1 序號／v2 hash key，包括還原舊備份）：
@@ -246,6 +278,13 @@ function applyRegistry(reg) {
        reg.counts.words !== META.vocabStats.words ||
        reg.counts.catVocab !== META.stats.vocab)) return false;
   if (!PROGRESS_INDEX.bankKeys) PROGRESS_INDEX.bankKeys = reg.bankKeys;
+  /* 弱項分析分類索引（後加欄位）：舊登記表冇就唔 set，
+     主頁嗰行會老實講分類未載入，唔會 crash 或者亂估。 */
+  if (!PROGRESS_INDEX.weakCats && reg.weakCats &&
+      Array.isArray(reg.weakCats.labels) && reg.weakCats.byKey &&
+      typeof reg.weakCats.byKey === "object") {
+    PROGRESS_INDEX.weakCats = reg.weakCats;
+  }
   ["fp", "fw", "fx"].forEach(function (kind) {
     registerDupGroups(kind, reg.dupGroups[kind] || []);
   });

@@ -2,17 +2,23 @@
    收藏去重登記表（registry.json）產生器 — 維護工具共用
    ----------------------------------------------------------------
    做咩：由五份資料計出一份細登記表 assets/data/registry.json
-   （約 33KB），入面有：
+   （約 58KB），入面有：
      ・counts：句子／詞庫詞／分類詞數量（同 meta.json 對數，
        對唔上網站就知登記表過期，自動行返舊路載大份資料）
      ・bankKeys：詞庫詞全部收藏 key（主頁「已學詞語」計數用）
      ・dupGroups：內容相同嘅重複條目分組（fp 句子／fw 詞語／
        fx 其他），收藏／學咗狀態同步同去重計數靠佢
+     ・weakCats：主頁弱項分析用嘅分類索引——labels 係
+       [分類名, 撳入去嘅路由] 清單，byKey 用條目 id 數字做
+       陣列位置指返 labels 邊一格（p 句子／w 詞語／a 情景答案／
+       f 功能詞／t 基本句型／e 精選造句，gs 用章節 slug 做 key）。
+       主頁唔載大份資料都知錯題屬邊個分類；數字價錢 pr: 同
+       詞彙測驗 qz: 唔使入表，主頁 code 直接認。
 
    點解要有佢：以前開頁要喺背景載 data.json（2.5MB）＋
    vocab.json（1.9MB）＋ extras.json，先登記到邊啲條目係同一
    內容、主頁收藏數字先計得準。有咗登記表，已經係 v3 進度嘅
-   用戶開頁淨係載 meta.json＋registry.json（合共約 55KB），
+   用戶開頁淨係載 meta.json＋registry.json（合共約 78KB），
    大份資料入到嗰頁先按需載入。舊格式進度（v1 序號／v2 hash
    key）遷移仍然要大份資料，網站會自動行返舊路，唔受影響。
 
@@ -116,6 +122,55 @@ function buildRegistry(data, vocab, scen, gram, extras) {
     extrasItems.push({ key: "qz:" + q.id, th: q.question_zh, zh: q.explain_zh });
   });
 
+  /* 弱項分析分類索引：同一分類（例如餐廳點餐）嘅句子同分類
+     詞彙指返同一格，錯題加埋一齊計先睇得出邊類最弱；詞庫詞
+     按詞組、情景答案按情景、文法按功能詞／句型／講解章節。
+     陣列位置＝id 數字減一，冇嗰個 id（刪走咗）嗰格留 null，
+     主頁遇到就當對唔返分類、老實計入未分類數，唔亂估。 */
+  var weakLabels = [], weakLabelAt = {};
+  function weakLabel(label, href) {
+    var k = label + "\u0001" + href;
+    if (weakLabelAt[k] === undefined) {
+      weakLabelAt[k] = weakLabels.length;
+      weakLabels.push([label, href]);
+    }
+    return weakLabelAt[k];
+  }
+  var weakByKey = { p: [], w: [], a: [], f: [], t: [], e: [], gs: {} };
+  function weakPut(kind, id, labelIdx) {
+    var m = /-(\d+)$/.exec(String(id || ""));
+    if (!m) return;
+    var at = parseInt(m[1], 10) - 1;
+    while (weakByKey[kind].length <= at) weakByKey[kind].push(null);
+    weakByKey[kind][at] = labelIdx;
+  }
+  data.categories.forEach(function (c) {
+    var li = weakLabel(c.title_zh, "#/category/" + c.id);
+    c.phrases.forEach(function (p) { weakPut("p", p.id, li); });
+    (c.vocab || []).forEach(function (w) { weakPut("w", w.id, li); });
+  });
+  vocab.groups.forEach(function (g) {
+    var li = weakLabel("詞語・" + g.title_zh, "#/vocab/" + g.id);
+    g.words.forEach(function (w) { weakPut("w", w.id, li); });
+  });
+  scen.scenarios.forEach(function (sc) {
+    var li = weakLabel("情景・" + sc.title_zh, "#/scenario/" + sc.id);
+    sc.exchanges.forEach(function (e) {
+      e.answers.forEach(function (a) { weakPut("a", a.id, li); });
+    });
+  });
+  var funcLi = weakLabel("實用功能詞", "#/grammar/function-words");
+  ((gram.function_words && gram.function_words.groups) || []).forEach(function (g) {
+    g.items.forEach(function (w) { weakPut("f", w.id, funcLi); });
+  });
+  var patternLi = weakLabel("文法・基本句型", "#/grammar/patterns");
+  (gram.sentence_patterns || []).forEach(function (sp) { weakPut("t", sp.id, patternLi); });
+  (gram.sections || []).forEach(function (sec) {
+    weakByKey.gs[sec.id] = weakLabel("文法・" + sec.title_zh, "#/grammar");
+  });
+  var exerciseLi = weakLabel("精選造句", "#/practice/exercises");
+  (gram.exercises || []).forEach(function (ex) { weakPut("e", ex.id, exerciseLi); });
+
   return {
     v: 1,
     counts: {
@@ -124,6 +179,7 @@ function buildRegistry(data, vocab, scen, gram, extras) {
       catVocab: catVocabCount
     },
     bankKeys: bankKeys,
+    weakCats: { labels: weakLabels, byKey: weakByKey },
     dupGroups: {
       fp: dupGroupsOf("fp", phraseItems),
       fw: dupGroupsOf("fw", wordItems),

@@ -94,7 +94,7 @@ function renderGuideAppendix(data, extras, focusAppendix) {
     if (el) el.scrollIntoView({ block: "start", behavior: smoothBehavior() });
   }
 }
-function renderPath(data, meta) {
+function renderPath(data, meta, focusStep) {
   var catId = function (id, fallback) {
     for (var i = 0; i < data.categories.length; i++) if (data.categories[i].id === id) return "#/category/" + id;
     return fallback;
@@ -110,7 +110,7 @@ function renderPath(data, meta) {
   ];
   viewEl().innerHTML = '<h2 class="page">學習路線</h2><p class="lead">零基礎唔使諗學咩先，跟住呢條次序行：每一步都係細細步，學完一步先下一步。</p>' +
     steps.map(function (s, i) {
-      return '<div class="card flat"><div class="zh"><span class="badge" style="margin-right:6px">第 ' + (i + 1) + " 步</span>" + esc(s[0]) + '</div><p class="note">' + esc(s[1]) + '</p><div style="margin-top:8px"><a class="btn ghost" href="' + s[2] + '">' + esc(s[3]) + "</a></div></div>";
+      return '<div class="card flat" id="pathStep' + (i + 1) + '"><div class="zh"><span class="badge" style="margin-right:6px">第 ' + (i + 1) + " 步</span>" + esc(s[0]) + '</div><p class="note">' + esc(s[1]) + '</p><div style="margin-top:8px"><a class="btn ghost" href="' + s[2] + '">' + esc(s[3]) + "</a></div></div>";
     }).join("") +
     "<h3 class='sec'>" + esc(data.roadmap.title_zh) + "（進階參考）</h3>" +
     data.roadmap.weeks.map(function (w) {
@@ -118,13 +118,26 @@ function renderPath(data, meta) {
         "<ul style='margin:6px 0;padding-left:20px;font-size:14px'>" + w.goals_zh.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
         '<p class="note">每日練習：' + esc(w.daily_practice_zh) + "</p></div>";
     }).join("");
+  /* #/path/<步數>（主頁弱項面板／搜尋入口用）：捲去嗰一步，
+     步數唔啱就停喺頁頂，唔好出錯。 */
+  var focusN = parseInt(focusStep, 10);
+  if (focusN >= 1 && focusN <= steps.length) {
+    var stepEl = document.getElementById("pathStep" + focusN);
+    if (stepEl) stepEl.scrollIntoView({ block: "start", behavior: smoothBehavior() });
+  }
 }
 
 /* ================================================================
    詞語：三個階段詞庫（基本句型喺文法頁，見 renderGrammar）
    ================================================================ */
 var vocabState = { stage: 1, groupId: null };
-function renderVocab(bank) {
+function renderVocab(bank, focusGroupId) {
+  /* #/vocab/<詞組id>（主頁弱項面板撳詞語分類用）：直接開嗰組，
+     連階段一齊切；id 唔存在就照舊開而家嗰組，唔好出錯。 */
+  if (focusGroupId) {
+    var focusGroup = bank.groups.filter(function (g) { return g.id === focusGroupId; })[0];
+    if (focusGroup) { vocabState.stage = focusGroup.stage; vocabState.groupId = focusGroup.id; }
+  }
   if (!vocabState.groupId) {
     var first = bank.groups.filter(function (g) { return g.stage === vocabState.stage; })[0];
     if (first) vocabState.groupId = first.id;

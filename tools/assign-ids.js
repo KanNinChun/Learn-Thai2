@@ -202,7 +202,7 @@ function main() {
   writeJSON(files.gram, gram);
   writeJSON(files.extras, extras);
   writeJSON(COUNTERS_PATH, counters);
-  /* 順手重新產生收藏去重登記表 registry.json（約 33KB）：開頁
+  /* 順手重新產生收藏去重登記表 registry.json（約 58KB）：開頁
      靠佢登記邊啲條目係同一內容，唔使背景載幾 MB 大份資料。
      改咗內容未跑呢支腳本，登記表就會過期，validate-data 會
      報錯；網站嗰邊對唔上 meta 數字亦會自動行返舊路，唔會死。 */
