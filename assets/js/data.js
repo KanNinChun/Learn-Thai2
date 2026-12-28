@@ -310,7 +310,13 @@ function ensureProgressReady() {
       : loadJSON("registry.json")
           .then(function (reg) { if (!applyRegistry(reg)) return fullPath(); })
           .catch(function () { return fullPath(); })
-    ).then(function () { refreshProgressBits(); });
+    ).then(function () {
+      /* 重複條目對照登記好先種詞彙溫習池（seedSrs 淨係行
+         一次，之後淨係修復 mb／srs 撞排程），唔好同一隻
+         詞兩個 id 入兩次池。種子失敗唔可以拖死開站。 */
+      try { Store.seedSrs(); } catch (e) { /* 下次開站再種 */ }
+      refreshProgressBits();
+    });
   }
   return _progressPromise;
 }
@@ -592,6 +598,66 @@ function validateBackupMistakes(value, counter) {
   });
   return out;
 }
+/* 詞彙溫習（後加欄位 srs）：舊備份冇就係 undefined，還原
+   嗰陣保留現時嗰份，唔刪。key 淨係詞 wd:／功能詞 gf:，
+   排程欄位同錯題本同一標準嚴查，格式唔啱成份備份唔收。 */
+var SRS_KEY_RE = /^(wd:w-\d+|gf:f-\d+)$/;
+function validateBackupSrs(value, counter) {
+  if (value === undefined) return undefined;
+  if (!isPlainObject(value)) backupFail("備份格式唔啱：詞彙溫習應該係一個清單。冇寫入任何進度。");
+  var out = {};
+  Object.keys(value).forEach(function (k) {
+    counter.total += 1;
+    if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+    if (k.length > 80 || !SRS_KEY_RE.test(k)) {
+      backupFail("備份格式唔啱：詞彙溫習入面有唔識認嘅詞。冇寫入任何進度。");
+    }
+    var e = value[k];
+    if (!isPlainObject(e)) backupFail("備份格式唔啱：詞彙溫習記錄應該係一個記錄。冇寫入任何進度。");
+    var entry = { stage: 0, due: "", grad: 0, wrong: 0, right: 0, last: "", isNew: 0 };
+    if (e.stage !== undefined) {
+      if (typeof e.stage !== "number" || Math.floor(e.stage) !== e.stage || e.stage < 0 || e.stage > 3) {
+        backupFail("備份格式唔啱：詞彙溫習排程唔合法。冇寫入任何進度。");
+      }
+      entry.stage = e.stage;
+    }
+    ["due", "last"].forEach(function (field) {
+      if (e[field] === undefined) return;
+      if (typeof e[field] !== "string" || (e[field] !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(e[field]))) {
+        backupFail("備份格式唔啱：詞彙溫習日期唔合法。冇寫入任何進度。");
+      }
+      entry[field] = e[field];
+    });
+    ["grad", "isNew"].forEach(function (field) {
+      if (e[field] === undefined) return;
+      if (e[field] !== 0 && e[field] !== 1 && e[field] !== true && e[field] !== false) {
+        backupFail("備份格式唔啱：詞彙溫習標記唔合法。冇寫入任何進度。");
+      }
+      entry[field] = e[field] ? 1 : 0;
+    });
+    ["wrong", "right"].forEach(function (field) {
+      if (e[field] === undefined) return;
+      if (typeof e[field] !== "number" || Math.floor(e[field]) !== e[field] || e[field] < 0 || e[field] > 1000000) {
+        backupFail("備份格式唔啱：詞彙溫習次數唔合法。冇寫入任何進度。");
+      }
+      entry[field] = e[field];
+    });
+    out[k] = entry;
+  });
+  return out;
+}
+function validateBackupSrsDay(value) {
+  if (value === undefined) return undefined;
+  if (!isPlainObject(value) ||
+      (value.date !== undefined && value.date !== "" &&
+       (typeof value.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.date))) ||
+      (value.done !== undefined &&
+       (typeof value.done !== "number" || Math.floor(value.done) !== value.done ||
+        value.done < 0 || value.done > 100000))) {
+    backupFail("備份格式唔啱：今日溫習進度唔合法。冇寫入任何進度。");
+  }
+  return { date: value.date || "", done: value.done || 0 };
+}
 function validateBackupLast(value) {
   if (value === undefined || value === null) return null;
   if (!isPlainObject(value) || typeof value.hash !== "string" || value.hash.length > 200 ||
@@ -642,7 +708,11 @@ function validateProgressBackupObject(raw) {
     ex: validateBackupExercise(raw.progress.ex, counter),
     gm: validateBackupGames(raw.progress.gm, counter),
     /* mb 後加：舊備份冇就係 undefined，還原嗰陣種子／保留現時 */
-    mb: validateBackupMistakes(raw.progress.mb, counter)
+    mb: validateBackupMistakes(raw.progress.mb, counter),
+    /* srs 後加：舊備份冇就係 undefined，還原保留現時詞彙溫習 */
+    srs: validateBackupSrs(raw.progress.srs, counter),
+    srsSeeded: raw.progress.srsSeeded ? 1 : 0,
+    srsDay: validateBackupSrsDay(raw.progress.srsDay)
   };
   var prefs = {};
   if (raw.prefs.gender !== undefined) {
@@ -678,7 +748,8 @@ function validateProgressBackupObject(raw) {
       exerciseCorrect: progress.ex.correct,
       gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.tone.done + progress.gm.dict.done + progress.gm.scenario.done + progress.gm.fill.done + progress.gm.price.done + progress.gm.order.done + progress.gm.daily.done + progress.gm.shadow.done,
       gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.tone.correct + progress.gm.dict.correct + progress.gm.scenario.correct + progress.gm.fill.correct + progress.gm.price.correct + progress.gm.order.correct + progress.gm.daily.correct + progress.gm.shadow.correct,
-      mistakeTotal: progress.mb ? Object.keys(progress.mb).length : 0
+      mistakeTotal: progress.mb ? Object.keys(progress.mb).length : 0,
+      srsTotal: progress.srs ? Object.keys(progress.srs).length : 0
     }
   };
 }
