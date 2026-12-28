@@ -215,11 +215,12 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 ## 程式碼分拆同模組邊界（2026-12-28 用戶批准）
 
 原本成個網站塞喺 `index.html` 一個檔（5092 行），2026-12-28 拆做
-骨架＋樣式＋十一份 JS（同日再拆 practice.js），行為零改變（逐行對照驗證過）。之後改 code
-跟呢個邊界，唔好將嘢塞返入 `index.html`：
+骨架＋樣式＋JS 模組；練習嗰份 practice.js 同日長到 4326 行，再按項
+拆做九份 `practice-*.js`（見下），全部行為零改變（逐行對照驗證過）。
+之後改 code 跟呢個邊界，唔好將嘢塞返入 `index.html`：
 
-- `index.html`（約 80 行）：head、header、底部六分頁骨架，同埋
-  載入 `assets/style.css` 同十份 JS。淨係加新檔案嗰陣先改佢。
+- `index.html`（約 95 行）：head、header、底部六分頁骨架，同埋
+  載入 `assets/style.css` 同十九份 JS。淨係加新檔案嗰陣先改佢。
 - `assets/style.css`：全部樣式。淺色版 `--gold` 對比由
   `tools/validate-data.js` 讀呢份檔把關，改色唔好跌穿 AA。
 - `assets/js/store.js`：boot guard、小工具（`$`／`esc`）、`Prefs`、
@@ -232,13 +233,27 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   `tools/registry-lib.js` 嗰個保持一致。
 - `assets/js/search.js`：主頁＋全站搜尋。
 - `assets/js/pages.js`：句子、詞語、情景、文法頁。
-- `assets/js/practice.js`：練習列表、學習遊戲（認詞配對／聽音揀意思／聽寫拼音）、造句練習獨立頁動態出題（2026-12-28 由 pages.js 拆出）。今日溫習畫面喺 favourites.js、詞彙測驗畫面喺 extras.js，路由統一經 app.js 入 `#/practice/review`／`#/practice/quiz`。
+- 練習九份（2026-12-28 由 4326 行 practice.js 按原 code 次序連續切，
+  串連去檔頭／strict 同原檔逐行一致，listener 綁定次序冇郁；
+  邊項練習改邊份檔一睇名就知，唔好再合返做一份大檔）：
+  `practice-list.js` 練習列表十三張卡＋進度摘要＋重置確認掣＋造句頁入口；
+  `practice-games-basic.js` 學習遊戲共用引擎＋認詞配對／聽音揀意思／聽寫拼音；
+  `practice-scenario.js` 情景對話；`practice-order.js` 點餐模擬；
+  `practice-shadow.js` 跟讀錄音；`practice-sentence.js` 造句練習動態出題
+  （搜尋結果造句卡共用 exerciseHtml，practiceClick 開頁即綁）；
+  `practice-fill-price.js` 填空功能詞＋數字價錢（共用 qg 引擎）；
+  `practice-daily.js` 每日小挑戰；`practice-mistakes.js` 錯題本＋間隔重複。
+  今日溫習畫面喺 favourites.js、詞彙測驗畫面喺 extras.js，路由統一經
+  app.js 入 `#/practice/review`／`#/practice/quiz`。
 - `assets/js/extras.js`：測驗、俚語、歌曲、產生器、備份頁畫面。
 - `assets/js/favourites.js`：收藏頁＋今日溫習。
 - `assets/js/app.js`：主路由 `render()`、啟動、SW 登記。最後載入。
 
 載入次序寫死喺 `index.html` 底部（store → speak → data → ui →
-render → search → pages → practice → extras → favourites → app），十一份都係
+render → search → pages → practice-list → practice-games-basic →
+practice-scenario → practice-order → practice-shadow → practice-sentence →
+practice-fill-price → practice-daily → practice-mistakes → extras →
+favourites → app），十九份都係
 普通 classic script、共用全域變數、每份開頭 `"use strict";`，
 唔用 module／import／build 工具（用戶要自己維護得明）。後面嘅
 檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚
@@ -356,7 +371,7 @@ render → search → pages → practice → extras → favourites → app），
   檢查搜「上面」再捉到）；卡面冇嘅欄一律標 hidden 加摘要標籤。
   造句練習卡喺造句頁（動態題，key `dyn-current`）同搜尋結果
   （精選題，key `ex:e-####`）共用 `exerciseHtml`，
-  `practiceClick`（practice.js）兩種都要認；`practiceClick` 要開頁即綁喺
+  `practiceClick`（practice-sentence.js）兩種都要認；`practiceClick` 要開頁即綁喺
   viewEl，唔可以等入造句頁先綁，未入過造句頁就搜尋練習
   一樣會全死；未砌完撳檢查只提示砌埋，唔好當答錯即刻俾正解。
 - 每條句子／詞語應該齊泰文（`th`）、拼音（`rom`）、中文（`zh`）三樣；
@@ -631,7 +646,7 @@ render → search → pages → practice → extras → favourites → app），
 - **學習遊戲套裝**（2026-12-28 用戶授權效益優先加）：
   認詞配對（`#/practice/match`）→ 聽音揀意思
   （`#/practice/listen`）→ 聽寫拼音（`#/practice/dict`，
-  排造句練習之後），全部喺 `assets/js/practice.js`，
+  排造句練習之後），全部喺 `assets/js/practice-games-basic.js`，
   各自一頁，header 返回掣／底 tab「練習」返列表。
   題目動態抽全站詞彙（詞庫三階段＋分類詞彙＋實用功能詞，
   `loadGamePool`，同泰文＋同意思去重），唔 hardcode。
@@ -773,7 +788,7 @@ render → search → pages → practice → extras → favourites → app），
   泰文／拼音／朗讀一齊切。搜尋「跟讀／錄音」要有入口。
 - **造句練習動態出題**（2026-12-28 用戶要求，唔好 hardcode）：
   造句頁（`#/practice/exercises`）入頁先載全站資料即場
-  抽題（`loadExercisePool`，`assets/js/practice.js`，
+  抽題（`loadExercisePool`，`assets/js/practice-sentence.js`，
   練習列表唔預載；離開再返保留而家嗰題同已砌詞牌），
   2026-12-28 由 pages.js 拆出，邏輯原封不動）：句子分類主句＋例句、詞庫例句、
   情景答案、文法句型／功能詞／講解例句全部入池，加內容
@@ -790,7 +805,7 @@ render → search → pages → practice → extras → favourites → app），
   難度跟詞牌數（入門 2–3、初階 4–5、進階 6–8，預設入門）。
   分類唔好再逐粒 chip 橫掃（2026-12-28 用戶話太多、scroll
   到出年）：收做一個分組下拉選單（`EX_CAT_GROUPS`，
-  `assets/js/practice.js`），預設全部分類，大類分日常傾計／
+  `assets/js/practice-sentence.js`），預設全部分類，大類分日常傾計／
   食嘢飲嘢／買嘢同金錢／出行同住宿／健康同緊急／生活服務／
   關心同傾計／精選同例句，每組可揀「成組全部」
   （`grp:<組id>`）或者組內原本分類（組內跟學習先後）；

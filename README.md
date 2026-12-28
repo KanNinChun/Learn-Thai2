@@ -161,7 +161,7 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 
 | 檔案 | 係咩 |
 |---|---|
-| `index.html` | 網站骨架：header、底部六分頁同載入下面嘅樣式／程式（約 80 行，唔好喺呢度加功能） |
+| `index.html` | 網站骨架：header、底部六分頁同載入下面嘅樣式／程式（約 95 行，唔好喺呢度加功能） |
 | `assets/style.css` | 全部樣式（版面、顏色、卡片、chip、選單…），改外觀改呢度 |
 | `assets/js/store.js` | 開站守衛、小工具、設定、學習進度儲存、進度編號 key |
 | `assets/js/speak.js` | 朗讀引擎（裝置泰文語音）同朗讀掣登記 |
@@ -170,7 +170,15 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 | `assets/js/render.js` | 通用卡片（句子／詞語／逐詞拆解）、收藏去重、展開收合 |
 | `assets/js/search.js` | 主頁同全站搜尋 |
 | `assets/js/pages.js` | 句子、詞語、情景、文法頁 |
-| `assets/js/practice.js` | 練習列表、學習遊戲（認詞配對／聽音揀意思／數字價錢／填空功能詞／情景對話／點餐模擬／跟讀錄音／聽寫拼音）、每日小挑戰、錯題本、造句練習獨立頁動態出題 |
+| `assets/js/practice-list.js` | 練習列表（十三張卡、進度摘要）同造句練習頁入口 |
+| `assets/js/practice-games-basic.js` | 認詞配對／聽音揀意思／聽寫拼音（共用題池同引擎） |
+| `assets/js/practice-scenario.js` | 情景對話遊戲 |
+| `assets/js/practice-order.js` | 點餐模擬 |
+| `assets/js/practice-shadow.js` | 跟讀錄音 |
+| `assets/js/practice-sentence.js` | 造句練習（動態出題、詞牌砌句） |
+| `assets/js/practice-fill-price.js` | 填空功能詞＋數字價錢 |
+| `assets/js/practice-daily.js` | 每日小挑戰 |
+| `assets/js/practice-mistakes.js` | 錯題本同間隔重複溫習 |
 | `assets/js/extras.js` | 測驗、俚語、歌曲、產生器、備份／還原頁 |
 | `assets/js/favourites.js` | 我嘅收藏頁同今日溫習 |
 | `assets/js/app.js` | 主路由、開站啟動、離線 service worker 登記（最後載入） |
@@ -219,10 +227,13 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 - 改外觀（顏色、間距、卡片樣）改 `assets/style.css`；改功能先
   睇上面檔案結構表，入返對應嗰份 `assets/js/*.js` 改，唔好將
   新功能塞返入 `index.html`。
-- 嗰十一份 JS 係普通 script（唔係 module，冇 build 工具），
+- 嗰十九份 JS 係普通 script（唔係 module，冇 build 工具），
   載入次序寫死喺 `index.html` 底部：store → speak → data →
-  ui → render → search → pages → practice → extras →
-  favourites → app。
+  ui → render → search → pages → practice-list →
+  practice-games-basic → practice-scenario → practice-order →
+  practice-shadow → practice-sentence → practice-fill-price →
+  practice-daily → practice-mistakes → extras → favourites → app。
+  練習按項分咗九份 practice-*.js，改邊項練習就入返嗰份檔。
   後面嘅檔案會用前面定義嘅嘢，唔好調次序；加新檔案要喺
   `index.html` 加 script 標籤，同埋喺 `sw.js` 預載清單加返，
   唔係離線嗰陣會開唔到。

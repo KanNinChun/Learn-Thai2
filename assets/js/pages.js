@@ -1,7 +1,7 @@
 /* ================================================================
    assets/js/pages.js — 句子分類／分類頁、全部對話、發音同附錄、學習路線、
      詞語三階段、情景問答、文法教室（基本句型／功能詞／講解）。
-     練習列表同學習遊戲喺 assets/js/practice.js（2026-12-28 拆出）。
+     練習列表同學習遊戲喺 assets/js/practice-*.js 九份（2026-12-28 拆出）。
    載入次序固定（見 index.html 底部 script 標籤次序），全站共用
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
    ================================================================ */
@@ -195,7 +195,7 @@ function renderScenario(pack, id) {
 }
 
 /* ================================================================
-   文法教室（造句練習自己一頁，見 practice.js）
+   文法教室（造句練習自己一頁，見 practice-sentence.js）
    ================================================================ */
 /* 文法／附錄例句嘅角色拆解詞片（同逐詞小卡分開：呢啲多咗角色標籤）。
    同逐詞卡一樣：撳詞片朗讀，右上角細星收藏（bdFavBtn）。 */
@@ -388,7 +388,7 @@ function renderGrammar(pack, focus) {
   }
 }
 /* 文法頁區塊開合 click handler（開頁即綁，見下面）。
-   造句練習卡嘅處理 2026-12-28 拆去 assets/js/practice.js
+   造句練習卡嘅處理 2026-12-28 拆去 assets/js/practice-sentence.js
    嘅 practiceClick，兩邊 selector 唔重疊，行為不變。 */
 function grammarClick(ev) {
   if (!ev.target.closest) return;
