@@ -176,8 +176,7 @@ function renderSlang(extras) {
     '<div class="chiprowwrap"><div class="chiprow" id="slangRow">' + chips + "</div></div>" +
     '<div id="slangList">' + listHtml() + "</div>";
   /* 之前揀嘅組喺 chip 行右邊嗰陣，入頁捲到俾人見到粒 chip */
-  var onChip = $("#slangRow .chip.on");
-  if (onChip && onChip.scrollIntoView) onChip.scrollIntoView({ inline: "center", block: "nearest", behavior: smoothBehavior() });
+  ensureActiveChipsVisible(); /* 可見就唔郁，唔好 center 亂跳 */
   $("#slangRow").addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-slang-cat]");
     if (!b || b.getAttribute("data-slang-cat") === slangState.cat) return;

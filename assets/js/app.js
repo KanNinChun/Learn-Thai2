@@ -12,8 +12,29 @@
 var META = null;
 var EXTRAS = null;
 var prevHash = location.hash || "#/";
+/* 捲動位置記憶：返回上一頁還原到離開嗰陣嘅位置（連分類 bar
+   橫向位置）；撳 tab／入新頁就照舊去頁頂。scrollRestoration
+   交俾我哋自己管，唔好俾瀏覽器同 render 搶。 */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+var scrollMemory = {};
+var backNav = false;
+window.addEventListener("popstate", function () { backNav = true; });
+function routeFamily(hash) {
+  var h = (hash || "").replace(/^#\//, "").split("/")[0];
+  /* 句子列表↔分類、分類↔分類係同一版面撳分類 chip 切換 */
+  if (h === "sentences" || h === "category") return "sentences";
+  return h;
+}
 function render() {
   var route = parseHash();
+  var leavingHash = prevHash;
+  var samePageSwitch = leavingHash !== (location.hash || "#/") &&
+    routeFamily(leavingHash) === routeFamily(location.hash) &&
+    routeFamily(location.hash) === "sentences";
+  /* 離開嗰頁嘅捲動位置記低，返回嗰陣還原 */
+  if (leavingHash && leavingHash !== (location.hash || "#/")) {
+    scrollMemory[leavingHash] = captureChipState();
+  }
   /* 記低離開嗰頁做「繼續學習」：hash + 當時頁頂標題（分類名等） */
   if (prevHash && prevHash !== location.hash && prevHash !== "#/" && prevHash !== "#") {
     Store.setLast(prevHash, $("#hdrTitle").textContent);
@@ -22,7 +43,19 @@ function render() {
   setChrome(route);
   Speak.stop();
   stopPageScrollAnim(); /* 換頁跳頂要即時，唔好俾滾輪緩動拉返落去 */
-  window.scrollTo(0, 0);
+  /* 2026-12-28 用戶 bug：以前無條件 scrollTo(0,0)，撳分類 chip
+     （hash route）成頁跳頂、分類 bar snap 返開頭，要重新橫掃。
+     而家：同頁切換分類保留垂直位置＋bar 橫向位置；返回上一頁
+     還原離開位置；真換頁（tab／新頁）先去頁頂。 */
+  var restore = null;
+  if (samePageSwitch && scrollMemory[leavingHash]) {
+    var mem = scrollMemory[leavingHash];
+    restore = { y: Math.min(mem.y, mem.contentStart), rows: mem.rows };
+  }
+  else if (backNav && scrollMemory[prevHash]) restore = scrollMemory[prevHash];
+  backNav = false;
+  if (restore) restoreChipStateSoon(restore);
+  else window.scrollTo(0, 0);
   SPK = [];
   detailSeq = 0;
   if (!META) { loading(); return; }

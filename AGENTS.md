@@ -1084,3 +1084,4 @@ favourites → app），二十份都係
     上限 30 張（`SEARCH_BUDGET`），每區頭 10 張之內按
     相關性派額，唔好淨係每區限數——搜「好」曾經疊到
     70 張。排序同「顯示更多」行為唔可以變。
+- 分類 bar 位置（2026-12-28 用戶 bug）：同頁切換分類／分組（句子分類、詞語 stage/group、俚語分類等 chip bar）唔准將 bar 橫向位置 snap 返開頭、唔准跳返頁頂；active chip 本來可見就完全唔郁條 bar，唔可見先最少移動捲到可見，唔准 scrollIntoView center。垂直位置保留或停喺內容開頭（sticky bar 下面）。真換頁（tab／新頁）先去頁頂，返回上一頁還原離開位置。render() 唔准無條件 scrollTo(0,0)。
