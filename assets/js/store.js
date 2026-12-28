@@ -83,7 +83,7 @@ var Store = (function () {
      功能詞 gf:f-####）／wrong（答錯未溫返嘅詞，答啱就清走，
      下次開遊戲優先再出）。同 ex 一樣係後加欄位 gm：舊記錄
      冇就當零，唔使遷移、唔升版本；備份驗證同合併跟住行。 */
-  var GAME_IDS = ["match", "listen", "dict", "scenario", "fill", "price", "order", "daily"];
+  var GAME_IDS = ["match", "listen", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
   var freshGame = function () { return { done: 0, correct: 0, seen: {}, wrong: {} }; };
   /* 每日小挑戰（2026-12-28 加）：gm.daily 除咗同其他遊戲一樣
      嘅 done／correct／seen／wrong，仲有 days（完成過邊啲日子，
@@ -109,7 +109,7 @@ var Store = (function () {
      任何時候再答錯，stage 歸零、聽日再到期。後加欄位 mb：
      舊記錄冇就由 gm 各遊戲 wrong 清單種子入嚟（今日到期），
      唔使遷移、唔升版本；備份驗證同合併跟住行。 */
-  var MB_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily"];
+  var MB_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
   var MB_INTERVALS = [1, 3, 7, 14];
   var freshMistakes = function () { return {}; };
   function mbToday(offsetDays) {

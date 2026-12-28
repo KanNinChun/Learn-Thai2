@@ -15,11 +15,13 @@
 /* ================================================================
    練習列表：由易到難排（2026-12-28 用戶批准次序）
    今日溫習 → 錯題本 → 每日小挑戰 → 認詞配對 → 聽音揀意思 → 數字價錢
-   → 詞彙測驗 → 填空功能詞 → 造句練習 → 情景對話 → 點餐模擬 → 聽寫拼音。
-   列表淨係十二張卡（每張帶進度摘要），
+   → 詞彙測驗 → 填空功能詞 → 造句練習 → 情景對話 → 點餐模擬 → 跟讀錄音
+   → 聽寫拼音（跟讀要開口讀成句，難過點餐揀選項；聽寫要聽音辨拼音
+   最難，排最尾）。
+   列表淨係十三張卡（每張帶進度摘要），
    唔預載任何遊戲／題池；撳邊張先入邊頁載邊樣，唔影響
    其他嘢：#/practice/review、/mistakes、/daily、/match、/listen、/price、
-   /quiz、/fill、/exercises、/scenario、/order、/dict 各自一頁，header 返回掣／底 tab「練習」返嚟呢個列表
+   /quiz、/fill、/exercises、/scenario、/order、/shadow、/dict 各自一頁，header 返回掣／底 tab「練習」返嚟呢個列表
    （2026-12-28 用戶要求刪走頁頂「← 返練習列表」文字掣，唔好加返）。
    ================================================================ */
 var GAME_DEFS = [
@@ -87,11 +89,12 @@ function renderPractice(meta, focus) {
   if (focus === "daily") { renderDailyPage(); return; }
   if (focus === "scenario") { renderScenarioGamePage(); return; }
   if (focus === "order") { renderOrderPage(); return; }
+  if (focus === "shadow") { renderShadowPage(); return; }
   if (QG_DEFS[focus]) { renderQgPage(focus); return; }
   if (gameDef(focus)) { renderGamePage(focus); return; }
   if (focus === "exercises") { renderExercisePage(); return; }
   if (focus === "mistakes") { renderMistakesPage(); return; }
-  /* 列表頁：淨係十二張卡，唔載任何題池／遊戲資料（錯題數字
+  /* 列表頁：淨係十三張卡，唔載任何題池／遊戲資料（錯題數字
      直接讀進度，唔使載內容）；未知 tail 都落返列表，
      唔好誤載某個遊戲。次序跟學習先後：今日溫習（到期錯題
      喺嗰度溫）→ 錯題本 → 遊戲／測驗／造句由易到難。 */
@@ -111,6 +114,7 @@ function renderPractice(meta, focus) {
       navCard("#/practice/exercises", "造句練習", "睇中文，撳詞牌按泰文語序砌句；檢查後先出正解同講解" + exerciseProgressText()) +
       navCard("#/practice/scenario", "情景對話", GAME_DEFS[3].desc + gameProgressText("scenario")) +
       navCard("#/practice/order", "點餐模擬", "一步步砌成個 order，最後成句讀出嚟" + gameProgressText("order")) +
+      navCard("#/practice/shadow", "跟讀錄音", "聽原句，錄低自己讀，A/B 對比" + shadowProgressText()) +
       navCard("#/practice/dict", "聽寫拼音", GAME_DEFS[2].desc + gameProgressText("dict")) +
     "</div>";
 }
@@ -1519,6 +1523,448 @@ function orderClick(ev) {
   if (opt && !st.result) orderAnswer(st, opt.getAttribute("data-order-opt"));
 }
 viewEl().addEventListener("click", orderClick);
+
+/* ================================================================
+   跟讀錄音（2026-12-28 用戶授權效益優先加，#/practice/shadow，
+   排點餐模擬之後、聽寫拼音之前：要開口讀成句，難過揀選項；
+   聽寫要聽音辨拼音最難，排最尾）
+   句子直接抽 64 個分類主句（唔 hardcode、唔作新句），分類
+   用返造句嗰個分組下拉（EX_CAT_GROUPS），難度按拼音詞數：
+   入門 ≤4 詞、初階 5–7 詞、挑戰 ≥8 詞。流程：聽原句
+   （正常＋慢速，撳掣先播，入頁／換句一律唔自動播音）→
+   撳「開始錄音」先開咪（入頁絕對唔要求咪高峰權限）→
+   停止 → A/B 對比（聽原句／聽我嘅錄音）→ 自己判斷
+   「識讀／未識」→ 下一句。未識入錯題本（出處 shadow，
+   key 係句子穩定 id ph:），識讀跟錯題排程升級規則。
+   私隱：錄音淨係留喺記憶體（Blob URL），唔上傳、唔存
+   localStorage、唔入備份；換句／離開頁面即刻釋放
+   （停咪軌、revoke URL）。成績 gm.shadow：done＝判斷過
+   幾多句、correct＝識讀幾多句、seen＝錄過邊啲句、
+   wrong＝未識嗰啲（下次優先再出）。
+   唔支援錄音／冇權限／唔係安全連線：出清楚中文訊息，
+   照可以聽原句跟住讀（唔錄都練到），唔 crash、唔重複
+   彈權限要求——再試要用戶自己撳掣。
+   ================================================================ */
+var SHADOW_LEVELS = [
+  { id: "easy", title: "入門", desc: "短句" },
+  { id: "mid", title: "初階", desc: "中句" },
+  { id: "hard", title: "挑戰", desc: "長句" },
+  { id: "all", title: "全部", desc: "" }
+];
+var shadowPool = null;
+var shadowPoolPromise = null;
+var shadowState = null;
+function shadowLevelOf(p) {
+  var n = String(p.rom || "").split(/\s+/).filter(Boolean).length;
+  return n <= 4 ? "easy" : n <= 7 ? "mid" : "hard";
+}
+function loadShadowPool() {
+  if (shadowPool) return Promise.resolve(shadowPool);
+  if (shadowPoolPromise) return shadowPoolPromise;
+  shadowPoolPromise = Promise.all([loadData(), ensureProgressReady()])
+    .then(function (arr) {
+      var items = [], cats = [];
+      arr[0].categories.forEach(function (c) {
+        var list = (c.phrases || []).filter(function (p) { return p.id && p.th && p.rom; });
+        if (!list.length) return;
+        cats.push({ id: c.id, title: c.title_zh, count: list.length });
+        list.forEach(function (p) {
+          items.push({
+            id: p.id, key: phraseKey(p), catId: c.id, catTitle: c.title_zh,
+            th: p.th, rom: p.rom, th_m: p.th_m || null, rom_m: p.rom_m || null,
+            zh: p.zh, zh_m: p.zh_m || null, level: shadowLevelOf(p)
+          });
+        });
+      });
+      shadowPool = { items: items, cats: cats };
+      return shadowPool;
+    }).catch(function (e) { shadowPoolPromise = null; throw e; });
+  return shadowPoolPromise;
+}
+function shadowProgressText() {
+  var g = (Store.data().gm || {}).shadow;
+  if (!g || (!g.done && !Object.keys(g.seen || {}).length)) return "・未開始";
+  return "・跟讀咗 " + Object.keys(g.seen || {}).length + " 句，識讀 " + g.correct + " 句";
+}
+/* 錄音支援檢查（淨係睇能力，唔要求權限）：安全連線＋
+   getUserMedia＋MediaRecorder 三樣齊先錄到。 */
+function shadowMicSupport() {
+  if (typeof window === "undefined") return "unsupported";
+  if (window.isSecureContext === false) return "insecure";
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia ||
+      typeof window.MediaRecorder === "undefined") return "unsupported";
+  return "ok";
+}
+function shadowNewState() {
+  return {
+    cat: "all", level: "easy", item: null,
+    phase: "idle", /* idle／recording／recorded／judged */
+    judgedRight: null, confirmReset: false,
+    micError: "", recorder: null, stream: null,
+    chunks: [], recUrl: "", audio: null, sessionDone: 0
+  };
+}
+/* 釋放錄音：停咪軌、停播放、revoke Blob URL。換句、換
+   分類／難度、離開頁面、重新錄音之前都要叫，錄音唔可以
+   留低過一題。 */
+function shadowReleaseRecording(st) {
+  if (!st) return;
+  if (st.audio) { try { st.audio.pause(); } catch (e) {} st.audio = null; }
+  if (st.recorder && st.recorder.state !== "inactive") {
+    st.recorder.onstop = null;
+    try { st.recorder.stop(); } catch (e) {}
+  }
+  st.recorder = null;
+  if (st.stream) {
+    st.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    st.stream = null;
+  }
+  if (st.recUrl) {
+    try { URL.revokeObjectURL(st.recUrl); } catch (e) {}
+    st.recUrl = "";
+  }
+  st.chunks = [];
+}
+function shadowCatMatch(st, item) {
+  var sel = st.cat;
+  if (sel === "all") return true;
+  if (sel.indexOf("grp:") === 0) {
+    var gid = sel.slice(4);
+    if (gid === "other") {
+      return !EX_CAT_GROUPS.some(function (g) { return g.cats.indexOf(item.catId) >= 0; });
+    }
+    var grp = EX_CAT_GROUPS.filter(function (g) { return g.id === gid; })[0];
+    return !!grp && grp.cats.indexOf(item.catId) >= 0;
+  }
+  return item.catId === sel;
+}
+function shadowPickNext(st) {
+  var g = (Store.data().gm || {}).shadow || { seen: {}, wrong: {} };
+  var pool = shadowPool.items.filter(function (it) {
+    return shadowCatMatch(st, it) && (st.level === "all" || it.level === st.level);
+  });
+  if (!pool.length) return null;
+  var curKey = st.item ? st.item.key : "";
+  function pickFrom(list) {
+    var cands = list.filter(function (it) { return it.key !== curKey; });
+    if (!cands.length) cands = list;
+    return cands[Math.floor(Math.random() * cands.length)];
+  }
+  var wrong = pool.filter(function (it) { return g.wrong && g.wrong[it.key]; });
+  if (wrong.length) return pickFrom(wrong);
+  var unseen = pool.filter(function (it) { return !(g.seen && g.seen[it.key]); });
+  if (unseen.length) return pickFrom(unseen);
+  return pickFrom(pool);
+}
+function shadowStart(st) {
+  shadowReleaseRecording(st);
+  st.item = shadowPickNext(st);
+  st.phase = "idle";
+  st.judgedRight = null;
+  st.micError = "";
+  renderShadowSection(st);
+}
+function renderShadowPage() {
+  if (!shadowState) shadowState = shadowNewState();
+  var st = shadowState;
+  st.confirmReset = false;
+  viewEl().innerHTML = '<h2 class="page">跟讀錄音</h2>' +
+    '<p class="lead">聽原句，跟住讀，錄低自己把聲同原句 A/B 對比。' +
+    "唔自動出聲，撳朗讀掣先播；撳「開始錄音」先會開咪。</p>" +
+    '<div id="shadowBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊句子…</p></div>';
+  loadShadowPool().then(function () {
+    if (parseHash().head !== "practice" || parseHash().tail !== "shadow") return;
+    if (!st.item) shadowStart(st);
+    else renderShadowSection(st);
+  }).catch(function (e) {
+    var box = document.getElementById("shadowBox");
+    if (box && parseHash().tail === "shadow") {
+      box.innerHTML = '<div class="errbox">跟讀錄音載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+    }
+    if (window.console && console.error) console.error(e);
+  });
+}
+function shadowProgressHtml(st) {
+  var g = (Store.data().gm || {}).shadow || { done: 0, correct: 0, seen: {} };
+  var seenN = Object.keys(g.seen || {}).length;
+  return '<div class="ex-panel"><div class="exprogress"><div class="exprogress-row">' +
+    '<div class="exprogress-text" role="status"><span class="exround">今次跟讀 <b>' +
+    st.sessionDone + '</b> 句</span>' +
+    '<span class="exround-sub">聽原句 → 錄自己 → A/B 對比 → 自己判斷</span></div>' +
+    resetButtonsHtml(!!st.confirmReset, "data-shadow-reset", "data-shadow-reset-cancel", "跟讀錄音") + "</div>" +
+    '<div class="exprogress-total">累計跟讀咗 ' + seenN + " 句・判斷 " + g.done +
+    " 句・識讀 " + g.correct + " 句</div></div></div>";
+}
+function renderShadowSection(st) {
+  var box = document.getElementById("shadowBox");
+  if (!box || !shadowPool) return;
+  var levelChips = SHADOW_LEVELS.map(function (lv) {
+    var n = shadowPool.items.filter(function (it) {
+      return shadowCatMatch(st, it) && (lv.id === "all" || it.level === lv.id);
+    }).length;
+    return '<button class="chip ex-chip' + (st.level === lv.id ? " on" : "") +
+      '" data-shadow-level="' + lv.id + '" aria-pressed="' + (st.level === lv.id) + '">' +
+      esc(lv.title) + (lv.desc ? ' <span class="ex-chip-desc">' + esc(lv.desc) + "</span>" : "") +
+      ' <span class="ex-chip-n">' + n + "</span></button>";
+  }).join("");
+  var catById = {};
+  shadowPool.cats.forEach(function (c) { catById[c.id] = c; });
+  var grouped = {};
+  var optHtml = function (value, label) {
+    return '<option value="' + esc(value) + '"' +
+      (st.cat === value ? " selected" : "") + ">" + esc(label) + "</option>";
+  };
+  var catOptions = optHtml("all", "全部分類（" + shadowPool.items.length + " 句）");
+  EX_CAT_GROUPS.forEach(function (g) {
+    var members = g.cats.filter(function (id) { return catById[id]; });
+    if (!members.length) return;
+    members.forEach(function (id) { grouped[id] = 1; });
+    var groupCount = members.reduce(function (sum, id) { return sum + catById[id].count; }, 0);
+    catOptions += '<optgroup label="' + esc(g.title) + '">' +
+      optHtml("grp:" + g.id, g.title + "・全部（" + groupCount + " 句）") +
+      members.map(function (id) {
+        return optHtml(id, catById[id].title + "（" + catById[id].count + " 句）");
+      }).join("") + "</optgroup>";
+  });
+  var others = shadowPool.cats.filter(function (c) { return !grouped[c.id]; });
+  if (others.length) {
+    var otherCount = others.reduce(function (sum, c) { return sum + c.count; }, 0);
+    catOptions += '<optgroup label="其他">' +
+      optHtml("grp:other", "其他・全部（" + otherCount + " 句）") +
+      others.map(function (c) {
+        return optHtml(c.id, c.title + "（" + c.count + " 句）");
+      }).join("") + "</optgroup>";
+  }
+  box.innerHTML = '<div class="ex-panel">' + shadowProgressHtml(st) +
+    '<div class="ex-levels">' + levelChips + "</div>" +
+    '<div class="ex-cat-row">' +
+    '<select class="sel ex-select" data-shadow-cat-select aria-label="揀跟讀分類">' +
+    catOptions + "</select></div></div>" +
+    (st.item ? shadowCardHtml(st)
+      : '<div class="card flat"><p class="lead" style="margin:0">呢個分類＋難度暫時冇句子，試下揀「全部」難度或者其他分類。</p></div>');
+}
+function shadowCardHtml(st) {
+  var it = st.item;
+  var support = shadowMicSupport();
+  var html = '<article class="card gcard">' +
+    '<div class="xs dim" style="font-weight:700">' + esc(it.catTitle) + "・跟讀</div>" +
+    '<div class="zh" style="margin:4px 0 2px">' + gText("", it.zh, it.zh_m) + "</div>" +
+    gThHtml(it) + gRomHtml(it) +
+    '<div class="spkrow" style="margin:6px 0 10px">' +
+    spkBtn(phraseTh(it), false, "聽原句", gPair(it)) +
+    spkBtn(phraseTh(it), true, null, gPair(it)) +
+    favBtn("fp", it.key) + "</div>";
+  if (support !== "ok") {
+    html += '<p class="note" role="status">' +
+      (support === "insecure"
+        ? "而家唔係安全連線（要 https 先開到咪），錄唔到音。可以照聽原句跟住讀出聲，唔錄都練到。"
+        : "呢個瀏覽器唔支援錄音，錄唔到音。可以照聽原句跟住讀出聲，唔錄都練到。") +
+      "</p>";
+  } else if (st.phase === "recording") {
+    html += '<p style="font-weight:700;color:var(--danger);margin:8px 0 0" role="status">● 錄緊音，讀出嚟啦…</p>' +
+      '<div class="spkrow"><button class="spk speak" data-shadow-stop>■ 停止錄音</button></div>';
+  } else {
+    if (st.micError) {
+      html += '<p class="note" role="status">' + esc(st.micError) + "</p>";
+    }
+    if (st.phase === "recorded" || st.phase === "judged") {
+      html += '<div class="xs dim" style="font-weight:700;margin-top:6px">A/B 對比</div>' +
+        '<div class="spkrow">' +
+        spkBtn(phraseTh(it), false, "A 聽原句", gPair(it)) +
+        '<button class="spk speak" data-shadow-play>B 聽我嘅錄音</button>' +
+        '<button class="spk plain" data-shadow-record>重新錄音</button></div>';
+    } else {
+      html += '<div class="spkrow"><button class="spk speak" data-shadow-record>● 開始錄音</button></div>';
+    }
+  }
+  if (st.phase === "judged") {
+    html += '<p style="font-weight:700;color:' +
+      (st.judgedRight ? "var(--accent)" : "var(--danger)") +
+      ';margin:10px 0 0" role="status">' +
+      (st.judgedRight
+        ? "識讀，記低咗。下一句繼續。"
+        : "未識，入咗錯題本，之後會喺今日溫習再出俾你讀。") + "</p>" +
+      '<div class="spkrow"><button class="spk speak" data-shadow-next>下一句</button></div>';
+  } else if (st.phase !== "recording") {
+    html += '<div class="xs dim" style="font-weight:700;margin-top:10px">自己判斷讀得點</div>' +
+      '<div class="spkrow">' +
+      '<button class="spk speak" data-shadow-judge="right">識讀</button>' +
+      '<button class="spk plain" data-shadow-judge="wrong">未識</button>' +
+      '<button class="spk plain" data-shadow-next>換一句</button></div>';
+  }
+  html += '<p class="dim small" style="margin:10px 0 0">錄音淨係留喺呢部機嘅記憶體，唔會上傳、唔會儲存、唔入備份；換句或者離開呢頁即刻刪走。</p>' +
+    "</article>";
+  return html;
+}
+function shadowMicErrorText(err) {
+  var name = err && err.name;
+  if (name === "NotAllowedError" || name === "SecurityError") {
+    return "冇俾咪高峰權限，錄唔到音。想錄就去瀏覽器設定俾返呢個網站用咪，再撳「開始錄音」；唔錄都可以照聽原句跟住讀。";
+  }
+  if (name === "NotFoundError" || name === "OverconstrainedError") {
+    return "搵唔到咪高峰，錄唔到音。可以照聽原句跟住讀，唔錄都練到。";
+  }
+  if (name === "NotReadableError") {
+    return "咪高峰俾其他程式用緊，錄唔到音。閂咗嗰邊再撳「開始錄音」，或者照聽原句跟住讀。";
+  }
+  return "開唔到錄音。可以照聽原句跟住讀，唔錄都練到。";
+}
+/* 撳「開始錄音」先叫呢度：要求權限、開咪、開始錄。
+   入頁／換句／換難度一律唔會叫，唔會無端端彈權限。 */
+function shadowStartRecording(st) {
+  if (st.phase === "recording") return;
+  if (shadowMicSupport() !== "ok") { renderShadowSection(st); return; }
+  shadowReleaseRecording(st);
+  st.micError = "";
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    if (parseHash().head !== "practice" || parseHash().tail !== "shadow") {
+      stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      return;
+    }
+    st.stream = stream;
+    st.chunks = [];
+    var recorder;
+    try { recorder = new window.MediaRecorder(stream); }
+    catch (e) {
+      shadowReleaseRecording(st);
+      st.micError = "呢個瀏覽器唔支援錄音，錄唔到音。可以照聽原句跟住讀，唔錄都練到。";
+      renderShadowSection(st);
+      return;
+    }
+    st.recorder = recorder;
+    recorder.ondataavailable = function (ev) {
+      if (ev.data && ev.data.size) st.chunks.push(ev.data);
+    };
+    recorder.onstop = function () {
+      var type = recorder.mimeType || "audio/webm";
+      var blob = new Blob(st.chunks, { type: type });
+      if (st.stream) {
+        st.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+        st.stream = null;
+      }
+      st.recorder = null;
+      st.chunks = [];
+      if (st.recUrl) { try { URL.revokeObjectURL(st.recUrl); } catch (e) {} }
+      st.recUrl = URL.createObjectURL(blob);
+      if (st.phase !== "judged") st.phase = "recorded";
+      var saved = Store.markGameSeen("shadow", st.item.key);
+      if (!saved) toast({ type: "error", title: "進度儲存唔到", detail: "瀏覽器唔俾存進度，今次跟讀記錄閂咗會唔見。" });
+      renderShadowSection(st);
+    };
+    recorder.start();
+    st.phase = "recording";
+    renderShadowSection(st);
+  }).catch(function (err) {
+    st.micError = shadowMicErrorText(err);
+    st.phase = st.phase === "judged" ? "judged" : "idle";
+    renderShadowSection(st);
+  });
+}
+function shadowJudge(st, right) {
+  if (!st.item || st.phase === "judged" || st.phase === "recording") return;
+  st.phase = "judged";
+  st.judgedRight = right;
+  st.sessionDone += 1;
+  var saved = Store.recordGame("shadow", st.item.key, right);
+  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  else toast(right
+    ? { type: "success", title: "識讀", detail: "記低咗，下一句繼續。" }
+    : { type: "info", title: "入咗錯題本", detail: "之後會喺今日溫習再出俾你讀。" });
+  renderShadowSection(st);
+}
+function shadowClick(ev) {
+  if (!ev.target.closest) return;
+  var route = parseHash();
+  if (route.head !== "practice" || route.tail !== "shadow") return;
+  var st = shadowState;
+  if (!st) return;
+  if (ev.target.closest("[data-shadow-reset-cancel]")) {
+    st.confirmReset = false;
+    toast({ type: "info", title: "已取消重置", detail: "跟讀錄音進度冇郁。" });
+    renderShadowSection(st);
+    if (!ev.detail) { var rb = document.querySelector("[data-shadow-reset]"); if (rb) rb.focus(); }
+    return;
+  }
+  if (ev.target.closest("[data-shadow-reset]")) {
+    var g0 = (Store.data().gm || {}).shadow || { done: 0, seen: {} };
+    if (!g0.done && !Object.keys(g0.seen || {}).length) {
+      st.confirmReset = false;
+      toast({ type: "info", title: "未有跟讀錄音進度", detail: "唔使重置，照常練習就得。" });
+      renderShadowSection(st);
+      return;
+    }
+    if (!st.confirmReset) {
+      st.confirmReset = true;
+      toast({ type: "warning", title: "確認清零？", detail: "只會清跟讀錄音進度（跟讀咗邊啲句／識讀次數），錯題本、收藏同其他學習進度唔郁。撳「確認清零」先清，撳「取消」唔清。" });
+      renderShadowSection(st);
+      if (!ev.detail) { var cb = document.querySelector("[data-shadow-reset-cancel]"); if (cb) cb.focus(); }
+      return;
+    }
+    st.confirmReset = false;
+    st.sessionDone = 0;
+    var savedReset = Store.resetGame("shadow");
+    toast(savedReset
+      ? { type: "error", title: "跟讀錄音進度已清零", detail: "收藏同其他學習進度冇郁。" }
+      : { type: "error", title: "儲存唔到", detail: "瀏覽器唔俾存進度，今次清零閂咗會唔見。" });
+    if (shadowPool) shadowStart(st);
+    return;
+  }
+  var levelBtn = ev.target.closest("[data-shadow-level]");
+  if (levelBtn) {
+    if (st.phase === "recording") return;
+    st.level = levelBtn.getAttribute("data-shadow-level");
+    st.confirmReset = false;
+    if (shadowPool) shadowStart(st);
+    return;
+  }
+  if (ev.target.closest("[data-shadow-record]")) { shadowStartRecording(st); return; }
+  if (ev.target.closest("[data-shadow-stop]")) {
+    if (st.recorder && st.recorder.state !== "inactive") st.recorder.stop();
+    return;
+  }
+  if (ev.target.closest("[data-shadow-play]")) {
+    if (!st.recUrl) return;
+    if (st.audio) { try { st.audio.pause(); } catch (e) {} }
+    st.audio = new Audio(st.recUrl);
+    var played = st.audio.play();
+    if (played && played.catch) {
+      played.catch(function () {
+        toast({ type: "warning", title: "播唔到錄音", detail: "試下重新錄一次。" });
+      });
+    }
+    return;
+  }
+  var judgeBtn = ev.target.closest("[data-shadow-judge]");
+  if (judgeBtn) {
+    shadowJudge(st, judgeBtn.getAttribute("data-shadow-judge") === "right");
+    return;
+  }
+  if (ev.target.closest("[data-shadow-next]")) {
+    if (st.phase === "recording") return;
+    st.confirmReset = false;
+    if (shadowPool) shadowStart(st);
+  }
+}
+viewEl().addEventListener("click", shadowClick);
+document.addEventListener("change", function (ev) {
+  var sel = ev.target.closest ? ev.target.closest("[data-shadow-cat-select]") : null;
+  if (!sel || !shadowState) return;
+  if (shadowState.phase === "recording") { sel.value = shadowState.cat; return; }
+  shadowState.cat = sel.value;
+  shadowState.confirmReset = false;
+  if (shadowPool) shadowStart(shadowState);
+});
+/* 離開跟讀頁即刻釋放錄音同停咪，唔好錄音留低、咪開住。 */
+window.addEventListener("hashchange", function () {
+  var route = parseHash();
+  if (shadowState && (route.head !== "practice" || route.tail !== "shadow")) {
+    shadowReleaseRecording(shadowState);
+    if (shadowState.phase === "recording" || shadowState.phase === "recorded") {
+      shadowState.phase = "idle";
+    }
+  }
+});
+
 
 /* ================================================================
    造句練習（2026-12-28 改動態出題，用戶要求唔好 hardcode）：
@@ -3384,7 +3830,7 @@ var MB_SOURCE_ZH = {
   review: "今日溫習", match: "認詞配對", listen: "聽音揀意思",
   quiz: "詞彙測驗", exercises: "造句練習", dict: "聽寫拼音",
   scenario: "情景對話", fill: "填空功能詞", price: "數字價錢",
-  order: "點餐模擬", daily: "每日小挑戰"
+  order: "點餐模擬", daily: "每日小挑戰", shadow: "跟讀錄音"
 };
 var mbIndex = null;
 var mbIndexPromise = null;
