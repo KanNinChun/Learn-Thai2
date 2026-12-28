@@ -281,7 +281,7 @@ function renderFavorites() {
             navCard("#/sentences", "句子", "去句子頁逐句收藏") +
             navCard("#/vocab", "詞語", "去詞語頁逐詞收藏") +
             navCard("#/scenarios", "情景問答", "店員問咩、你點答") +
-            navCard("#/grammar", "文法", "功能詞、句型、練習") +
+            navCard("#/grammar", "文法", "基本句型、功能詞、文法講解") +
           "</div>"));
     /* 清除舊記錄係刪除動作：兩步確認＋取消出口，
        同重置進度同一規矩，唔好一撳就刪冇得反悔。 */
