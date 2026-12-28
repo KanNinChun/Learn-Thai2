@@ -1164,6 +1164,45 @@ const ROM_EXCEPTIONS = {
   scan(D, "data"); scan(V, "vocab"); scan(S, "scenarios"); scan(G, "grammar"); scan(E, "extras");
 }
 
+/* ---------- 「一起」統一教法（2026-12-28 用戶截圖要求） ----------
+   ด้วยกัน dûai-gan 係「一起」完整講法，口語常淨講กัน gan；
+   ด้วย dûai 本身係也／都／埋，唔准齋 gloss 做一起／一齊
+   （動詞＋ด้วย＝我都…，唔係完整嘅「一起」）。
+   กัน／กันไหม gloss 一齊要括號俾返完整講法，
+   ด้วยกัน gloss 要括號俾返口語簡形，兩邊互相對照。
+   例外：เหมือนกัน＝一樣、แยกกัน＝分開、รวมกัน＝放埋一齊、
+   เจอกัน＝見面呢啲複合詞入面嘅กัน唔係「一起」意思，
+   唔使加完整講法（加咗反而教錯）。 */
+{
+  const COMPOUND_GAN = /เหมือนกัน|แยกกัน|รวมกัน|เจอกัน/;
+  let duaiGanEntry = false;
+  const scan = (o, ctx) => {
+    if (Array.isArray(o)) { o.forEach((x, i) => scan(x, ctx + "[" + i + "]")); return; }
+    if (!o || typeof o !== "object") return;
+    if (isStr(o.th) && isStr(o.zh)) {
+      if (o.th === "ด้วย" && /(^|[、／])一(起|齊)/.test(o.zh)) {
+        bad(ctx + "：ด้วย gloss「" + o.zh + "」齋寫一起／一齊；ด้วย係也／都／埋，「一起」完整講法係ด้วยกัน dûai-gan，口語淨講กัน gan");
+      }
+      if ((o.th === "กัน" || o.th === "กันไหม") && /一(起|齊)/.test(o.zh)
+          && !COMPOUND_GAN.test(o.zh) && !o.zh.includes("ด้วยกัน")) {
+        bad(ctx + "：" + o.th + " gloss「" + o.zh + "」冇括號俾完整講法ด้วยกัน dûai-gan");
+      }
+      if (o.th === "ด้วยกัน") {
+        if (!o.zh.includes("กัน gan")) {
+          bad(ctx + "：ด้วยกัน gloss「" + o.zh + "」冇括號俾口語簡形กัน gan");
+        }
+        if (o.rom !== "dûai-gan") {
+          bad(ctx + "：ด้วยกัน拼音要統一 dûai-gan，唔係「" + o.rom + "」");
+        }
+        if (o.id && o.zh.includes("一起")) duaiGanEntry = true;
+      }
+    }
+    for (const [k, v] of Object.entries(o)) scan(v, ctx + "." + k);
+  };
+  scan(D, "data"); scan(V, "vocab"); scan(S, "scenarios"); scan(G, "grammar"); scan(E, "extras");
+  if (!duaiGanEntry) bad("詞庫冇ด้วยกัน dûai-gan「一齊、一起」詞條，搜「一起／一齊」要搵到完整講法");
+}
+
 /* ---------- 總結 ---------- */
 console.log("驗證範圍：句子 " + phraseCount + "、詞庫詞 " + vocabCount + "、分類詞 " + catVocabCount + "、情景答案 " + answerCount + "、id 共 " + ids.size + " 個");
 if (problems.length) {

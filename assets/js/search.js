@@ -42,7 +42,7 @@ var SEARCH_SYNONYMS = [
   ["敏感", "過敏"], ["傾計", "傾偈"], ["嘢食", "食物"],
   ["推介", "介紹"], ["叮熱", "加熱"], ["吉枱", "空枱"],
   ["間舖", "間店"], ["噚日", "尋日"], ["噚晚", "尋晚"],
-  ["舊年", "上年"], ["唔係好", "唔太"]
+  ["舊年", "上年"], ["唔係好", "唔太"], ["一起", "一齊"]
 ];
 function makeSearchQuery(qRaw) {
   var q = normQ(qRaw);
@@ -91,6 +91,16 @@ function searchFieldScore(f, query) {
       if (idx < 0 && looseIdx < 0) return;
       var eq = stripSearchPunct(f.low) === stripSearchPunct(v.q) ||
       (v.bare!== "" && f.loose === v.bare);
+      /* 詞義欄括號前嘅核心 gloss 逐段完全中（例如ด้วยกัน
+         「一齊、一起（口語 กัน gan）」搜「一齊／一起」、
+         กัน「一齊、互相（完整講法…）」）當完全配對排頭，
+         唔好俾括號註解拉長欄位輸俾淨係包含搜尋詞嘅卡。
+         括號入面嘅字唔算核心（ด้วย括號講「一起」完整講法，
+         唔代表ด้วย本身解一起）。 */
+      if (!eq && f.kind === "zh") {
+        var core = f.low.split(/[（(]/)[0];
+        eq = core.split(/[、／，;；·・：:\s]+/).indexOf(v.q) >= 0;
+      }
       var base;
       if (f.kind === "zh") base = eq? 0: 1;
       else if (f.kind === "throm") base = eq? 0: 2;
