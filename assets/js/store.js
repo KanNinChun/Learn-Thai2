@@ -370,8 +370,11 @@ function answerTh(a) { return Prefs.gender === "m" && a.th_m ? a.th_m : a.th; }
    連續觸發：已經 show 緊就淨換字＋重置計時，唔重播入場動畫，唔閃唔疊；
    fade out 中途再觸發，transition 會順住反方向升返上嚟。 */
 var toastTimer = null;
-function toast(msg, ms) {
+/* variant "fav"：收藏成功專屬右下角 app 式 toast（見 style.css #toast.fav）；
+   其他訊息唔傳 variant，照舊底部全闊。 */
+function toast(msg, ms, variant) {
   var t = $("#toast");
+  t.classList.toggle("fav", variant === "fav");
   t.textContent = msg;
   t.classList.add("show");
   if (toastTimer) clearTimeout(toastTimer);

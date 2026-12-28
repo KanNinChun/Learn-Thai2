@@ -668,7 +668,7 @@ document.addEventListener("click", function (ev) {
   if (Store.saveFailed()) {
     toast("儲存唔到：瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）。今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。");
   } else if (on && (kind === "fp" || kind === "fw" || kind === "fx")) {
-    toast("已收藏 ★ 喺選單「我嘅收藏」睇返", 2000);
+    toast("已收藏 ★ 喺選單「我嘅收藏」睇返", 2000, "fav");
   }
 });
 function dialogueHtml(dlg, withSpeak) {

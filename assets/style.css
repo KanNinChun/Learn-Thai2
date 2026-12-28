@@ -396,6 +396,19 @@ select.sel, input.txt {
   opacity: 1; transform: translateY(0); visibility: visible;
   transition: opacity .3s ease, transform .3s ease, visibility 0s;
 }
+/* 收藏成功專屬：好似 app 訊息咁喺右下角升上嚟再 fade out。
+   坐喺回頂掣（bottom 72px＋42px 高）上面、底部 tab 之上，
+   兩邊都唔遮；闊度跟內容，手機最多去到螢幕邊留 14px。 */
+#toast.fav {
+  left: auto; right: 14px; width: max-content;
+  max-width: min(320px, calc(100vw - 28px));
+  bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  border: 1px solid var(--gold); border-radius: 14px;
+  padding: 10px 14px; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  transform: translateY(16px) scale(.98); transform-origin: bottom right;
+}
+#toast.fav.show { transform: translateY(0) scale(1); }
 @media (prefers-reduced-motion: reduce) {
   #toast, #toast.show, #swUpdate, #swUpdate.show { transition: none; transform: none; }
 }
