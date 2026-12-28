@@ -298,9 +298,27 @@ var Store = (function () {
      唔見晒，係最傷信任嗰種。呼叫方（收藏／學咗掣）見到 false
      要即刻提示用戶。saveFailed 俾收藏頁顯示「今次開住先有效」。 */
   var saveFailed = false;
+  /* 批次寫入（2026-12-28 效能實測）：開站登記收藏去重嗰陣，
+     合併重複條目狀態可以連續 Store.set 幾十次，每次 save()
+     都將成份進度 JSON.stringify 再寫 localStorage（實測種子
+     200 收藏開站寫 58 次）。batchSave 包住成批同步改動，
+     入面嘅 save() 淨係記低「要寫」，出返嚟先一次過寫——
+     同步執行、中途冇其他 code 讀 localStorage，最終寫入
+     內容同逐次寫完全一樣，saveFailed 都係反映最後一次寫。
+     淨係包同步 loop，唔好包跨 await 嘅嘢。 */
+  var saveDepth = 0, saveDirty = false;
   function save() {
+    if (saveDepth > 0) { saveDirty = true; return true; }
     try { window.localStorage.setItem(PKEY, JSON.stringify(data)); saveFailed = false; return true; }
     catch (e) { saveFailed = true; return false; }
+  }
+  function batchSave(fn) {
+    saveDepth += 1;
+    try { return fn(); }
+    finally {
+      saveDepth -= 1;
+      if (saveDepth === 0 && saveDirty) { saveDirty = false; save(); }
+    }
   }
   function savePrefs() {
     try { window.localStorage.setItem(SKEY, JSON.stringify(Prefs)); return true; }
@@ -641,7 +659,7 @@ var Store = (function () {
     dailyStatus: dailyStatus, markDailyAnswered: markDailyAnswered, dateAdd: dateAdd,
     removeMistake: removeMistake, clearMistakes: clearMistakes,
     mbToday: mbToday, MB_INTERVALS: MB_INTERVALS, MB_SOURCES: MB_SOURCES,
-    savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
+    savePrefs: savePrefs, save: save, batchSave: batchSave, snapshot: snapshot, importBackup: importBackup,
     saveFailed: function () { return saveFailed; },
     VERSION: PROGRESS_VERSION
   };

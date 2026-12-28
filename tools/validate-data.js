@@ -78,7 +78,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { buildRegistry } = require("./registry-lib.js");
+const { buildRegistry, buildBdAlias } = require("./registry-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -1121,6 +1121,20 @@ const ROM_EXCEPTIONS = {
   }
   if (actual && actual !== expected) {
     bad("registry.json 同資料唔一致（改咗內容未重新產生登記表）：跑 node tools/assign-ids.js");
+  }
+}
+
+/* ---------- bd-alias.json 拆詞對照表要同資料一致 ---------- */
+{
+  const expected = JSON.stringify(buildBdAlias(D, V, S, G, E));
+  let actual = null;
+  try {
+    actual = JSON.stringify(JSON.parse(fs.readFileSync(path.join(DATA_DIR, "bd-alias.json"), "utf8")));
+  } catch (e) {
+    bad("bd-alias.json 讀唔到（" + e.message + "）：跑 node tools/assign-ids.js 重新產生");
+  }
+  if (actual && actual !== expected) {
+    bad("bd-alias.json 同資料唔一致（改咗內容未重新產生對照表）：跑 node tools/assign-ids.js");
   }
 }
 

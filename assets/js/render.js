@@ -47,7 +47,7 @@ function exampleHtml(ex, mainTh) {
    同一個收藏，唔會男版女版各收藏一次。 */
 function wordsHtml(words, label, genderSwitch) {
   if (!words || !words.length) return "";
-  ensureBreakdownIndex();
+  ensureBreakdownAlias();
   var chips = words.map(function (w) {
     var sw = genderSwitch && w.th_m;
     var id = regSpk(sw ? phraseTh(w) : w.th, false, sw ? gPair(w) : null);
@@ -125,6 +125,10 @@ function registerFavDups(kind, items) {
    唔好俾後登記嗰批蓋走先登記嗰批。 */
 function registerDupGroups(kind, groups) {
   var changed = false;
+  /* 合併狀態嗰批 Store.set 包 batchSave：開站一次過登記
+     幾百組嗰陣唔使逐次寫 localStorage（見 store.js）。
+     最終寫入內容同逐次寫一樣。 */
+  Store.batchSave(function () {
   (groups || []).forEach(function (keys) {
     if (!keys || keys.length < 2) return;
     keys.forEach(function (k) {
@@ -142,6 +146,7 @@ function registerDupGroups(kind, groups) {
     if (learnKind && keys.some(function (k) { return Store.has(learnKind, k); })) {
       keys.forEach(function (k) { if (Store.set(learnKind, k, true)) changed = true; });
     }
+  });
   });
   if (changed) {
     /* 畫面上已經 render 咗嘅掣即場跟返新狀態 */
@@ -281,9 +286,96 @@ function bdFavBtn(w) {
     '" data-bw="' + esc(bw) + '" aria-pressed="' + (on ? "true" : "false") +
     '" aria-label="' + (on ? "取消收藏呢個詞" : "收藏呢個詞") + '">' + (on ? "★" : "☆") + "</button>";
 }
-/* 背景載齊五份資料先建索引（第一次 render 拆詞卡嗰陣觸發，
-   唔阻塞首屏；之後全部用快取）。載入失敗就下次再試，
-   星星用 bw: key 照常運作，唔會死。 */
+/* 拆詞對照表（2026-12-28 效能實測）：拆詞卡粒星只需要知
+   「bw 身份 → 對得上邊條條目」同寫法變體分組，唔使成個
+   索引。以前第一次 render 拆詞卡就背景載齊五份資料
+   （約 9MB 原始）再掃全站起索引（Node 實測 135ms），
+   分類／詞語／文法／情景頁明明按需載一份資料，都俾佢
+   拖到載晒全部，同用戶撳緊嘅頁搶網絡同主線程。而家
+   第一次 render 拆詞卡淨係載預算好嘅 bd-alias.json
+   （約 85KB，brotli 約 24KB，tools/registry-lib.js
+   buildBdAlias 產生，validate-data 把關同資料一致），
+   套用結果同即場起索引完全一樣：alias 登記、bw 收藏
+   搬去條目、變體分組、畫面上粒星原地升級。
+   bd-alias 載唔到／版本或數字對唔上（改咗內容未重新
+   產生），自動退返舊路 ensureBreakdownIndex 載齊資料
+   起完整索引，唔會因為對照表出事整爛收藏。
+   收藏頁要拆詞出處資料（BD_IDENT），照舊行完整索引；
+   兩條路邊條先到就邊條套用 tail，另一條唔重複套用
+   （_bdTailApplied），最終狀態一樣。 */
+var _bdAliasPromise = null;
+var _bdTailApplied = false;
+function applyBreakdownTail(aliasMap, dupGroupsList) {
+  if (_bdTailApplied) return;
+  _bdTailApplied = true;
+  BD_ALIAS = aliasMap;
+  var d = Store.data();
+  Store.batchSave(function () {
+    /* 對得上嘅：之前用 bw: 收藏咗嘅狀態搬去條目本身
+       （連佢內容相同嘅重複條目一齊開），bw: key 刪走，
+       之後收藏頁同計數都只會見到條目嗰一份，唔重複。 */
+    Object.keys(aliasMap).forEach(function (k) {
+      var a = aliasMap[k];
+      if (d.fx[k]) {
+        delete d.fx[k];
+        Store.set(a.kind, a.key, true);
+        (FAV_DUP[a.kind + ":" + a.key] || []).forEach(function (s) {
+          Store.set(a.kind, s, true);
+        });
+      }
+    });
+    /* 對唔上嘅寫法變體組：狀態同步、收藏頁只出一張。 */
+    (dupGroupsList || []).forEach(function (keys) {
+      if (!keys || keys.length < 2) return;
+      keys.forEach(function (k) {
+        FAV_DUP["fx:" + k] = keys.filter(function (x) { return x !== k; });
+      });
+      if (keys.some(function (k) { return Store.has("fx", k); })) {
+        keys.forEach(function (k) { Store.set("fx", k, true); });
+      }
+    });
+  });
+  /* 畫面上已經 render 咗嘅拆詞星原地升級：對得上條目嘅換做
+     條目 key，全部按最新狀態同步星星，唔使 refresh。 */
+  $all("[data-bw]").forEach(function (b) {
+    var bw = b.getAttribute("data-bw");
+    var a = BD_ALIAS[bw];
+    if (a) {
+      ["fp", "fw", "fx"].forEach(function (kind) { b.removeAttribute("data-" + kind); });
+      b.setAttribute("data-" + a.kind, a.key);
+    }
+    syncFavBtn(b, Store.has(a ? a.kind : "fx", a ? a.key : bw) || Store.has("fx", bw));
+  });
+  refreshProgressBits();
+}
+function ensureBreakdownAlias() {
+  if (_bdTailApplied) return Promise.resolve();
+  if (_bdAliasPromise) return _bdAliasPromise;
+  _bdAliasPromise = Promise.all([loadJSON("bd-alias.json"), ensureProgressReady()])
+    .then(function (arr) {
+      var reg = arr[0];
+      if (!reg || reg.v !== 1 || !reg.alias || typeof reg.alias !== "object" ||
+          !Array.isArray(reg.dupGroups) || !reg.counts) throw new Error("bd-alias 格式唔啱");
+      if (typeof META !== "undefined" && META &&
+          (reg.counts.phrases !== META.stats.phrases ||
+           reg.counts.words !== META.vocabStats.words ||
+           reg.counts.catVocab !== META.stats.vocab)) throw new Error("bd-alias 數字對唔上");
+      var aliasMap = {};
+      Object.keys(reg.alias).forEach(function (k) {
+        var pair = reg.alias[k];
+        if (Array.isArray(pair) && pair.length === 2) aliasMap[k] = { kind: pair[0], key: pair[1] };
+      });
+      applyBreakdownTail(aliasMap, reg.dupGroups);
+    })
+    .catch(function () {
+      _bdAliasPromise = null;
+      return ensureBreakdownIndex();
+    });
+  return _bdAliasPromise;
+}
+/* 完整索引（收藏頁用，要 BD_IDENT 出處資料）：背景載齊五份
+   資料先建，唔阻塞首屏；之後全部用快取。載入失敗就下次
+   再試，星星用 bw: key 照常運作，唔會死。 */
 function ensureBreakdownIndex() {
   if (_bdPromise) return _bdPromise;
   _bdPromise = Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(), ensureProgressReady()])
@@ -427,22 +519,10 @@ function buildBreakdownIndex(data, bank, scen, gram, extras) {
     if (!changed) break;
   }
   BD_IDENT = ident;
-  /* 對得上嘅：登記 alias，之前用 bw: 收藏咗嘅狀態搬去條目
-     本身（連佢內容相同嘅重複條目一齊開），bw: key 刪走，
-     之後收藏頁同計數都只會見到條目嗰一份，唔重複。 */
-  var d = Store.data(), storeChanged = false;
+  var aliasMap = {};
   Object.keys(ident).forEach(function (k) {
     var id = ident[k];
-    if (!id.target) return;
-    BD_ALIAS[k] = { kind: id.target.kind, key: id.target.key };
-    if (d.fx[k]) {
-      delete d.fx[k];
-      storeChanged = true;
-      Store.set(id.target.kind, id.target.key, true);
-      (FAV_DUP[id.target.kind + ":" + id.target.key] || []).forEach(function (s) {
-        Store.set(id.target.kind, s, true);
-      });
-    }
+    if (id.target) aliasMap[k] = { kind: id.target.kind, key: id.target.key };
   });
   /* 對唔上嘅：同一泰文、意思詞有重疊嘅寫法變體登記做同一組，
      狀態同步、收藏頁只出一張（union-find 分組）。 */
@@ -472,29 +552,11 @@ function buildBreakdownIndex(data, bank, scen, gram, extras) {
     var r = findRoot(k);
     (groups[r] = groups[r] || []).push(k);
   });
-  Object.keys(groups).forEach(function (r) {
-    var keys = groups[r];
-    if (keys.length < 2) return;
-    keys.forEach(function (k) {
-      FAV_DUP["fx:" + k] = keys.filter(function (x) { return x !== k; });
-    });
-    if (keys.some(function (k) { return Store.has("fx", k); })) {
-      keys.forEach(function (k) { if (Store.set("fx", k, true)) storeChanged = true; });
-    }
-  });
-  if (storeChanged) Store.save();
-  /* 畫面上已經 render 咗嘅拆詞星原地升級：對得上條目嘅換做
-     條目 key，全部按最新狀態同步星星，唔使 refresh。 */
-  $all("[data-bw]").forEach(function (b) {
-    var bw = b.getAttribute("data-bw");
-    var a = BD_ALIAS[bw];
-    if (a) {
-      ["fp", "fw", "fx"].forEach(function (kind) { b.removeAttribute("data-" + kind); });
-      b.setAttribute("data-" + a.kind, a.key);
-    }
-    syncFavBtn(b, Store.has(a ? a.kind : "fx", a ? a.key : bw) || Store.has("fx", bw));
-  });
-  refreshProgressBits();
+  var dupGroupsList = Object.keys(groups).map(function (r) { return groups[r]; })
+    .filter(function (keys) { return keys.length > 1; });
+  /* alias 登記、bw 收藏搬移、變體分組、星星升級同 bd-alias
+     嗰條路共用 applyBreakdownTail，邊條路先到就邊條套用。 */
+  applyBreakdownTail(aliasMap, dupGroupsList);
 }
 function catLearned(catId) {
   var keys = PROGRESS_INDEX.catKeys && PROGRESS_INDEX.catKeys[catId];

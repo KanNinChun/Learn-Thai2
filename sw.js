@@ -28,7 +28,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2026-12-28-4"; /* 2026-12-28 加聲調辨音 practice-tone.js，預載清單跟住加（舊快取啟用新版嗰陣清走，唔會新骨架配舊程式） */
+var SW_VERSION = "2026-12-28-5"; /* 2026-12-28 效能優化加 bd-alias.json 拆詞對照表，預載清單跟住加（舊快取啟用新版嗰陣清走，唔會新骨架配舊程式） */
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -64,6 +64,7 @@ var PRECACHE = [
   "assets/data/grammar.json",
   "assets/data/extras.json",
   "assets/data/registry.json", /* 去重登記表（未有呢份檔案嘅部署會跳過，唔影響安裝） */
+  "assets/data/bd-alias.json", /* 拆詞收藏對照表（同上，載唔到網站會退返舊路起索引） */
   "assets/manifest.webmanifest",
   "assets/icon.svg",
   "assets/icon-192.png",

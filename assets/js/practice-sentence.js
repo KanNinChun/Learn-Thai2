@@ -77,13 +77,50 @@ function exSegmentTiles(sent, words) {
       cand.push({ tile: p, idx: -1 - i, th: p.th, synth: true });
     }
   });
+  /* DP 揀詞牌（2026-12-28 效能實測優化）：成個造句題池
+     3830 題入池嗰陣逐句行呢個 DP，舊版每步複製 used 物件
+     再 Object.keys().sort() 砌 memo key，成池要 114ms
+     （Node 中位數）。而家 used 用一個數字 bitmask 表示
+     （第 idx 張卡用咗就加 2^idx，idx 去到 50 都精確；
+     超過就退返舊物件版，唔冒險），候選按首字分組，
+     淨係試首字對得上嗰啲。候選試嘅次序、score 同
+     「嚴格細過先換 best」嘅 tie-break 全部照舊，揀出嚟
+     嘅詞牌同舊版逐題一樣（probe 對照成個題池）。 */
   var memo = {};
   function score(seq) {
     var synth = 0;
     seq.forEach(function (c) { if (c.synth) synth += 1; });
     return Math.abs(seq.length - 4) * 10 + synth * 3 + seq.length;
   }
-  function solve(pos, usedKey, used) {
+  var byFirst = {};
+  cand.forEach(function (c) {
+    var ch = c.th.charAt(0);
+    (byFirst[ch] = byFirst[ch] || []).push(c);
+  });
+  var maxIdx = cand.reduce(function (m, c) { return Math.max(m, c.idx); }, -1);
+  function solveMask(pos, usedMask) {
+    if (pos === target.length) return [];
+    var key = pos + "|" + usedMask;
+    if (key in memo) return memo[key];
+    var best = null, bestScore = Infinity;
+    (byFirst[target.charAt(pos)] || []).forEach(function (c) {
+      var bit = c.idx >= 0 ? Math.pow(2, c.idx) : 0;
+      if (bit && Math.floor(usedMask / bit) % 2) return;
+      if (target.substr(pos, c.th.length) !== c.th) return;
+      var rest = solveMask(pos + c.th.length, usedMask + bit);
+      if (rest) {
+        /* score 只睇長度同 synth 數，唔使砌成條 seq 先計；
+           次序同「嚴格細過先換」照舊，tie-break 唔變。 */
+        var len = rest.length + 1;
+        var synth = (c.synth ? 1 : 0) + rest.reduce(function (n, x) { return n + (x.synth ? 1 : 0); }, 0);
+        var sc = Math.abs(len - 4) * 10 + synth * 3 + len;
+        if (sc < bestScore) { bestScore = sc; best = [c].concat(rest); }
+      }
+    });
+    memo[key] = best;
+    return best;
+  }
+  function solveObj(pos, usedKey, used) {
     if (pos === target.length) return [];
     var key = pos + "|" + usedKey;
     if (key in memo) return memo[key];
@@ -94,7 +131,7 @@ function exSegmentTiles(sent, words) {
       var nextUsed = {};
       Object.keys(used).forEach(function (k) { nextUsed[k] = 1; });
       if (c.idx >= 0) nextUsed[c.idx] = 1;
-      var rest = solve(pos + c.th.length,
+      var rest = solveObj(pos + c.th.length,
         Object.keys(nextUsed).sort().join(","), nextUsed);
       if (rest) {
         var seq = [c].concat(rest);
@@ -104,7 +141,7 @@ function exSegmentTiles(sent, words) {
     memo[key] = best;
     return best;
   }
-  var found = solve(0, "", {});
+  var found = maxIdx <= 50 ? solveMask(0, 0) : solveObj(0, "", {});
   return found ? found.map(function (c) { return c.tile; }) : null;
 }
 function exLevelOf(tileCount) {

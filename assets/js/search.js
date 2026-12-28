@@ -142,12 +142,39 @@ function scoreSearchFields(normFields, query) {
     snipText: snipField? snipField.raw: ""
   };
 }
-/* 大集合（千幾條句子／詞語）專用：正規化後嘅欄位第一次計好
-   就快取喺條目物件上（__sf，只喺記憶體，唔會寫返入 JSON
-   檔），之後每次搜尋唔使逐條重新 normalize。同一條目每次
-   傳入嘅 fields 必須係同一組，唔好換。 */
-function scoreSearchCached(obj, fields, query) {
-  if (obj.__sf === undefined) obj.__sf = normalizeSearchFields(fields);
+/* 全部集合專用（2026-12-28 效能實測擴展）：正規化後嘅欄位
+   第一次計好就快取喺條目物件上（__sf，只喺記憶體，唔會寫返
+   入 JSON 檔），之後每次搜尋唔使逐條重新砌 fields 同
+   normalize。之前淨係句子／詞語／分類詞彙有快取，其餘
+   （對話／情景／文法／俚語／歌曲／附錄／測驗）每次搜尋都
+   重新 normalize 848 個物件、71,189 個欄位，連搜唔到嘅字
+   都要 110ms（Node 實測中位數，手機更慢）。buildFields 係
+   一個函數，淨係第一次先行，之後連 fields 陣列都唔使砌。
+   同一條目每次傳入嘅 buildFields 必須砌同一組欄位，唔好換。
+   另外砌一份 haystack（全部欄位 low／loose 用 \u0001 隔開
+   串埋）做快速排除：搜尋詞同義變體喺 haystack 完全搵唔到、
+   雙字組覆蓋又唔夠六成，嗰條就一定冇分，唔使逐欄計分。
+   haystack 包含晒全部欄位，所以排除只會誤放（跨欄砌到假
+   命中，之後逐欄計分照樣判冇分），永遠唔會誤殺真結果；
+   結果同排序同逐欄全掃完全一樣，probe 逐個查詢對照過。 */
+function scoreSearchCached(obj, buildFields, query) {
+  if (obj.__sf === undefined) {
+    obj.__sf = normalizeSearchFields(buildFields());
+    obj.__hay = obj.__sf.map(function (f) { return f.low; }).join("\u0001");
+    obj.__hayLoose = obj.__sf.map(function (f) { return f.loose; }).join("\u0001");
+  }
+  var possible = false;
+  for (var i = 0; i < query.variants.length; i++) {
+    var v = query.variants[i];
+    if (!v.q) continue;
+    if (obj.__hay.indexOf(v.q) >= 0 || (v.bare && obj.__hayLoose.indexOf(v.bare) >= 0)) { possible = true; break; }
+  }
+  if (!possible && query.bigrams.length) {
+    var hit = 0;
+    query.bigrams.forEach(function (bg) { if (obj.__hay.indexOf(bg) >= 0) hit += 1; });
+    if (hit / query.bigrams.length >= 0.6) possible = true;
+  }
+  if (!possible) return null;
   return scoreSearchFields(obj.__sf, query);
 }
 function primarySearchFields(item) {
@@ -590,11 +617,12 @@ function runSearch(qRaw, meta) {
     var phraseHits = [];
     data.categories.forEach(function (c) {
       c.phrases.forEach(function (p) {
-        var fields = primarySearchFields(p)
+        var buildFields = function () { var fields = primarySearchFields(p)
           .concat(wordsSearchFields(p.words))
           .concat(exampleSearchFields(p.example))
           .concat([[p.note_zh, "note", "備註", true]]);
-        phraseHits.push(hitOf(scoreSearchCached(p, fields, query), (p.zh || "").length, { c: c, p: p }));
+        return fields; };
+        phraseHits.push(hitOf(scoreSearchCached(p, buildFields, query), (p.zh || "").length, { c: c, p: p }));
       });
     });
     phraseHits = collectSearchHits(phraseHits);
@@ -605,11 +633,12 @@ function runSearch(qRaw, meta) {
     var wordHits = [];
     bank.groups.forEach(function (g) {
       g.words.forEach(function (w) {
-        var fields = primarySearchFields(w)
+        var buildFields = function () { var fields = primarySearchFields(w)
           .concat([[w.pos_zh, "visible"]])
           .concat(exampleSearchFields(w.example))
           .concat([[w.note_zh, "note", "備註", true]]);
-        wordHits.push(hitOf(scoreSearchCached(w, fields, query), (w.zh || "").length, { g: g, w: w }));
+        return fields; };
+        wordHits.push(hitOf(scoreSearchCached(w, buildFields, query), (w.zh || "").length, { g: g, w: w }));
       });
     });
     wordHits = collectSearchHits(wordHits);
@@ -620,9 +649,10 @@ function runSearch(qRaw, meta) {
     var catVocabHits = [];
     data.categories.forEach(function (c) {
       (c.vocab || []).forEach(function (v) {
-        var fields = primarySearchFields(v)
+        var buildFields = function () { var fields = primarySearchFields(v)
           .concat([[v.example_zh, "example", "例句", false], [v.note_zh, "note", "備註", true]]);
-        catVocabHits.push(hitOf(scoreSearchCached(v, fields, query), (v.zh || "").length, { c: c, v: v }));
+        return fields; };
+        catVocabHits.push(hitOf(scoreSearchCached(v, buildFields, query), (v.zh || "").length, { c: c, v: v }));
       });
     });
     catVocabHits = collectSearchHits(catVocabHits);
@@ -633,8 +663,9 @@ function runSearch(qRaw, meta) {
     var dialogueHits = [];
     data.categories.forEach(function (c) {
       ((c.dialogue && c.dialogue.lines) || []).forEach(function (l) {
-        var fields = primarySearchFields(l).concat(wordsSearchFields(l.words));
-        dialogueHits.push(hitOf(scoreSearchFields(normalizeSearchFields(fields), query),
+        var buildFields = function () { var fields = primarySearchFields(l).concat(wordsSearchFields(l.words));
+        return fields; };
+        dialogueHits.push(hitOf(scoreSearchCached(l, buildFields, query),
           (l.zh || "").length, { c: c, l: l }));
       });
     });
@@ -644,7 +675,7 @@ function runSearch(qRaw, meta) {
       function (h) { return withSearchSnippet(favDialogueCard(h.c.title_zh, h.l), h, query); });
 
     var scenHits = collectSearchHits(scen.scenarios.map(function (s) {
-      var fields = [[s.title_zh, "visible"], [s.setting_zh, "visible"]];
+      var buildFields = function () { var fields = [[s.title_zh, "visible"], [s.setting_zh, "visible"]];
       s.exchanges.forEach(function (e) {
         fields.push([e.ask.zh, "example", "情景對話", true], [e.ask.th, "example", "情景對話", true],
           [e.ask.rom, "example", "情景對話", true], [e.note_zh, "note", "備註", true]);
@@ -666,7 +697,8 @@ function runSearch(qRaw, meta) {
           [l.rom, "example", "情景對話", true]);
         fields = fields.concat(wordsSearchFields(l.words));
       });
-      return hitOf(scoreSearchFields(normalizeSearchFields(fields), query), (s.title_zh || "").length, { s: s });
+      return fields; };
+      return hitOf(scoreSearchCached(s, buildFields, query), (s.title_zh || "").length, { s: s });
     }));
     addSection(4, scenHits,
       "<h3 class='sec'>情景（" + scenHits.length + "）</h3>",
@@ -677,11 +709,12 @@ function runSearch(qRaw, meta) {
       });
 
     var gramHits = collectSearchHits(gram.sections.map(function (s) {
-      var fields = [[s.title_zh, "visible"], [s.pattern_zh, "visible"],
+      var buildFields = function () { var fields = [[s.title_zh, "visible"], [s.pattern_zh, "visible"],
         [s.rule_zh, "note", "講解", true], [s.vs_chinese_zh, "note", "講解", true],
         [s.note_zh, "note", "備註", true]];
       s.examples.forEach(function (e) { fields = fields.concat(exampleSearchFields(e)); });
-      return hitOf(scoreSearchFields(normalizeSearchFields(fields), query), (s.title_zh || "").length, { s: s });
+      return fields; };
+      return hitOf(scoreSearchCached(s, buildFields, query), (s.title_zh || "").length, { s: s });
     }));
     addSection(5, gramHits,
       "<h3 class='sec'>文法（" + gramHits.length + "）</h3>",
@@ -692,11 +725,12 @@ function runSearch(qRaw, meta) {
       });
 
     var patternHits = collectSearchHits((gram.sentence_patterns || []).map(function (sp) {
-      var fields = [[sp.pattern_zh, "visible"]]
+      var buildFields = function () { var fields = [[sp.pattern_zh, "visible"]]
         .concat(primarySearchFields(sp))
         .concat(wordsSearchFields(sp.words))
         .concat([[sp.note_zh, "note", "備註", false]]);
-      return hitOf(scoreSearchFields(normalizeSearchFields(fields), query), (sp.zh || "").length, { sp: sp });
+      return fields; };
+      return hitOf(scoreSearchCached(sp, buildFields, query), (sp.zh || "").length, { sp: sp });
     }));
     if (q.indexOf("句型") >= 0 || patternHits.length) {
       addSection(6, patternHits,
@@ -708,11 +742,12 @@ function runSearch(qRaw, meta) {
     var fwHits = [];
     ((gram.function_words && gram.function_words.groups) || []).forEach(function (gr) {
       gr.items.forEach(function (fw) {
-        var fields = [[gr.title_zh, "visible"]]
+        var buildFields = function () { var fields = [[gr.title_zh, "visible"]]
           .concat(primarySearchFields(fw))
           .concat([[fw.pos_zh, "visible"], [fw.usage_zh, "note", "用法", false]]);
         fw.examples.forEach(function (e) { fields = fields.concat(exampleSearchFields(e)); });
-        fwHits.push(hitOf(scoreSearchFields(normalizeSearchFields(fields), query),
+        return fields; };
+        fwHits.push(hitOf(scoreSearchCached(fw, buildFields, query),
           (fw.zh || "").length, { gr: gr, fw: fw }));
       });
     });
@@ -723,12 +758,13 @@ function runSearch(qRaw, meta) {
       '<a class="rowlink" href="#/grammar/function-words"><span class="grow"><span class="t">實用功能詞（砌句零件）</span><br><span class="d">喺文法頁第二個區塊，' + meta.grammarFunctionWordCount + ' 個功能詞逐個教用法位置同例句</span></span>' + ICON_CHEV + "</a>");
 
     var exHits = collectSearchHits((gram.exercises || []).map(function (ex) {
-      var fields = [[ex.answer_zh, "zh"],
+      var buildFields = function () { var fields = [[ex.answer_zh, "zh"],
         [ex.answer_th, "example", "答案", true], [ex.answer_th_m, "example", "答案", true],
         [ex.answer_rom, "example", "答案", true], [ex.answer_rom_m, "example", "答案", true],
         [ex.explain_zh, "note", "講解", true]]
         .concat(wordsSearchFields(ex.words));
-      return hitOf(scoreSearchFields(normalizeSearchFields(fields), query),
+      return fields; };
+      return hitOf(scoreSearchCached(ex, buildFields, query),
         (ex.answer_zh || "").length, { ex: ex });
     }));
     /* 造句練習搜尋：精選題逐張出卡即場砌；動態題抽全站例句，
@@ -741,14 +777,15 @@ function runSearch(qRaw, meta) {
       '<a class="rowlink" href="#/practice/exercises"><span class="grow"><span class="t">造句練習</span><br><span class="d">抽全站句子同例句出題，由短到長，撳「換一題」即抽新句</span></span>' + ICON_CHEV + "</a>");
 
     var slangHits = collectSearchHits((extras.slang.entries || []).map(function (e) {
-      var fields = primarySearchFields(e)
+      var buildFields = function () { var fields = primarySearchFields(e)
         .concat([[e.literal_zh, "note", "字面／由來", false],
           [e.usage_zh, "note", "幾時用", false],
           [e.warning_zh, "note", "注意", false],
           [e.note_zh, "note", "備註", true]])
         .concat(wordsSearchFields(e.words))
         .concat(exampleSearchFields(e.example));
-      return hitOf(scoreSearchFields(normalizeSearchFields(fields), query), (e.zh || "").length, { e: e });
+      return fields; };
+      return hitOf(scoreSearchCached(e, buildFields, query), (e.zh || "").length, { e: e });
     }));
     addSection(9, slangHits,
       "<h3 class='sec'>俚語（" + slangHits.length + "）</h3>",
@@ -757,17 +794,19 @@ function runSearch(qRaw, meta) {
     var songVocabHits = [], songLineHits = [];
     (extras.songs.songs || []).forEach(function (song) {
       (song.vocab || []).forEach(function (v) {
-        var fields = [[song.title, "visible"]]
+        var buildFields = function () { var fields = [[song.title, "visible"]]
           .concat(primarySearchFields(v))
           .concat(exampleSearchFields(v.example));
-        songVocabHits.push(hitOf(scoreSearchFields(normalizeSearchFields(fields), query),
+        return fields; };
+        songVocabHits.push(hitOf(scoreSearchCached(v, buildFields, query),
           (v.zh || "").length, { song: song, v: v }));
       });
       (song.chorus_lines || []).concat(song.lines || []).forEach(function (l) {
-        var fields = [[song.title, "visible"]]
+        var buildFields = function () { var fields = [[song.title, "visible"]]
           .concat(primarySearchFields(l))
           .concat(wordsSearchFields(l.words));
-        songLineHits.push(hitOf(scoreSearchFields(normalizeSearchFields(fields), query),
+        return fields; };
+        songLineHits.push(hitOf(scoreSearchCached(l, buildFields, query),
           (l.zh || "").length, { song: song, l: l }));
       });
     });
@@ -788,7 +827,7 @@ function runSearch(qRaw, meta) {
     }
 
     var appHits = collectSearchHits(((extras.appendix && extras.appendix.sections) || []).map(function (sec) {
-      var fields = [[sec.title_zh, "visible"], [sec.pattern_zh, "visible"],
+      var buildFields = function () { var fields = [[sec.title_zh, "visible"], [sec.pattern_zh, "visible"],
         [sec.rule_zh, "note", "講解", true], [sec.vs_chinese_zh, "note", "講解", true],
         [sec.note_zh, "note", "備註", true]];
       (sec.examples || []).forEach(function (e) { fields = fields.concat(exampleSearchFields(e)); });
@@ -800,7 +839,8 @@ function runSearch(qRaw, meta) {
           r.forEach(function (cell) { fields.push([cell, "note", "速查表", true]); });
         });
       });
-      return hitOf(scoreSearchFields(normalizeSearchFields(fields), query),
+      return fields; };
+      return hitOf(scoreSearchCached(sec, buildFields, query),
         (sec.title_zh || "").length, { sec: sec });
     }));
     addSection(11, appHits,
@@ -812,13 +852,14 @@ function runSearch(qRaw, meta) {
       });
 
     var quizHits = collectSearchHits((extras.quiz.questions || []).map(function (qq) {
-      var fields = [[qq.question_zh, "example", "測驗題", true],
+      var buildFields = function () { var fields = [[qq.question_zh, "example", "測驗題", true],
         [qq.explain_zh, "note", "講解", true]];
       qq.options.forEach(function (o) {
         fields.push([o.zh, "example", "選項", true], [o.th, "example", "選項", true],
           [o.rom, "example", "選項", true]);
       });
-      return hitOf(scoreSearchFields(normalizeSearchFields(fields), query),
+      return fields; };
+      return hitOf(scoreSearchCached(qq, buildFields, query),
         (qq.question_zh || "").length, { qq: qq });
     }));
     if (quizHits.length) {
