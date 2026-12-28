@@ -36,9 +36,9 @@ function render() {
   if (head === "category") { loading(); Promise.all([loadData(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderCategory(META, a[0], route.tail); } }).catch(loadError); return; }
   if (head === "dialogues") { loading(); loadData().then(function (d) { if (stillHere()) { SPK = []; renderDialogues(d); } }).catch(loadError); return; }
   if (head === "guide" || head === "appendix") { loading(); Promise.all([loadData(), loadExtras()]).then(function (a) { EXTRAS = a[1]; if (stillHere()) { SPK = []; renderGuideAppendix(a[0], a[1], head === "appendix"); } }).catch(loadError); return; }
-  if (head === "roadmap") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META); }).catch(loadError); return; }
-  if (head === "path") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META); }).catch(loadError); return; }
-  if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderVocab(a[0]); } }).catch(loadError); return; }
+  if (head === "roadmap") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META, route.tail); }).catch(loadError); return; }
+  if (head === "path") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META, route.tail); }).catch(loadError); return; }
+  if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderVocab(a[0], route.tail); } }).catch(loadError); return; }
   if (head === "scenarios") { loading(); loadScenarios().then(function (p) { if (stillHere()) renderScenarios(p); }).catch(loadError); return; }
   if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (stillHere()) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
   /* 練習各項各自一頁（2026-12-28 用戶要求）：#/practice
@@ -73,7 +73,7 @@ window.addEventListener("hashchange", render);
 /* ---------- 啟動 ----------
    首屏關鍵路徑淨係載 meta.json（約 20KB）：主頁、選單、統計全部靠佢
    就 render 到。跟住 ensureProgressReady 喺背景登記收藏去重：
-   v3 用戶淨載 registry.json（約 33KB），舊格式進度先載
+   v3 用戶淨載 registry.json（約 58KB），舊格式進度先載
    data＋vocab 遷移（見 ensureProgressReady）。extras／data／
    vocab／scenarios／grammar 全部入到嗰頁先按需載入，唔再
    開頁背景預熱幾 MB。會顯示進度嘅頁面 render 前會等埋

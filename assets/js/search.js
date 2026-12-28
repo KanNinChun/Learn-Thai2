@@ -226,6 +226,224 @@ var SEARCH_FIRST = 10, SEARCH_CHUNK = 20;
    撳咗先起卡；排序同每區次序唔變，全部命中去得到。 */
 var SEARCH_BUDGET = 30;
 var searchSectionsState = [];
+
+/* ================================================================
+   主頁弱項分析＋學習進度（2026-12-28 加）
+   數字全部嚟自現有進度，唔作數、唔加新追蹤欄位：
+   - 錯得最多分類：錯題本 mb 未畢業嗰啲，按分類加埋 wrong
+     次數（分類對照嚟自 registry.json weakCats，見
+     tools/registry-lib.js；數字價錢 pr: 同詞彙測驗 qz: 直接認）。
+     對唔返分類（條目已刪／其他類型）唔亂估，計入未分類數
+     老實寫出嚟；已畢業唔計入最弱。
+   - 最弱練習：gm 九項 done／correct 計答啱率，要做滿 10 題
+     先入圍，唔夠就講明數據未夠，唔拎做咗兩題嗰項扮最弱。
+     造句 ex 同測驗 quiz 唔入呢個比較（欄位定義唔同）。
+   - 學習路線去到第幾步：用現有訊號推，規則寫死喺下面
+     weakAnalysis，面板同時寫出依據（已學句／詞／練習題數），
+     用戶對得返，唔係扮有精確步數追蹤。
+   冇任何記錄嗰陣唔出假統計，淨係講點開始。撳每一行直接
+   去練嗰個分類／嗰項練習／嗰一步。入頁唔自動播音。
+   ================================================================ */
+var WEAK_GAMES = [
+  ["match", "認詞配對"], ["listen", "聽音揀意思"], ["price", "數字價錢"],
+  ["fill", "填空功能詞"], ["scenario", "情景對話"], ["order", "點餐模擬"],
+  ["daily", "每日小挑戰"], ["shadow", "跟讀錄音"], ["dict", "聽寫拼音"]
+];
+var WEAK_MIN_DONE = 10;
+/* 錯題 key → 分類 [名, 路由]；對唔返就 null（唔估）。 */
+function weakCatOf(key) {
+  if (/^pr:\d{1,7}$/.test(key)) return ["數字價錢", "#/practice/price"];
+  if (key.indexOf("qz:") === 0) return ["詞彙測驗", "#/practice/quiz"];
+  var wc = (typeof PROGRESS_INDEX !== "undefined") ? PROGRESS_INDEX.weakCats : null;
+  if (!wc || !wc.labels || !wc.byKey) return null;
+  var base = key.replace(/:example\d*$/, "");
+  var m = /^(ph|wd|sa|gf|gp|ex):[a-z]-(\d+)$/.exec(base);
+  if (m) {
+    var kind = { ph: "p", wd: "w", sa: "a", gf: "f", gp: "t", ex: "e" }[m[1]];
+    var arr = wc.byKey[kind];
+    var li = arr ? arr[parseInt(m[2], 10) - 1] : null;
+    return (li === null || li === undefined) ? null : (wc.labels[li] || null);
+  }
+  var g = /^gs:([^:]+):example\d+$/.exec(key);
+  if (g && wc.byKey.gs) {
+    var gi = wc.byKey.gs[g[1]];
+    return (gi === null || gi === undefined) ? null : (wc.labels[gi] || null);
+  }
+  return null;
+}
+function weakAnalysis(meta) {
+  var d = Store.data();
+  var mb = d.mb || {}, gm = d.gm || {};
+  var ex = d.ex || { done: 0, correct: 0 };
+  var quiz = d.quiz || { runs: 0 };
+  /* --- 分類：未畢業錯題按 wrong 次數加埋 --- */
+  var catAgg = {}, catOrder = [], mbTotal = 0, mbActive = 0, mbGrad = 0;
+  var uncatItems = 0, uncatWrong = 0;
+  Object.keys(mb).forEach(function (k) {
+    var e = mb[k] || {};
+    mbTotal += 1;
+    if (e.grad) { mbGrad += 1; return; }
+    mbActive += 1;
+    var wrong = Math.max(1, Math.floor(+e.wrong) || 1);
+    var cat = weakCatOf(k);
+    if (!cat) { uncatItems += 1; uncatWrong += wrong; return; }
+    var id = cat[0] + "\u0001" + cat[1];
+    if (!catAgg[id]) {
+      catAgg[id] = { label: cat[0], href: cat[1], wrong: 0, items: 0 };
+      catOrder.push(id);
+    }
+    catAgg[id].wrong += wrong;
+    catAgg[id].items += 1;
+  });
+  var cats = catOrder.map(function (id) { return catAgg[id]; }).sort(function (a, b) {
+    return (b.wrong - a.wrong) || (b.items - a.items);
+  });
+  var topCats = cats.filter(function (c) {
+    return cats.length && c.wrong === cats[0].wrong && c.items === cats[0].items;
+  });
+  /* --- 最弱練習：gm 答啱率，做滿 WEAK_MIN_DONE 題先入圍 --- */
+  var gmDone = 0, maxDone = 0, games = [];
+  WEAK_GAMES.forEach(function (g) {
+    var s = gm[g[0]] || { done: 0, correct: 0 };
+    var done = Math.max(0, Math.floor(+s.done) || 0);
+    var correct = Math.min(done, Math.max(0, Math.floor(+s.correct) || 0));
+    gmDone += done;
+    if (done > maxDone) maxDone = done;
+    if (done >= WEAK_MIN_DONE) {
+      games.push({ id: g[0], title: g[1], done: done, correct: correct, acc: correct / done });
+    }
+  });
+  games.sort(function (a, b) { return (a.acc - b.acc) || (b.done - a.done); });
+  var weakest = games.filter(function (g) {
+    return games.length && g.acc === games[0].acc && g.done === games[0].done;
+  });
+  /* --- 學習路線步數：現有訊號推，門檻寫明喺 AGENTS.md --- */
+  var learnedPhrases = Math.min(Store.count("lp"), meta.stats.phrases);
+  var learnedWords = Math.min(
+    (typeof bankLearnedCount === "function") ? bankLearnedCount() : Store.count("lw"),
+    meta.vocabStats.words);
+  var practiceDone = gmDone + (Math.max(0, Math.floor(+ex.done) || 0));
+  var foodLearned = 0;
+  Object.keys(d.lp || {}).forEach(function (k) {
+    var cat = weakCatOf(k);
+    if (cat && cat[1] === "#/category/food") foodLearned += 1;
+  });
+  var gmDoneOf = function (id) { return Math.max(0, Math.floor(+((gm[id] || {}).done)) || 0); };
+  var step = 1;
+  if (quiz.runs > 0 || ex.done >= 10) step = 7;
+  else if (gmDoneOf("scenario") >= 10) step = 6;
+  else if (foodLearned >= 5 || gmDoneOf("order") >= 10) step = 5;
+  else if (ex.done > 0 || gmDoneOf("fill") >= 10) step = 4;
+  else if (learnedWords >= 20) step = 3;
+  else if (learnedPhrases >= 5) step = 2;
+  var hasCat = function (id) {
+    return (meta.categories || []).some(function (c) { return c.id === id; });
+  };
+  var steps = [
+    ["先學識聽同讀拼音", "#/guide"],
+    ["打招呼同基本禮貌", hasCat("greetings") ? "#/category/greetings" : "#/sentences"],
+    ["記熟骨架詞", "#/vocab"],
+    ["學識砌句", "#/grammar/patterns"],
+    ["食嘢點餐全套", hasCat("food") ? "#/category/food" : "#/sentences"],
+    ["練情景問答", "#/scenarios"],
+    ["試下自己幾多分", "#/practice/quiz"]
+  ];
+  return {
+    mbTotal: mbTotal, mbActive: mbActive, mbGrad: mbGrad,
+    topCats: topCats, uncatItems: uncatItems, uncatWrong: uncatWrong,
+    catsReady: !!(typeof PROGRESS_INDEX !== "undefined" && PROGRESS_INDEX.weakCats),
+    weakest: weakest, maxDone: maxDone, gmDone: gmDone,
+    learnedPhrases: learnedPhrases, learnedWords: learnedWords,
+    practiceDone: practiceDone, step: step, stepTitle: steps[step - 1][0],
+    stepHref: steps[step - 1][1],
+    noData: !mbTotal && !gmDone && !ex.done && !quiz.runs &&
+      !learnedPhrases && !learnedWords
+  };
+}
+function weakRowHtml(label, valueHtml, detail, href, aria) {
+  var inner = '<span class="grow"><span class="weak-label">' + esc(label) + "</span>" +
+    '<span class="weak-value">' + valueHtml + "</span>" +
+    (detail ? '<span class="weak-detail">' + esc(detail) + "</span>" : "") + "</span>";
+  if (!href) return '<div class="weak-row">' + inner + "</div>";
+  return '<a class="weak-row" href="' + esc(href) + '" aria-label="' + esc(aria || (label + "：" + detail)) + '">' +
+    inner + ICON_CHEV + "</a>";
+}
+function weakPanelHtml(meta) {
+  var a = weakAnalysis(meta);
+  var head = '<div class="weak-head"><span class="weak-title">弱項分析＋學習進度</span>' +
+    '<a class="weak-pathlink" href="#/path">學習路線</a></div>';
+  if (a.noData) {
+    return head +
+      '<p class="weak-empty">未有練習記錄，暫時未有弱項可以分析。先做每日小挑戰，或者去練習揀一項由易開始；答錯嘅會入錯題本，做滿 10 題之後，呢度就會話你知邊個分類、邊項練習最弱，同學習路線去到第幾步。</p>' +
+      '<div class="weak-actions">' +
+      '<a class="btn" href="#/practice/daily">做每日小挑戰</a>' +
+      '<a class="btn ghost" href="#/practice">去練習</a>' +
+      '<a class="btn ghost" href="#/path">學習路線第 1 步</a></div>';
+  }
+  /* 分類行 */
+  var catRow;
+  if (!a.mbTotal) {
+    catRow = weakRowHtml("錯得最多分類", "未有錯題",
+      "做練習答錯會入錯題本，之後呢度會指出邊類錯得最多",
+      "#/practice/daily", "未有錯題，去做每日小挑戰");
+  } else if (!a.mbActive) {
+    catRow = weakRowHtml("錯得最多分類", "錯題全部畢業",
+      a.mbGrad + " 項錯題已經畢業，繼續保持",
+      "#/practice/mistakes", "錯題全部畢業，去睇錯題本");
+  } else if (!a.topCats.length && !a.catsReady) {
+    catRow = weakRowHtml("錯得最多分類", "分類計緊…",
+      "錯題本有 " + a.mbActive + " 項未畢業，分類載入好就會顯示",
+      "#/practice/mistakes", "錯題分類計緊，去睇錯題本");
+  } else if (!a.topCats.length) {
+    catRow = weakRowHtml("錯得最多分類", "對唔返分類",
+      a.uncatItems + " 項錯題對唔返現有分類（內容可能已經更新），去錯題本逐項溫返",
+      "#/practice/mistakes", "錯題對唔返分類，去睇錯題本");
+  } else {
+    var detail = "錯 " + a.topCats[0].wrong + " 次・" + a.topCats[0].items + " 項未畢業，撳入去練返呢類" +
+      (a.uncatItems ? "；另有 " + a.uncatItems + " 項對唔返分類，唔計入呢度" : "") +
+      (a.mbGrad ? "；已畢業 " + a.mbGrad + " 項唔計" : "");
+    if (a.topCats.length === 1) {
+      catRow = weakRowHtml("錯得最多分類", esc(a.topCats[0].label), detail,
+        a.topCats[0].href, "錯得最多分類：" + a.topCats[0].label + "，" + detail);
+    } else {
+      var links = a.topCats.map(function (c) {
+        return '<a href="' + esc(c.href) + '">' + esc(c.label) + "</a>";
+      }).join("、");
+      catRow = weakRowHtml("錯得最多分類（並列）", links, detail, null, "");
+    }
+  }
+  /* 最弱練習行 */
+  var gameRow;
+  if (!a.gmDone) {
+    gameRow = weakRowHtml("最弱練習", "未開始練習",
+      "做滿 " + WEAK_MIN_DONE + " 題先計到邊項最弱，先由每日小挑戰開始",
+      "#/practice/daily", "未開始練習，去做每日小挑戰");
+  } else if (!a.weakest.length) {
+    gameRow = weakRowHtml("最弱練習", "數據未夠",
+      "每項要做滿 " + WEAK_MIN_DONE + " 題先計答啱率，而家做得最多嗰項做咗 " + a.maxDone + " 題",
+      "#/practice", "數據未夠，去練習繼續做");
+  } else {
+    var w = a.weakest[0];
+    var pct = Math.round(w.acc * 100);
+    var gDetail = "答啱率 " + pct + "%（做咗 " + w.done + " 題，答啱 " + w.correct + " 題），撳入去練返呢項";
+    if (a.weakest.length === 1) {
+      gameRow = weakRowHtml("最弱練習", esc(w.title), gDetail,
+        "#/practice/" + w.id, "最弱練習：" + w.title + "，" + gDetail);
+    } else {
+      var gLinks = a.weakest.map(function (g) {
+        return '<a href="#/practice/' + g.id + '">' + esc(g.title) + "</a>";
+      }).join("、");
+      gameRow = weakRowHtml("最弱練習（並列）", gLinks, gDetail, null, "");
+    }
+  }
+  /* 學習路線行 */
+  var stepRow = weakRowHtml("學習路線",
+    "第 " + a.step + " 步：" + esc(a.stepTitle),
+    "已學 " + a.learnedPhrases + " 句・" + a.learnedWords + " 詞・練習做咗 " + a.practiceDone + " 題，撳入去做呢一步",
+    a.stepHref,
+    "學習路線第 " + a.step + " 步：" + a.stepTitle + "，撳入去做呢一步");
+  return head + catRow + gameRow + stepRow;
+}
 function renderHome(meta) {
   var st = meta.stats, vs = meta.vocabStats;
   viewEl().innerHTML =
@@ -235,6 +453,7 @@ function renderHome(meta) {
     '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span></div>" +
     '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
     continueHtml() +
+    '<section class="card flat weakpanel" id="weakPanel" data-weak-panel aria-label="弱項分析同學習進度">' + weakPanelHtml(meta) + "</section>" +
     '<div class="grid2">' +
       navCard("#/practice/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
       navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
@@ -287,6 +506,20 @@ function runSearch(qRaw, meta) {
      學咗／男女聲全部用嗰一刻嘅最新狀態；掣本身唔走位，
      出晒就變「已顯示全部」停用，鍵盤焦點唔會唔見。 */
   box.onclick = function (ev) {
+    /* 弱項分析入口喺主頁本身：清走搜尋結果，捲返去面板，
+       唔好撳完仲停喺搜尋結果度以為冇反應。 */
+    var homeLink = ev.target && ev.target.closest ? ev.target.closest("[data-search-home]") : null;
+    if (homeLink) {
+      ev.preventDefault();
+      searchSeq += 1;
+      searchSectionsState = [];
+      box.innerHTML = "";
+      var inp = document.getElementById("searchInput");
+      if (inp) inp.value = "";
+      var panel = document.getElementById("weakPanel");
+      if (panel) panel.scrollIntoView({ block: "start", behavior: smoothBehavior() });
+      return;
+    }
     var b = ev.target && ev.target.closest ? ev.target.closest("[data-search-more]") : null;
     if (!b || b.disabled) return;
     var secIdx = parseInt(b.getAttribute("data-search-more"), 10);
@@ -599,9 +832,10 @@ function runSearch(qRaw, meta) {
     /* 練習入口：搜「遊戲／配對／聽音／聽寫／練習」要搵得到
        十三項各自一頁（由易到難同練習列表同一次序），
        唔好有功能但搜尋唔到（同測驗入口同一做法）。 */
-    if (/遊戲|配對|聽音|聽寫|練習|錯題|溫習|情景對話|填空|價錢|數字|點餐|落單|每日|挑戰|跟讀|錄音|讀音練習/.test(qRaw)) {
+    if (/遊戲|配對|聽音|聽寫|練習|錯題|溫習|情景對話|填空|價錢|數字|點餐|落單|每日|挑戰|跟讀|錄音|讀音練習|弱項|學習進度/.test(qRaw)) {
       var practiceRows = [
         ["#/practice/review", "今日溫習", "先溫到期錯題，再每日抽 10 句未學／未熟嘅句子出嚟練"],
+        ["#/", "弱項分析＋學習進度", "主頁面板：邊個分類錯得最多、邊項練習最弱、學習路線去到第幾步，撳入去直接練"],
         ["#/practice/mistakes", "錯題本", "全部練習答錯嘅詞同句，隔 1、3、7、14 日再溫"],
         ["#/practice/daily", "每日小挑戰", "今日 10 題混合練習，由易到難，連續日數"],
         ["#/practice/match", "認詞配對", "將中文同拼音配返一對，作答前唔顯示答案"],
@@ -615,7 +849,8 @@ function runSearch(qRaw, meta) {
         ["#/practice/shadow", "跟讀錄音", "聽原句，錄低自己讀，A/B 對比"],
         ["#/practice/dict", "聽寫拼音", "聽泰文讀音，揀或者打返羅馬拼音"]
       ].map(function (r) {
-        return '<a class="rowlink" href="' + r[0] + '"><span class="grow"><span class="t">' + r[1] +
+        return '<a class="rowlink" href="' + r[0] + '"' + (r[0] === "#/" ? " data-search-home" : "") +
+          '><span class="grow"><span class="t">' + r[1] +
           '</span><br><span class="d">' + r[2] + "</span></span>" + ICON_CHEV + "</a>";
       }).join("");
       addSection(13, [], "<h3 class='sec'>練習</h3>", null, practiceRows, 1, true);
