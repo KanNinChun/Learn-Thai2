@@ -732,9 +732,12 @@ function renderExerciseSection(keepCurrent) {
   var cur = exerciseCards["dyn-current"];
   /* 頂部控制收埋一張面板（2026-12-28 用戶話呢 part 醜）：
      進度、難度、分類同一底色同一圓角，唔再散晒喺背景上面。 */
+  /* 分類下拉前面唔加「分類」標籤字（2026-12-28 用戶要求）：
+     下拉全闊，同上面難度格仔左右邊對齊；用途靠 aria-label
+     同選項本身「全部分類（N 題）」講明，唔使多兩個字。 */
   box.innerHTML = '<div class="ex-panel">' + exProgressHtml() +
     '<div class="ex-levels">' + levelChips + "</div>" +
-    '<div class="ex-cat-row"><label class="ex-cat-label" for="exCatSelect">分類</label>' +
+    '<div class="ex-cat-row">' +
     '<select class="sel ex-select" id="exCatSelect" data-ex-cat-select aria-label="揀造句練習分類">' +
     catOptions + "</select></div></div>" +
     (cur ? exerciseHtml(cur.item, "dyn-current")

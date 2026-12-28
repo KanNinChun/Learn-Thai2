@@ -568,13 +568,14 @@ p.lead.ex-lead { margin-bottom: 8px; font-size: 13.5px; }
 .chip.ex-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chip.ex-chip.on .ex-chip-desc { color: var(--on-accent); opacity: .85; }
 .chip.ex-chip.on .ex-chip-n { background: rgba(255, 255, 255, .22); color: var(--on-accent); }
-/* 分類下拉行：標籤＋選單一行過，唔再幾十粒 chip 橫掃；
-   選單同難度 chip 同款（10px 圓角、chip 邊框、淡底），
-   自訂箭咀唔用瀏覽器預設細箭咀。 */
-.ex-cat-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.ex-cat-label { flex: none; font-size: 13px; font-weight: 700; color: var(--dim); }
+/* 分類下拉行：唔再幾十粒 chip 橫掃，收做一個下拉選單；
+   前面唔加「分類」標籤字（2026-12-28 用戶要求），選單
+   全闊，同上面難度格仔左右邊對齊。選單同難度 chip
+   同款（10px 圓角、chip 邊框、淡底），自訂箭咀唔用
+   瀏覽器預設細箭咀。 */
+.ex-cat-row { display: flex; align-items: center; margin-top: 8px; }
 .ex-cat-row select.sel.ex-select {
-  flex: 1; min-width: 0; width: auto; height: 40px; border-radius: 10px;
+  flex: 1; min-width: 0; width: 100%; height: 40px; border-radius: 10px;
   border-color: var(--chip-border); background-color: var(--surface-alt);
   font-weight: 600; padding: 0 34px 0 12px;
   appearance: none; -webkit-appearance: none;
