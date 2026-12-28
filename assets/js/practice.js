@@ -120,7 +120,8 @@ function renderExercisePage() {
    - 直接考，作答前唔俾答案（2026-12-28 用戶糾正：唔好
      教完即刻考同一題，咁等於俾答案人睇先再考）：入門難度
      抽簡單短詞、挑戰難度抽全部詞，兩邊都係入題即考——
-     聽音／聽寫即播讀音＋出選項，唔顯示泰文／拼音／中文
+     聽音／聽寫出選項，唔自動播音，撳「聽讀音」先播，
+     唔顯示泰文／拼音／中文
      正解；配對淨係中文↔拼音兩邊題目。答完（或者撳
      「顯示答案」當未識）先出正解卡（中文＋泰文＋拼音＋
      朗讀＋例句）對照學習。唔識可以「顯示答案」（計未識、
@@ -263,22 +264,10 @@ function gameDistractors(item, level, n) {
   return picked;
 }
 var gameSpkN = 0;
-/* 入題自動播音：裝置聲線清單已經有嘢但冇泰文聲嗰陣唔好
-   自動播，唔係每題彈「語音播唔到」toast 遮住選項；用戶
-   自己撳「聽讀音」照樣會出提示講明點加裝。清單未載入
-   （空）就照播，俾引擎自己等聲線。 */
-function gameAutoSpeak(item) {
-  try {
-    if ("speechSynthesis" in window) {
-      var voices = window.speechSynthesis.getVoices() || [];
-      var hasThai = voices.some(function (v) {
-        return (v.lang || "").toLowerCase().indexOf("th") === 0;
-      });
-      if (voices.length && !hasThai) return;
-    }
-  } catch (e) { /* 攞唔到清單就照播 */ }
-  gameSpeak(item, false, null);
-}
+/* 朗讀只可以由播放掣觸發（「聽讀音」／「慢速」／正解卡
+   朗讀掣）：入題、換題、下一題、重做、換難度、再嚟一輪、
+   配對撳牌一律唔出聲（2026-12-28 用戶投訴一入聽寫就
+   自動播聲）。唔好加返任何自動播音。 */
 function gameSpeak(item, slow, el) {
   if (!item) return;
   gameSpkN += 1;
@@ -368,7 +357,9 @@ function renderGamePage(gameId) {
   if (!gameState[gameId]) gameState[gameId] = gameNewState(gameId);
   var st = gameState[gameId];
   viewEl().innerHTML = '<h2 class="page">' + esc(def.title) + "</h2>" +
-    '<p class="lead">' + esc(def.desc) + "。每輪 10 題，冇計時、唔扣分；作答前唔會顯示答案，答完先出正解。唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
+    '<p class="lead">' + esc(def.desc) + "。每輪 10 題，冇計時、唔扣分；作答前唔會顯示答案，答完先出正解。" +
+    (gameId === "match" ? "撳牌唔會出聲，正解卡撳「聽讀音」先播。" : "入題唔會自動出聲，撳「聽讀音」先播。") +
+    "唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
     '<div id="gameBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
   loadGamePool().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== gameId) return;
@@ -402,9 +393,8 @@ function gameStartQuestion(st) {
   if (!st.current) { st.phase = "done"; renderGameSection(st); return; }
   st.options = gameShuffle([st.current].concat(gameDistractors(st.current, st.level, 3)));
   st.phase = "quiz";
+  /* 入題唔自動播音，等用戶撳「聽讀音」先播（見 gameSpeak 說明） */
   renderGameSection(st);
-  /* 入題即播讀音（作答前淨係俾聲，唔俾泰文／拼音／中文正解） */
-  gameAutoSpeak(st.current);
 }
 function gameStartBoard(st, items) {
   st.boardNo += 1;
@@ -444,8 +434,8 @@ function gameQuizHtml(st) {
   var item = st.current;
   var isListen = st.gameId === "listen";
   var head = isListen
-    ? "聽讀音，揀返啱嘅中文意思"
-    : "聽讀音，揀返啱嘅羅馬拼音";
+    ? "撳「聽讀音」，再揀返啱嘅中文意思"
+    : "撳「聽讀音」，再揀返啱嘅羅馬拼音";
   var body = "";
   if (st.gameId === "dict" && st.level === "hard" && !st.result) {
     body = '<form data-game-form><label class="small" for="gameDictInput" style="display:block;font-weight:700;margin-bottom:6px">打低你聽到嘅拼音（聲調符號打唔到都唔緊要）</label>' +
@@ -628,8 +618,8 @@ function gameRedo(st) {
   st.typed = "";
   st.redoAttempt = !!st.counted;
   st.options = gameShuffle(st.options);
+  /* 重做唔自動播音，等用戶撳「聽讀音」先播 */
   renderGameSection(st);
-  gameAutoSpeak(st.current);
 }
 function gameNext(st) {
   if (st.completed >= GAME_ROUND_SIZE) {
@@ -744,10 +734,8 @@ function gameClick(ev) {
   if ((left || right) && st.board) {
     var b = st.board;
     if (left) b.selL = left.getAttribute("data-game-left");
-    if (right) {
-      b.selR = right.getAttribute("data-game-right");
-      gameSpeak(gameFindItem(b.selR), false, right);
-    }
+    /* 撳拼音牌淨係揀牌，唔出聲；朗讀等正解卡撳「聽讀音」 */
+    if (right) b.selR = right.getAttribute("data-game-right");
     if (b.selL && b.selR) {
       if (b.selL === b.selR) {
         var item = gameFindItem(b.selL);

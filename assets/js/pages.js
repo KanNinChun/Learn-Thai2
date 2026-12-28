@@ -293,8 +293,8 @@ var grammarBound = false;
    入頁一眼睇晒有咩學；由「基本句型」／「實用功能詞」入口入嚟
    就自動展開嗰個區塊。開合淨係切換 hidden，唔成頁重繪，
    捲動位置、已展開嘅卡、男女聲原地換字全部唔受影響。
-   造句練習 2026-12-28 搬咗去自己一頁（#/practice/exercises），文法頁
-   淨係留入口連結，唔好兩處重複放同一樣嘢。 */
+   造句練習 2026-12-28 搬咗去練習頁自己一頁（#/practice/exercises），
+   文法頁唔放入口（用戶要求刪走，練習頁已有，唔重複）。 */
 var grammarOpen = { fw: false, patterns: false, sections: false };
 function gblockHtml(key, id, step, title, count, desc, bodyHtml) {
   var open = !!grammarOpen[key];
@@ -343,7 +343,7 @@ function renderGrammar(pack, focus) {
   var fwCount = ((pack.function_words && pack.function_words.groups) || []).reduce(function (n, gr) { return n + gr.items.length; }, 0);
   grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false };
   viewEl().innerHTML = '<h2 class="page">文法教室</h2>' +
-    '<div class="gleadrow"><p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。學完去造句練習自己砌句。</p>' +
+    '<div class="gleadrow"><p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。</p>' +
     '<button class="toggle" data-gall>全部展開</button></div>' +
     gblockHtml("patterns", "basic-patterns", 1, "基本句型", patterns.length + " 個",
       "新手最常用嘅句型公式，換個詞就砌到新句，逐個有例句、朗讀同逐詞拆解",
@@ -356,8 +356,7 @@ function renderGrammar(pack, focus) {
     gblockHtml("sections", "grammar-sections", 3, "文法講解", pack.sections.length + " 節",
       "語序、問句、時態、量詞…講清泰文點砌句、同中文有咩唔同，逐節有拆解例句",
       pack.sections.map(grammarSectionHtml).join("")) +
-    '<div class="grid2" style="margin-top:12px">' +
-      navCard("#/practice/exercises", "造句練習", "抽全站例句出題，自己砌完即刻對答案") +
+    '<div style="margin-top:12px">' +
       navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
     "</div>";
   syncGallBtn();
