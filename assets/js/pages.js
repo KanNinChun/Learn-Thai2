@@ -316,9 +316,12 @@ function exerciseHtml(ex, key) {
     var w = ex.words[wi];
     return '<span class="wchip">' + (Prefs.showThai ? gText("", w.th, w.th_m) + " · " : "") + gText("r rom", w.rom, w.rom_m) + "</span>";
   }).join("");
+  /* 詞片作答前唔出中文解釋（2026-12-28 用戶要求，同測驗選項
+     同一原則）：淨係中文題目＋拼音（開咗顯示泰文字就加泰文），
+     逐字意思同講解等檢查完答案先喺正解嗰度出，唔好俾提示。 */
   var chipsHtml = st.order.filter(function (wi) { return st.picked.indexOf(wi) < 0; }).map(function (wi) {
     var w = ex.words[wi];
-    return '<button class="wchip" data-pick="' + key + ":" + wi + '">' + (Prefs.showThai ? gText("", w.th, w.th_m) + " · " : "") + gText("r rom", w.rom, w.rom_m) + " " + gText("", w.zh, w.zh_m) + "</button>";
+    return '<button class="wchip" data-pick="' + key + ":" + wi + '">' + (Prefs.showThai ? gText("", w.th, w.th_m) + " · " : "") + gText("r rom", w.rom, w.rom_m) + "</button>";
   }).join("");
   var resultHtml = "";
   if (st.result === "right") resultHtml = '<p style="color:var(--accent);font-weight:700;margin:8px 0 0">啱晒！</p>';
