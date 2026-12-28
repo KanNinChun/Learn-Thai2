@@ -103,12 +103,12 @@ var Speak = (function () {
   function giveUp(id, kind) {
     if (speakingId === id) setSpeaking(null);
     if (seqId === id) clearSeq();
-    var msg = {
-      "no-engine": "語音播唔到：呢個瀏覽器冇內置語音引擎，逐句朗讀用唔到。試下用 Chrome 開呢版，或者喺裝置加裝泰文語音。",
-      "no-voice": "語音播唔到：裝置冇泰文語音。去裝置設定加裝泰文語音包，之後逐句朗讀就會即撳即讀。",
-      "voice-failed": "語音播唔到：泰文語音出唔到聲。檢查裝置音量，再撳多次；或者重新開過個瀏覽器再試。"
-    }[kind] || "語音播唔到，檢查裝置音量，再撳多次。";
-    toast(msg);
+    var detail = {
+      "no-engine": "呢個瀏覽器冇內置語音引擎，逐句朗讀用唔到。試下用 Chrome 開呢版，或者喺裝置加裝泰文語音。",
+      "no-voice": "裝置冇泰文語音。去裝置設定加裝泰文語音包，之後逐句朗讀就會即撳即讀。",
+      "voice-failed": "泰文語音出唔到聲。檢查裝置音量，再撳多次；或者重新開過個瀏覽器再試。"
+    }[kind] || "檢查裝置音量，再撳多次。";
+    toast({ type: "error", title: "語音播唔到", detail: detail });
   }
 
   /* 送去 TTS 嘅文字 = 卡上面嗰個字／嗰句本身，唔加任何嘢

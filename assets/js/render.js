@@ -663,12 +663,18 @@ document.addEventListener("click", function (ev) {
   updateFavGroupCounts();
   refreshProgressBits();
   /* 即時反饋：收藏成功講明去邊度睇返，唔好令用戶撳完唔知
-     收藏咗嘅嘢去咗邊；存唔到（私密模式／封鎖網站資料）要
-     即刻警告，唔好等佢閂咗再開先發現唔見晒。 */
+     收藏咗嘅嘢去咗邊；取消收藏／取消學咗係移除動作，用紅色
+     警示 toast（2026-12-28 用戶要求，相似動作同理）；存唔到
+     （私密模式／封鎖網站資料）要即刻警告，唔好等佢閂咗再開
+     先發現唔見晒。標記學咗唔出 toast，掣本身變「✓ 學咗」
+     已經夠清楚，唔好每次都彈。 */
   if (Store.saveFailed()) {
-    toast("儲存唔到：瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）。今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。");
-  } else if (on && (kind === "fp" || kind === "fw" || kind === "fx")) {
-    toast("已收藏 ★ 喺選單「我嘅收藏」睇返", 2000, "fav");
+    toast({ type: "error", title: "儲存唔到", detail: "瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）。今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。" });
+  } else if (kind === "fp" || kind === "fw" || kind === "fx") {
+    if (on) toast({ type: "success", title: "已收藏 ★", detail: "喺選單「我嘅收藏」睇返", ms: 2200, corner: true });
+    else toast({ type: "error", title: "已取消收藏", detail: "呢項已經喺「我嘅收藏」移除", ms: 2200, corner: true });
+  } else if (!on && (kind === "lp" || kind === "lw")) {
+    toast({ type: "error", title: "已取消學咗", detail: "呢項唔再計入學咗進度", ms: 2200, corner: true });
   }
 });
 function dialogueHtml(dlg, withSpeak) {

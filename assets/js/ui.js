@@ -183,7 +183,7 @@ function toggleFullscreen() {
   }
 }
 function fsFailed() {
-  toast("呢個瀏覽器唔俾全屏。可以喺選單睇「全屏同安裝」，加到主畫面／安裝做 App 之後開就係全屏。");
+  toast({ type: "error", title: "呢個瀏覽器唔俾全屏", detail: "可以喺選單睇「全屏同安裝」，加到主畫面／安裝做 App 之後開就係全屏。" });
 }
 function syncFullscreenUI() {
   var installed = isInstalledApp();
@@ -214,7 +214,7 @@ function promptInstall() {
   if (ev.userChoice && ev.userChoice.then) {
     ev.userChoice.then(function (choice) {
       if (choice && choice.outcome === "accepted") {
-        toast("安裝好喇。之後撳主畫面／桌面嘅「泰文學習」圖示開，就係全屏，冇網址列。");
+        toast({ type: "success", title: "安裝好喇", detail: "之後撳主畫面／桌面嘅「泰文學習」圖示開，就係全屏，冇網址列。" });
       }
       syncFullscreenUI();
     }).catch(function () { syncFullscreenUI(); });

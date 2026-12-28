@@ -923,13 +923,13 @@ function grammarClick(ev) {
     var st0 = Store.data().ex || { done: 0, correct: 0, seen: {} };
     if (!st0.done && !Object.keys(st0.seen || {}).length) {
       exerciseUi.confirmReset = false;
-      toast("未有造句練習進度，唔使重置。");
+      toast({ type: "info", title: "未有造句練習進度", detail: "唔使重置，照常練習就得。" });
       renderExerciseSection(true);
       return;
     }
     if (!exerciseUi.confirmReset) {
       exerciseUi.confirmReset = true;
-      toast("只會清造句練習進度（已做／答啱／練過記錄），收藏同其他學習進度唔郁。再撳一次「確認清零」先清。");
+      toast({ type: "warning", title: "確認清零？", detail: "只會清造句練習進度（已做／答啱／練過記錄），收藏同其他學習進度唔郁。再撳一次「確認清零」先清。" });
       renderExerciseSection(true);
       return;
     }
@@ -941,7 +941,9 @@ function grammarClick(ev) {
     Object.keys(exerciseCards).forEach(function (k) {
       if (exerciseCards[k]) { exerciseCards[k].countedDone = false; exerciseCards[k].countedCorrect = false; }
     });
-    toast(savedReset ? "造句練習進度已清零，收藏同其他學習進度冇郁。" : "瀏覽器唔俾存進度，今次清零閂咗會唔見。");
+    toast(savedReset
+      ? { type: "error", title: "造句練習進度已清零", detail: "收藏同其他學習進度冇郁。" }
+      : { type: "error", title: "儲存唔到", detail: "瀏覽器唔俾存進度，今次清零閂咗會唔見。" });
     renderExerciseSection(false);
     return;
   }
@@ -979,7 +981,7 @@ function grammarClick(ev) {
       /* 未砌完就撳檢查：提用戶砌埋剩低啲詞，唔好當答錯兼
          即刻俾正解——唔小心撳到就冇得自己砌落去。 */
       if (st.picked.length < item.tiles.length) {
-        toast("砌埋剩低 " + (item.tiles.length - st.picked.length) + " 個詞先檢查啦。");
+        toast({ type: "warning", title: "仲未砌完", detail: "砌埋剩低 " + (item.tiles.length - st.picked.length) + " 個詞先檢查啦。" });
         return;
       }
       var builtTh = st.picked.map(function (wi) { return phraseTh(item.tiles[wi]); }).join("");
@@ -1003,7 +1005,7 @@ function grammarClick(ev) {
         st.countedCorrect = true;
         saved = Store.recordExerciseCorrect() && saved;
       }
-      if (!saved) toast("瀏覽器唔俾存進度，今次成績閂咗會唔見。");
+      if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
     }
     /* 練習頁動態題：重繪成個造句區，進度條即刻更新；
        搜尋卡淨係重繪嗰一題，唔成頁重繪、唔跳位。 */
