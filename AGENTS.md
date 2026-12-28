@@ -563,10 +563,10 @@ render → search → pages → practice → extras → favourites → app），
   tab 跟學習次序排——主頁 → 詞語 → 句子 → 文法 → 情景 → 練習
   （`#/practice` 淨係列表：今日溫習 → 錯題本 → 每日小挑戰 → 認詞配對 →
   聽音揀意思 → 數字價錢 → 詞彙測驗 → 填空功能詞 → 造句練習
-  → 情景對話 → 點餐模擬 → 聽寫拼音，由易到難，
+  → 情景對話 → 點餐模擬 → 跟讀錄音 → 聽寫拼音，由易到難，
   每張卡顯示進度摘要，撳入各自一頁（`#/practice/review`／
   `mistakes`／`daily`／`match`／`listen`／`price`／`quiz`／`fill`／
-  `exercises`／`scenario`／`order`／`dict`）
+  `exercises`／`scenario`／`order`／`shadow`／`dict`）
   先載嗰項，列表唔預載題池（錯題數字直接讀進度）；
   每個子頁靠 header 返回掣同底 tab「練習」返列表，頁頂唔再放
   「← 返練習列表」文字掣（2026-12-28 用戶要求刪走，唔好加返）。
@@ -592,7 +592,7 @@ render → search → pages → practice → extras → favourites → app），
 - **錯題本＋間隔重複**（2026-12-28 用戶授權效益優先加）：
   全部練習（今日溫習唔識掣／每日小挑戰／認詞配對／聽音揀意思／
   數字價錢／詞彙測驗／填空功能詞／造句練習／情景對話／點餐模擬／
-  聽寫拼音）第一次作答答錯或者撳
+  跟讀錄音未識／聽寫拼音）第一次作答答錯或者撳
   「顯示答案」，嗰項入進度 `mb` 欄（`Store.recordMistake`，
   store.js）；重做唔再記，唔重複計。key 係內容穩定 id
   （詞 `wd:`／功能詞 `gf:`／句子 `ph:`／情景答案 `sa:`／
@@ -745,6 +745,23 @@ render → search → pages → practice → extras → favourites → app），
   `daily` 同混合 key、days／streak／today 合法性，
   合併 days 兩邊合併重計 streak、today 跟較新嗰日，
   舊備份冇照還原唔刪現有。永遠冇通知／push。
+- **跟讀錄音**（2026-12-28 加，`#/practice/shadow`，排點餐
+  模擬之後、聽寫拼音之前）：句子抽 64 分類主句（1,057 句，
+  唔 hardcode），分類用造句分組下拉（`EX_CAT_GROUPS`），
+  難度按拼音詞數入門 ≤4／初階 5–7／挑戰 ≥8。聽原句
+  正常＋慢速撳掣先播，入頁／換句唔自動播音；**撳「開始
+  錄音」先可以叫 `getUserMedia`**，入頁絕對唔要求權限。
+  錄音淨留記憶體 Blob URL，唔上傳、唔存 localStorage、
+  唔入備份，換句／換分類難度／離開頁面（hashchange）即
+  釋放（停咪軌＋revoke URL），UI 要寫明。唔支援
+  MediaRecorder／冇權限／非安全連線出清楚中文訊息兼照
+  聽原句跟讀，唔 crash、唔重複彈權限。自己判斷識讀／
+  未識，未識入錯題本出處 `shadow`（key `ph:p-####`），
+  識讀跟排程升級；判斷一次唔重複計。成績 `gm.shadow`
+  （done 判斷數／correct 識讀數／seen 錄過嘅句／wrong
+  未識，錄完即 mark seen）；備份驗證收 `shadow` 同 `ph:`
+  key、錯題出處收 `shadow`，舊備份冇就當零。男女版
+  泰文／拼音／朗讀一齊切。搜尋「跟讀／錄音」要有入口。
 - **造句練習動態出題**（2026-12-28 用戶要求，唔好 hardcode）：
   造句頁（`#/practice/exercises`）入頁先載全站資料即場
   抽題（`loadExercisePool`，`assets/js/practice.js`，
