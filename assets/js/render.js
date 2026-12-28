@@ -671,10 +671,10 @@ document.addEventListener("click", function (ev) {
   if (Store.saveFailed()) {
     toast({ type: "error", title: "儲存唔到", detail: "瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）。今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。" });
   } else if (kind === "fp" || kind === "fw" || kind === "fx") {
-    if (on) toast({ type: "success", title: "已收藏 ★", detail: "喺選單「我嘅收藏」睇返", ms: 2200, corner: true });
-    else toast({ type: "error", title: "已取消收藏", detail: "呢項已經喺「我嘅收藏」移除", ms: 2200, corner: true });
+    if (on) toast({ type: "success", title: "已收藏 ★", detail: "喺選單「我嘅收藏」睇返", ms: 2200 });
+    else toast({ type: "error", title: "已取消收藏", detail: "呢項已經喺「我嘅收藏」移除", ms: 2200 });
   } else if (!on && (kind === "lp" || kind === "lw")) {
-    toast({ type: "error", title: "已取消學咗", detail: "呢項唔再計入學咗進度", ms: 2200, corner: true });
+    toast({ type: "error", title: "已取消學咗", detail: "呢項唔再計入學咗進度", ms: 2200 });
   }
 });
 function dialogueHtml(dlg, withSpeak) {
