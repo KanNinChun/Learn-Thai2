@@ -190,7 +190,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
     "prefs": { "…": "thai-prefs-v1 全部內容" }
   }
   ```
-  即係學咗／收藏／測驗成績／繼續學習位置，加埋男女聲、顯示泰文字、
+  即係學咗／收藏／測驗／造句／遊戲成績（`ex`／`gm` 後加欄，舊備份冇就當零）／繼續學習位置，加埋男女聲、顯示泰文字、
   朗讀語速設定，一份過帶走。
 - **還原**：喺新網址揀備份檔，或者貼上備份碼。程式會先完整驗證
   （`validateProgressBackupText`：係咪呢個網站嘅備份、備份版本啱唔啱、
@@ -215,7 +215,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 ## 程式碼分拆同模組邊界（2026-12-28 用戶批准）
 
 原本成個網站塞喺 `index.html` 一個檔（5092 行），2026-12-28 拆做
-骨架＋樣式＋十份 JS，行為零改變（逐行對照驗證過）。之後改 code
+骨架＋樣式＋十一份 JS（同日再拆 practice.js），行為零改變（逐行對照驗證過）。之後改 code
 跟呢個邊界，唔好將嘢塞返入 `index.html`：
 
 - `index.html`（約 80 行）：head、header、底部六分頁骨架，同埋
@@ -231,13 +231,14 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   展開收合、學咗／收藏掣處理。`favContentKey` 喺呢度，要同
   `tools/registry-lib.js` 嗰個保持一致。
 - `assets/js/search.js`：主頁＋全站搜尋。
-- `assets/js/pages.js`：練習入口、句子、詞語、情景、文法頁。
+- `assets/js/pages.js`：句子、詞語、情景、文法頁。
+- `assets/js/practice.js`：練習頁入口、學習遊戲（認詞配對／聽音揀意思／聽寫拼音）、造句練習動態出題（2026-12-28 由 pages.js 拆出）。
 - `assets/js/extras.js`：測驗、俚語、歌曲、產生器、備份頁畫面。
 - `assets/js/favourites.js`：收藏頁＋今日溫習。
 - `assets/js/app.js`：主路由 `render()`、啟動、SW 登記。最後載入。
 
 載入次序寫死喺 `index.html` 底部（store → speak → data → ui →
-render → search → pages → extras → favourites → app），十份都係
+render → search → pages → practice → extras → favourites → app），十一份都係
 普通 classic script、共用全域變數、每份開頭 `"use strict";`，
 唔用 module／import／build 工具（用戶要自己維護得明）。後面嘅
 檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚
@@ -355,7 +356,7 @@ render → search → pages → extras → favourites → app），十份都係
   檢查搜「上面」再捉到）；卡面冇嘅欄一律標 hidden 加摘要標籤。
   造句練習卡喺練習頁（動態題，key `dyn-current`）同搜尋結果
   （精選題，key `ex:e-####`）共用 `exerciseHtml`，
-  `grammarClick` 兩種都要認；`grammarClick` 要開頁即綁喺
+  `practiceClick`（practice.js）兩種都要認；`practiceClick` 要開頁即綁喺
   viewEl，唔可以等入練習頁先綁，未入過練習頁就搜尋練習
   一樣會全死；未砌完撳檢查只提示砌埋，唔好當答錯即刻俾正解。
 - 每條句子／詞語應該齊泰文（`th`）、拼音（`rom`）、中文（`zh`）三樣；
@@ -551,9 +552,9 @@ render → search → pages → extras → favourites → app），十份都係
   manifest 同 icon 一齊上，唔係安裝圖示會唔見。
 - **主頁結構同導航次序**（2026-12-28 用戶批准 clean up）：底部六個
   tab 跟學習次序排——主頁 → 詞語 → 句子 → 文法 → 情景 → 練習
-  （`#/practice`：今日溫習 → 詞彙測驗 → 造句練習，由易到難；
-  將來加學習遊戲插入啱嘅難度位置，唔好堆喺尾，亦唔好放未做好
-  嘅佔位卡）。主頁（`renderHome`）淨係搜尋、統計數字、進度／
+  （`#/practice`：今日溫習 → 認詞配對 → 聽音揀意思 →
+  詞彙測驗 → 造句練習 → 聽寫拼音，由易到難；2026-12-28
+  加學習遊戲套裝，次序唔好亂調，亦唔好放未做好嘅佔位卡）。主頁（`renderHome`）淨係搜尋、統計數字、進度／
   繼續學習、四張捷徑卡（今日溫習 → 學習路線 → 練習 → 收藏）
   同最底「探索」（俚語 → 歌曲），**唔好加返「句子分類」清單
   或者「專區同練習」雜物區**（2026-12-18、2026-12-28 用戶指出）。
@@ -568,10 +569,35 @@ render → search → pages → extras → favourites → app），十份都係
   路線／收藏、探索、發音同附錄，備份／全屏／設定放最尾；
   選單唔列 64 個句子分類。新增入口之前先諗佢屬於邊個 tab、
   排喺邊個難度／學習位置，唔好隨意加卡。
+- **學習遊戲套裝**（2026-12-28 用戶授權效益優先加）：
+  認詞配對（`#/practice/match`）→ 聽音揀意思
+  （`#/practice/listen`）→ 聽寫拼音（`#/practice/dict`，
+  排造句練習之後），全部喺 `assets/js/practice.js`。
+  題目動態抽全站詞彙（詞庫三階段＋分類詞彙＋實用功能詞，
+  `loadGamePool`，同泰文＋同意思去重），唔 hardcode。
+  零基礎規矩唔好退化：入門難度先教後考（教學卡出齊
+  中文＋泰文＋拼音＋朗讀＋例句，撳「記住喇」先考；
+  配對一板五對先教後配）、挑戰難度直接考（聽寫挑戰
+  打拼音，聲調符號可有可無，正解出返啱聲調）；無計時、
+  無扣分；答錯隔三題再出（配對下一板再出），同時入
+  進度 `gm.<game>.wrong`，下次開遊戲優先再出、答啱先
+  清走；每輪 10 題進度條＋「練習 x／10 題」金色大字
+  （跟造句同款 `.ex-panel`／`.exbar`），有換一題／換一板
+  同重置進度（兩段確認，淨清嗰個遊戲）。作答前唔俾提示：
+  聽音題唔出泰文／拼音、聽寫選項淨拼音冇中文，配對
+  本身中文↔拼音兩邊都係題目；同一輪唔可以有同意思
+  或者同拼音嘅詞（ผม／ฉัน 都係「我」，標籤保留
+  「我（男講）」分開）。成績存進度 `gm` 欄（match／
+  listen／dict 各 done／correct／seen／wrong，key 係
+  詞語穩定 id `wd:`／`gf:`，後加欄位舊記錄當零唔升
+  版本；備份驗證、合併、摘要要跟住，舊備份冇 `gm`
+  照還原）。朗讀經 `gameSpeak` 一次撳一次原文，唔加
+  padding 唔重讀。搜尋「遊戲／配對／聽音／聽寫／練習」
+  要有入口區。
 - **造句練習動態出題**（2026-12-28 用戶要求，唔好 hardcode）：
-  練習頁（`#/practice`，次序今日溫習 → 詞彙測驗 → 造句練習）
-  嘅造句區入頁先載全站資料即場抽題（`loadExercisePool`，
-  `assets/js/pages.js`）：句子分類主句＋例句、詞庫例句、
+  練習頁（`#/practice`）嘅造句區入頁先載全站資料即場
+  抽題（`loadExercisePool`，`assets/js/practice.js`，
+  2026-12-28 由 pages.js 拆出，邏輯原封不動）：句子分類主句＋例句、詞庫例句、
   情景答案、文法句型／功能詞／講解例句全部入池，加內容
   即刻多題，唔使另外寫題。原有 30 題（`grammar.json`
   `exercises`，`e-0001`…`e-0030`）保留做「精選題」一齊入池
@@ -586,7 +612,7 @@ render → search → pages → extras → favourites → app），十份都係
   難度跟詞牌數（入門 2–3、初階 4–5、進階 6–8，預設入門）。
   分類唔好再逐粒 chip 橫掃（2026-12-28 用戶話太多、scroll
   到出年）：收做一個分組下拉選單（`EX_CAT_GROUPS`，
-  `assets/js/pages.js`），預設全部分類，大類分日常傾計／
+  `assets/js/practice.js`），預設全部分類，大類分日常傾計／
   食嘢飲嘢／買嘢同金錢／出行同住宿／健康同緊急／生活服務／
   關心同傾計／精選同例句，每組可揀「成組全部」
   （`grp:<組id>`）或者組內原本分類（組內跟學習先後）；

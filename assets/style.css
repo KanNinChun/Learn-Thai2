@@ -801,3 +801,19 @@ details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
 .game-teach-compact { display: flex; align-items: center; gap: 8px; }
 .game-teach-compact .game-teach-main { flex: 1; min-width: 0; }
 .game-teach-compact .spkrow { margin-top: 0; flex: none; }
+
+/* 搜尋冇結果提示（2026-12-28 用戶要求顯眼）：成句用警告金，
+   淡金底＋金邊＋圓形 ! 圖示（跟 toast warning 同款），
+   淺／深模式都用主題 --gold／--gold-soft，唔再白色唔突出。 */
+.search-empty {
+  display: flex; align-items: flex-start; gap: 9px;
+  background: var(--gold-soft); border: 1px solid var(--gold);
+  border-radius: 12px; padding: 10px 12px; margin: 0 0 12px;
+  color: var(--gold); font-weight: 700; font-size: 14px; line-height: 1.5;
+}
+.search-empty-icon {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--gold); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; margin-top: 1px;
+}

@@ -606,7 +606,7 @@ function runSearch(qRaw, meta) {
     });
     searchSectionsState = sections;
     var out = sections.map(searchSectionHtml).join("");
-    box.innerHTML = out || '<p class="dim">搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</p>";
+    box.innerHTML = out || '<p class="search-empty" role="status"><span class="search-empty-icon" aria-hidden="true">!</span><span>搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</span></p>";
     box.scrollIntoView({ block: "start", behavior: smoothBehavior() });
   }).catch(function (e) { if (seq === searchSeq) loadError(e); });
 }
