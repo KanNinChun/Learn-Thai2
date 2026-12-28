@@ -804,7 +804,7 @@ const ROM_EXCEPTIONS = {
       const v = x[k];
       if (!isStr(v)) continue;
       for (const b of HK_SLANG) {
-        if (v.includes(b)) bad(where + "." + k + "：翻譯硬用香港俚語「" + b + "」，改普通正常講法（見 AUDIT-2026-12-23.md）：" + v.slice(0, 60));
+        if (v.includes(b)) bad(where + "." + k + "：翻譯硬用香港俚語「" + b + "」，改普通正常講法（見 audits/AUDIT-2026-12-23.md）：" + v.slice(0, 60));
       }
       if (/\bsend\b/.test(v) || /\bhea\b/.test(v)) {
         bad(where + "." + k + "：翻譯夾英文俚語 send／hea，改傳／輕鬆：" + v.slice(0, 60));
@@ -934,6 +934,29 @@ const ROM_EXCEPTIONS = {
     [/khâw-muun|khâw-khwaam/, "ข้อมูล／ข้อความ係 khôo-，唔係 khâw-"],
     [/bpáep[ -]nueng/, "แป๊บนึง係 bpáep-nùeng（นึง 低調）"],
     [/sai yài|sai-níi/, "ไซซ์係 sái（降調），唔係 sai"],
+    /* 2026-12-28 merge 前全站 audit：句子拼音同拆解卡拼音唔一致
+       成類（validator 以前淨查單詞 th/rom，前置母音詞同句子
+       token 漏網）。以下係嗰次定準嘅錯法，唔准再出現。 */
+    [/(?<![a-zà-ÿ])nói(?![a-zà-ÿ])/, "น้อย係 nóoi（長母音），唔係 nói"],
+    [/(?<![a-zà-ÿ])tâai?(?![a-zà-ÿ])/, "ใต้係 dtâai（dt 唔送氣＋長母音），唔係 tâi／tâai"],
+    [/(?<![a-zà-ÿ])tem(?![a-zà-ÿ])/, "เต็ม係 dtem（dt 唔送氣），唔係 tem"],
+    [/(?<![a-zà-ÿ])tàe(?![a-zà-ÿ])/, "แตะ係 dtàe（dt 唔送氣），唔係 tàe（แต่係 dtàae）"],
+    [/(?<![a-zà-ÿ])pee(?![a-zà-ÿ])/, "เปย์係 bpee（bp 唔送氣），唔係 pee"],
+    [/(?<![a-zà-ÿ])prai(?![a-zà-ÿ])/, "ไปรษณีย์係 bprai-sà-nii，唔係 prai-"],
+    [/(?<![a-zà-ÿ])doi(?![a-zà-ÿ])/, "โดย係 dooi（長母音），唔係 doi"],
+    [/(?<![a-zà-ÿ])kuu(?![a-zà-ÿ])/, "กู係 guu（ก 寫 g），唔係 kuu"],
+    [/(?<![a-zà-ÿ])lâaek(?![a-zà-ÿ])/, "แลก跟全站แ+尾音慣例寫 lâek（แยก yâek），唔係 lâaek"],
+    [/(?<![a-zà-ÿ])thǎaeo(?![a-zà-ÿ])/, "แถว跟แล้ว láew 慣例寫 thǎew，唔係 thǎaeo"],
+    [/(?<![a-zà-ÿ])tâem(?![a-zà-ÿ])/, "แต้ม係 dtâem（dt 唔送氣），唔係 tâem"],
+    [/(?<![a-zà-ÿ])tòo(?![a-zà-ÿ])/, "ต่อ係 dtòo（dt 唔送氣），唔係 tòo"],
+    [/(?<![a-zà-ÿ])nueng(?![a-zà-ÿ])/, "นึง係 nùeng（低調），唔係 nueng"],
+    [/(?<![a-zà-ÿ])sôom(?![a-zà-ÿ])/, "ส้อม／ส้ม係 sôm（短母音），唔係 sôom"],
+    [/(?<![a-zà-ÿ])yâang(?![a-zà-ÿ])/, "อย่าง係 yàang（低調），唔係 yâang"],
+    [/long thaang/, "หลงทาง係 lǒng thaang（หลง 升調），唔係 long thaang（ลง 先係 long）"],
+    [/(?<![a-zà-ÿ])ruea(?![a-zà-ÿ])/, "เรือ係 rûuea（長母音），唔係 ruea"],
+    [/(?<![a-zà-ÿ])kaan(?![a-zà-ÿ])/, "การ係 gaan（ก 寫 g），唔係 kaan"],
+    [/(?<![a-zà-ÿ])traa(?![a-zà-ÿ])/, "อัตรา係 àt-dtraa（dt 唔送氣），唔係 àt-traa"],
+    [/(?<![a-zà-ÿ])òe(?![a-zà-ÿ])/, "เอ่อ全站統一寫 èe，唔係 òe"],
   ];
   const scan = (x, where) => {
     if (typeof x === "string") {
@@ -954,8 +977,25 @@ const ROM_EXCEPTIONS = {
       for (const [re, msg] of WRONG_ROM) if (re.test(rom)) bad(where + "：" + k + "「" + rom + "」" + msg);
     }
     if (isStr(x.th) && isStr(x.rom) && !/\s/.test(x.th) && !/\s/.test(x.rom)) {
-      if (x.th.startsWith("ป") && !x.rom.startsWith("bp")) bad(where + "：「" + x.th + "」拼音「" + x.rom + "」ป 開頭要用 bp（唔送氣）");
-      if (x.th.startsWith("ต") && !x.rom.startsWith("dt")) bad(where + "：「" + x.th + "」拼音「" + x.rom + "」ต 開頭要用 dt（唔送氣）");
+      /* 前置母音（เ แ โ ใ ไ）寫喺聲母前面：เต็ม／ใต้／เปย์／ไป
+         第一個字係母音，聲母係第二個字，照樣要 bp／dt。 */
+      const initial = /^[เแโใไ]/.test(x.th) ? x.th[1] : x.th[0];
+      if (initial === "ป" && !x.rom.startsWith("bp")) bad(where + "：「" + x.th + "」拼音「" + x.rom + "」ป 開頭要用 bp（唔送氣）");
+      if (initial === "ต" && !x.rom.startsWith("dt")) bad(where + "：「" + x.th + "」拼音「" + x.rom + "」ต 開頭要用 dt（唔送氣）");
+    }
+    /* 拆解卡拼音要喺返成句拼音入面出現（2026-12-28 audit：
+       以前淨查單詞一致，句子 token 同卡唔一致漏網 50 處）。
+       例外：น้ำ湯麵縮讀 nám、男女禮貌尾、句型卡「...」。 */
+    if (isStr(x.rom) && Array.isArray(x.words)) {
+      const segOf = (str) => new Set(String(str || "").split(/[\s\-]+/).filter((t) => !t.includes("...")).map((t) => t.replace(/[,.!?…]/g, "")).filter(Boolean));
+      const sentSegs = new Set([...segOf(x.rom), ...segOf(x.rom_m)]);
+      for (const card of x.words) {
+        if (!card || !isStr(card.rom)) continue;
+        for (const seg of segOf(card.rom)) {
+          if (seg.includes("...") || ["nám", "náam", "khráp", "khâ", "khá"].includes(seg)) continue;
+          if (!sentSegs.has(seg)) bad(where + "：拆解卡「" + card.th + "」拼音「" + seg + "」喺成句拼音「" + x.rom + "」入面搵唔到，卡同句拼音唔一致");
+        }
+      }
     }
     for (const [k, v] of Object.entries(x)) scan(v, where + "." + k);
   };
