@@ -887,7 +887,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）"
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）"
        },
        {
         "th": "นะ",
@@ -1654,7 +1654,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）",
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）",
         "example_zh": "我擔心你呀，要食飯呀。"
        },
        {
@@ -5178,9 +5178,9 @@
     {
      "id": "p-1034",
      "th": "ถุงขยะเต็มแล้วค่ะ ฉันทิ้งให้เองค่ะ",
-     "rom": "thǔng-khà-yà tem láew khâ, chǎn thíng hâi eeng khâ",
+     "rom": "thǔng-khà-yà dtem láew khâ, chǎn thíng hâi eeng khâ",
      "th_m": "ถุงขยะเต็มแล้วครับ ผมทิ้งให้เองครับ",
-     "rom_m": "thǔng-khà-yà tem láew khráp, phǒm thíng hâi eeng khráp",
+     "rom_m": "thǔng-khà-yà dtem láew khráp, phǒm thíng hâi eeng khráp",
      "zh": "垃圾袋滿咗，我嚟掉啦。",
      "words": [
       {
@@ -5190,7 +5190,7 @@
       },
       {
        "th": "เต็ม",
-       "rom": "tem",
+       "rom": "dtem",
        "zh": "滿"
       },
       {
@@ -5225,7 +5225,7 @@
      "note_zh": "ทิ้งขยะ＝掉垃圾；เอง放喺動詞後面即係自己做，唔使人幫。",
      "example": {
       "th": "ถุงขยะเต็มแล้วค่ะ ฉันทิ้งให้เองค่ะ ไม่ต้องช่วยค่ะ",
-      "rom": "thǔng-khà-yà tem láew khâ chǎn thíng hâi eeng khâ mâi dtông chûai khâ",
+      "rom": "thǔng-khà-yà dtem láew khâ chǎn thíng hâi eeng khâ mâi dtông chûai khâ",
       "zh": "垃圾袋滿咗，我嚟掉啦，唔使幫手。",
       "words": [
        {
@@ -5235,7 +5235,7 @@
        },
        {
         "th": "เต็ม",
-        "rom": "tem",
+        "rom": "dtem",
         "zh": "滿"
        },
        {
@@ -5283,7 +5283,7 @@
        }
       ],
       "th_m": "ถุงขยะเต็มแล้วครับ ผมทิ้งให้เองครับ ไม่ต้องช่วยครับ",
-      "rom_m": "thǔng-khà-yà tem láew khráp phǒm thíng hâi eeng khráp mâi dtông chûai khráp"
+      "rom_m": "thǔng-khà-yà dtem láew khráp phǒm thíng hâi eeng khráp mâi dtông chûai khráp"
      }
     },
     {
@@ -11123,9 +11123,9 @@
     {
      "id": "p-0089",
      "th": "เผ็ดน้อยค่ะ",
-     "rom": "phèt nói khâ",
+     "rom": "phèt nóoi khâ",
      "th_m": "เผ็ดน้อยครับ",
-     "rom_m": "phèt nói khráp",
+     "rom_m": "phèt nóoi khráp",
      "zh": "少辣就得。",
      "words": [
       {
@@ -11135,16 +11135,16 @@
       },
       {
        "th": "น้อย",
-       "rom": "nói",
+       "rom": "nóoi",
        "zh": "少（เผ็ดน้อย＝小辣）"
       }
      ],
      "note_zh": "本地人講少辣就係เผ็ดน้อย，好短好常用，唔使講長句。",
      "example": {
       "th": "เผ็ดน้อยค่ะ ใส่พริกนิดเดียวค่ะ",
-      "rom": "phèt nói khâ sài phrík nít-diao khâ",
+      "rom": "phèt nóoi khâ sài phrík nít-diao khâ",
       "th_m": "เผ็ดน้อยครับ ใส่พริกนิดเดียวครับ",
-      "rom_m": "phèt nói khráp sài phrík nít-diao khráp",
+      "rom_m": "phèt nóoi khráp sài phrík nít-diao khráp",
       "zh": "少辣就得，放少少辣椒就夠。",
       "words": [
        {
@@ -11154,7 +11154,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）"
        },
        {
@@ -11995,7 +11995,7 @@
     {
      "id": "w-1594",
      "th": "เผ็ดน้อย",
-     "rom": "phèt nói",
+     "rom": "phèt nóoi",
      "zh": "少辣",
      "example_zh": "เผ็ดน้อย即係少少辣就得。"
     },
@@ -12289,7 +12289,7 @@
       "id": "d-0052",
       "speaker": "B",
       "th": "เผ็ดน้อยได้ไหมครับ",
-      "rom": "phèt nói dâi mǎi khráp",
+      "rom": "phèt nóoi dâi mǎi khráp",
       "zh": "少辣得唔得呀？",
       "words": [
        {
@@ -12306,12 +12306,12 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）",
         "pos_zh": "副詞",
         "example": {
          "th": "กินน้อยค่ะ",
-         "rom": "gin nói khâ",
+         "rom": "gin nóoi khâ",
          "zh": "食得少。"
         },
         "note_zh": "放動詞/形容詞後面；นิดหน่อย=少少，น้อยลง=少咗。"
@@ -12346,7 +12346,7 @@
       "id": "d-0053",
       "speaker": "A",
       "th": "ได้ค่ะ เผ็ดน้อยค่ะ",
-      "rom": "dâi khâ phèt nói khâ",
+      "rom": "dâi khâ phèt nóoi khâ",
       "zh": "得呀，少辣就得。",
       "words": [
        {
@@ -12375,12 +12375,12 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）",
         "pos_zh": "副詞",
         "example": {
          "th": "กินน้อยค่ะ",
-         "rom": "gin nói khâ",
+         "rom": "gin nóoi khâ",
          "zh": "食得少。"
         },
         "note_zh": "放動詞/形容詞後面；นิดหน่อย=少少，น้อยลง=少咗。"
@@ -12735,7 +12735,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）",
         "pos_zh": "數字",
         "example": {
@@ -13235,9 +13235,9 @@
     {
      "id": "p-0102",
      "example": {
-      "rom": "dtôm-yam gûng, phèt nói-nói ná khá",
+      "rom": "dtôm-yam gûng, phèt nóoi-nóoi ná khá",
       "th_m": "ต้มยำกุ้ง เผ็ดน้อยๆ นะครับ",
-      "rom_m": "dtôm-yam gûng, phèt nói-nói ná khráp",
+      "rom_m": "dtôm-yam gûng, phèt nóoi-nóoi ná khráp",
       "th": "ต้มยำกุ้ง เผ็ดน้อยๆ นะคะ",
       "zh": "冬陰功湯，少少辣就得啦。",
       "words": [
@@ -13257,7 +13257,7 @@
         "zh": "辣"
        },
        {
-        "rom": "nói-nói",
+        "rom": "nóoi-nóoi",
         "th": "น้อยๆ",
         "zh": "少少"
        },
@@ -13272,8 +13272,8 @@
       ]
      },
      "note_zh": "想食到少少辣用「เผ็ดน้อยๆ」，本地人重疊個「น้อย」講，語氣自然啲。",
-     "rom": "phèt nói-nói ná khá",
-     "rom_m": "phèt nói-nói ná khráp",
+     "rom": "phèt nóoi-nóoi ná khá",
+     "rom_m": "phèt nóoi-nóoi ná khráp",
      "th": "เผ็ดน้อยๆ นะคะ",
      "th_m": "เผ็ดน้อยๆ นะครับ",
      "words": [
@@ -13283,7 +13283,7 @@
        "zh": "辣"
       },
       {
-       "rom": "nói-nói",
+       "rom": "nóoi-nóoi",
        "th": "น้อยๆ",
        "zh": "少少"
       },
@@ -13881,7 +13881,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）"
        },
        {
@@ -13927,7 +13927,7 @@
       },
       {
        "th": "นึง",
-       "rom": "nueng",
+       "rom": "nùeng",
        "zh": "一／少少（แป๊บนึง＝一陣間）"
       },
       {
@@ -14316,7 +14316,7 @@
     {
      "id": "w-1622",
      "example_zh": "同ช้อน匙羹一齊用。",
-     "rom": "sôom",
+     "rom": "sôm",
      "th": "ส้อม",
      "zh": "叉"
     },
@@ -23973,7 +23973,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）"
        }
       ]
@@ -25942,7 +25942,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）"
        },
        {
@@ -30320,7 +30320,7 @@
     {
      "id": "w-1751",
      "example_zh": "รอนิดนึง係等少少啦，本地人唔講นิดหนึ่ง。",
-     "rom": "nít-nueng",
+     "rom": "nít-nùeng",
      "th": "นิดนึง",
      "zh": "少少（口語講法）"
     },
@@ -31921,7 +31921,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）"
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）"
        }
       ]
      },
@@ -33255,7 +33255,7 @@
      "th_m": "หลงทางครับ",
      "words": [
       {
-       "rom": "long thaang",
+       "rom": "lǒng thaang",
        "th": "หลงทาง",
        "zh": "迷路"
       }
@@ -33847,7 +33847,7 @@
     {
      "id": "w-1773",
      "example_zh": "หลงทางค่ะ／ครับ係我迷路。",
-     "rom": "long thaang",
+     "rom": "lǒng thaang",
      "th": "หลงทาง",
      "zh": "迷路"
     },
@@ -34228,14 +34228,14 @@
      },
      {
       "id": "d-0152",
-      "rom": "òe, roo bpáep-nùeng ná",
+      "rom": "èe, roo bpáep-nùeng ná",
       "speaker": "B",
       "th": "เอ่อ รอแป๊บนึงนะ",
       "zh": "嗯，等我一陣呀。",
       "words": [
        {
         "example_zh": "เอ่อ คือว่า係嗯即係話。",
-        "rom": "òe",
+        "rom": "èe",
         "th": "เอ่อ",
         "zh": "嗯（諗嘢填補音）"
        },
@@ -34967,7 +34967,7 @@
        },
        {
         "th": "อย่างนี้",
-        "rom": "yâang-níi",
+        "rom": "yàang-níi",
         "zh": "咁樣"
        },
        {
@@ -35017,7 +35017,7 @@
       "words": [
        {
         "th": "เอ่อ",
-        "rom": "òe",
+        "rom": "èe",
         "zh": "嗯（諗嘢填補音）"
        },
        {
@@ -35052,7 +35052,7 @@
      "th": "เอ่อ คือว่า...",
      "words": [
       {
-       "rom": "òe",
+       "rom": "èe",
        "th": "เอ่อ",
        "zh": "嗯（諗嘢時嘅填補音）"
       },
@@ -35579,7 +35579,7 @@
     {
      "id": "w-1792",
      "example_zh": "เอ่อ คือว่า係嗯即係話。",
-     "rom": "òe",
+     "rom": "èe",
      "th": "เอ่อ",
      "zh": "嗯（諗嘢填補音）"
     },
@@ -37235,7 +37235,7 @@
     {
      "id": "p-0313",
      "th": "เผ็ดน้อยค่ะ",
-     "rom": "phèt nói khâ",
+     "rom": "phèt nóoi khâ",
      "zh": "小辣。",
      "words": [
       {
@@ -37245,17 +37245,17 @@
       },
       {
        "th": "น้อย",
-       "rom": "nói",
+       "rom": "nóoi",
        "zh": "少（เผ็ดน้อย＝小辣）"
       }
      ],
      "note_zh": "本地點餐最常用嘅小辣講法，短而清楚；句尾ค่ะ/ครับ令成句禮貌。",
      "example": {
       "th": "ขอผัดไทยเผ็ดน้อยค่ะ",
-      "rom": "khǒo phàt-thai phèt nói khâ",
+      "rom": "khǒo phàt-thai phèt nóoi khâ",
       "th_m": "ขอผัดไทยเผ็ดน้อยครับ",
-      "rom_m": "khǒo phàt-thai phèt nói khráp",
-      "zh": "唔該，Pad Thai 小辣。",
+      "rom_m": "khǒo phàt-thai phèt nóoi khráp",
+      "zh": "唔該，炒金邊粉小辣。",
       "words": [
        {
         "th": "ขอ",
@@ -37274,13 +37274,13 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）"
        }
       ]
      },
      "th_m": "เผ็ดน้อยครับ",
-     "rom_m": "phèt nói khráp"
+     "rom_m": "phèt nóoi khráp"
     },
     {
      "id": "p-0314",
@@ -37566,7 +37566,7 @@
     {
      "id": "p-0319",
      "th": "ขอเผ็ดน้อยกว่านี้หน่อยค่ะ",
-     "rom": "khǒo phèt nói gwàa níi nòi khâ",
+     "rom": "khǒo phèt nóoi gwàa níi nòi khâ",
      "zh": "唔該，辣度比呢個再少啲。",
      "words": [
       {
@@ -37581,7 +37581,7 @@
       },
       {
        "th": "น้อย",
-       "rom": "nói",
+       "rom": "nóoi",
        "zh": "少（เผ็ดน้อย＝小辣）"
       },
       {
@@ -37604,16 +37604,16 @@
       },
       {
        "th": "น้อยกว่า",
-       "rom": "nói gwàa",
+       "rom": "nóoi gwàa",
        "zh": "少過"
       }
      ],
      "note_zh": "หน่อย係禮貌軟化詞，本地人請求時成日加。",
      "example": {
       "th": "ครั้งนี้ขอเผ็ดน้อยกว่านี้หน่อยค่ะ",
-      "rom": "khráng níi khǒo phèt nói gwàa níi nòi khâ",
+      "rom": "khráng níi khǒo phèt nóoi gwàa níi nòi khâ",
       "th_m": "ครั้งนี้ขอเผ็ดน้อยกว่านี้หน่อยครับ",
-      "rom_m": "khráng níi khǒo phèt nói gwàa níi nòi khráp",
+      "rom_m": "khráng níi khǒo phèt nóoi gwàa níi nòi khráp",
       "zh": "今次唔該辣少啲。",
       "words": [
        {
@@ -37638,7 +37638,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）"
        },
        {
@@ -37662,7 +37662,7 @@
       ]
      },
      "th_m": "ขอเผ็ดน้อยกว่านี้หน่อยครับ",
-     "rom_m": "khǒo phèt nói gwàa níi nòi khráp"
+     "rom_m": "khǒo phèt nóoi gwàa níi nòi khráp"
     },
     {
      "id": "p-0320",
@@ -37803,7 +37803,7 @@
     {
      "id": "p-0322",
      "th": "หวานน้อยค่ะ",
-     "rom": "wǎan nói khâ",
+     "rom": "wǎan nóoi khâ",
      "zh": "少甜。",
      "words": [
       {
@@ -37813,16 +37813,16 @@
       },
       {
        "th": "น้อย",
-       "rom": "nói",
+       "rom": "nóoi",
        "zh": "少（หวานน้อย＝少甜）"
       }
      ],
      "note_zh": "泰國飲品正常甜度偏甜，少甜好多人咁嗌。",
      "example": {
       "th": "ขอหวานน้อยค่ะ",
-      "rom": "khǒo wǎan nói khâ",
+      "rom": "khǒo wǎan nóoi khâ",
       "th_m": "ขอหวานน้อยครับ",
-      "rom_m": "khǒo wǎan nói khráp",
+      "rom_m": "khǒo wǎan nóoi khráp",
       "zh": "唔該少甜。",
       "words": [
        {
@@ -37837,13 +37837,13 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（หวานน้อย＝少甜）"
        }
       ]
      },
      "th_m": "หวานน้อยครับ",
-     "rom_m": "wǎan nói khráp"
+     "rom_m": "wǎan nóoi khráp"
     },
     {
      "id": "p-0323",
@@ -37988,7 +37988,7 @@
     {
      "id": "p-0326",
      "th": "น้ำแข็งน้อยค่ะ",
-     "rom": "náam-khǎeng nói khâ",
+     "rom": "náam-khǎeng nóoi khâ",
      "zh": "少冰。",
      "words": [
       {
@@ -37998,16 +37998,16 @@
       },
       {
        "th": "น้อย",
-       "rom": "nói",
+       "rom": "nóoi",
        "zh": "少（น้ำแข็งน้อย＝少冰）"
       }
      ],
      "note_zh": "唔想飲品俾冰沖淡就咁講，好常用。",
      "example": {
       "th": "ขอน้ำแข็งน้อยค่ะ",
-      "rom": "khǒo náam-khǎeng nói khâ",
+      "rom": "khǒo náam-khǎeng nóoi khâ",
       "th_m": "ขอน้ำแข็งน้อยครับ",
-      "rom_m": "khǒo náam-khǎeng nói khráp",
+      "rom_m": "khǒo náam-khǎeng nóoi khráp",
       "zh": "唔該少冰。",
       "words": [
        {
@@ -38022,13 +38022,13 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（น้ำแข็งน้อย＝少冰）"
        }
       ]
      },
      "th_m": "น้ำแข็งน้อยครับ",
-     "rom_m": "náam-khǎeng nói khráp"
+     "rom_m": "náam-khǎeng nóoi khráp"
     },
     {
      "id": "p-0327",
@@ -38528,7 +38528,7 @@
     {
      "id": "w-1825",
      "th": "น้อย",
-     "rom": "nói",
+     "rom": "nóoi",
      "zh": "少",
      "example_zh": "หวานน้อย＝少甜"
     },
@@ -38850,7 +38850,7 @@
       "id": "d-0171",
       "speaker": "A",
       "th": "น้ำแข็งน้อยค่ะ แก้วเล็กนะคะ",
-      "rom": "náam-khǎeng nói khâ gâaew lék ná khá",
+      "rom": "náam-khǎeng nóoi khâ gâaew lék ná khá",
       "zh": "少冰，細杯呀。",
       "words": [
        {
@@ -38861,7 +38861,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（น้ำแข็งน้อย＝少冰）"
        },
        {
@@ -38933,7 +38933,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）"
        },
        {
@@ -39283,7 +39283,7 @@
     {
      "id": "p-0335",
      "th": "ขอส้อมหน่อยค่ะ",
-     "rom": "khǒo sôom nòi khâ",
+     "rom": "khǒo sôm nòi khâ",
      "zh": "唔該俾隻叉我。",
      "words": [
       {
@@ -39293,7 +39293,7 @@
       },
       {
        "th": "ส้อม",
-       "rom": "sôom",
+       "rom": "sôm",
        "zh": "叉"
       },
       {
@@ -39313,9 +39313,9 @@
      "note_zh": "泰國人食飯用匙推食物上叉，叉係主要餐具之一。",
      "example": {
       "th": "ขอส้อมกับช้อนหน่อยค่ะ",
-      "rom": "khǒo sôom gàp chóon nòi khâ",
+      "rom": "khǒo sôm gàp chóon nòi khâ",
       "th_m": "ขอส้อมกับช้อนหน่อยครับ",
-      "rom_m": "khǒo sôom gàp chóon nòi khráp",
+      "rom_m": "khǒo sôm gàp chóon nòi khráp",
       "zh": "唔該俾叉同匙我。",
       "words": [
        {
@@ -39325,7 +39325,7 @@
        },
        {
         "th": "ส้อม",
-        "rom": "sôom",
+        "rom": "sôm",
         "zh": "叉"
        },
        {
@@ -39349,7 +39349,7 @@
       ]
      },
      "th_m": "ขอส้อมหน่อยครับ",
-     "rom_m": "khǒo sôom nòi khráp"
+     "rom_m": "khǒo sôm nòi khráp"
     },
     {
      "id": "p-0336",
@@ -40531,7 +40531,7 @@
     {
      "id": "w-1834",
      "th": "ส้อม",
-     "rom": "sôom",
+     "rom": "sôm",
      "zh": "叉",
      "example_zh": "ขอส้อม＝請俾叉"
     },
@@ -40807,7 +40807,7 @@
       "id": "d-0180",
       "speaker": "A",
       "th": "ขอต้มยำกุ้งเผ็ดน้อยค่ะ แล้วก็ขอช้อนซุปกับช้อนกลางหน่อยค่ะ",
-      "rom": "khǒo dtôm-yam gûng phèt nói khâ láew-gôo khǒo chóon súp gàp chóon glaang nòi khâ",
+      "rom": "khǒo dtôm-yam gûng phèt nóoi khâ láew-gôo khǒo chóon súp gàp chóon glaang nòi khâ",
       "zh": "唔該少辣冬蔭功，仲要湯勺同公用匙。",
       "words": [
        {
@@ -40846,12 +40846,12 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）",
         "pos_zh": "形容詞",
         "example": {
          "th": "หวานน้อยค่ะ",
-         "rom": "wǎan nói khâ",
+         "rom": "wǎan nóoi khâ",
          "zh": "少甜。"
         },
         "note_zh": "放味道詞後面表少量。"
@@ -40983,7 +40983,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）"
        },
        {
@@ -41369,7 +41369,7 @@
       "rom": "phàt-thai mâi sài gûng khâ",
       "th_m": "ผัดไทยไม่ใส่กุ้งครับ",
       "rom_m": "phàt-thai mâi sài gûng khráp",
-      "zh": "Pad Thai 唔好落蝦。",
+      "zh": "炒金邊粉唔好落蝦。",
       "words": [
        {
         "th": "ผัดไทย",
@@ -42662,7 +42662,7 @@
       "id": "d-0186",
       "speaker": "A",
       "th": "สวัสดีค่ะ ขอส้มตำจานหนึ่งค่ะ",
-      "rom": "sà-wàt-dii khâ khǒo sôom-dtam jaan nùeng khâ",
+      "rom": "sà-wàt-dii khâ khǒo sôm-dtam jaan nùeng khâ",
       "zh": "你好，唔該一碟青木瓜沙律。",
       "words": [
        {
@@ -42769,7 +42769,7 @@
       "id": "d-0188",
       "speaker": "A",
       "th": "เผ็ดน้อยค่ะ แล้วก็แพ้กุ้งค่ะ ไม่ใส่กุ้งเลยนะคะ",
-      "rom": "phèt nói khâ láew-gôo pháe gûng khâ mâi sài gûng loei ná khá",
+      "rom": "phèt nóoi khâ láew-gôo pháe gûng khâ mâi sài gûng loei ná khá",
       "zh": "小辣，仲有我對蝦過敏，完全唔好落蝦呀。",
       "words": [
        {
@@ -42786,12 +42786,12 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）",
         "pos_zh": "形容詞",
         "example": {
          "th": "หวานน้อยค่ะ",
-         "rom": "wǎan nói khâ",
+         "rom": "wǎan nóoi khâ",
          "zh": "少甜。"
         },
         "note_zh": "放味道詞後面表少量。"
@@ -43172,7 +43172,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）"
        },
        {
@@ -43628,7 +43628,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）"
        },
        {
@@ -43842,9 +43842,9 @@
     {
      "id": "p-0372",
      "example": {
-      "rom": "khâao man gài jaan nueng khâ",
+      "rom": "khâao man gài jaan nùeng khâ",
       "th_m": "ข้าวมันไก่จานนึงครับ",
-      "rom_m": "khâao man gài jaan nueng khráp",
+      "rom_m": "khâao man gài jaan nùeng khráp",
       "th": "ข้าวมันไก่จานนึงค่ะ",
       "zh": "一碟海南雞飯。",
       "words": [
@@ -43870,7 +43870,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一（หนึ่ง 嘅口語講法）"
        }
       ]
@@ -44354,9 +44354,9 @@
     {
      "id": "p-0381",
      "example": {
-      "rom": "dtôm-yam khǒo phèt nói-nói ná khá",
+      "rom": "dtôm-yam khǒo phèt nóoi-nóoi ná khá",
       "th_m": "ต้มยำขอเผ็ดน้อยๆ นะครับ",
-      "rom_m": "dtôm-yam khǒo phèt nói-nói ná khráp",
+      "rom_m": "dtôm-yam khǒo phèt nóoi-nóoi ná khráp",
       "th": "ต้มยำขอเผ็ดน้อยๆ นะคะ",
       "zh": "冬蔭唔該少辣。",
       "words": [
@@ -44376,7 +44376,7 @@
         "zh": "辣"
        },
        {
-        "rom": "nói-nói",
+        "rom": "nóoi-nóoi",
         "th": "น้อยๆ",
         "zh": "少少"
        },
@@ -44391,8 +44391,8 @@
       ]
      },
      "note_zh": "ขอ…นะคะ 係好禮貌嘅請求講法，店員聽落舒服。",
-     "rom": "khǒo phèt nói-nói ná khá",
-     "rom_m": "khǒo phèt nói-nói ná khráp",
+     "rom": "khǒo phèt nóoi-nóoi ná khá",
+     "rom_m": "khǒo phèt nóoi-nóoi ná khráp",
      "th": "ขอเผ็ดน้อยๆ นะคะ",
      "th_m": "ขอเผ็ดน้อยๆ นะครับ",
      "words": [
@@ -44402,7 +44402,7 @@
        "zh": "唔該／請／想（禮貌請求：要嘢或者請人幫忙都用）"
       },
       {
-       "rom": "phèt nói-nói",
+       "rom": "phèt nóoi-nóoi",
        "th": "เผ็ดน้อยๆ",
        "zh": "少辣啲"
       },
@@ -45197,7 +45197,7 @@
      },
      {
       "id": "d-0209",
-      "rom": "gâaew yài khâ náam-khǎeng nói nòi ná khá",
+      "rom": "gâaew yài khâ náam-khǎeng nóoi nòi ná khá",
       "speaker": "A",
       "th": "แก้วใหญ่ค่ะ น้ำแข็งน้อยหน่อยนะคะ",
       "zh": "大杯，少冰呀。",
@@ -45234,12 +45234,12 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（น้ำแข็งน้อย＝少冰）",
         "pos_zh": "副詞",
         "example": {
          "th": "กินน้อยค่ะ",
-         "rom": "gin nói khâ",
+         "rom": "gin nóoi khâ",
          "zh": "食得少。"
         },
         "note_zh": "放動詞/形容詞後面；นิดหน่อย=少少，น้อยลง=少咗。"
@@ -45316,7 +45316,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一／少少（แป๊บนึง＝一陣間）"
        },
        {
@@ -45555,9 +45555,9 @@
     {
      "id": "p-0391",
      "example": {
-      "rom": "chaa thai wǎan nói mâi wǎan mâak khâ",
+      "rom": "chaa thai wǎan nóoi mâi wǎan mâak khâ",
       "th_m": "ชาไทยหวานน้อย ไม่หวานมากครับ",
-      "rom_m": "chaa thai wǎan nói mâi wǎan mâak khráp",
+      "rom_m": "chaa thai wǎan nóoi mâi wǎan mâak khráp",
       "th": "ชาไทยหวานน้อย ไม่หวานมากค่ะ",
       "zh": "泰式奶茶少甜，唔好太甜。",
       "words": [
@@ -45578,7 +45578,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（หวานน้อย＝少甜）"
        },
        {
@@ -45599,8 +45599,8 @@
       ]
      },
      "note_zh": "泰式奶茶本身好甜，หวานน้อย（少甜）好多人咁點。",
-     "rom": "ao chaa thai wǎan nói khâ",
-     "rom_m": "ao chaa thai wǎan nói khráp",
+     "rom": "ao chaa thai wǎan nóoi khâ",
+     "rom_m": "ao chaa thai wǎan nóoi khráp",
      "th": "เอาชาไทยหวานน้อยค่ะ",
      "th_m": "เอาชาไทยหวานน้อยครับ",
      "words": [
@@ -45615,7 +45615,7 @@
        "zh": "泰式奶茶（橙色嘅）"
       },
       {
-       "rom": "wǎan nói",
+       "rom": "wǎan nóoi",
        "th": "หวานน้อย",
        "zh": "少甜"
       }
@@ -45625,9 +45625,9 @@
     {
      "id": "p-0392",
      "example": {
-      "rom": "chaa khǐiao bpàn wǎan nói khâ",
+      "rom": "chaa khǐiao bpàn wǎan nóoi khâ",
       "th_m": "ชาเขียวปั่นหวานน้อยครับ",
-      "rom_m": "chaa khǐiao bpàn wǎan nói khráp",
+      "rom_m": "chaa khǐiao bpàn wǎan nóoi khráp",
       "th": "ชาเขียวปั่นหวานน้อยค่ะ",
       "zh": "綠茶沙冰少甜。",
       "words": [
@@ -45643,7 +45643,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（หวานน้อย＝少甜）"
        }
       ]
@@ -45795,9 +45795,9 @@
     {
      "id": "p-0395",
      "example": {
-      "rom": "goo-gôo yen wǎan nói khâ",
+      "rom": "goo-gôo yen wǎan nóoi khâ",
       "th_m": "โกโก้เย็นหวานน้อยครับ",
-      "rom_m": "goo-gôo yen wǎan nói khráp",
+      "rom_m": "goo-gôo yen wǎan nóoi khráp",
       "th": "โกโก้เย็นหวานน้อยค่ะ",
       "zh": "凍朱古力少甜。",
       "words": [
@@ -45818,7 +45818,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（หวานน้อย＝少甜）"
        }
       ]
@@ -45850,9 +45850,9 @@
     {
      "id": "p-0396",
      "example": {
-      "rom": "biia yen-yen khùat nueng khâ",
+      "rom": "biia yen-yen khùat nùeng khâ",
       "th_m": "เบียร์เย็นๆ ขวดนึงครับ",
-      "rom_m": "biia yen-yen khùat nueng khráp",
+      "rom_m": "biia yen-yen khùat nùeng khráp",
       "th": "เบียร์เย็นๆ ขวดนึงค่ะ",
       "zh": "一支凍啤酒。",
       "words": [
@@ -45873,7 +45873,7 @@
        },
        {
         "th": "นึง",
-        "rom": "nueng",
+        "rom": "nùeng",
         "zh": "一（หนึ่ง 嘅口語講法）"
        }
       ]
@@ -46177,9 +46177,9 @@
     {
      "id": "p-0402",
      "example": {
-      "rom": "náam-khǎeng nói nòi ná khá",
+      "rom": "náam-khǎeng nóoi nòi ná khá",
       "th_m": "น้ำแข็งน้อยหน่อยนะครับ",
-      "rom_m": "náam-khǎeng nói nòi ná khráp",
+      "rom_m": "náam-khǎeng nóoi nòi ná khráp",
       "th": "น้ำแข็งน้อยหน่อยนะคะ",
       "zh": "少冰呀。",
       "words": [
@@ -46190,7 +46190,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（น้ำแข็งน้อย＝少冰）"
        },
        {
@@ -46227,9 +46227,9 @@
     {
      "id": "p-0403",
      "example": {
-      "rom": "chaa thai wǎan nói ná khá",
+      "rom": "chaa thai wǎan nóoi ná khá",
       "th_m": "ชาไทยหวานน้อยนะครับ",
-      "rom_m": "chaa thai wǎan nói ná khráp",
+      "rom_m": "chaa thai wǎan nóoi ná khráp",
       "th": "ชาไทยหวานน้อยนะคะ",
       "zh": "泰式奶茶少甜呀。",
       "words": [
@@ -46250,7 +46250,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（หวานน้อย＝少甜）"
        },
        {
@@ -46264,8 +46264,8 @@
       ]
      },
      "note_zh": "泰國飲品甜度分好細：หวานน้อย少甜、ไม่หวาน唔甜、หวานปกติ正常甜。",
-     "rom": "wǎan nói ná khá",
-     "rom_m": "wǎan nói ná khráp",
+     "rom": "wǎan nóoi ná khá",
+     "rom_m": "wǎan nóoi ná khráp",
      "th": "หวานน้อยนะคะ",
      "th_m": "หวานน้อยนะครับ",
      "words": [
@@ -46276,7 +46276,7 @@
       },
       {
        "th": "น้อย",
-       "rom": "nói",
+       "rom": "nóoi",
        "zh": "少（หวานน้อย＝少甜）"
       },
       {
@@ -47903,7 +47903,7 @@
     {
      "id": "w-1892",
      "th": "เรือ",
-     "rom": "ruea",
+     "rom": "rûuea",
      "zh": "船",
      "example_zh": "เรือออกกี่โมงคะ（船幾點開？）"
     }
@@ -53060,7 +53060,7 @@
       "rom": "phàt-thai à-ròi mâak loei khâ",
       "th_m": "ผัดไทยอร่อยมากเลยครับ",
       "rom_m": "phàt-thai à-ròi mâak loei khráp",
-      "zh": "Pad Thai 好好食呀。",
+      "zh": "炒金邊粉好好食呀。",
       "words": [
        {
         "th": "ผัดไทย",
@@ -55088,7 +55088,7 @@
     {
      "id": "p-0477",
      "th": "กระเป๋าใบนี้โหลดใต้เครื่องค่ะ",
-     "rom": "grà-bpǎo bai níi lôot tâai khrûueang khâ",
+     "rom": "grà-bpǎo bai níi lôot dtâai khrûueang khâ",
      "zh": "呢件行李要寄艙。",
      "words": [
       {
@@ -55103,16 +55103,16 @@
       },
       {
        "th": "โหลดใต้เครื่อง",
-       "rom": "lôot tâai khrûueang",
+       "rom": "lôot dtâai khrûueang",
        "zh": "寄艙"
       }
      ],
      "note_zh": "โหลดใต้เครื่อง即係寄艙；手提行李叫กระเป๋าถือขึ้นเครื่อง。",
      "example": {
       "th": "กระเป๋าใบนี้โหลดใต้เครื่องค่ะ ใบเล็กถือขึ้นเครื่องค่ะ",
-      "rom": "grà-bpǎo bai níi lôot tâai khrûueang khâ bai lék thǔue khûen khrûueang khâ",
+      "rom": "grà-bpǎo bai níi lôot dtâai khrûueang khâ bai lék thǔue khûen khrûueang khâ",
       "th_m": "กระเป๋าใบนี้โหลดใต้เครื่องครับ ใบเล็กถือขึ้นเครื่องครับ",
-      "rom_m": "grà-bpǎo bai níi lôot tâai khrûueang khráp bai lék thǔue khûen khrûueang khráp",
+      "rom_m": "grà-bpǎo bai níi lôot dtâai khrûueang khráp bai lék thǔue khûen khrûueang khráp",
       "zh": "呢件寄艙，細件手提上機。",
       "words": [
        {
@@ -55132,7 +55132,7 @@
        },
        {
         "th": "โหลดใต้เครื่อง",
-        "rom": "lôot tâai khrûueang",
+        "rom": "lôot dtâai khrûueang",
         "zh": "寄艙"
        },
        {
@@ -55163,7 +55163,7 @@
       ]
      },
      "th_m": "กระเป๋าใบนี้โหลดใต้เครื่องครับ",
-     "rom_m": "grà-bpǎo bai níi lôot tâai khrûueang khráp"
+     "rom_m": "grà-bpǎo bai níi lôot dtâai khrûueang khráp"
     },
     {
      "id": "p-0478",
@@ -56956,12 +56956,12 @@
     {
      "id": "p-0492",
      "th": "อัตราแลกเปลี่ยนเท่าไหร่คะ",
-     "rom": "àt-traa lâaek-bplìian thâo-rài khá",
+     "rom": "àt-dtraa lâek-bplìian thâo-rài khá",
      "zh": "匯率係幾多？",
      "words": [
       {
        "th": "อัตราแลกเปลี่ยน",
-       "rom": "àt-traa lâaek-bplìian",
+       "rom": "àt-dtraa lâek-bplìian",
        "zh": "匯率"
       },
       {
@@ -56981,14 +56981,14 @@
      "note_zh": "唱錢前先問匯率，唔同舖頭差好遠，機場通常最差。",
      "example": {
       "th": "อัตราแลกเปลี่ยนเท่าไหร่คะ เงินฮ่องกงค่ะ",
-      "rom": "àt-traa lâaek-bplìian thâo-rài khá ngoen hôong-gong khâ",
+      "rom": "àt-dtraa lâek-bplìian thâo-rài khá ngoen hôong-gong khâ",
       "th_m": "อัตราแลกเปลี่ยนเท่าไหร่ครับ เงินฮ่องกงครับ",
-      "rom_m": "àt-traa lâaek-bplìian thâo-rài khráp ngoen hôong-gong khráp",
+      "rom_m": "àt-dtraa lâek-bplìian thâo-rài khráp ngoen hôong-gong khráp",
       "zh": "港紙匯率幾多？",
       "words": [
        {
         "th": "อัตราแลกเปลี่ยน",
-        "rom": "àt-traa lâaek-bplìian",
+        "rom": "àt-dtraa lâek-bplìian",
         "zh": "匯率"
        },
        {
@@ -57012,12 +57012,12 @@
       ]
      },
      "th_m": "อัตราแลกเปลี่ยนเท่าไหร่ครับ",
-     "rom_m": "àt-traa lâaek-bplìian thâo-rài khráp"
+     "rom_m": "àt-dtraa lâek-bplìian thâo-rài khráp"
     },
     {
      "id": "p-0493",
      "th": "ขอแลกเงินฮ่องกงเป็นเงินบาทหน่อยค่ะ",
-     "rom": "khǒo lâaek ngoen hôong-gong bpen ngoen bàat nòi khâ",
+     "rom": "khǒo lâek ngoen hôong-gong bpen ngoen bàat nòi khâ",
      "zh": "唔該幫我將港幣換成泰銖。",
      "words": [
       {
@@ -57027,7 +57027,7 @@
       },
       {
        "th": "แลกเงิน",
-       "rom": "lâaek ngoen",
+       "rom": "lâek ngoen",
        "zh": "換錢"
       },
       {
@@ -57067,9 +57067,9 @@
      "note_zh": "แลก即係兌換；美金叫ดอลลาร์，唱錢要帶護照。",
      "example": {
       "th": "ขอแลกเงินฮ่องกงเป็นเงินบาทหน่อยค่ะ สามพันค่ะ",
-      "rom": "khǒo lâaek ngoen hôong-gong bpen ngoen bàat nòi khâ sǎam phan khâ",
+      "rom": "khǒo lâek ngoen hôong-gong bpen ngoen bàat nòi khâ sǎam phan khâ",
       "th_m": "ขอแลกเงินฮ่องกงเป็นเงินบาทหน่อยครับ สามพันครับ",
-      "rom_m": "khǒo lâaek ngoen hôong-gong bpen ngoen bàat nòi khráp sǎam phan khráp",
+      "rom_m": "khǒo lâek ngoen hôong-gong bpen ngoen bàat nòi khráp sǎam phan khráp",
       "zh": "唔該幫我將三千港幣換成泰銖。",
       "words": [
        {
@@ -57079,7 +57079,7 @@
        },
        {
         "th": "แลกเงิน",
-        "rom": "lâaek ngoen",
+        "rom": "lâek ngoen",
         "zh": "換錢"
        },
        {
@@ -57123,7 +57123,7 @@
       ]
      },
      "th_m": "ขอแลกเงินฮ่องกงเป็นเงินบาทหน่อยครับ",
-     "rom_m": "khǒo lâaek ngoen hôong-gong bpen ngoen bàat nòi khráp"
+     "rom_m": "khǒo lâek ngoen hôong-gong bpen ngoen bàat nòi khráp"
     },
     {
      "id": "p-0494",
@@ -58356,7 +58356,7 @@
     {
      "id": "w-1948",
      "th": "อัตราแลกเปลี่ยน",
-     "rom": "àt-traa lâaek-bplìian",
+     "rom": "àt-dtraa lâek-bplìian",
      "zh": "匯率",
      "example_zh": "換錢前要問"
     },
@@ -58424,7 +58424,7 @@
       "id": "d-0265",
       "speaker": "A",
       "th": "สวัสดีค่ะ อัตราแลกเปลี่ยนเท่าไหร่คะ",
-      "rom": "sà-wàt-dii khâ àt-traa lâaek-bplìian thâo-rài khá",
+      "rom": "sà-wàt-dii khâ àt-dtraa lâek-bplìian thâo-rài khá",
       "zh": "你好，匯率幾多？",
       "words": [
        {
@@ -58441,7 +58441,7 @@
        },
        {
         "th": "อัตราแลกเปลี่ยน",
-        "rom": "àt-traa lâaek-bplìian",
+        "rom": "àt-dtraa lâek-bplìian",
         "zh": "匯率",
         "example_zh": "換錢前要問"
        },
@@ -58518,7 +58518,7 @@
       "id": "d-0267",
       "speaker": "A",
       "th": "ขอแลกเงินฮ่องกงเป็นเงินบาทหน่อยค่ะ สามพันค่ะ",
-      "rom": "khǒo lâaek ngoen hôong-gong bpen ngoen bàat nòi khâ sǎam phan khâ",
+      "rom": "khǒo lâek ngoen hôong-gong bpen ngoen bàat nòi khâ sǎam phan khâ",
       "zh": "將三千港幣換成泰銖。",
       "words": [
        {
@@ -58528,7 +58528,7 @@
        },
        {
         "th": "แลกเงิน",
-        "rom": "lâaek ngoen",
+        "rom": "lâek ngoen",
         "zh": "換錢"
        },
        {
@@ -61618,7 +61618,7 @@
       },
       {
        "th": "หลงทาง",
-       "rom": "long thaang",
+       "rom": "lǒng thaang",
        "zh": "迷路"
       }
      ],
@@ -62030,7 +62030,7 @@
     {
      "id": "w-1975",
      "th": "หลงทาง",
-     "rom": "long thaang",
+     "rom": "lǒng thaang",
      "zh": "迷路",
      "example_zh": "迷路求助"
     },
@@ -63146,7 +63146,7 @@
     {
      "id": "p-0548",
      "th": "ผู้หญิงห้ามแตะพระสงฆ์ใช่ไหมคะ",
-     "rom": "phûu-yǐng hâam tàe phrá-sǒng châi mǎi khá",
+     "rom": "phûu-yǐng hâam dtàe phrá-sǒng châi mǎi khá",
      "zh": "女仔唔可以掂僧侶，係嗎？",
      "words": [
       {
@@ -63156,7 +63156,7 @@
       },
       {
        "th": "ห้ามแตะ",
-       "rom": "hâam tàe",
+       "rom": "hâam dtàe",
        "zh": "唔准掂"
       },
       {
@@ -63209,7 +63209,7 @@
       ]
      },
      "th_m": "ผู้หญิงห้ามแตะพระสงฆ์ใช่ไหมครับ",
-     "rom_m": "phûu-yǐng hâam tàe phrá-sǒng châi mǎi khráp"
+     "rom_m": "phûu-yǐng hâam dtàe phrá-sǒng châi mǎi khráp"
     },
     {
      "id": "p-0549",
@@ -68685,7 +68685,7 @@
        },
        {
         "th": "ส้อม",
-        "rom": "sôom",
+        "rom": "sôm",
         "zh": "叉"
        },
        {
@@ -70683,7 +70683,7 @@
     {
      "id": "w-2024",
      "th": "ไปรษณีย์",
-     "rom": "prai-sà-nii",
+     "rom": "bprai-sà-nii",
      "zh": "郵局",
      "example_zh": "寄國際包裹去郵局"
     },
@@ -76226,7 +76226,7 @@
     {
      "id": "p-0671",
      "th": "แลกไลน์กันได้ไหมคะ",
-     "rom": "lâaek lai gan dâi mǎi khá",
+     "rom": "lâek lai gan dâi mǎi khá",
      "zh": "交換 LINE 得嗎？",
      "words": [
       {
@@ -76253,9 +76253,9 @@
      "note_zh": "泰國人主要用 LINE，傾得開心先問；對方猶豫就即刻話唔緊要，唔好俾壓力。",
      "example": {
       "th": "แลกไลน์กันได้ไหมคะ ไว้คุยกันค่ะ",
-      "rom": "lâaek lai gan dâi mǎi khá wái khui gan khâ",
+      "rom": "lâek lai gan dâi mǎi khá wái khui gan khâ",
       "th_m": "แลกไลน์กันได้ไหมครับ ไว้คุยกันครับ",
-      "rom_m": "lâaek lai gan dâi mǎi khráp wái khui gan khráp",
+      "rom_m": "lâek lai gan dâi mǎi khráp wái khui gan khráp",
       "zh": "交換 LINE 得嗎？遲啲傾。",
       "words": [
        {
@@ -76301,7 +76301,7 @@
       ]
      },
      "th_m": "แลกไลน์กันได้ไหมครับ",
-     "rom_m": "lâaek lai gan dâi mǎi khráp"
+     "rom_m": "lâek lai gan dâi mǎi khráp"
     },
     {
      "id": "p-0672",
@@ -77610,7 +77610,7 @@
     {
      "id": "w-2049",
      "th": "แลกไลน์",
-     "rom": "lâaek lai",
+     "rom": "lâek lai",
      "zh": "交換 LINE",
      "example_zh": "傾得開心先問。"
     },
@@ -78137,7 +78137,7 @@
       "id": "d-0372",
       "speaker": "A",
       "th": "แลกไลน์กันได้ไหมคะ ไว้คุยกันค่ะ",
-      "rom": "lâaek lai gan dâi mǎi khá wái khui gan khâ",
+      "rom": "lâek lai gan dâi mǎi khá wái khui gan khâ",
       "zh": "交換 LINE 得嗎？遲啲傾。",
       "words": [
        {
@@ -78652,7 +78652,7 @@
      "note_zh": "去緊旅行或者出街玩緊，人哋問你做緊咩就咁答。เที่ยว係落聲thîiao，唔係平聲tiao。對方聽完多數會追問เที่ยวไหนอยู่（去邊度玩緊呀）。",
      "example": {
       "th": "ไปเที่ยวอยู่แถวทะเลค่ะ",
-      "rom": "bpai thîiao yùu thǎaeo thá-lee khâ",
+      "rom": "bpai thîiao yùu thǎew thá-lee khâ",
       "zh": "喺海邊玩緊。",
       "words": [
        {
@@ -78682,7 +78682,7 @@
        }
       ],
       "th_m": "ไปเที่ยวอยู่แถวทะเลครับ",
-      "rom_m": "bpai thîiao yùu thǎaeo thá-lee khráp"
+      "rom_m": "bpai thîiao yùu thǎew thá-lee khráp"
      }
     },
     {
@@ -79627,7 +79627,7 @@
     {
      "id": "p-0698",
      "th": "พรุ่งนี้คุยกันต่อนะคะ",
-     "rom": "phrûng-níi khui gan tòo ná khá",
+     "rom": "phrûng-níi khui gan dtòo ná khá",
      "zh": "聽日再傾啦。",
      "words": [
       {
@@ -79637,7 +79637,7 @@
       },
       {
        "th": "คุยกันต่อ",
-       "rom": "khui gan tòo",
+       "rom": "khui gan dtòo",
        "zh": "再傾落去"
       },
       {
@@ -79657,9 +79657,9 @@
      "note_zh": "俾傾談一個自然延續，唔好夾硬拖長。",
      "example": {
       "th": "พรุ่งนี้คุยกันต่อนะคะ คืนนี้พักเยอะๆ",
-      "rom": "phrûng-níi khui gan tòo ná khá khuuen-níi phák yóe-yóe",
+      "rom": "phrûng-níi khui gan dtòo ná khá khuuen-níi phák yóe-yóe",
       "th_m": "พรุ่งนี้คุยกันต่อนะครับ คืนนี้พักเยอะๆ",
-      "rom_m": "phrûng-níi khui gan tòo ná khráp khuuen-níi phák yóe-yóe",
+      "rom_m": "phrûng-níi khui gan dtòo ná khráp khuuen-níi phák yóe-yóe",
       "zh": "聽日再傾啦，今晚休息多啲。",
       "words": [
        {
@@ -79669,7 +79669,7 @@
        },
        {
         "th": "คุยกันต่อ",
-        "rom": "khui gan tòo",
+        "rom": "khui gan dtòo",
         "zh": "再傾落去"
        },
        {
@@ -79698,7 +79698,7 @@
       ]
      },
      "th_m": "พรุ่งนี้คุยกันต่อนะครับ",
-     "rom_m": "phrûng-níi khui gan tòo ná khráp"
+     "rom_m": "phrûng-níi khui gan dtòo ná khráp"
     },
     {
      "id": "p-0699",
@@ -80519,8 +80519,8 @@
       "id": "d-0381",
       "speaker": "B",
       "th": "ขอบคุณค่ะ เดี๋ยวพักเที่ยงคุยกันต่อค่ะ",
-      "rom": "khòop-khun khâ dǐao phák-thîiang khui gan tòo khâ",
-      "zh": "多謝，晏啲lunch再傾。",
+      "rom": "khòop-khun khâ dǐao phák-thîiang khui gan dtòo khâ",
+      "zh": "多謝，晏啲食晏再傾。",
       "words": [
        {
         "th": "ขอบคุณ",
@@ -80540,7 +80540,7 @@
        },
        {
         "th": "คุยกันต่อ",
-        "rom": "khui gan tòo",
+        "rom": "khui gan dtòo",
         "zh": "再傾落去"
        }
       ]
@@ -86109,7 +86109,7 @@
        {
         "th": "เถอะ",
         "rom": "thòe",
-        "zh": "啦（勸人做嘢嘅語氣：พักบ้างเถอะ＝休息下啦）"
+        "zh": "啦（勸人做某事嘅語氣：พักบ้างเถอะ＝休息下啦）"
        },
        {
         "th": "อย่า",
@@ -86195,7 +86195,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）"
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）"
        },
        {
         "th": "นะ",
@@ -86234,7 +86234,7 @@
       {
        "th": "บอกด้วย",
        "rom": "bòok dûai",
-       "zh": "話我知（ด้วย＝記得）"
+       "zh": "話我知（ด้วย＝都／埋）"
       }
      ],
      "note_zh": "「กลับบ้านดีๆ」唔係「返屋企好」，係「一路小心返屋企」嘅祝福講法，泰國人送人走嗰陣好常用。加「ถึงแล้วบอกด้วย」係請對方到咗報平安，夜晚或者落雨嗰陣講最貼心。",
@@ -86301,7 +86301,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）"
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）"
        }
       ]
      }
@@ -86312,7 +86312,7 @@
      "id": "w-2087",
      "th": "ด้วย",
      "rom": "dûai",
-     "zh": "都要／記得（提醒語尾）",
+     "zh": "都／埋（加喺句尾，意思係「都…埋」）",
      "example_zh": "我擔心你呀，要食飯呀。"
     },
     {
@@ -86581,7 +86581,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）",
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）",
         "example_zh": "我擔心你呀，要食飯呀。"
        }
       ]
@@ -86817,7 +86817,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）",
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）",
         "example_zh": "我擔心你呀，要食飯呀。"
        }
       ]
@@ -87097,7 +87097,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）"
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）"
        },
        {
         "th": "นะ",
@@ -87239,7 +87239,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）"
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）"
        },
        {
         "th": "นะ",
@@ -87844,7 +87844,7 @@
      "id": "w-2103",
      "th": "ด้วย",
      "rom": "dûai",
-     "zh": "都要、記得",
+     "zh": "都、埋",
      "example_zh": "發夢都要夢到我呀。"
     },
     {
@@ -88095,7 +88095,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）",
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）",
         "example_zh": "我擔心你呀，要食飯呀。"
        },
        {
@@ -90972,7 +90972,7 @@
        {
         "th": "เถอะ",
         "rom": "thòe",
-        "zh": "啦（勸人做嘢嘅語氣：พักบ้างเถอะ＝休息下啦）"
+        "zh": "啦（勸人做某事嘅語氣：พักบ้างเถอะ＝休息下啦）"
        }
       ]
      }
@@ -95105,7 +95105,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）"
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）"
        },
        {
         "th": "นะ",
@@ -97723,7 +97723,7 @@
        {
         "th": "ด้วย",
         "rom": "dûai",
-        "zh": "都要／記得（呢度係提醒對方）",
+        "zh": "都／埋（加喺句尾，意思係「都…埋」）",
         "example_zh": "我擔心你呀，要食飯呀。"
        },
        {
@@ -98164,7 +98164,7 @@
     {
      "id": "p-0838",
      "th": "ขอช้อนกับส้อมเพิ่มค่ะ",
-     "rom": "khǒo chóon gàp sôom phôem khâ",
+     "rom": "khǒo chóon gàp sôm phôem khâ",
      "zh": "唔該再俾多套匙羹同叉。",
      "words": [
       {
@@ -98174,7 +98174,7 @@
       },
       {
        "th": "ช้อนกับส้อม",
-       "rom": "chóon gàp sôom",
+       "rom": "chóon gàp sôm",
        "zh": "匙羹同叉（ช้อน＝匙，ส้อม＝叉）"
       },
       {
@@ -98194,9 +98194,9 @@
      "note_zh": "泰國人食飯用匙羹加叉（叉推餸上匙羹），唔用筷子食飯。呢句係要多一套餐具俾多個人用；淨係要匙羹就講ขอช้อนหน่อยค่ะ。街邊檔餐具唔夠可以自己去攞，唔使等店員。",
      "example": {
       "th": "ขอช้อนกับส้อมเพิ่มค่ะ มีเพื่อนมาอีกคน",
-      "rom": "khǒo chóon gàp sôom phôem khâ mii phûuean maa ìik khon",
+      "rom": "khǒo chóon gàp sôm phôem khâ mii phûuean maa ìik khon",
       "th_m": "ขอช้อนกับส้อมเพิ่มครับ มีเพื่อนมาอีกคน",
-      "rom_m": "khǒo chóon gàp sôom phôem khráp mii phûuean maa ìik khon",
+      "rom_m": "khǒo chóon gàp sôm phôem khráp mii phûuean maa ìik khon",
       "zh": "唔該再俾多套匙羹同叉，有多個朋友嚟。",
       "words": [
        {
@@ -98206,7 +98206,7 @@
        },
        {
         "th": "ช้อนกับส้อม",
-        "rom": "chóon gàp sôom",
+        "rom": "chóon gàp sôm",
         "zh": "匙羹同叉（ช้อน＝匙，ส้อม＝叉）"
        },
        {
@@ -98245,7 +98245,7 @@
       ]
      },
      "th_m": "ขอช้อนกับส้อมเพิ่มครับ",
-     "rom_m": "khǒo chóon gàp sôom phôem khráp"
+     "rom_m": "khǒo chóon gàp sôm phôem khráp"
     },
     {
      "id": "p-0839",
@@ -98651,12 +98651,12 @@
     {
      "id": "p-0844",
      "th": "ขอหวานน้อยกว่านี้ได้ไหมคะ",
-     "rom": "khǒo wǎan nói gwàa-níi dâi mǎi khá",
+     "rom": "khǒo wǎan nóoi gwàa-níi dâi mǎi khá",
      "zh": "可唔可以再少甜啲呀？",
      "words": [
       {
        "th": "ขอหวานน้อย",
-       "rom": "khǒo wǎan nói",
+       "rom": "khǒo wǎan nóoi",
        "zh": "少甜（หวาน＝甜，น้อย＝少）"
       },
       {
@@ -98686,9 +98686,9 @@
      "note_zh": "「…กว่านี้」即係「比而家再……啲」，調味好實用（เผ็ดน้อยกว่านี้＝再少辣啲）。泰式飲品預設好甜，飲之前講呢句好重要；完全唔要糖就講ไม่ใส่น้ำตาลเลยค่ะ。",
      "example": {
       "th": "ขอหวานน้อยกว่านี้ได้ไหมคะ แก้วนี้หวานไปหน่อย",
-      "rom": "khǒo wǎan nói gwàa-níi dâi mǎi khá gâaew-níi wǎan bpai nòi",
+      "rom": "khǒo wǎan nóoi gwàa-níi dâi mǎi khá gâaew-níi wǎan bpai nòi",
       "th_m": "ขอหวานน้อยกว่านี้ได้ไหมครับ แก้วนี้หวานไปหน่อย",
-      "rom_m": "khǒo wǎan nói gwàa-níi dâi mǎi khráp gâaew-níi wǎan bpai nòi",
+      "rom_m": "khǒo wǎan nóoi gwàa-níi dâi mǎi khráp gâaew-níi wǎan bpai nòi",
       "zh": "可唔可以少甜啲？呢杯有少少甜。",
       "words": [
        {
@@ -98703,7 +98703,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（หวานน้อย＝少甜）"
        },
        {
@@ -98744,7 +98744,7 @@
       ]
      },
      "th_m": "ขอหวานน้อยกว่านี้ได้ไหมครับ",
-     "rom_m": "khǒo wǎan nói gwàa-níi dâi mǎi khráp"
+     "rom_m": "khǒo wǎan nóoi gwàa-níi dâi mǎi khráp"
     },
     {
      "id": "p-0845",
@@ -100566,9 +100566,9 @@
      "note_zh": "呢句係店員問你辣度嘅講法，學嚟聽明店員問乜。ระดับ即係程度、等級；聽到呢句就答เผ็ดน้อย（小辣）、ไม่เผ็ด（唔辣）或者เผ็ดมาก（大辣）。舊句頭「ได้เลยค่ะ」係店員答應，唔使學嚟講，刪走只留問題。",
      "example": {
       "th": "เอาเผ็ดระดับไหนดีคะ เผ็ดน้อยค่ะ",
-      "rom": "ao phèt rá-dàp nǎi dii khá phèt nói khâ",
+      "rom": "ao phèt rá-dàp nǎi dii khá phèt nóoi khâ",
       "th_m": "เอาเผ็ดระดับไหนดีครับ เผ็ดน้อยครับ",
-      "rom_m": "ao phèt rá-dàp nǎi dii khráp phèt nói khráp",
+      "rom_m": "ao phèt rá-dàp nǎi dii khráp phèt nóoi khráp",
       "zh": "要幾辣？少辣。（店員問、客人答）",
       "words": [
        {
@@ -100601,7 +100601,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）"
        }
       ]
@@ -100723,9 +100723,9 @@
      "note_zh": "泰國粉麵要揀麵種同湯底：เส้นเล็ก係細河粉，น้ำใส係清湯（相對น้ำตก係血湯）。呢句係完整點餐句，照住講店員就明；唔食芫荽記得加ไม่ใส่ผักชี，泰國粉麵預設會落。",
      "example": {
       "th": "ขอเส้นเล็กน้ำใส ไม่ใส่ผักชีค่ะ เผ็ดน้อยด้วยค่ะ",
-      "rom": "khǒo sên-lék náam-sǎi mâi sài phàk-chii khâ phèt nói dûai khâ",
+      "rom": "khǒo sên-lék náam-sǎi mâi sài phàk-chii khâ phèt nóoi dûai khâ",
       "th_m": "ขอเส้นเล็กน้ำใส ไม่ใส่ผักชีครับ เผ็ดน้อยด้วยครับ",
-      "rom_m": "khǒo sên-lék náam-sǎi mâi sài phàk-chii khráp phèt nói dûai khráp",
+      "rom_m": "khǒo sên-lék náam-sǎi mâi sài phàk-chii khráp phèt nóoi dûai khráp",
       "zh": "一碗細河粉清湯，唔好落芫荽，仲要少辣。",
       "words": [
        {
@@ -100765,7 +100765,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）"
        },
        {
@@ -100860,7 +100860,7 @@
     {
      "id": "p-0872",
      "th": "ใส่ค่ะ ขอเผ็ดน้อยด้วยค่ะ",
-     "rom": "sài khâ khǒo phèt nói dûai khâ",
+     "rom": "sài khâ khǒo phèt nóoi dûai khâ",
      "zh": "加呀，同埋少辣唔該。",
      "words": [
       {
@@ -100878,7 +100878,7 @@
       },
       {
        "th": "ขอเผ็ดน้อย",
-       "rom": "khǒo phèt nói",
+       "rom": "khǒo phèt nóoi",
        "zh": "少辣"
       },
       {
@@ -100897,9 +100897,9 @@
      "note_zh": "答店員問題嘅標準答法：先答ใส่ค่ะ（加），再加要求เผ็ดน้อย（少辣）。泰國點餐節奏好快，答得爽快店員會好感激；唔加就講ไม่ใส่ค่ะ，唔好唔出聲搖頭，店員未必睇到。",
      "example": {
       "th": "ใส่ค่ะ ขอเผ็ดน้อยด้วยค่ะ ขอบคุณค่ะ",
-      "rom": "sài khâ khǒo phèt nói dûai khâ khòop-khun khâ",
+      "rom": "sài khâ khǒo phèt nóoi dûai khâ khòop-khun khâ",
       "th_m": "ใส่ครับ ขอเผ็ดน้อยด้วยครับ ขอบคุณครับ",
-      "rom_m": "sài khráp khǒo phèt nói dûai khráp khòop-khun khráp",
+      "rom_m": "sài khráp khǒo phèt nóoi dûai khráp khòop-khun khráp",
       "zh": "加呀同埋少辣，多謝。",
       "words": [
        {
@@ -100922,7 +100922,7 @@
        },
        {
         "th": "น้อย",
-        "rom": "nói",
+        "rom": "nóoi",
         "zh": "少（เผ็ดน้อย＝小辣）"
        },
        {
@@ -100944,7 +100944,7 @@
       ]
      },
      "th_m": "ใส่ครับ ขอเผ็ดน้อยด้วยครับ",
-     "rom_m": "sài khráp khǒo phèt nói dûai khráp"
+     "rom_m": "sài khráp khǒo phèt nóoi dûai khráp"
     },
     {
      "id": "p-0873",
@@ -117221,9 +117221,9 @@
      "note_zh": "俾錢嗰陣問下有冇會員分儲。「แต้มสะสม」係儲分，7-Eleven要用All Member app先儲到分。問句尾要用คะ。",
      "example": {
       "th": "ไม่ต้องค่ะ มีแต้มสะสมไหมคะ สะสมแต้มด้วยค่ะ",
-      "rom": "mâi dtông khâ mii dtâem sà-sǎm mǎi khá sà-sǎm tâem dûai khâ",
+      "rom": "mâi dtông khâ mii dtâem sà-sǎm mǎi khá sà-sǎm dtâem dûai khâ",
       "th_m": "ไม่ต้องครับ มีแต้มสะสมไหมครับ สะสมแต้มด้วยครับ",
-      "rom_m": "mâi dtông khráp mii dtâem sà-sǎm mǎi khráp sà-sǎm tâem dûai khráp",
+      "rom_m": "mâi dtông khráp mii dtâem sà-sǎm mǎi khráp sà-sǎm dtâem dûai khráp",
       "zh": "唔使，有冇儲分？幫我儲分。",
       "words": [
        {
@@ -117285,7 +117285,7 @@
     {
      "id": "p-0982",
      "th": "มีค่ะ แลกแต้มได้เลยค่ะ",
-     "rom": "mii khâ lâaek dtâem dâi loei khâ",
+     "rom": "mii khâ lâek dtâem dâi loei khâ",
      "zh": "（店員答你：）有呀，可以即刻換分。",
      "words": [
       {
@@ -117328,9 +117328,9 @@
      "note_zh": "店員答你嘅說話，你要聽得明。「แลกแต้ม」係換分，「ได้เลย」係即刻得。聽到「แลก」就知講緊換分。",
      "example": {
       "th": "มีค่ะ แลกแต้มได้เลยค่ะ แลกวันนี้เลยนะคะ",
-      "rom": "mii khâ lâaek dtâem dâi loei khâ lâek wan-níi loei ná khá",
+      "rom": "mii khâ lâek dtâem dâi loei khâ lâek wan-níi loei ná khá",
       "th_m": "มีครับ แลกแต้มได้เลยครับ แลกวันนี้เลยนะครับ",
-      "rom_m": "mii khráp lâaek dtâem dâi loei khráp lâek wan-níi loei ná khráp",
+      "rom_m": "mii khráp lâek dtâem dâi loei khráp lâek wan-níi loei ná khráp",
       "zh": "有呀，可以即刻換分，今日就換啦。",
       "words": [
        {
@@ -117381,7 +117381,7 @@
       ]
      },
      "th_m": "มีครับ แลกแต้มได้เลยครับ",
-     "rom_m": "mii khráp lâaek dtâem dâi loei khráp"
+     "rom_m": "mii khráp lâek dtâem dâi loei khráp"
     }
    ],
    "vocab": [
@@ -117905,7 +117905,7 @@
       "id": "d-0525",
       "speaker": "A",
       "th": "มีครับ สะสมแต้มด้วยครับ",
-      "rom": "mii khráp sà-sǎm tâem dûai khráp",
+      "rom": "mii khráp sà-sǎm dtâem dûai khráp",
       "zh": "有呀，幫我儲埋分呀。",
       "words": [
        {
@@ -117936,7 +117936,7 @@
       "id": "d-0526",
       "speaker": "B",
       "th": "เรียบร้อยครับ แลกแต้มได้เลยนะครับ",
-      "rom": "rîiap-róoi khráp lâaek dtâem dâi loei ná khráp",
+      "rom": "rîiap-róoi khráp lâek dtâem dâi loei ná khráp",
       "zh": "好啦，可以即刻換分。",
       "words": [
        {
