@@ -431,6 +431,65 @@ function validateBackupGames(value, counter) {
   });
   return out;
 }
+/* 錯題本（後加欄位 mb）：舊備份冇就當冇（還原嗰陣用 gm
+   wrong 種子，見 store.js），照還原。key 係內容穩定 id
+   （詞 wd:／功能詞 gf:／句子 ph:／情景答案 sa:／精選題
+   ex:／句型 gp:／測驗 qz:，例句加 :example，文法講解例句
+   gs:<slug>:example<序號>），格式唔啱成份備份唔收。 */
+var MISTAKE_KEY_RE = /^((wd:w-\d+|gf:f-\d+|ph:p-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+)(:example)?|qz:[a-z0-9]+(-[a-z0-9]+)*|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+)$/;
+var MISTAKE_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict"];
+function validateBackupMistakes(value, counter) {
+  if (value === undefined) return undefined;
+  if (!isPlainObject(value)) backupFail("備份格式唔啱：錯題本應該係一個清單。冇寫入任何進度。");
+  var out = {};
+  Object.keys(value).forEach(function (k) {
+    counter.total += 1;
+    if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+    if (k.length > 80 || !MISTAKE_KEY_RE.test(k)) {
+      backupFail("備份格式唔啱：錯題本入面有唔識認嘅題目。冇寫入任何進度。");
+    }
+    var e = value[k];
+    if (!isPlainObject(e)) backupFail("備份格式唔啱：錯題記錄應該係一個記錄。冇寫入任何進度。");
+    var entry = { stage: 0, due: "", grad: 0, wrong: 0, right: 0, src: {}, last: "" };
+    if (e.stage !== undefined) {
+      if (typeof e.stage !== "number" || Math.floor(e.stage) !== e.stage || e.stage < 0 || e.stage > 3) {
+        backupFail("備份格式唔啱：錯題排程唔合法。冇寫入任何進度。");
+      }
+      entry.stage = e.stage;
+    }
+    ["due", "last"].forEach(function (field) {
+      if (e[field] === undefined) return;
+      if (typeof e[field] !== "string" || (e[field] !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(e[field]))) {
+        backupFail("備份格式唔啱：錯題日期唔合法。冇寫入任何進度。");
+      }
+      entry[field] = e[field];
+    });
+    if (e.grad !== undefined) {
+      if (e.grad !== 0 && e.grad !== 1 && e.grad !== true && e.grad !== false) {
+        backupFail("備份格式唔啱：錯題畢業標記唔合法。冇寫入任何進度。");
+      }
+      entry.grad = e.grad ? 1 : 0;
+    }
+    ["wrong", "right"].forEach(function (field) {
+      if (e[field] === undefined) return;
+      if (typeof e[field] !== "number" || Math.floor(e[field]) !== e[field] || e[field] < 0 || e[field] > 1000000) {
+        backupFail("備份格式唔啱：錯題次數唔合法。冇寫入任何進度。");
+      }
+      entry[field] = e[field];
+    });
+    if (e.src !== undefined) {
+      if (!isPlainObject(e.src)) backupFail("備份格式唔啱：錯題出處應該係一個清單。冇寫入任何進度。");
+      Object.keys(e.src).forEach(function (s) {
+        if (MISTAKE_SOURCES.indexOf(s) < 0 || (e.src[s] !== 1 && e.src[s] !== true)) {
+          backupFail("備份格式唔啱：錯題出處有唔識認嘅練習。冇寫入任何進度。");
+        }
+        entry.src[s] = 1;
+      });
+    }
+    out[k] = entry;
+  });
+  return out;
+}
 function validateBackupLast(value) {
   if (value === undefined || value === null) return null;
   if (!isPlainObject(value) || typeof value.hash !== "string" || value.hash.length > 200 ||
@@ -479,7 +538,9 @@ function validateProgressBackupObject(raw) {
     last: validateBackupLast(raw.progress.last),
     quiz: validateBackupQuiz(raw.progress.quiz),
     ex: validateBackupExercise(raw.progress.ex, counter),
-    gm: validateBackupGames(raw.progress.gm, counter)
+    gm: validateBackupGames(raw.progress.gm, counter),
+    /* mb 後加：舊備份冇就係 undefined，還原嗰陣種子／保留現時 */
+    mb: validateBackupMistakes(raw.progress.mb, counter)
   };
   var prefs = {};
   if (raw.prefs.gender !== undefined) {
@@ -514,7 +575,8 @@ function validateProgressBackupObject(raw) {
       exerciseDone: progress.ex.done,
       exerciseCorrect: progress.ex.correct,
       gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.dict.done,
-      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct
+      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct,
+      mistakeTotal: progress.mb ? Object.keys(progress.mb).length : 0
     }
   };
 }

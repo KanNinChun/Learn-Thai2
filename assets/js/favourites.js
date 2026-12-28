@@ -307,7 +307,11 @@ function renderFavorites() {
   }).catch(loadError);
 }
 function renderReview() {
-  Promise.all([loadData(), ensureProgressReady()]).then(function (arr) {
+  /* 到期錯題要對返內容出題（loadMistakeIndex，practice.js），
+     跟住先係每日 10 句；錯題載入失敗都唔好拖死成頁，
+     下面句子照出，錯題區顯示載入唔到。 */
+  Promise.all([loadData(), ensureProgressReady(),
+    loadMistakeIndex().catch(function () { return null; })]).then(function (arr) {
     var data = arr[0];
     if (parseHash().head !== "practice" || parseHash().tail !== "review") return;
     SPK = [];
@@ -331,7 +335,21 @@ function renderReview() {
     if (picks.length < 10) picks = picks.concat(learned.slice(0, 10 - picks.length));
     var dateStr = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
     viewEl().innerHTML = '<h2 class="page">今日溫習</h2>' +
-      '<p class="lead">' + dateStr + "：抽咗 " + picks.length + " 句出嚟溫（優先抽未學嘅）。全站仲有 " + unlearned.length + " 句未標記學咗；學識邊句就撳嗰張卡嘅「標記學咗」，聽日會再抽過。</p>" +
-      (picks.length ? picks.map(function (it) { return phraseCard(it.p, it.c.title_zh, it.key); }).join("") : '<p class="dim">冇句子可抽。</p>');
+      '<p class="lead">' + dateStr + "：先溫到期錯題，跟住抽咗 " + picks.length + " 句出嚟溫（優先抽未學嘅）。全站仲有 " + unlearned.length + " 句未標記學咗；學識邊句就撳嗰張卡嘅「標記學咗」，唔識就撳「唔識，入錯題本」，聽日會再出俾你溫。</p>" +
+      '<div id="mbReviewBox"></div>' +
+      '<h3 class="sec">今日句子（' + picks.length + "）</h3>" +
+      (picks.length ? picks.map(function (it) {
+        var mbEntry = (Store.data().mb || {})[it.key];
+        var inBook = !!(mbEntry && !mbEntry.grad); /* 畢業咗再唔識可以再入本 */
+        return phraseCard(it.p, it.c.title_zh, it.key) +
+          '<div class="spkrow mb-unknown-row"><button class="spk plain" data-mb-unknown="' + esc(it.key) + '"' +
+          (inBook ? " disabled" : "") + ">" +
+          (inBook ? "已喺錯題本" : "唔識，入錯題本") + "</button></div>";
+      }).join("") : '<p class="dim">冇句子可抽。</p>');
+    if (arr[2]) mbStartReview();
+    else {
+      var mbBox = document.getElementById("mbReviewBox");
+      if (mbBox) mbBox.innerHTML = '<div class="errbox">到期錯題載入唔到，可能係網絡問題。下面句子照常溫，refresh 一次再試錯題。</div>';
+    }
   }).catch(loadError);
 }

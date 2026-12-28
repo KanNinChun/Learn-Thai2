@@ -72,13 +72,23 @@ function renderQuiz(extras) {
     b.addEventListener("click", function () {
       if (quizState.picked >= 0 || quizState.revealed) return;
       quizState.picked = parseInt(b.getAttribute("data-opt"), 10);
-      if (!quizState.counted && quizState.picked === q.answer_index) quizState.score += 1;
+      /* 第一次作答先記錯題本（重做 counted 已真，唔重複計） */
+      if (!quizState.counted) {
+        if (quizState.picked === q.answer_index) quizState.score += 1;
+        if (!Store.recordMistake(quizKey(q), "quiz", quizState.picked === q.answer_index)) {
+          toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+        }
+      }
       quizState.counted = true;
       renderQuiz(extras);
     });
   });
   var rv = $("#quizReveal");
   if (rv) rv.addEventListener("click", function () {
+    /* 顯示答案當未識入錯題本；重做緊（counted 已真）唔重複計 */
+    if (!quizState.counted && !Store.recordMistake(quizKey(q), "quiz", false)) {
+      toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+    }
     quizState.revealed = true;
     quizState.counted = true;
     renderQuiz(extras);
@@ -362,7 +372,8 @@ function currentProgressSummary() {
     exerciseDone: ex.done,
     exerciseCorrect: ex.correct,
     gameDone: gameDone,
-    gameCorrect: gameCorrect
+    gameCorrect: gameCorrect,
+    mistakeTotal: Store.mistakeCounts().total
   };
 }
 function backupSummaryHtml(s) {
@@ -373,6 +384,7 @@ function backupSummaryHtml(s) {
     "<span>測驗 <b>" + s.quizRuns + "</b> 次・最佳 <b>" + s.quizBest + "</b> 分</span>" +
     "<span>造句 <b>" + (s.exerciseDone || 0) + "</b> 題・答啱 <b>" + (s.exerciseCorrect || 0) + "</b> 題</span>" +
     "<span>遊戲 <b>" + (s.gameDone || 0) + "</b> 題・答啱 <b>" + (s.gameCorrect || 0) + "</b> 題</span>" +
+    "<span>錯題本 <b>" + (s.mistakeTotal || 0) + "</b> 項</span>" +
     "</div>";
 }
 function formatBackupDate(iso) {
@@ -517,7 +529,8 @@ function renderBackup() {
       exerciseDone: s.exerciseDone || 0,
       exerciseCorrect: s.exerciseCorrect || 0,
       gameDone: s.gameDone || 0,
-      gameCorrect: s.gameCorrect || 0
+      gameCorrect: s.gameCorrect || 0,
+      mistakeTotal: s.mistakeTotal || 0
     };
     var box = document.getElementById("backupConfirm");
     if (!box) return;
