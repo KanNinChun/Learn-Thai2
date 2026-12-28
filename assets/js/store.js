@@ -191,6 +191,13 @@ var Store = (function () {
     if (data.ex.correct < data.ex.done) data.ex.correct += 1;
     return save();
   }
+  /* 造句練習進度清零（2026-12-28 用戶要求加 reset 掣）：
+     淨係清 ex（done／correct／seen），學咗、收藏、測驗成績、
+     繼續學習同設定全部唔郁。 */
+  function resetExercise() {
+    data.ex = freshExercise();
+    return save();
+  }
   function clearAll() {
     data = freshData();
     save();
@@ -277,6 +284,7 @@ var Store = (function () {
     has: has, toggle: toggle, set: set, count: count,
     setLast: setLast, recordQuiz: recordQuiz, clearAll: clearAll,
     recordExerciseDone: recordExerciseDone, recordExerciseCorrect: recordExerciseCorrect,
+    resetExercise: resetExercise,
     savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
     saveFailed: function () { return saveFailed; },
     VERSION: PROGRESS_VERSION

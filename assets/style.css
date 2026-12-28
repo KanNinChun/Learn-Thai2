@@ -481,13 +481,30 @@ table.tbl th { background: var(--surface-alt); }
   color: var(--accent); font-weight: 700;
 }
 .exprogress { margin: 4px 0 2px; }
-.exprogress-text { font-size: 13px; color: var(--dim); margin-bottom: 5px; }
-.exprogress-text b { color: var(--text); }
+.exprogress-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.exprogress-text { flex: 1; min-width: 0; font-size: 13px; color: var(--dim); }
+/* 「練習 x／10 題」要醒目（2026-12-28 用戶要求 highlight）：
+   大字金色做主角，輪次提示跟尾，累計數字退做細字一行 */
+.exround { font-size: 19px; font-weight: 800; color: var(--gold); letter-spacing: .01em; }
+.exround b { font-size: 23px; font-variant-numeric: tabular-nums; }
+.exround-sub { margin-left: 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.exprogress-total { display: block; margin-top: 2px; font-size: 12.5px; }
+/* 重置進度掣：細掣放進度行右邊；撳咗第一下變紅色警告樣，
+   要再撳一次先真清零（兩段確認，唔怕撳錯） */
+.spk.ex-reset { flex: none; font-size: 12.5px; padding: 4px 10px; min-height: 32px; }
+.spk.ex-reset.armed { border-color: var(--danger); color: var(--danger); font-weight: 700; }
+/* 分類下拉行：標籤＋選單一行過，唔再幾十粒 chip 橫掃 */
+.ex-cat-row { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; }
+.ex-cat-label { flex: none; font-size: 13px; font-weight: 700; color: var(--dim); }
+.ex-cat-row select.sel { flex: 1; min-width: 0; width: auto; }
 .exbar {
-  height: 6px; border-radius: 999px; background: var(--surface-alt);
+  height: 8px; border-radius: 999px; background: var(--surface-alt);
   border: 1px solid var(--border); overflow: hidden;
 }
-.exbar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.exbar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .35s ease; }
+/* 滿輪嗰下成條轉金色慶祝，下一題開新一輪先返 accent */
+.exbar.full span { background: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .exbar span { transition: none; } }
 .errbox {
   border: 1px solid var(--danger); color: var(--danger); border-radius: var(--radius);
   padding: 12px; font-size: 14px; background: var(--surface);
