@@ -28,7 +28,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2026-12-28-3"; /* 2026-12-28 practice.js 拆做九份 practice-*.js，預載清單跟住換（舊快取啟用新版嗰陣清走，唔會新骨架配舊 practice.js） */
+var SW_VERSION = "2026-12-28-4"; /* 2026-12-28 加聲調辨音 practice-tone.js，預載清單跟住加（舊快取啟用新版嗰陣清走，唔會新骨架配舊程式） */
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -46,6 +46,7 @@ var PRECACHE = [
   "assets/js/pages.js",
   "assets/js/practice-list.js",
   "assets/js/practice-games-basic.js",
+  "assets/js/practice-tone.js",
   "assets/js/practice-scenario.js",
   "assets/js/practice-order.js",
   "assets/js/practice-shadow.js",

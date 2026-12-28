@@ -1,12 +1,12 @@
 /* ================================================================
-   assets/js/practice-list.js — 練習列表（十三張卡）同造句練習獨立頁入口。
+   assets/js/practice-list.js — 練習列表（十四張卡）同造句練習獨立頁入口。
    今日溫習畫面喺 favourites.js、詞彙測驗畫面喺 extras.js，
    路由統一經 app.js 入 #/practice/review 同 #/practice/quiz；
    列表卡嘅進度摘要同重置兩步確認掣（resetButtonsHtml）都喺呢度。
    2026-12-28 由 practice.js（4326 行）按原 code 次序拆出，
    行為零改變：九份 practice-*.js 串連（去檔頭同 strict）同原檔逐行一致，
    event listener 綁定次序都冇郁。練習模組載入次序（index.html 底部）：
-   list → games-basic → scenario → order → shadow → sentence → fill-price → daily → mistakes；
+   list → games-basic → tone → scenario → order → shadow → sentence → fill-price → daily → mistakes；
    之後先 extras → favourites → app。全站共用全域變數，唔用
    module／import／build 工具；調次序或者搬函數之前，諗清楚邊個
    喺載入嗰陣即刻行（綁 listener）、邊個淨係撳掣先行。
@@ -15,13 +15,13 @@
 
 /* ================================================================
    練習列表：由易到難排（2026-12-28 用戶批准次序）
-   今日溫習 → 錯題本 → 每日小挑戰 → 認詞配對 → 聽音揀意思 → 數字價錢
+   今日溫習 → 錯題本 → 每日小挑戰 → 認詞配對 → 聽音揀意思 → 聲調辨音 → 數字價錢
    → 詞彙測驗 → 填空功能詞 → 造句練習 → 情景對話 → 點餐模擬 → 跟讀錄音
    → 聽寫拼音（跟讀要開口讀成句，難過點餐揀選項；聽寫要聽音辨拼音
    最難，排最尾）。
-   列表淨係十三張卡（每張帶進度摘要），
+   列表淨係十四張卡（每張帶進度摘要），
    唔預載任何遊戲／題池；撳邊張先入邊頁載邊樣，唔影響
-   其他嘢：#/practice/review、/mistakes、/daily、/match、/listen、/price、
+   其他嘢：#/practice/review、/mistakes、/daily、/match、/listen、/tone、/price、
    /quiz、/fill、/exercises、/scenario、/order、/shadow、/dict 各自一頁，header 返回掣／底 tab「練習」返嚟呢個列表
    （2026-12-28 用戶要求刪走頁頂「← 返練習列表」文字掣，唔好加返）。
    ================================================================ */
@@ -88,6 +88,7 @@ function mistakeProgressText() {
 }
 function renderPractice(meta, focus) {
   if (focus === "daily") { renderDailyPage(); return; }
+  if (focus === "tone") { renderTonePage(); return; }
   if (focus === "scenario") { renderScenarioGamePage(); return; }
   if (focus === "order") { renderOrderPage(); return; }
   if (focus === "shadow") { renderShadowPage(); return; }
@@ -95,7 +96,7 @@ function renderPractice(meta, focus) {
   if (gameDef(focus)) { renderGamePage(focus); return; }
   if (focus === "exercises") { renderExercisePage(); return; }
   if (focus === "mistakes") { renderMistakesPage(); return; }
-  /* 列表頁：淨係十三張卡，唔載任何題池／遊戲資料（錯題數字
+  /* 列表頁：淨係十四張卡，唔載任何題池／遊戲資料（錯題數字
      直接讀進度，唔使載內容）；未知 tail 都落返列表，
      唔好誤載某個遊戲。次序跟學習先後：今日溫習（到期錯題
      喺嗰度溫）→ 錯題本 → 遊戲／測驗／造句由易到難。 */
@@ -109,6 +110,7 @@ function renderPractice(meta, focus) {
       navCard("#/practice/daily", "每日小挑戰", "今日 10 題混合練習，由易到難" + dailyProgressText()) +
       navCard("#/practice/match", "認詞配對", GAME_DEFS[0].desc + gameProgressText("match")) +
       navCard("#/practice/listen", "聽音揀意思", GAME_DEFS[1].desc + gameProgressText("listen")) +
+      navCard("#/practice/tone", "聲調辨音", "同一個音聲調唔同意思就唔同，先聽熟一對再分辨" + gameProgressText("tone")) +
       navCard("#/practice/price", "數字價錢", QG_DEFS.price.desc + gameProgressText("price")) +
       navCard("#/practice/quiz", "詞彙測驗", "睇中文揀泰文・" + meta.quizCount + " 題即時批改" + quizProgressText(meta)) +
       navCard("#/practice/fill", "填空功能詞", QG_DEFS.fill.desc + gameProgressText("fill")) +
