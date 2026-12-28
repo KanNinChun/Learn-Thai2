@@ -83,9 +83,21 @@ var Store = (function () {
      功能詞 gf:f-####）／wrong（答錯未溫返嘅詞，答啱就清走，
      下次開遊戲優先再出）。同 ex 一樣係後加欄位 gm：舊記錄
      冇就當零，唔使遷移、唔升版本；備份驗證同合併跟住行。 */
-  var GAME_IDS = ["match", "listen", "dict", "scenario", "fill", "price", "order"];
+  var GAME_IDS = ["match", "listen", "dict", "scenario", "fill", "price", "order", "daily"];
   var freshGame = function () { return { done: 0, correct: 0, seen: {}, wrong: {} }; };
-  var freshGames = function () { var o = {}; GAME_IDS.forEach(function (id) { o[id] = freshGame(); }); return o; };
+  /* 每日小挑戰（2026-12-28 加）：gm.daily 除咗同其他遊戲一樣
+     嘅 done／correct／seen／wrong，仲有 days（完成過邊啲日子，
+     key 係本地日期 YYYY-MM-DD）、streak（連續完成日數）、
+     best（最長連續）、last（最近完成日）同 today（今日做到
+     第幾題，俾中途離開返嚟接住做、唔重複計分）。
+     後加欄位：舊記錄冇就當零，唔使遷移、唔升版本。 */
+  var freshDaily = function () {
+    var g = freshGame();
+    g.days = {}; g.streak = 0; g.best = 0; g.last = "";
+    g.today = { date: "", answered: {}, correct: 0 };
+    return g;
+  };
+  var freshGames = function () { var o = {}; GAME_IDS.forEach(function (id) { o[id] = id === "daily" ? freshDaily() : freshGame(); }); return o; };
   /* 錯題本＋間隔重複（2026-12-28 加）：全部練習（今日溫習／
      認詞配對／聽音揀意思／詞彙測驗／造句練習／聽寫拼音）答錯
      或者撳「顯示答案」，嗰項就入錯題本；同一項喺唔同遊戲錯
@@ -97,7 +109,7 @@ var Store = (function () {
      任何時候再答錯，stage 歸零、聽日再到期。後加欄位 mb：
      舊記錄冇就由 gm 各遊戲 wrong 清單種子入嚟（今日到期），
      唔使遷移、唔升版本；備份驗證同合併跟住行。 */
-  var MB_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario", "fill", "price", "order"];
+  var MB_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily"];
   var MB_INTERVALS = [1, 3, 7, 14];
   var freshMistakes = function () { return {}; };
   function mbToday(offsetDays) {
@@ -147,10 +159,62 @@ var Store = (function () {
     }
     return g;
   }
+  function saneDaily(x) {
+    var g = freshDaily();
+    var base = saneGame(x);
+    g.done = base.done; g.correct = base.correct; g.seen = base.seen; g.wrong = base.wrong;
+    if (x && typeof x === "object") {
+      if (x.days && typeof x.days === "object") {
+        Object.keys(x.days).forEach(function (d) {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d) && x.days[d]) g.days[d] = 1;
+        });
+      }
+      if (isFinite(+x.streak) && +x.streak > 0) g.streak = Math.floor(+x.streak);
+      if (isFinite(+x.best) && +x.best > 0) g.best = Math.floor(+x.best);
+      if (g.best < g.streak) g.best = g.streak;
+      if (typeof x.last === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.last)) g.last = x.last;
+      if (x.today && typeof x.today === "object" &&
+          typeof x.today.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.today.date)) {
+        g.today.date = x.today.date;
+        if (x.today.answered && typeof x.today.answered === "object") {
+          Object.keys(x.today.answered).forEach(function (k) {
+            var idx = Math.floor(+k);
+            if (idx >= 0 && idx < 10 && String(idx) === k) {
+              g.today.answered[k] = x.today.answered[k] ? 1 : 0;
+            }
+          });
+        }
+        g.today.correct = Object.keys(g.today.answered).filter(function (k) {
+          return g.today.answered[k];
+        }).length;
+      }
+    }
+    return g;
+  }
   function saneGames(x) {
     var o = freshGames();
-    if (x && typeof x === "object") GAME_IDS.forEach(function (id) { o[id] = saneGame(x[id]); });
+    if (x && typeof x === "object") GAME_IDS.forEach(function (id) {
+      o[id] = id === "daily" ? saneDaily(x[id]) : saneGame(x[id]);
+    });
     return o;
+  }
+  /* 日期加減（本地日期字串）：用 UTC 中午計，避開夏令時間
+     令日子差一日。 */
+  function dateAdd(dateStr, offsetDays) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+    if (!m) return "";
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+    d.setUTCDate(d.getUTCDate() + (offsetDays || 0));
+    var mm = d.getUTCMonth() + 1, dd = d.getUTCDate();
+    return d.getUTCFullYear() + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd;
+  }
+  /* 由完成日子清單計連續日數：由最近完成日一路數返轉頭，
+     斷咗就停。備份合併後用呢個重計，唔靠兩邊 streak 邊個大。 */
+  function dailyStreakOf(days, last) {
+    if (!last || !days[last]) return 0;
+    var n = 0, cur = last;
+    while (days[cur]) { n += 1; cur = dateAdd(cur, -1); }
+    return n;
   }
   /* 錯題本防呆：逐條驗形狀，壞咗嗰條唔要，唔好成份唔要。
      key 格式喺備份驗證嗰度嚴查；呢度淨係保底唔俾怪形狀入嚟。 */
@@ -381,8 +445,48 @@ var Store = (function () {
      造句同其他遊戲全部唔郁。 */
   function resetGame(gameId) {
     if (!data.gm) data.gm = freshGames();
-    data.gm[gameId] = freshGame();
+    data.gm[gameId] = gameId === "daily" ? freshDaily() : freshGame();
     return save();
+  }
+  /* 每日小挑戰狀態（主頁／練習卡／挑戰頁共用）：
+     今日做咗幾多題、完成未、連續日數（尋日或者今日完成
+     先算數，斷咗一日就由頭計，唔出懲罰字眼）。 */
+  function dailyStatus() {
+    if (!data.gm) data.gm = freshGames();
+    if (!data.gm.daily) data.gm.daily = freshDaily();
+    var g = data.gm.daily, today = mbToday(0);
+    var answered = (g.today && g.today.date === today) ? g.today.answered : {};
+    var doneN = Object.keys(answered).length;
+    var completed = !!g.days[today];
+    var streak = (g.last === today || g.last === dateAdd(today, -1)) ? g.streak : 0;
+    return {
+      date: today, answered: answered, doneN: doneN,
+      correctN: Object.keys(answered).filter(function (k) { return answered[k]; }).length,
+      completed: completed, streak: streak, best: g.best || 0, last: g.last || ""
+    };
+  }
+  /* 記今日第 idx 題答啱定錯（第一次作答先叫，重做唔叫）：
+     做滿 10 題嗰下先記完成日同連續日數，同一日再練唔會
+     重複計。返 { saved, completedNow }。 */
+  function markDailyAnswered(idx, right) {
+    if (!data.gm) data.gm = freshGames();
+    if (!data.gm.daily) data.gm.daily = freshDaily();
+    var g = data.gm.daily, today = mbToday(0);
+    if (!g.today || g.today.date !== today) g.today = { date: today, answered: {}, correct: 0 };
+    if (g.today.answered[idx] !== undefined) return { saved: true, completedNow: false };
+    g.today.answered[idx] = right ? 1 : 0;
+    g.today.correct = Object.keys(g.today.answered).filter(function (k) {
+      return g.today.answered[k];
+    }).length;
+    var completedNow = false;
+    if (Object.keys(g.today.answered).length >= 10 && !g.days[today]) {
+      g.days[today] = 1;
+      g.last = today;
+      g.streak = dailyStreakOf(g.days, today);
+      if (g.streak > g.best) g.best = g.streak;
+      completedNow = true;
+    }
+    return { saved: save(), completedNow: completedNow };
   }
   function clearAll() {
     data = freshData();
@@ -445,6 +549,31 @@ var Store = (function () {
       if (merged.correct > merged.done) merged.done = merged.correct;
       next.gm[id] = merged;
     });
+    /* 每日小挑戰合併：完成日子兩邊合併，連續日數由合併後
+       嘅日子清單重計；今日進度跟較新嗰日（同一日就合併
+       已答題目，答啱優先，唔好還原舊備份令今日進度倒退）。 */
+    var curDaily = saneDaily(curGm.daily), incDaily = saneDaily(incGm.daily);
+    var mergedDaily = next.gm.daily;
+    mergedDaily.days = curDaily.days;
+    Object.keys(incDaily.days).forEach(function (d) { mergedDaily.days[d] = 1; });
+    mergedDaily.last = curDaily.last > incDaily.last ? curDaily.last : incDaily.last;
+    mergedDaily.streak = dailyStreakOf(mergedDaily.days, mergedDaily.last);
+    mergedDaily.best = Math.max(curDaily.best, incDaily.best, mergedDaily.streak);
+    if (incDaily.today.date > curDaily.today.date) {
+      mergedDaily.today = incDaily.today;
+    } else if (incDaily.today.date === curDaily.today.date && incDaily.today.date) {
+      mergedDaily.today = curDaily.today;
+      Object.keys(incDaily.today.answered).forEach(function (k) {
+        if (mergedDaily.today.answered[k] === undefined || incDaily.today.answered[k]) {
+          mergedDaily.today.answered[k] = incDaily.today.answered[k];
+        }
+      });
+      mergedDaily.today.correct = Object.keys(mergedDaily.today.answered).filter(function (k) {
+        return mergedDaily.today.answered[k];
+      }).length;
+    } else {
+      mergedDaily.today = curDaily.today;
+    }
     /* 造句成績合併：題數取較多嗰邊、練過清單兩邊合併，
        撳錯舊備份都唔會倒退。舊備份冇 ex 就保留現時嘅。 */
     var curEx = saneExercise(next.ex), incEx = saneExercise(incoming.ex);
@@ -509,6 +638,7 @@ var Store = (function () {
     resetExercise: resetExercise,
     recordGame: recordGame, markGameSeen: markGameSeen, resetGame: resetGame,
     recordMistake: recordMistake, mistakeCounts: mistakeCounts,
+    dailyStatus: dailyStatus, markDailyAnswered: markDailyAnswered, dateAdd: dateAdd,
     removeMistake: removeMistake, clearMistakes: clearMistakes,
     mbToday: mbToday, MB_INTERVALS: MB_INTERVALS, MB_SOURCES: MB_SOURCES,
     savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
