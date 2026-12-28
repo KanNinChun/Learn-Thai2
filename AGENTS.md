@@ -1,7 +1,8 @@
 # Building this web artifact
 
-This directory is a web artifact — a lite static page: one self-contained
-`index.html` plus any binary assets under `./assets/`, with no server, database,
+This directory is a web artifact — a lite static page: an `index.html`
+skeleton plus `assets/style.css`, `assets/js/*.js` and data/binary assets
+under `./assets/`, with no server, database,
 or migrations (see `space.json` for its runtime and slug).
 
 Build, audit, and ship it only through the web-artifact tools your builder
@@ -85,7 +86,7 @@ UI 設計原則（跟主流網站做法，唔好自創奇怪設計）：
 全站可收藏內容（句子、詞語、情景問答、對話句、文法功能詞／句型／
 講解／練習、俚語、歌曲重點詞同歌詞句、附錄、測驗題）喺
 `assets/data/*.json` 入面都有一個 `id` 欄位，一經派發就永久唔變。
-`index.html` 嘅 `phraseKey()`／`wordKey()`／`answerKey()` 同其他
+`assets/js/store.js` 嘅 `phraseKey()`／`wordKey()`／`answerKey()` 同其他
 `*Key()` 就係用呢個 id 計 key。收藏頁（`#/favorites`）按內容原本
 分類自動分組（句子跟分類、詞語跟詞組／分類詞彙、情景跟情景主題…），
 每組可收合，唔使用戶手動整理。
@@ -156,7 +157,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   收藏成功要有即時反饋（★ 已收藏＋toast 講明去選單「我嘅收藏」
   睇返）；收藏頁空狀態唔好一堆字，四張捷徑卡要講明係去邊度收藏，
   唔好令人誤會係收藏內容；撳收藏掣唔可以跳頁。
-- 開站嗰陣 `migrateProgress()`（喺 `index.html` 第二段 script）會自動遷移舊記錄，全程用戶唔使做任何嘢：
+- 開站嗰陣 `migrateProgress()`（喺 `assets/js/data.js`）會自動遷移舊記錄，全程用戶唔使做任何嘢：
   - v1 序號 key：按舊序號去現行資料攞返嗰條，換做佢嘅 id key；
   - v2 內容 hash key：用 hash 對返現行資料，搵到嗰條（內容重複嗰陣係嗰幾條）就換做 id key。
 - 轉唔到嘅舊記錄（嗰條已經刪走咗、或者內容改到對唔返）會靜靜忽略；唔識嘅 key、損壞咗嘅 JSON
@@ -207,6 +208,40 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   舊版本（或者寫明點轉換），唔好令用戶舊備份突然還原唔到。
   `window.ThaiProgressBackup` 係留俾維護／自動測試用嘅細介面
   （create／fileName／validateText／validateObject），唔好隨便改名。
+
+## 程式碼分拆同模組邊界（2026-12-28 用戶批准）
+
+原本成個網站塞喺 `index.html` 一個檔（5092 行），2026-12-28 拆做
+骨架＋樣式＋十份 JS，行為零改變（逐行對照驗證過）。之後改 code
+跟呢個邊界，唔好將嘢塞返入 `index.html`：
+
+- `index.html`（約 80 行）：head、header、底部六分頁骨架，同埋
+  載入 `assets/style.css` 同十份 JS。淨係加新檔案嗰陣先改佢。
+- `assets/style.css`：全部樣式。淺色版 `--gold` 對比由
+  `tools/validate-data.js` 讀呢份檔把關，改色唔好跌穿 AA。
+- `assets/js/store.js`：boot guard、小工具（`$`／`esc`）、`Prefs`、
+  `Store`（localStorage 進度）、進度 key、toast。第一個載入。
+- `assets/js/speak.js`：朗讀引擎 `Speak`＋朗讀掣登記表 SPK／SEQ。
+- `assets/js/data.js`：資料載入、進度遷移、備份／還原驗證邏輯。
+- `assets/js/ui.js`：路由表、選單、全屏／安裝、男女聲、捲動手感。
+- `assets/js/render.js`：通用 render、卡片、收藏去重、拆詞索引、
+  展開收合、學咗／收藏掣處理。`favContentKey` 喺呢度，要同
+  `tools/registry-lib.js` 嗰個保持一致。
+- `assets/js/search.js`：主頁＋全站搜尋。
+- `assets/js/pages.js`：練習入口、句子、詞語、情景、文法頁。
+- `assets/js/extras.js`：測驗、俚語、歌曲、產生器、備份頁畫面。
+- `assets/js/favourites.js`：收藏頁＋今日溫習。
+- `assets/js/app.js`：主路由 `render()`、啟動、SW 登記。最後載入。
+
+載入次序寫死喺 `index.html` 底部（store → speak → data → ui →
+render → search → pages → extras → favourites → app），十份都係
+普通 classic script、共用全域變數、每份開頭 `"use strict";`，
+唔用 module／import／build 工具（用戶要自己維護得明）。後面嘅
+檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚
+邊個喺載入嗰陣即刻行、邊個淨係撳掣先行。加新 JS 檔案要三處
+同步：`index.html` script 標籤、`sw.js` 預載清單、呢節同 README
+檔案結構表。重構類改動要行為零改變：拆／搬完逐行對照或者逐
+功能 probe 先算數，唔好順手改邏輯。
 
 ## 其他維護須知
 
@@ -465,9 +500,11 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   唔支援就 fallback 普通 request，Esc 或再撳退出）；
   PWA 安裝靠 `assets/manifest.webmanifest`＋四個 icon（見 README 檔案結構表）。
 - **離線 service worker**（2026-12-23 用戶批准）：根目錄手寫 `sw.js`，
-  唔用 Workbox／build 工具，永遠冇 push notification。策略：`index.html`
-  同 `assets/data/*.json` network-first（有網永遠最新，平日加內容即刻
-  見到，唔會卡舊版），網絡失敗先用快取；manifest／icon cache-first。
+  唔用 Workbox／build 工具，永遠冇 push notification。策略：`index.html`、
+  `assets/style.css`、`assets/js/*.js` 同 `assets/data/*.json` network-first
+  （有網永遠最新，平日加內容即刻見到，唔會卡舊版，亦唔會新骨架配舊
+  程式），網絡失敗先用快取；manifest／icon cache-first。加新 JS／CSS
+  檔案要同步加落 `sw.js` 預載清單同 network-first 判斷，唔係離線開唔到。
   安裝逐個檔案預載（唔用 `cache.addAll`），icon 未上傳 404 都唔會令
   安裝失敗。改咗 `sw.js` 本身先加 `SW_VERSION`（改內容唔使）；新版
   等用戶撳「有新版，撳一下更新」先啟用兼 reload，唔好自動

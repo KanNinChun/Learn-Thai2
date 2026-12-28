@@ -20,13 +20,13 @@
    tools/validate-data.js 會重新計一次同檔案對照，唔一致就
    報錯（即係改咗內容未跑 assign-ids）。唔好手改 registry.json。
 
-   ⚠️ favContentKey 嘅正規化規則必須同 index.html 入面嗰個
+   ⚠️ favContentKey 嘅正規化規則必須同 assets/js/render.js 入面嗰個
    favContentKey 一模一樣，唔係登記表分組同網站即場登記會唔
    一致。改其中一邊，記得改埋另一邊。
    ================================================================ */
 "use strict";
 
-/* 內容身份正規化：同 index.html favContentKey 保持一致。
+/* 內容身份正規化：同 assets/js/render.js favContentKey 保持一致。
    句子（fp）成句泰文一樣就係同一句；詞語／其他（fw／fx）
    要連正規化中文一齊比對，同泰文唔同意思唔會夾埋。 */
 function favContentKey(kind, th, zh) {
@@ -66,7 +66,7 @@ function buildRegistry(data, vocab, scen, gram, extras) {
     });
   });
 
-  /* fx 分四批登記，同 index.html 載入每份資料嗰陣嘅分批一致：
+  /* fx 分四批登記，同 assets/js/data.js 載入每份資料嗰陣嘅分批一致：
      data 對話句、scenarios 全部、grammar 全部、extras 全部。 */
   var dialogueItems = [];
   data.categories.forEach(function (c) {

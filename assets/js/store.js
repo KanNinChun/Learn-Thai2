@@ -1,0 +1,327 @@
+/* ================================================================
+   assets/js/store.js — 開站守衛、小工具、全域設定 Prefs、學習進度 Store、進度 key 同 toast。
+     第一個載入：其他檔案全部靠呢度嘅 $／esc／Prefs／Store。
+   載入次序固定（見 index.html 底部 script 標籤次序），全站共用
+   全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
+   ================================================================ */
+"use strict";
+/* ================================================================
+   泰文學習網站（靜態版）— 資料得一個來源：assets/data/*.json，
+   開頁嗰陣用 fetch 載入（改內容淨係改嗰邊就得）。全部相對路徑，
+   唔使任何伺服器：成個資料夾可以直接 deploy 上 Cloudflare Pages
+   等靜態主機。
+   朗讀全部用裝置本身嘅泰文語音（speechSynthesis）即場讀：逐句、
+   逐詞、分類慢速跟讀同自然對話都係，冇任何預錄 MP3、唔經任何
+   伺服器或線上串流；裝置冇泰文語音就提示加裝，唔會出聲。
+   學習進度（學咗／收藏／繼續學習／測驗成績）存喺瀏覽器 localStorage。
+   ================================================================ */
+
+/* ---------- boot guard：起唔到嗰陣顯示重載掣，唔好成版黑 ---------- */
+var __booted = false;
+window.addEventListener("error", function () {
+  if (__booted) return;
+  setTimeout(function () {
+    if (__booted) return;
+    var v = document.getElementById("view");
+    if (v) v.innerHTML = '<div class="errbox">網站載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+  }, 300);
+});
+
+/* ---------- 小工具 ---------- */
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function $(sel, el) { return (el || document).querySelector(sel); }
+function $all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+
+var ICON_SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>';
+var ICON_SLOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><circle cx="17" cy="17" r="3.2"/><path d="M17 15.4V17l1.2 1"/></svg>';
+var ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+
+/* ---------- 全域設定（存 localStorage，見下面 Store） ---------- */
+var Prefs = { gender: "f", showThai: true, speed: 0.75 };
+
+/* ================================================================
+   學習進度 Store（全部存瀏覽器 localStorage，唔經任何伺服器）：
+   - lp 學咗嘅句子、lw 學咗嘅詞語、fp 收藏句子、fw 收藏詞語
+   - fx 其他收藏（情景問答、對話句、文法、俚語、歌曲、附錄、
+     測驗題、造句練習、逐詞拆解詞）：key 帶類型前綴，見下面
+     各 *Key 函數同「逐詞拆解收藏」一段
+   - last 上次睇到邊頁（主頁「繼續學習」用）、quiz 測驗成績記錄
+   【進度 key 規則・維護必讀】key 係資料入面嘅「穩定 ID」，唔係位置、
+   唔係內容：句子 key = "ph:" + 條目 id（例如 ph:p-0001），詞語 key =
+   "wd:" + 條目 id（例如 wd:w-0001），見下面 phraseKey／wordKey。
+   每條句子／詞語／情景答案喺 assets/data 入面都有一個永久唔變嘅
+   id（p-／w-／a- 加號碼），由 tools/assign-ids.js 自動派發，唔好
+   人手改、唔好重用已刪條目嘅 id。因為 key 只認 id，改泰文、改
+   中文翻譯、改拼音、刪其他條目、調位、搬分類，進度全部唔郁；
+   淨係刪走嗰條本身，佢嘅進度先會變成無主記錄俾遷移靜靜清走。
+   舊格式會自動遷移（migrateProgress()，見第二段 script）：v1 係
+   位置序號 key（"p:分類id:序號" 等），v2 係內容 hash key
+   （"ph:" + hash(泰文＋中文)）；開站嗰陣兩種都會按現行資料對返
+   條目 id 轉做 v3，轉唔到（條目已刪）就靜靜忽略。data.v 係進度
+   結構版本號，而家係 3。日後喺 assets/data 加詞、刪詞、調位都
+   唔會整爛用戶進度，絕對唔使叫用戶清 localStorage。
+   localStorage 用唔到（被瀏覽器封鎖等）嗰陣，自動退返做今次開啟
+   期間有效，唔會出錯、唔會拖死成頁。讀到損壞／唔識嘅資料一律
+   忽略兼回復預設，唔會成頁死。
+   ================================================================ */
+var Store = (function () {
+  var PKEY = "thai-progress-v1", SKEY = "thai-prefs-v1";
+  var PROGRESS_VERSION = 3;
+  var freshQuiz = function () { return { best: 0, total: 0, lastScore: null, lastDate: "", runs: 0 }; };
+  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz() }; };
+  var data = freshData();
+  /* 防呆：逐個欄位驗證形狀，壞咗嗰個就回復預設，唔好成份資料唔要 */
+  function saneMap(x) {
+    if (!x || typeof x !== "object" || Object.prototype.toString.call(x) !== "[object Object]") return {};
+    var out = {};
+    for (var k in x) if (typeof k === "string" && x[k]) out[k] = 1;
+    return out;
+  }
+  function saneQuiz(x) {
+    var q = freshQuiz();
+    if (x && typeof x === "object") {
+      if (isFinite(+x.best)) q.best = +x.best;
+      if (isFinite(+x.total)) q.total = +x.total;
+      if (isFinite(+x.runs)) q.runs = +x.runs;
+      if (x.lastScore === null || isFinite(+x.lastScore)) q.lastScore = x.lastScore === null ? null : +x.lastScore;
+      if (typeof x.lastDate === "string") q.lastDate = x.lastDate;
+    }
+    return q;
+  }
+  try {
+    var raw = window.localStorage.getItem(PKEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        data.lp = saneMap(p.lp); data.lw = saneMap(p.lw);
+        data.fp = saneMap(p.fp); data.fw = saneMap(p.fw);
+        data.fx = saneMap(p.fx); /* 舊記錄冇 fx 就係空，唔使遷移 */
+        data.quiz = saneQuiz(p.quiz);
+        if (p.last && typeof p.last === "object" && typeof p.last.hash === "string") {
+          data.last = { hash: p.last.hash, label: typeof p.last.label === "string" ? p.last.label : "" };
+        }
+        /* v 缺失／細過現行版本 = 舊格式，留返俾 migrateProgress 轉換，
+           呢度唔好搶先改 v，唔係遷移會唔知有舊 key 要轉 */
+        data.v = (typeof p.v === "number" && isFinite(p.v)) ? p.v : 1;
+      }
+    }
+    var sraw = window.localStorage.getItem(SKEY);
+    if (sraw) {
+      var sp = JSON.parse(sraw);
+      if (sp) {
+        if (sp.gender === "m" || sp.gender === "f") Prefs.gender = sp.gender;
+        if (typeof sp.showThai === "boolean") Prefs.showThai = sp.showThai;
+        if (sp.speed) Prefs.speed = parseFloat(sp.speed) || Prefs.speed;
+      }
+    }
+  } catch (e) { /* 讀唔到就用預設值 */ data = freshData(); }
+  /* save 返 true／false：寫唔到（私密模式、瀏覽器封鎖網站資料、
+     空間滿）唔可以靜靜扮成功——用戶撳完收藏以為存咗，閂咗再開
+     唔見晒，係最傷信任嗰種。呼叫方（收藏／學咗掣）見到 false
+     要即刻提示用戶。saveFailed 俾收藏頁顯示「今次開住先有效」。 */
+  var saveFailed = false;
+  function save() {
+    try { window.localStorage.setItem(PKEY, JSON.stringify(data)); saveFailed = false; return true; }
+    catch (e) { saveFailed = true; return false; }
+  }
+  function savePrefs() {
+    try { window.localStorage.setItem(SKEY, JSON.stringify(Prefs)); return true; }
+    catch (e) { return false; }
+  }
+  function has(kind, key) { return !!(key && data[kind] && data[kind][key]); }
+  function toggle(kind, key) {
+    if (!key) return false;
+    if (data[kind][key]) delete data[kind][key]; else data[kind][key] = 1;
+    save();
+    return !!data[kind][key];
+  }
+  /* 直接設定開／關（唔係切換）：內容相同嘅重複條目同步收藏狀態用 */
+  function set(kind, key, on) {
+    if (!key || !data[kind]) return false;
+    var had = !!data[kind][key];
+    if (on && !had) { data[kind][key] = 1; save(); return true; }
+    if (!on && had) { delete data[kind][key]; save(); return true; }
+    return false;
+  }
+  function count(kind, prefix) {
+    var n = 0;
+    for (var k in data[kind]) if (!prefix || k.indexOf(prefix) === 0) n++;
+    return n;
+  }
+  function setLast(hash, label) { data.last = { hash: hash, label: label || "" }; save(); }
+  function recordQuiz(score, total) {
+    var q = data.quiz;
+    q.runs += 1; q.lastScore = score; q.total = total;
+    if (score > q.best) q.best = score;
+    var d = new Date();
+    q.lastDate = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    save();
+  }
+  function clearAll() {
+    data = freshData();
+    save();
+  }
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  /* 備份用：攞一份同現時狀態完全分開嘅副本，唔好俾外面改到 Store 本體 */
+  function snapshot() { return { progress: clone(data), prefs: clone(Prefs) }; }
+  function quizDateValue(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || ""));
+    return m ? (+m[1] * 10000 + +m[2] * 100 + +m[3]) : 0;
+  }
+  function mergeQuiz(current, incoming) {
+    var out = clone(current);
+    if (!incoming) return out;
+    if (incoming.best > out.best) { out.best = incoming.best; out.total = incoming.total; }
+    else if (incoming.best === out.best) out.total = Math.max(out.total, incoming.total);
+    out.runs = Math.max(out.runs, incoming.runs);
+    if (quizDateValue(incoming.lastDate) > quizDateValue(out.lastDate) ||
+        (quizDateValue(incoming.lastDate) === quizDateValue(out.lastDate) &&
+         incoming.lastScore !== null && (out.lastScore === null || incoming.lastScore > out.lastScore))) {
+      out.lastScore = incoming.lastScore;
+      out.lastDate = incoming.lastDate;
+      if (incoming.total) out.total = Math.max(out.total, incoming.total);
+    }
+    return out;
+  }
+  /* 還原備份（backup 已經喺外面驗證同正規化好）：
+     學咗／收藏用「合併」而唔係覆蓋，備份同現時任何一邊有嘅記錄都保留，
+     唔會因為撳錯舊備份就刪走新進度；測驗保留較好成績；設定跟備份。
+     兩份 localStorage 一齊寫，寫唔到就還原返原本內容兼報錯，
+     唔可以寫一半先 reload。舊版 v1/v2 key 原封不動合併入嚟，
+     data.v 取較舊嗰個，reload 後 migrateProgress 會照舊轉做 v3。 */
+  function importBackup(backup) {
+    var incoming = backup.progress;
+    var next = clone(data);
+    ["lp", "lw", "fp", "fw", "fx"].forEach(function (kind) {
+      var src = incoming[kind] || {};
+      if (!next[kind]) next[kind] = {};
+      Object.keys(src).forEach(function (k) { next[kind][k] = 1; });
+    });
+    next.v = Math.min(
+      (typeof data.v === "number" && isFinite(data.v)) ? data.v : PROGRESS_VERSION,
+      (typeof incoming.v === "number" && isFinite(incoming.v)) ? incoming.v : 1
+    );
+    next.quiz = mergeQuiz(next.quiz, incoming.quiz);
+    if (!next.last && incoming.last) next.last = clone(incoming.last);
+    var nextPrefs = clone(Prefs);
+    if (backup.prefs.gender === "m" || backup.prefs.gender === "f") nextPrefs.gender = backup.prefs.gender;
+    if (typeof backup.prefs.showThai === "boolean") nextPrefs.showThai = backup.prefs.showThai;
+    if (typeof backup.prefs.speed === "number" && isFinite(backup.prefs.speed)) nextPrefs.speed = backup.prefs.speed;
+    var oldProgress = null, oldPrefs = null, hadProgress = false, hadPrefs = false;
+    try {
+      oldProgress = window.localStorage.getItem(PKEY); hadProgress = oldProgress !== null;
+      oldPrefs = window.localStorage.getItem(SKEY); hadPrefs = oldPrefs !== null;
+      window.localStorage.setItem(PKEY, JSON.stringify(next));
+      window.localStorage.setItem(SKEY, JSON.stringify(nextPrefs));
+    } catch (e) {
+      try {
+        if (hadProgress) window.localStorage.setItem(PKEY, oldProgress); else window.localStorage.removeItem(PKEY);
+      } catch (ignore1) {}
+      try {
+        if (hadPrefs) window.localStorage.setItem(SKEY, oldPrefs); else window.localStorage.removeItem(SKEY);
+      } catch (ignore2) {}
+      throw new Error("瀏覽器唔俾寫入進度（可能係私密模式或者儲存空間已滿），現時進度冇被改動。");
+    }
+    data = next;
+    Prefs.gender = nextPrefs.gender;
+    Prefs.showThai = nextPrefs.showThai;
+    Prefs.speed = nextPrefs.speed;
+    return snapshot();
+  }
+  return {
+    data: function () { return data; },
+    has: has, toggle: toggle, set: set, count: count,
+    setLast: setLast, recordQuiz: recordQuiz, clearAll: clearAll,
+    savePrefs: savePrefs, save: save, snapshot: snapshot, importBackup: importBackup,
+    saveFailed: function () { return saveFailed; },
+    VERSION: PROGRESS_VERSION
+  };
+})();
+
+/* ---------- 進度 key：用資料入面嘅穩定 ID ----------
+   每條句子／詞語／情景答案喺 assets/data 都有一個永久 id
+   （p-0001／w-0001／a-0001），由 tools/assign-ids.js 自動派發。
+   key = 前綴 + id：改任何文字（泰文／中文／拼音）、刪其他條目、
+   調位、搬分類都唔影響 key，進度永遠跟得返條目。
+   唔可以用泰文或者泰文＋中文 hash 做 key 代替：全站有唔少條目
+   係「同泰文、唔同意思」，齋用內容認人會令唔同意思嘅條目共用
+   進度（學咗一個詞義標埋另一個），係錯嘅；而且改中文翻譯就會
+   令嗰條進度失聯（呢個正係 v2 嘅 trade-off，v3 已修）。
+   contentHash 而家淨係俾兩樣嘢用：(1) 遷移嗰陣認返 v2 舊記錄
+   屬於邊條內容；(2) 萬一有條目未派 id（未跑 assign-ids.js），
+   key 退返用 hash，唔好成頁死，跑完腳本下次開站會自動轉返 id。 */
+function contentHash(str) {
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (var i = 0, ch; i < str.length; i++) {
+    ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+}
+function hashPhraseKey(p) { return "ph:" + contentHash(String(p.th) + "" + String(p.zh || "")); }
+function hashWordKey(w) { return "wd:" + contentHash(String(w.th) + "" + String(w.zh || "")); }
+function phraseKey(p) {
+  if (!p || !p.th) return null;
+  return p.id ? "ph:" + p.id : hashPhraseKey(p);
+}
+function wordKey(w) {
+  if (!w || !w.th) return null;
+  return w.id ? "wd:" + w.id : hashWordKey(w);
+}
+/* 其他收藏（Store.fx）嘅 key：一律「類型前綴 + 條目穩定 id」，
+   同句子／詞語同一套規則 — 只認 id，改字、調位、搬組都唔走位。
+   id 由 tools/assign-ids.js 自動派（q/d/f/t/e/m/l 編號）；
+   俚語、文法／附錄章節、測驗題本身已有 slug id，直接用。
+   萬一有條目未派 id（未跑 assign-ids.js），退返內容 hash，
+   跑完腳本之後收藏頁會將 hash key 對返 id key（見 renderFavorites
+   嘅無主記錄清理之前嘅對照），唔好成頁死。 */
+function fxKey(type, item, thField, zhField) {
+  if (!item) return null;
+  if (item.id) return type + ":" + item.id;
+  var th = item[thField || "th"];
+  if (!th) return null;
+  return type + ":" + contentHash(String(th) + "" + String(item[zhField || "zh"] || ""));
+}
+function answerKey(a) { return fxKey("sa", a); }        /* 情景答案 a-#### */
+function askKey(a) { return fxKey("sq", a); }           /* 情景問句 q-#### */
+function dialogueKey(l) { return fxKey("dl", l); }      /* 對話句 d-#### */
+function funcWordKey(w) { return fxKey("gf", w); }      /* 實用功能詞 f-#### */
+function patternKey(sp) { return fxKey("gp", sp); }     /* 基本句型 t-#### */
+function grammarSectionKey(sec) { return fxKey("gs", sec, "title_zh", "pattern_zh"); } /* 文法講解章節 slug */
+function exerciseKey(ex) { return fxKey("ex", ex, "answer_th", "answer_zh"); }         /* 造句練習 e-#### */
+function slangKey(e) { return fxKey("sg", e); }         /* 俚語 slang-數字 */
+function songVocabKey(v) { return fxKey("sv", v); }     /* 歌曲重點詞 m-#### */
+function songLineKey(l) { return fxKey("sn", l); }      /* 歌曲句 l-#### */
+function appendixKey(sec) { return fxKey("ap", sec, "title_zh", "pattern_zh"); }       /* 附錄章節 slug */
+function quizKey(q) { return fxKey("qz", q, "question_zh", "explain_zh"); }            /* 測驗題 slug */
+/* fx 正式 key 嘅樣（備份驗證同遷移清理用）：類型前綴 + id。
+   hash 退路 key 係「類型:小寫英數」，一併接受，唔好誤刪。
+   bw: 係逐詞拆解詞收藏（拆解詞冇 id，用泰文＋核心意思
+   hash，見「逐詞拆解收藏」一段），一併接受。 */
+var FX_KEY_RE = /^(sa:a-\d+|sq:q-\d+|dl:d-\d+|gf:f-\d+|gp:t-\d+|ex:e-\d+|sv:m-\d+|sn:l-\d+|sg:slang-\d+|(gs|ap|qz):[a-z0-9]+(-[a-z0-9]+)*|(sa|sq|dl|gf|gp|ex|sg|sv|sn|gs|ap|qz|bw):[a-z0-9]+)$/;
+/* v3 正式 key 嘅樣：前綴 + p-/w- 號碼。遷移靠佢分得出邊啲
+   key 已經係 v3（留低）、邊啲係 v2 hash key（要轉）。
+   fx 嘅 key 唔經呢度，佢哋一出世就係 id key，見 FX_KEY_RE。 */
+var ID_KEY_RE = /^(ph:p-\d+|wd:w-\d+|sa:a-\d+)$/;
+function isIdKey(k) { return ID_KEY_RE.test(k); }
+
+function phraseTh(p) { return Prefs.gender === "m" && p.th_m ? p.th_m : p.th; }
+function phraseRom(p) { return Prefs.gender === "m" && p.rom_m ? p.rom_m : p.rom; }
+function answerTh(a) { return Prefs.gender === "m" && a.th_m ? a.th_m : a.th; }
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg, ms) {
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, ms || 6000);
+}

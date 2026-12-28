@@ -1,0 +1,463 @@
+/* ================================================================
+   assets/js/data.js — 資料載入（assets/data/*.json）、舊進度遷移（v1／v2 → v3 穩定 ID）
+     同進度備份／還原嘅驗證邏輯（備份頁畫面喺 extras.js）。
+   載入次序固定（見 index.html 底部 script 標籤次序），全站共用
+   全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
+   ================================================================ */
+"use strict";
+/* ---------- 資料載入 ----------
+   資料得一個來源：assets/data/*.json，開頁嗰陣用 fetch 載入。
+   日後加詞加句，淨係改 assets/data/ 入面嗰份 JSON 就得，唔使掂本頁。 */
+var CACHE = {};
+function loadJSON(name) {
+  if (CACHE[name]) return CACHE[name];
+  CACHE[name] = fetch("assets/data/" + name)
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .catch(function (e) { delete CACHE[name]; throw e; });
+  return CACHE[name];
+}
+function loadMeta() { return loadJSON("meta.json"); }
+/* 載入完順手登記「內容相同嘅重複條目」對照（registerFavDups，
+   見進度掣嗰段）：同一內容喺唔同頁／唔同分類出現，收藏狀態
+   要一致、唔可以重複收藏。每份資料只登記一次（__favReg 旗）。 */
+function loadData() {
+  return loadJSON("data.json").then(function (data) {
+    buildProgressIndex(data, null); /* 分類已學計數用，冪等 */
+    if (!data.__favReg) {
+      data.__favReg = 1;
+      var lines = [];
+      data.categories.forEach(function (c) {
+        (c.dialogue.lines || []).forEach(function (l) { lines.push({ key: dialogueKey(l), th: l.th, zh: l.zh }); });
+      });
+      registerFavDups("fx", lines);
+    }
+    return data;
+  });
+}
+function loadVocab() {
+  return loadJSON("vocab.json").then(function (bank) {
+    buildProgressIndex(null, bank);
+    return bank;
+  });
+}
+function loadScenarios() {
+  return loadJSON("scenarios.json").then(function (pack) {
+    if (!pack.__favReg) {
+      pack.__favReg = 1;
+      var items = [];
+      pack.scenarios.forEach(function (sc) {
+        sc.exchanges.forEach(function (e) {
+          items.push({ key: askKey(e.ask), th: e.ask.th, zh: e.ask.zh });
+          e.answers.forEach(function (a) { items.push({ key: answerKey(a), th: a.th, zh: a.zh }); });
+        });
+        (sc.full_dialogue || []).forEach(function (l) { items.push({ key: dialogueKey(l), th: l.th, zh: l.zh }); });
+      });
+      registerFavDups("fx", items);
+    }
+    return pack;
+  });
+}
+function loadGrammar() {
+  return loadJSON("grammar.json").then(function (pack) {
+    if (!pack.__favReg) {
+      pack.__favReg = 1;
+      var items = [];
+      ((pack.function_words && pack.function_words.groups) || []).forEach(function (g) {
+        g.items.forEach(function (w) { items.push({ key: funcWordKey(w), th: w.th, zh: w.zh }); });
+      });
+      (pack.sentence_patterns || []).forEach(function (sp) { items.push({ key: patternKey(sp), th: sp.th, zh: sp.zh }); });
+      (pack.sections || []).forEach(function (sec) { items.push({ key: grammarSectionKey(sec), th: sec.title_zh, zh: sec.pattern_zh }); });
+      (pack.exercises || []).forEach(function (ex) { items.push({ key: exerciseKey(ex), th: ex.answer_th, zh: ex.answer_zh }); });
+      registerFavDups("fx", items);
+    }
+    return pack;
+  });
+}
+function loadExtras() {
+  return loadJSON("extras.json").then(function (x) {
+    if (!x.__favReg) {
+      x.__favReg = 1;
+      var items = [];
+      (x.slang.entries || []).forEach(function (e) { items.push({ key: slangKey(e), th: e.th, zh: e.zh }); });
+      (x.songs.songs || []).forEach(function (song) {
+        (song.vocab || []).forEach(function (v) { items.push({ key: songVocabKey(v), th: v.th, zh: v.zh }); });
+        (song.chorus_lines || []).concat(song.lines || []).forEach(function (l) { items.push({ key: songLineKey(l), th: l.th, zh: l.zh }); });
+      });
+      ((x.appendix && x.appendix.sections) || []).forEach(function (sec) { items.push({ key: appendixKey(sec), th: sec.title_zh, zh: sec.pattern_zh }); });
+      (x.quiz.questions || []).forEach(function (q) {
+        items.push({ key: quizKey(q), th: q.question_zh, zh: q.explain_zh });
+      });
+      registerFavDups("fx", items);
+    }
+    return x;
+  });
+}
+
+/* ================================================================
+   進度遷移（v1 序號 key／v2 內容 hash key → v3 穩定 ID key）＋進度索引
+   三代 key 格式：
+     v3（現行）："ph:p-0001"、"wd:w-0001" — 前綴＋資料入面嘅永久 id
+     v2："ph:" + hash(泰文＋中文)、"wd:" + hash(泰文＋中文)
+     v1："p:分類id:序號"（句子）、"w:組id:序號"（詞庫詞）、
+         "v:分類id:序號"（分類詞）
+   開站載入資料後行一次，兩種舊 key 都經同一條路轉做 v3：
+     v2 → 用 hash 對返現行資料每條嘅 hash，搵到嗰條就換做佢嘅
+          id key（內容重複、hash 撞到幾條嗰陣全部一齊換，保留
+          v2「學咗邊度都認得」嘅效果）；
+     v1 → 按序號去現行資料攞返嗰條，換做佢嘅 id key。
+   轉唔到（嗰條已經刪走／內容改到 hash 對唔返）就靜靜丟棄，唔會
+   出錯、唔會拖死頁；唔識嘅 key 一律丟棄（防呆）。已經係 v3 嘅
+   key 原封不動。轉完寫返 v=3。用戶全程唔使做任何嘢，更加唔使
+   清 localStorage。
+   PROGRESS_INDEX：預先計好每個分類嘅句子 key 清單同詞庫詞 key
+   清單，等「分類已學 X／Y 句」同主頁統計唔使靠 key 前綴數。
+   ================================================================ */
+var LEGACY_KEY_RE = /^([pwv]):([^:]+):(\d+)$/;
+var PROGRESS_INDEX = { catKeys: null, bankKeys: null };
+function buildProgressIndex(data, bank) {
+  if (data && !PROGRESS_INDEX.catKeys) {
+    var ck = {};
+    data.categories.forEach(function (c) {
+      ck[c.id] = c.phrases.map(function (p) { return phraseKey(p); });
+    });
+    PROGRESS_INDEX.catKeys = ck;
+  }
+  if (bank && !PROGRESS_INDEX.bankKeys) {
+    var seen = {}, list = [];
+    bank.groups.forEach(function (g) {
+      g.words.forEach(function (w) {
+        var k = wordKey(w);
+        if (k && !seen[k]) { seen[k] = 1; list.push(k); }
+      });
+    });
+    PROGRESS_INDEX.bankKeys = list;
+  }
+}
+function migrateProgress(data, bank) {
+  try {
+    if (!data || !bank) return;
+    buildProgressIndex(data, bank);
+    var d = Store.data();
+    var catById = {}, groupById = {};
+    data.categories.forEach(function (c) { catById[c.id] = c; });
+    bank.groups.forEach(function (g) { groupById[g.id] = g; });
+    /* v2 hash key → 現行 id key 對照表（一個 hash 可以對幾條
+       內容完全相同嘅條目，所以值係陣列，遷移嗰陣全部標返） */
+    var hashToIds = {};
+    function regHash(hashKey, idKey) {
+      if (!hashKey || !idKey) return;
+      (hashToIds[hashKey] = hashToIds[hashKey] || []).push(idKey);
+    }
+    data.categories.forEach(function (c) {
+      c.phrases.forEach(function (p) { regHash(hashPhraseKey(p), phraseKey(p)); });
+      (c.vocab || []).forEach(function (w) { regHash(hashWordKey(w), wordKey(w)); });
+    });
+    bank.groups.forEach(function (g) {
+      g.words.forEach(function (w) { regHash(hashWordKey(w), wordKey(w)); });
+    });
+    var changed = false;
+    ["lp", "lw", "fp", "fw"].forEach(function (kind) {
+      var map = d[kind];
+      if (!map || typeof map !== "object") { d[kind] = {}; changed = true; return; }
+      Object.keys(map).forEach(function (k) {
+        if (isIdKey(k)) return; /* v3 key：原封不動 */
+        delete map[k];
+        changed = true;
+        var m = LEGACY_KEY_RE.exec(k);
+        if (m) {
+          /* v1 序號 key：按位置攞返條目，換做佢而家嘅 id key */
+          var idx = parseInt(m[3], 10), item = null, nk = null;
+          if (m[1] === "p") {
+            var c = catById[m[2]];
+            item = c && c.phrases ? c.phrases[idx] : null;
+            if (item) nk = phraseKey(item);
+          } else if (m[1] === "w") {
+            var g = groupById[m[2]];
+            item = g && g.words ? g.words[idx] : null;
+            if (item) nk = wordKey(item);
+          } else {
+            var c2 = catById[m[2]];
+            item = c2 && c2.vocab ? c2.vocab[idx] : null;
+            if (item) nk = wordKey(item);
+          }
+          if (nk) map[nk] = 1; /* 轉唔到（條目已刪）就靜靜忽略 */
+          return;
+        }
+        if (k.indexOf("ph:") === 0 || k.indexOf("wd:") === 0) {
+          /* v2 hash key：對返現行資料，換做 id key（可多於一條） */
+          var targets = hashToIds[k];
+          if (targets) targets.forEach(function (t) { map[t] = 1; });
+          return;
+        }
+        /* 唔識嘅 key：丟棄，唔好留低垃圾 */
+      });
+    });
+    /* fx（其他收藏）一出世就係 id key，唔使遷移；淨係清走
+       唔識認嘅垃圾 key。條目已刪嘅無主 key 喺收藏頁清理
+       （嗰度先載齊全部資料對得返）。 */
+    if (!d.fx || typeof d.fx !== "object") { d.fx = {}; changed = true; }
+    Object.keys(d.fx).forEach(function (k) {
+      if (!FX_KEY_RE.test(k)) { delete d.fx[k]; changed = true; }
+    });
+    if (d.v !== Store.VERSION) { d.v = Store.VERSION; changed = true; }
+    if (changed) Store.save();
+    /* 登記內容相同嘅重複句子／詞語（例如同一個詞出現喺詞庫
+       同幾個分類詞彙，泰文＋中文完全一樣但 id 唔同）：收藏
+       狀態要同步，唔可以一處收藏咗、另一處冇，或者收藏兩次。
+       registerFavDups 會順手合併現有收藏（任何一處收藏咗，
+       全部當收藏咗），之後撳任何一處都一齊開／關。 */
+    var phraseItems = [], wordItems = [];
+    data.categories.forEach(function (c) {
+      c.phrases.forEach(function (p) { phraseItems.push({ key: phraseKey(p), th: p.th, zh: p.zh }); });
+      (c.vocab || []).forEach(function (w) { wordItems.push({ key: wordKey(w), th: w.th, zh: w.zh }); });
+    });
+    bank.groups.forEach(function (g) {
+      g.words.forEach(function (w) { wordItems.push({ key: wordKey(w), th: w.th, zh: w.zh }); });
+    });
+    registerFavDups("fp", phraseItems);
+    registerFavDups("fw", wordItems);
+  } catch (e) { /* 遷移失敗唔可以拖死成頁：進度最多今次唔準，下次開站再試 */ }
+}
+/* 進度就緒保證：會顯示進度嘅頁面（分類／詞語／收藏／溫習／搜尋結果）
+   render 之前要等呢個 promise，確保舊 key 已經轉好、索引已經起好，
+   唔會出現「明明學咗但顯示未學」嘅一閃或者錯數。只會行一次。
+
+   兩條路（2026-12-23 audit 建議 3）：
+   - 已經係 v3 進度（絕大多數用戶）：淨係載 registry.json
+     （約 33KB，assign-ids 自動產生）登記收藏去重分組同
+     詞庫 key 清單，主頁數字即刻計得準，唔使開頁就背景載
+     data.json＋vocab.json 幾 MB。大份資料入到嗰頁先按需載。
+   - 舊格式進度（v1 序號／v2 hash key，包括還原舊備份）：
+     遷移要對返現行資料，行返舊路載 data＋vocab 遷移。
+   登記表載唔到／數字同 meta 對唔上（改咗內容未重新產生）
+   一律退返舊路，唔會因為登記表出事整爛進度顯示。 */
+var _progressPromise = null;
+function progressNeedsMigration() {
+  var d = Store.data();
+  if (d.v !== Store.VERSION) return true;
+  return ["lp", "lw", "fp", "fw"].some(function (kind) {
+    return Object.keys(d[kind] || {}).some(function (k) { return !isIdKey(k); });
+  });
+}
+function applyRegistry(reg) {
+  if (!reg || reg.v !== 1 || !reg.counts || !Array.isArray(reg.bankKeys) || !reg.dupGroups) return false;
+  if (typeof META !== "undefined" && META &&
+      (reg.counts.phrases !== META.stats.phrases ||
+       reg.counts.words !== META.vocabStats.words ||
+       reg.counts.catVocab !== META.stats.vocab)) return false;
+  if (!PROGRESS_INDEX.bankKeys) PROGRESS_INDEX.bankKeys = reg.bankKeys;
+  ["fp", "fw", "fx"].forEach(function (kind) {
+    registerDupGroups(kind, reg.dupGroups[kind] || []);
+  });
+  /* fx 垃圾 key 清理同 migrateProgress 一樣，唔使大份資料 */
+  var d = Store.data(), changed = false;
+  if (!d.fx || typeof d.fx !== "object") { d.fx = {}; changed = true; }
+  Object.keys(d.fx).forEach(function (k) {
+    if (!FX_KEY_RE.test(k)) { delete d.fx[k]; changed = true; }
+  });
+  if (changed) Store.save();
+  return true;
+}
+function ensureProgressReady() {
+  if (!_progressPromise) {
+    var fullPath = function () {
+      return Promise.all([
+        loadData().catch(function () { return null; }),
+        loadVocab().catch(function () { return null; })
+      ]).then(function (big) { migrateProgress(big[0], big[1]); });
+    };
+    _progressPromise = (progressNeedsMigration()
+      ? fullPath()
+      : loadJSON("registry.json")
+          .then(function (reg) { if (!applyRegistry(reg)) return fullPath(); })
+          .catch(function () { return fullPath(); })
+    ).then(function () { refreshProgressBits(); });
+  }
+  return _progressPromise;
+}
+
+/* ================================================================
+   進度備份／還原（搬網址、換手機用）
+   備份檔格式（version 1）：
+     { app:"thai-learning", type:"progress-backup", version:1,
+       exportedAt:"ISO 時間", progress:{ thai-progress-v1 內容 },
+       prefs:{ thai-prefs-v1 內容 } }
+   匯出讀 Store.snapshot()（即現時進度同設定）；匯入先完整驗證，
+   驗證唔過就報錯，唔會寫入任何嘢。驗證過都要用戶喺確認框撳確認，
+   先經 Store.importBackup() 合併還原（唔刪現有記錄），再 reload。
+   舊版進度（progress.v 1／2）照收：v1 序號 key、v2 hash key
+   合併入嚟之後，reload 嗰陣 migrateProgress 會轉返做 v3 穩定 ID。
+   ================================================================ */
+var BACKUP_APP = "thai-learning";
+var BACKUP_TYPE = "progress-backup";
+var BACKUP_VERSION = 1;
+var BACKUP_MAX_CHARS = 2 * 1024 * 1024;
+var BACKUP_MAX_ENTRIES = 20000;
+function isPlainObject(x) {
+  return !!x && typeof x === "object" && Object.prototype.toString.call(x) === "[object Object]";
+}
+function backupFail(message) {
+  var e = new Error(message);
+  e.isBackupError = true;
+  throw e;
+}
+function createProgressBackup(now) {
+  var snap = Store.snapshot();
+  return {
+    app: BACKUP_APP,
+    type: BACKUP_TYPE,
+    version: BACKUP_VERSION,
+    exportedAt: (now || new Date()).toISOString(),
+    progress: snap.progress,
+    prefs: snap.prefs
+  };
+}
+function progressBackupFileName(now) {
+  var d = now || new Date();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  return "thai-progress-backup-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".json";
+}
+function validateBackupMap(value, kind, label, counter) {
+  if (value === undefined) return {};
+  if (!isPlainObject(value)) backupFail("備份格式唔啱：「" + label + "」應該係一個記錄清單。冇寫入任何進度。");
+  var keyRe = kind === "fx"
+    ? FX_KEY_RE
+    : (kind === "lp" || kind === "fp")
+      ? /^(ph:(p-\d+|[a-z0-9]+)|p:[A-Za-z0-9_-]+:\d+)$/
+      : /^(wd:(w-\d+|[a-z0-9]+)|(w|v):[A-Za-z0-9_-]+:\d+)$/;
+  var out = {};
+  Object.keys(value).forEach(function (k) {
+    counter.total += 1;
+    if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+    if (k.length > 80 || !keyRe.test(k) || (value[k] !== 1 && value[k] !== true)) {
+      backupFail("備份格式唔啱：「" + label + "」入面有唔識認嘅記錄。冇寫入任何進度。");
+    }
+    out[k] = 1;
+  });
+  return out;
+}
+function validateBackupQuiz(value) {
+  var out = { best: 0, total: 0, lastScore: null, lastDate: "", runs: 0 };
+  if (value === undefined) return out;
+  if (!isPlainObject(value)) backupFail("備份格式唔啱：測驗成績應該係一個記錄。冇寫入任何進度。");
+  ["best", "total", "runs"].forEach(function (field) {
+    if (value[field] === undefined) return;
+    if (typeof value[field] !== "number" || !isFinite(value[field]) ||
+        Math.floor(value[field]) !== value[field] || value[field] < 0 || value[field] > 100000) {
+      backupFail("備份格式唔啱：測驗成績有唔合法數字。冇寫入任何進度。");
+    }
+    out[field] = value[field];
+  });
+  if (value.lastScore !== undefined && value.lastScore !== null) {
+    if (typeof value.lastScore !== "number" || !isFinite(value.lastScore) ||
+        Math.floor(value.lastScore) !== value.lastScore || value.lastScore < 0 || value.lastScore > 100000) {
+      backupFail("備份格式唔啱：測驗成績有唔合法數字。冇寫入任何進度。");
+    }
+    out.lastScore = value.lastScore;
+  }
+  if (value.lastDate !== undefined) {
+    if (typeof value.lastDate !== "string" || value.lastDate.length > 20 ||
+        (value.lastDate !== "" && !/^\d{4}-\d{1,2}-\d{1,2}$/.test(value.lastDate))) {
+      backupFail("備份格式唔啱：測驗日期唔合法。冇寫入任何進度。");
+    }
+    out.lastDate = value.lastDate;
+  }
+  return out;
+}
+function validateBackupLast(value) {
+  if (value === undefined || value === null) return null;
+  if (!isPlainObject(value) || typeof value.hash !== "string" || value.hash.length > 200 ||
+      value.hash.indexOf("#/") !== 0 ||
+      (value.label !== undefined && (typeof value.label !== "string" || value.label.length > 200))) {
+    backupFail("備份格式唔啱：「繼續學習」記錄唔合法。冇寫入任何進度。");
+  }
+  return { hash: value.hash, label: value.label || "" };
+}
+function validateProgressBackupObject(raw) {
+  if (!isPlainObject(raw)) backupFail("呢份唔係進度備份：內容應該係一個 JSON 物件。冇寫入任何進度。");
+  if (raw.app !== BACKUP_APP || raw.type !== BACKUP_TYPE) {
+    backupFail("呢份唔係泰文學習網站嘅進度備份，請揀返用「下載備份檔」或者「複製備份碼」整出嚟嗰份。冇寫入任何進度。");
+  }
+  if (typeof raw.version !== "number" || Math.floor(raw.version) !== raw.version || raw.version < 1) {
+    backupFail("備份版本唔合法。冇寫入任何進度。");
+  }
+  if (raw.version > BACKUP_VERSION) {
+    backupFail("呢份備份係較新版本（v" + raw.version + "），呢個網站未識讀。請先更新網站再還原。冇寫入任何進度。");
+  }
+  var exportedAt = null;
+  if (raw.exportedAt !== undefined && raw.exportedAt !== null) {
+    if (typeof raw.exportedAt !== "string" || !isFinite(Date.parse(raw.exportedAt))) {
+      backupFail("備份格式唔啱：備份時間唔合法。冇寫入任何進度。");
+    }
+    exportedAt = raw.exportedAt;
+  }
+  if (!isPlainObject(raw.progress)) backupFail("備份格式唔啱：缺少學習進度內容。冇寫入任何進度。");
+  if (!isPlainObject(raw.prefs)) backupFail("備份格式唔啱：缺少設定內容。冇寫入任何進度。");
+  var progressVersion = raw.progress.v === undefined ? 1 : raw.progress.v;
+  if (typeof progressVersion !== "number" || Math.floor(progressVersion) !== progressVersion || progressVersion < 1) {
+    backupFail("備份入面嘅進度版本唔合法。冇寫入任何進度。");
+  }
+  if (progressVersion > Store.VERSION) {
+    backupFail("備份入面嘅進度格式太新（v" + progressVersion + "），呢個網站未識讀。請先更新網站再還原。冇寫入任何進度。");
+  }
+  var counter = { total: 0 };
+  var progress = {
+    v: progressVersion,
+    lp: validateBackupMap(raw.progress.lp, "lp", "學咗嘅句子", counter),
+    lw: validateBackupMap(raw.progress.lw, "lw", "學咗嘅詞語", counter),
+    fp: validateBackupMap(raw.progress.fp, "fp", "收藏句子", counter),
+    fw: validateBackupMap(raw.progress.fw, "fw", "收藏詞語", counter),
+    /* fx 係後加嘅其他收藏：舊備份冇呢個欄位就當空，照還原 */
+    fx: validateBackupMap(raw.progress.fx, "fx", "其他收藏", counter),
+    last: validateBackupLast(raw.progress.last),
+    quiz: validateBackupQuiz(raw.progress.quiz)
+  };
+  var prefs = {};
+  if (raw.prefs.gender !== undefined) {
+    if (raw.prefs.gender !== "m" && raw.prefs.gender !== "f") backupFail("備份格式唔啱：男女聲設定唔合法。冇寫入任何進度。");
+    prefs.gender = raw.prefs.gender;
+  }
+  if (raw.prefs.showThai !== undefined) {
+    if (typeof raw.prefs.showThai !== "boolean") backupFail("備份格式唔啱：顯示泰文字設定唔合法。冇寫入任何進度。");
+    prefs.showThai = raw.prefs.showThai;
+  }
+  if (raw.prefs.speed !== undefined) {
+    if (typeof raw.prefs.speed !== "number" || !isFinite(raw.prefs.speed) || raw.prefs.speed < 0.5 || raw.prefs.speed > 1) {
+      backupFail("備份格式唔啱：朗讀語速設定唔合法。冇寫入任何進度。");
+    }
+    prefs.speed = raw.prefs.speed;
+  }
+  return {
+    app: BACKUP_APP,
+    type: BACKUP_TYPE,
+    version: BACKUP_VERSION,
+    exportedAt: exportedAt,
+    progress: progress,
+    prefs: prefs,
+    summary: {
+      learnedPhrases: Object.keys(progress.lp).length,
+      learnedWords: Object.keys(progress.lw).length,
+      favoritePhrases: Object.keys(progress.fp).length,
+      favoriteWords: Object.keys(progress.fw).length,
+      favoriteExtra: Object.keys(progress.fx).length,
+      quizRuns: progress.quiz.runs,
+      quizBest: progress.quiz.best
+    }
+  };
+}
+function validateProgressBackupText(text) {
+  var clean = String(text == null ? "" : text).trim();
+  if (!clean) backupFail("未有備份內容：請揀備份檔，或者貼上完整備份碼。冇寫入任何進度。");
+  if (clean.length > BACKUP_MAX_CHARS) backupFail("備份內容太大，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+  var raw;
+  try { raw = JSON.parse(clean); }
+  catch (e) { backupFail("讀唔到呢份備份：內容唔係完整 JSON，可能貼少咗或者檔案損壞。冇寫入任何進度。"); }
+  return validateProgressBackupObject(raw);
+}
+/* 留俾維護／自動測試用嘅細介面；正常使用經「進度備份／還原」頁就得 */
+window.ThaiProgressBackup = {
+  create: createProgressBackup,
+  fileName: progressBackupFileName,
+  validateText: validateProgressBackupText,
+  validateObject: validateProgressBackupObject
+};

@@ -73,7 +73,18 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 
 | 檔案 | 係咩 |
 |---|---|
-| `index.html` | 成個網站本體：版面、樣式、全部功能邏輯 |
+| `index.html` | 網站骨架：header、底部六分頁同載入下面嘅樣式／程式（約 80 行，唔好喺呢度加功能） |
+| `assets/style.css` | 全部樣式（版面、顏色、卡片、chip、選單…），改外觀改呢度 |
+| `assets/js/store.js` | 開站守衛、小工具、設定、學習進度儲存、進度編號 key |
+| `assets/js/speak.js` | 朗讀引擎（裝置泰文語音）同朗讀掣登記 |
+| `assets/js/data.js` | 載入內容資料、舊進度自動遷移、備份／還原驗證 |
+| `assets/js/ui.js` | 路由表、漢堡選單、全屏／安裝、男女聲切換、捲動手感 |
+| `assets/js/render.js` | 通用卡片（句子／詞語／逐詞拆解）、收藏去重、展開收合 |
+| `assets/js/search.js` | 主頁同全站搜尋 |
+| `assets/js/pages.js` | 練習入口、句子、詞語、情景、文法頁 |
+| `assets/js/extras.js` | 測驗、俚語、歌曲、產生器、備份／還原頁 |
+| `assets/js/favourites.js` | 我嘅收藏頁同今日溫習 |
+| `assets/js/app.js` | 主路由、開站啟動、離線 service worker 登記（最後載入） |
 | `sw.js` | 離線學習用嘅 service worker（手寫，冇網絡都開到網站） |
 | `assets/data/meta.json` | 分類清單同全站統計數字（開頁先載呢份，要保持細） |
 | `assets/data/registry.json` | 收藏去重登記表（自動產生，唔好手改；開頁靠佢計準收藏數字，唔使載幾 MB 資料） |
@@ -91,7 +102,7 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 | `audits/AUDIT-*.md` | 全站檢查（audit）報告，按日期命名；新報告一律放呢度，唔好放根目錄 |
 
 內容得一個來源：`assets/data/*.json`。加詞、加句、加分類
-淨係改呢度，唔使掂 `index.html`。
+淨係改呢度，唔使掂程式碼（`index.html`／`assets/style.css`／`assets/js/`）。
 
 ## 點加內容（人類維護者）
 
@@ -112,6 +123,21 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 
 改文字、加刪內容、調分類次序都唔會整唔見用戶嘅學習進度同收藏，
 唔使叫用戶清瀏覽器資料。
+
+## 點維護程式碼（人類維護者）
+
+- 改外觀（顏色、間距、卡片樣）改 `assets/style.css`；改功能先
+  睇上面檔案結構表，入返對應嗰份 `assets/js/*.js` 改，唔好將
+  新功能塞返入 `index.html`。
+- 嗰十份 JS 係普通 script（唔係 module，冇 build 工具），
+  載入次序寫死喺 `index.html` 底部：store → speak → data →
+  ui → render → search → pages → extras → favourites → app。
+  後面嘅檔案會用前面定義嘅嘢，唔好調次序；加新檔案要喺
+  `index.html` 加 script 標籤，同埋喺 `sw.js` 預載清單加返，
+  唔係離線嗰陣會開唔到。
+- 改完程式碼，開網站逐頁撳一次（主頁搜尋、詞語、句子展開
+  拆解、收藏、男女聲切換、情景、練習測驗、備份頁）先 deploy；
+  改內容就照上面跑 assign-ids 同 validate-data。
 
 內容寫法嘅詳細約定（男女版、拼音一致、拆解卡點寫等）同
 UI／UX 守則，全部喺 `AGENTS.md`，俾 AI agent 維護嗰陣跟。

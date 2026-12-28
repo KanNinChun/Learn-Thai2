@@ -1,0 +1,564 @@
+/* ================================================================
+   泰文學習網站全部樣式（2026-12-28 由 index.html 拆出嚟，內容冇改）。
+   改版面／顏色改呢度；淺色版 --gold 對 --gold-soft 嘅對比由
+   tools/validate-data.js 把關（WCAG AA >= 4.5:1），改色唔好跌穿。
+   ================================================================ */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbf9;
+  --surface: #ffffff;
+  --surface-alt: #f3f3ef;
+  --text: #1c2422;
+  --dim: #5f6a66;
+  --border: #e2e2da;
+  --accent: #0b5d50;
+  --accent-soft: #e9f0ed;
+  --on-accent: #ffffff;
+  --gold: #8a5e13; /* 對 --gold-soft 對比 4.77:1，過 WCAG AA（舊 #8f6214 得 4.49） */
+  --gold-soft: #f6ead2; /* 收藏掣未收藏狀態嘅淡金底 */
+  --rom-c: #0b5d50;
+  --thai-c: #8a5a13;
+  --chip-bg: #edf3ef;
+  --chip-border: #c4dacf;
+  --danger: #b3352b;
+  /* scrollbar：單一沉實灰綠，低調唔搶眼，唔漸變、唔 hover 變色 */
+  --scroll-thumb: rgba(70, 84, 79, .38);
+  --header-bg: rgba(251, 251, 249, .72); /* 毛玻璃 header 底色（--bg 嘅半透明版） */
+  --radius: 10px;
+  --font: "PingFang TC", "PingFang SC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-rom: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121514;
+    --surface: #1a1e1c;
+    --surface-alt: #222724;
+    --text: #eef1ee;
+    --dim: #a3aea8;
+    --border: #303632;
+    --accent: #3ec2a4;
+    --accent-soft: #173029;
+    --on-accent: #05231b;
+    --gold: #d9a84e;
+    --gold-soft: #2c2310;
+    --rom-c: #3ec2a4;
+    --thai-c: #dfa94f;
+    --chip-bg: #15211c;
+    --chip-border: #2b4a3e;
+    --danger: #e08a80;
+    --scroll-thumb: rgba(139, 154, 147, .40);
+    --header-bg: rgba(18, 21, 20, .72);
+  }
+}
+/* -webkit-tap-highlight-color：熄咗手機瀏覽器預設嗰嚿藍色點按高亮
+   （圓角掣撳落都會閃一嚿藍色長方形，好醜）；撳壓回饋改用下面
+   「撳壓回饋」一段網站自己嘅 active 反應。 */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; } /* 全屏／安裝掣唔支援嗰陣真係收埋，唔好俾 display 規則頂返出嚟 */
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable; /* 長短頁切換唔好因為 scrollbar 出現／消失而移位 */
+  /* 全屏／安裝做 app 之後內容會伸入瀏海／狀態列位，錨點定位要留返安全區 */
+  scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
+  /* 唔好俾瀏覽器 scroll anchoring 自己補償版面高度變化：
+     展開區自動收合嗰陣 JS 會精確補償，兩邊一齊補會彈位；
+     捲動途中 anchoring 介入亦會令手感一格格。 */
+  overflow-anchor: none;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+button { font-family: inherit; cursor: pointer; }
+a { color: var(--accent); }
+/* ---------- 撳壓回饋（唔好出瀏覽器藍色長方形）----------
+   藍色長方形係瀏覽器預設 tap highlight／focus outline，正常但同
+   網站主題唔夾：上面 * 已熄咗 tap highlight，呢度再分開處理 focus——
+   滑鼠／觸控撳唔出框，鍵盤 Tab 先用 :focus-visible 出主題色 outline
+   （桌面鍵盤操作要睇到而家 focus 喺邊，唔可以完全冇指示）。
+   個別掣有自己 focus 樣式嘅（收藏星、文法區塊標題、備份檔案掣）
+   寫喺後面，照舊優先過呢度嘅通用規則。
+   撳落嘅回饋用返網站自己嘅：細掣輕微縮細＋變暗，卡／行連結變底色，
+   全站 button、chip、卡、連結一致。 */
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* chip 行同 seg 掣組會裁走外面嘅 outline，改畫入面；
+   已選中嗰粒底色就係 accent，框要轉 on-accent 先睇得到 */
+.chip:focus-visible, .seg button:focus-visible { outline-offset: -2px; }
+.chip.on:focus-visible, .seg button.on:focus-visible { outline-color: var(--on-accent); }
+button, a, summary, [role="button"] { touch-action: manipulation; } /* 撳掣唔好等雙擊縮放，反應即時啲 */
+.spk, .chip, .toggle, .btn, .genderbtn, .iconbtn, #toTop {
+  transition: transform .12s ease, background-color .12s ease, filter .12s ease;
+}
+.spk:active, .chip:active, .toggle:active, .btn:active, .genderbtn:active, .iconbtn:active, #toTop:active { transform: scale(.96); }
+.spk:active, .chip:active, .btn:active, .genderbtn:active { filter: brightness(.94); }
+.navcard, .rowlink, .optbtn, .wchip { transition: background-color .12s ease, border-color .12s ease; }
+.navcard:active, .rowlink:active, .optbtn:active, nav.bottom a:active,
+#drawer a.ditem:active, .seg button:active { background: var(--surface-alt); }
+.wchip:active { background: var(--accent-soft); }
+a:active, details > summary:active { opacity: .75; }
+/* 卡／chip／掣形連結已經有上面嘅底色／縮放回饋，唔好再疊 opacity 變淡成嚿 */
+.navcard:active, .rowlink:active, nav.bottom a:active, #drawer a.ditem:active,
+.chip:active, .btn:active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .spk, .chip, .toggle, .btn, .genderbtn, .iconbtn, #toTop,
+  .navcard, .rowlink, .optbtn, .wchip { transition: none; }
+  .spk:active, .chip:active, .toggle:active, .btn:active, .genderbtn:active, .iconbtn:active, #toTop:active { transform: none; }
+}
+.rom { font-family: var(--font-rom); letter-spacing: -0.01em; }
+.th { font-size: 16px; color: var(--thai-c); }
+.dim { color: var(--dim); }
+.small { font-size: 13px; }
+.xs { font-size: 11px; }
+
+/* ---------- header (compact ~52px) ---------- */
+header {
+  position: sticky; top: 0; z-index: 40;
+  /* 全屏／app 模式冇狀態列墊底，header 自己留返瀏海安全區（普通瀏覽器入面係 0，唔變樣） */
+  height: calc(52px + env(safe-area-inset-top, 0px));
+  display: flex; align-items: center; gap: 4px;
+  padding: env(safe-area-inset-top, 0px) 8px 0;
+  background: var(--bg); /* fallback：唔支援 backdrop-filter 嘅瀏覽器用實色 */
+  border-bottom: 1px solid var(--border);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  header {
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+}
+header .ttl { font-size: 17px; font-weight: 700; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.iconbtn {
+  width: 38px; height: 38px; min-height: 38px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; border-radius: 999px; color: var(--text);
+}
+.iconbtn:active { background: var(--surface-alt); }
+.iconbtn svg { width: 21px; height: 21px; }
+.genderbtn {
+  flex: none; height: 32px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+}
+
+/* ---------- layout ---------- */
+main { max-width: 720px; margin: 0 auto; padding: 12px 12px 110px; }
+h2.page { font-size: 19px; margin: 2px 0 4px; line-height: 1.35; }
+h3.sec { font-size: 16px; margin: 18px 0 8px; color: var(--accent); border-bottom: 2px solid var(--accent-soft); padding-bottom: 4px; }
+h3.sec[id] { scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
+p.lead { margin: 0 0 10px; color: var(--dim); font-size: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px; margin-bottom: 10px;
+  /* 唔用 content-visibility:auto——離屏卡用估計高度（150px）頂住，
+     捲入畫面先至知真高度，版面高度不斷修正，捲動就一格格跳、
+     scrollbar 都跟住伸縮。每頁最多約一百張卡，全渲染都好輕，
+     換嚟捲動純合成、高度穩定，先至真係順。 */
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid2 .card { margin-bottom: 0; }
+.navcard { display: block; text-decoration: none; color: var(--text); }
+.navcard .t { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+.navcard .d { font-size: 13px; color: var(--dim); line-height: 1.45; }
+
+/* ---------- chips row (categories in one row) ---------- */
+.chiprow {
+  display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+  padding: 2px 0 8px; scrollbar-width: none; -ms-overflow-style: none;
+  margin: 0 -12px; padding-left: 12px; padding-right: 12px;
+  /* 桌面滑鼠拖拉橫移（JS 見「分類 chip 行」嗰段）：拖嗰陣唔好選字 */
+  -webkit-user-select: none; user-select: none;
+  overscroll-behavior-x: contain; /* 捲到盡頭唔好連鎖做瀏覽器返回手勢 */
+  /* 兩邊淡出，提示左右仲有 chip（padding 12px，淡出 16px 只輕輕食入第一粒少少） */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+}
+.chiprow::-webkit-scrollbar { display: none; }
+.chiprow .chip { -webkit-user-drag: none; }
+@media (hover: hover) and (pointer: fine) {
+  .chiprow { cursor: grab; }
+  .chiprow.dragging, .chiprow.dragging .chip { cursor: grabbing; }
+}
+.chip {
+  flex: none; height: 32px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; text-decoration: none;
+}
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chiprowwrap { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 30; background: var(--bg); }
+
+/* ---------- phrase / word rows ---------- */
+.zh { font-weight: 600; font-size: 15px; }
+.thline { font-size: 17px; margin-top: 1px; color: var(--thai-c); font-weight: 600; overflow-wrap: anywhere; }
+.romline { font-size: 13.5px; color: var(--rom-c); font-weight: 600; overflow-wrap: anywhere; }
+.note { font-size: 13px; color: var(--dim); margin-top: 6px; }
+.spkrow { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+.spk {
+  height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.spk svg { width: 15px; height: 15px; }
+.spk.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.spk.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.spk.speak { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.spk.slow { background: transparent; border-color: var(--rom-c); color: var(--rom-c); }
+.spk.slow.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+/* 收藏掣（全站同一款）：未收藏唔好灰色隱形 — 淡金底＋金色
+   描邊＋金色星星文字，一眼知撳得（參考主流網站收藏掣做法）；
+   已收藏金色實心＋深色字，對比明顯。 */
+.spk.act-fav {
+  background: var(--gold-soft); border-color: var(--gold); color: var(--gold);
+  font-weight: 700; transition: background .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+.spk.act-fav.on { background: var(--gold); border-color: var(--gold); color: var(--on-accent); } /* 已收藏：字色要用 on-accent，舊 #3a2703 喺淺色金底得 2.51:1，唔過 WCAG AA（2026-12-24 audit） */
+@media (hover: hover) {
+  .spk.act-fav:hover { box-shadow: inset 0 0 0 1px var(--gold); }
+}
+.spk.act-fav:active { transform: scale(.97); }
+/* 窄位用嘅星星掣（文法／附錄章節標題行、歌曲重點詞表）：
+   淨出星，觸控範圍照樣夠大，唔好遮住標題 */
+.spk.star-only { padding: 0 10px; min-width: 42px; justify-content: center; font-size: 16px; flex: none; }
+details > summary .spk { flex: none; }
+.spk.plain { background: transparent; }
+.toggle {
+  height: 32px; padding: 0 10px; border-radius: 999px; font-size: 13px;
+  border: 0; background: transparent; color: var(--accent); font-weight: 600;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.detail { margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 8px; }
+.wordchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wchip {
+  border: 1px solid var(--chip-border); background: var(--chip-bg); border-radius: 8px;
+  padding: 5px 9px; font-size: 13px; text-align: left; line-height: 1.4; color: var(--text);
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.wchip .r { color: var(--rom-c); font-weight: 600; font-size: 12px; }
+.wchip svg { width: 14px; height: 14px; vertical-align: -2px; color: var(--accent); }
+/* 文法／附錄角色拆解詞片：撳詞片朗讀，右上角細星收藏，
+   兩個掣分開，唔好互相干擾（唔可以掣入面再包掣）。
+   星星絕對定位唔佔版面，朗讀掣右邊留返少少位俾粒星，
+   啲字唔會走去星底。 */
+.bdchip { position: relative; display: inline-flex; align-items: stretch; padding: 0; overflow: hidden; min-height: 32px; }
+.wchip-speak {
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+  padding: 5px 26px 5px 9px; line-height: 1.4;
+}
+.bdchip:has(> .wchip-speak.speaking) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.bdchip:has(> .wchip-speak.speaking) .r,
+.bdchip:has(> .wchip-speak.speaking) .wc-fav { color: var(--on-accent); }
+/* ---------- 逐詞小卡片：撳卡朗讀嗰隻字，撳星收藏 ---------- */
+.wordcards { display: flex; flex-wrap: wrap; gap: 6px; }
+.wcard {
+  position: relative; display: inline-flex; align-items: stretch; max-width: 100%;
+  background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 10px;
+  overflow: hidden; color: var(--text); line-height: 1.3;
+}
+.wc-speak {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+  padding: 6px 9px 6px 10px;
+}
+.wc-speak:active { background: var(--accent-soft); }
+.wcard .wc-main { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.wcard .wc-rom { color: var(--rom-c); font-weight: 700; font-size: 14px; }
+.wcard .wc-zh { font-size: 13px; }
+.wcard .wc-th { font-size: 13px; color: var(--thai-c); }
+/* 喇叭貼右下角，同右上角粒星同一欄，唔好同星爭位 */
+.wcard .wc-ic { color: var(--accent); flex: none; display: inline-flex; align-self: flex-end; margin-bottom: 1px; }
+.wcard .wc-ic svg { width: 15px; height: 15px; }
+.wcard:has(> .wc-speak.speaking) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.wcard:has(> .wc-speak.speaking) .wc-rom, .wcard:has(> .wc-speak.speaking) .wc-zh,
+.wcard:has(> .wc-speak.speaking) .wc-th, .wcard:has(> .wc-speak.speaking) .wc-ic,
+.wcard:has(> .wc-speak.speaking) .wc-fav { color: var(--on-accent); }
+/* 拆詞卡收藏星：卡右上角一粒細星，絕對定位，唔佔版面、
+   冇色塊底（之前全高淡金色帶搞到成張卡變形，唔好再咁）。
+   未收藏金色空心星 ☆，已收藏金色實心星 ★ 稍為大粒少少，
+   一眼分到又唔搶眼。掣本身 32px 觸控範圍大過視覺粒星，
+   撳卡朗讀、撳星收藏，星喺朗讀掣上面唔打交。 */
+.wc-fav {
+  position: absolute; top: 0; right: 0; z-index: 1;
+  width: 32px; height: 32px; min-height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: transparent; color: var(--gold);
+  font-size: 15px; line-height: 1; padding: 0; cursor: pointer;
+  transition: transform .12s ease, color .15s ease;
+}
+/* 角色詞片得一行高，粒星貼右邊置中，唔好凸出卡外 */
+.bdchip .wc-fav { top: 50%; margin-top: -15px; width: 30px; height: 30px; min-height: 30px; font-size: 14px; }
+.wc-fav.on { font-size: 16px; }
+.bdchip .wc-fav.on { font-size: 15px; }
+@media (hover: hover) {
+  .wc-fav:hover { transform: scale(1.18); }
+}
+.wc-fav:active { transform: scale(.9); }
+.wc-fav:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; border-radius: 8px; }
+.exbox { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; margin-top: 8px; }
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px;
+}
+.badge.warn { background: #f7e3e0; color: var(--danger); }
+@media (prefers-color-scheme: dark) { .badge.warn { background: #3a2320; } }
+.badge.gold { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+
+/* ---------- dialogue ---------- */
+.dline { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+.dline:last-child { border-bottom: 0; }
+.dline .who { flex: none; width: 34px; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; }
+.audiolabel { font-size: 13px; font-weight: 700; margin-top: 8px; }
+
+/* ---------- lists ---------- */
+.rowlink {
+  display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 11px 12px; margin-bottom: 8px;
+}
+.rowlink .grow { flex: 1; min-width: 0; }
+.rowlink .t { font-weight: 700; font-size: 15px; }
+.rowlink .d { font-size: 13px; color: var(--dim); }
+.rowlink svg { width: 18px; height: 18px; color: var(--dim); flex: none; }
+
+/* ---------- bottom nav ---------- */
+nav.bottom {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; background: var(--surface); border-top: 1px solid var(--border);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+nav.bottom a {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 7px 0 6px; text-decoration: none; color: var(--dim);
+  font-size: 11px; font-weight: 600; min-height: 48px; justify-content: center;
+}
+nav.bottom a svg { width: 20px; height: 20px; }
+nav.bottom a.on { color: var(--accent); }
+
+/* ---------- floating back-to-top ---------- */
+#toTop {
+  position: fixed; right: 14px; z-index: 45;
+  bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--accent);
+  display: none; align-items: center; justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
+#toTop.show { display: inline-flex; }
+#toTop svg { width: 20px; height: 20px; }
+
+/* ---------- drawer ---------- */
+#scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50; display: none; }
+#scrim.show { display: block; }
+#drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 51;
+  background: var(--surface); display: none;
+  overflow-y: auto; overscroll-behavior: contain; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+#drawer.show { display: block; animation: drawer-in .18s ease-out; }
+@keyframes drawer-in { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+#drawer h4 { font-size: 13px; color: var(--dim); margin: 16px 0 6px; }
+#drawer a.ditem {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 9px 6px; min-height: 40px; color: var(--text); text-decoration: none;
+  border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600;
+}
+#drawer a.ditem .n { color: var(--dim); font-weight: 400; font-size: 12px; }
+.seg { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.seg button { flex: 1; border: 0; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; height: 36px; }
+.seg button.on { background: var(--accent); color: var(--on-accent); }
+select.sel, input.txt {
+  width: 100%; height: 38px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); font-size: 14px; padding: 0 10px; font-family: inherit;
+}
+
+/* ---------- misc ---------- */
+#toast {
+  position: fixed; left: 12px; right: 12px; z-index: 60;
+  bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  background: var(--text); color: var(--bg); border-radius: var(--radius);
+  padding: 11px 13px; font-size: 13.5px; display: none; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+}
+#toast.show { display: block; }
+/* service worker 更新提示：有新版等緊先出，用戶撳更新先 reload，
+   唔好學學吓突然換版。放 toast 上面，唔遮底部導覽。 */
+#swUpdate {
+  position: fixed; left: 12px; right: 12px; z-index: 61;
+  bottom: calc(128px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 12px; font-size: 14px;
+  display: none; align-items: center; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+}
+#swUpdate.show { display: flex; }
+#swUpdate .grow { flex: 1; min-width: 0; }
+#voiceHint {
+  display: none; background: var(--accent-soft); color: var(--text);
+  font-size: 13px; padding: 8px 12px; border-bottom: 1px solid var(--border);
+}
+#voiceHint.show { display: block; }
+.searchbox { display: flex; gap: 8px; margin-bottom: 12px; }
+.searchbox input { flex: 1; height: 40px; }
+/* 搜尋框入面嘅 ✕ 清除掣：有字或者有結果先出現，一撳清走輸入同結果。
+   原生 type=search 嘅清除掣熄咗，唔好同自家嗰粒重複出現。 */
+.search-field { position: relative; flex: 1; min-width: 0; }
+.searchbox .search-field input { width: 100%; padding-right: 42px; }
+.searchbox input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search-clear {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border: 0; border-radius: 50%; padding: 0;
+  background: var(--surface-alt); color: var(--text);
+  font-size: 15px; line-height: 1; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+}
+.search-clear.show { display: inline-flex; }
+.search-clear:active { background: var(--accent-soft); }
+.btn {
+  height: 38px; padding: 0 16px; border-radius: 8px; border: 0;
+  background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+}
+.btn.ghost { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.search-more { width: 100%; margin: 2px 0 16px; }
+.btn:disabled { opacity: .45; }
+.btn svg { width: 17px; height: 17px; flex: none; }
+/* ---------- 進度備份／還原 ---------- */
+.backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.backup-actions .btn { width: 100%; min-height: 42px; white-space: normal; line-height: 1.3; }
+.backup-code {
+  width: 100%; min-height: 132px; resize: vertical; margin-top: 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  color: var(--text); font-family: var(--font-rom); font-size: 12px; line-height: 1.45;
+  padding: 10px; overflow-wrap: anywhere;
+}
+.backup-file-wrap { position: relative; }
+.backup-file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.backup-file-label { cursor: pointer; }
+.backup-file:focus-visible + .backup-file-label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.backup-status { display: none; margin-top: 10px; border-radius: 8px; padding: 10px 11px; font-size: 13.5px; }
+.backup-status.show { display: block; }
+.backup-status.ok { background: var(--accent-soft); color: var(--text); }
+.backup-status.err { border: 1px solid var(--danger); color: var(--danger); background: var(--surface); }
+.backup-confirm {
+  display: none; margin-top: 12px; border: 1px solid var(--accent); border-radius: var(--radius);
+  background: var(--accent-soft); padding: 12px;
+}
+.backup-confirm.show { display: block; }
+.backup-confirm h3 { margin: 0 0 6px; font-size: 16px; }
+.backup-confirm p { margin: 6px 0; font-size: 14px; }
+.backup-summary { display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 8px 0; font-size: 13px; color: var(--dim); }
+.backup-summary b { color: var(--text); }
+@media (max-width: 460px) { .backup-actions { grid-template-columns: 1fr; } }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--dim); margin: 6px 0 12px; }
+.stats b { color: var(--text); font-size: 15px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0; }
+table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+table.tbl th { background: var(--surface-alt); }
+.optbtn {
+  display: block; width: 100%; text-align: left; margin-bottom: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 11px 12px; color: var(--text); font-size: 14px;
+}
+.optbtn.right { border-color: var(--accent); background: var(--accent-soft); }
+.optbtn.wrong { border-color: var(--danger); }
+.buildarea {
+  min-height: 52px; border: 1px dashed var(--border); border-radius: var(--radius);
+  padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
+}
+.errbox {
+  border: 1px solid var(--danger); color: var(--danger); border-radius: var(--radius);
+  padding: 12px; font-size: 14px; background: var(--surface);
+}
+.skel { height: 110px; border-radius: var(--radius); background: var(--surface-alt); margin-bottom: 10px; }
+details.catd > summary { list-style: none; cursor: pointer; }
+details.catd > summary::-webkit-details-marker { display: none; }
+/* ---------- 文法頁收合區塊 ----------
+   四個大區塊（句型／功能詞／講解／練習）預設全部收合，入頁一眼
+   睇晒有咩學，撳標題先展開；教學章節本身再逐節收合。
+   展開／收合即時切換，唔做高度動畫，免捲動跳位。 */
+.gleadrow { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+.gleadrow p.lead { flex: 1; margin: 0; }
+.gleadrow .toggle { flex: none; padding: 0 2px; }
+.gblock { margin-bottom: 8px; scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
+.gblock-head {
+  width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 12px; color: var(--text); font-family: inherit;
+}
+.gblock-head:active { background: var(--surface-alt); }
+.gblock-head:focus-visible, details.gsec > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gblock.open .gblock-head { background: var(--accent-soft); border-color: var(--chip-border); }
+.gstep {
+  flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+}
+.gblock.open .gstep { background: var(--accent); color: var(--on-accent); }
+.gblock-head .grow { flex: 1; min-width: 0; }
+.gblock-t { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.gblock-d { display: block; font-size: 13px; color: var(--dim); line-height: 1.45; margin-top: 1px; }
+.gchev { flex: none; color: var(--dim); display: inline-flex; margin-top: 2px; transition: transform .18s ease; }
+.gchev svg { width: 18px; height: 18px; }
+.gblock.open .gchev, details.gsec[open] > summary .gchev { transform: rotate(90deg); }
+.gblock-body { padding-top: 10px; }
+.gblock-body[hidden] { display: none; }
+.gblock-body > p.lead { font-size: 13.5px; margin-bottom: 8px; }
+.ggroup { font-size: 15px; margin: 14px 0 2px; }
+.ggroup:first-of-type { margin-top: 2px; }
+.ggroup-desc { margin: 0 0 8px; }
+.card.gcard, details.card.gsec { padding: 10px 12px; margin-bottom: 8px; }
+.gcard .detail .exbox:first-child { margin-top: 0; }
+details.gsec > summary { display: flex; align-items: flex-start; gap: 10px; }
+details.gsec > summary .grow { flex: 1; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .gchev { transition: none; } }
+/* ---------- 收藏頁分組 ----------
+   按內容原本分類自動分組，每組一個可收合 details：
+   標題＋數量常駐，撳標題收合／展開嗰組。 */
+details.favgroup { padding: 10px 12px; margin-bottom: 8px; }
+details.favgroup > summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; }
+details.favgroup > summary::-webkit-details-marker { display: none; }
+details.favgroup > summary .grow { flex: 1; min-width: 0; }
+details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
+.favgroup-body { padding-top: 10px; }
+.favgroup-body .card:last-child { margin-bottom: 0; }
+.prose p { margin: 6px 0; font-size: 14px; }
+.prose h4 { font-size: 15px; margin: 12px 0 4px; }
+.prose ul, .prose ol { margin: 6px 0; padding-left: 22px; font-size: 14px; }
+.prose blockquote { margin: 8px 0; padding: 8px 12px; background: var(--surface-alt); border-radius: 8px; font-size: 14px; }
+/* ---------- scrollbar ----------
+   幼身圓角、透明軌道，thumb 單一沉實灰綠色，低調唔搶眼。
+   唔加 hover／active 效果：平時、hover、撳住拖都一模一樣。
+   border 透明邊框係用嚟將 thumb 視覺收幼（10px 槽、4px 實體），
+   同時保留夠大嘅拖拉命中範圍。 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background: var(--scroll-thumb) padding-box;
+}
+/* chip 行橫 scrollbar：手機觸控保持隱藏（原生橫掃＋邊緣淡出已經夠提示，
+   唔好佔位搞到版面移）；有滑鼠嘅裝置先出條 6px 幼 bar，同主 scrollbar 一樣色。 */
+@media (hover: hover) and (pointer: fine) {
+  .chiprow { padding-bottom: 5px; }
+  .chiprow::-webkit-scrollbar { display: block; height: 6px; }
+  .chiprow::-webkit-scrollbar-thumb { border-width: 2px; }
+}
+/* Firefox 冇 ::-webkit-scrollbar，用標準屬性俾返幼身主題色。
+   要包喺 @supports 入面：Chromium 一旦見到 scrollbar-width/color
+   就會忽略上面成套 webkit 樣式，唔好俾佢搶。 */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+  .chiprow { scrollbar-width: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .chiprow { scrollbar-width: thin; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { #drawer.show { animation: none; } }

@@ -24,7 +24,7 @@
      5. 同一份拆解入面唔可以有重複卡（同 th+rom 出現次數
         多過句子入面嗰個詞出現嘅次數）
      6. 內容字串唔可以有 {xxx} 模板佔位符殘留（產生器模板除外，
-        嗰啲係俾 index.html 嘅 fillTemplate 換嘅）
+        嗰啲係俾 assets/js/extras.js 嘅 fillTemplate 換嘅）
      7. meta.json 嘅數字（分類數、每分類句數／詞數、全站統計）
         要同 data/vocab/scenarios/grammar/extras 嘅實際數量對得返
      8. 男女聲男女版齊全：跟切換嘅句子／例句（主句子、句子例句、
@@ -838,7 +838,7 @@ const ROM_EXCEPTIONS = {
    淺色版 --gold 字放喺 --gold-soft 底（未收藏掣）對比要 >= 4.5:1；
    舊值 #8f6214 得 4.49，改 #8a5e13（4.77）。改色之前先計。 */
 {
-  const css = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(ROOT, "assets", "style.css"), "utf8"); /* 2026-12-28 樣式由 index.html 拆去 assets/style.css */
   const light = css.split("@media (prefers-color-scheme: dark)")[0];
   const grab = (name) => { const m = light.match(new RegExp(name + ":\\s*(#[0-9a-fA-F]{6})")); return m && m[1]; };
   const lum = (hex) => {
@@ -847,7 +847,7 @@ const ROM_EXCEPTIONS = {
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   };
   const gold = grab("--gold"), goldSoft = grab("--gold-soft");
-  if (!gold || !goldSoft) bad("index.html 搵唔到淺色版 --gold／--gold-soft，收藏掣對比驗證唔到");
+  if (!gold || !goldSoft) bad("assets/style.css 搵唔到淺色版 --gold／--gold-soft，收藏掣對比驗證唔到");
   else {
     const [hi, lo] = [lum(gold), lum(goldSoft)].sort((a, b) => b - a);
     const ratio = (hi + 0.05) / (lo + 0.05);
@@ -857,7 +857,7 @@ const ROM_EXCEPTIONS = {
     const favOn = css.match(/\.spk\.act-fav\.on\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6}|var\(--on-accent\))/);
     const onAccent = grab("--on-accent");
     const favColor = favOn && (favOn[1].startsWith("#") ? favOn[1] : onAccent);
-    if (!favColor) bad("index.html 搵唔到 .spk.act-fav.on 字色，已收藏掣對比驗證唔到");
+    if (!favColor) bad("assets/style.css 搵唔到 .spk.act-fav.on 字色，已收藏掣對比驗證唔到");
     else {
       const [hi2, lo2] = [lum(favColor), lum(gold)].sort((a, b) => b - a);
       const ratio2 = (hi2 + 0.05) / (lo2 + 0.05);
