@@ -220,7 +220,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 之後改 code 跟呢個邊界，唔好將嘢塞返入 `index.html`：
 
 - `index.html`（約 95 行）：head、header、底部六分頁骨架，同埋
-  載入 `assets/style.css` 同十九份 JS。淨係加新檔案嗰陣先改佢。
+  載入 `assets/style.css` 同二十份 JS。淨係加新檔案嗰陣先改佢。
 - `assets/style.css`：全部樣式。淺色版 `--gold` 對比由
   `tools/validate-data.js` 讀呢份檔把關，改色唔好跌穿 AA。
 - `assets/js/store.js`：boot guard、小工具（`$`／`esc`）、`Prefs`、
@@ -233,11 +233,12 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   `tools/registry-lib.js` 嗰個保持一致。
 - `assets/js/search.js`：主頁＋全站搜尋。
 - `assets/js/pages.js`：句子、詞語、情景、文法頁。
-- 練習九份（2026-12-28 由 4326 行 practice.js 按原 code 次序連續切，
-  串連去檔頭／strict 同原檔逐行一致，listener 綁定次序冇郁；
+- 練習十份（2026-12-28 由 4326 行 practice.js 按原 code 次序連續切做九份，
+  同日加聲調辨音 `practice-tone.js` 做第十份；
   邊項練習改邊份檔一睇名就知，唔好再合返做一份大檔）：
-  `practice-list.js` 練習列表十三張卡＋進度摘要＋重置確認掣＋造句頁入口；
+  `practice-list.js` 練習列表十四張卡＋進度摘要＋重置確認掣＋造句頁入口；
   `practice-games-basic.js` 學習遊戲共用引擎＋認詞配對／聽音揀意思／聽寫拼音；
+  `practice-tone.js` 聲調辨音（用 games-basic 題池，排佢後面）；
   `practice-scenario.js` 情景對話；`practice-order.js` 點餐模擬；
   `practice-shadow.js` 跟讀錄音；`practice-sentence.js` 造句練習動態出題
   （搜尋結果造句卡共用 exerciseHtml，practiceClick 開頁即綁）；
@@ -251,9 +252,9 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 
 載入次序寫死喺 `index.html` 底部（store → speak → data → ui →
 render → search → pages → practice-list → practice-games-basic →
-practice-scenario → practice-order → practice-shadow → practice-sentence →
+practice-tone → practice-scenario → practice-order → practice-shadow → practice-sentence →
 practice-fill-price → practice-daily → practice-mistakes → extras →
-favourites → app），十九份都係
+favourites → app），二十份都係
 普通 classic script、共用全域變數、每份開頭 `"use strict";`，
 唔用 module／import／build 工具（用戶要自己維護得明）。後面嘅
 檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚
@@ -586,10 +587,10 @@ favourites → app），十九份都係
 - **主頁結構同導航次序**（2026-12-28 用戶批准 clean up）：底部六個
   tab 跟學習次序排——主頁 → 詞語 → 句子 → 文法 → 情景 → 練習
   （`#/practice` 淨係列表：今日溫習 → 錯題本 → 每日小挑戰 → 認詞配對 →
-  聽音揀意思 → 數字價錢 → 詞彙測驗 → 填空功能詞 → 造句練習
+  聽音揀意思 → 聲調辨音 → 數字價錢 → 詞彙測驗 → 填空功能詞 → 造句練習
   → 情景對話 → 點餐模擬 → 跟讀錄音 → 聽寫拼音，由易到難，
   每張卡顯示進度摘要，撳入各自一頁（`#/practice/review`／
-  `mistakes`／`daily`／`match`／`listen`／`price`／`quiz`／`fill`／
+  `mistakes`／`daily`／`match`／`listen`／`tone`／`price`／`quiz`／`fill`／
   `exercises`／`scenario`／`order`／`shadow`／`dict`）
   先載嗰項，列表唔預載題池（錯題數字直接讀進度）；
   每個子頁靠 header 返回掣同底 tab「練習」返列表，頁頂唔再放
@@ -615,7 +616,7 @@ favourites → app），十九份都係
   選單唔列 64 個句子分類。新增入口之前先諗佢屬於邊個 tab、
   排喺邊個難度／學習位置，唔好隨意加卡。
 - **錯題本＋間隔重複**（2026-12-28 用戶授權效益優先加）：
-  全部練習（今日溫習唔識掣／每日小挑戰／認詞配對／聽音揀意思／
+  全部練習（今日溫習唔識掣／每日小挑戰／認詞配對／聽音揀意思／聲調辨音／
   數字價錢／詞彙測驗／填空功能詞／造句練習／情景對話／點餐模擬／
   跟讀錄音未識／聽寫拼音）第一次作答答錯或者撳
   「顯示答案」，嗰項入進度 `mb` 欄（`Store.recordMistake`，
@@ -661,7 +662,7 @@ favourites → app），十九份都係
   `refreshProgressBits` 載好後原地更新；舊路遷移嗰陣
   `buildWeakCatsFallback` 用手上 data＋vocab 砌句子／詞語
   部分，情景／文法錯題就老實入未分類數。最弱練習＝
-  `gm` 九項（認詞／聽音／數字價錢／填空／情景對話／
+  `gm` 十項（認詞／聽音／聲調辨音／數字價錢／填空／情景對話／
   點餐／每日小挑戰／跟讀／聽寫）`correct/done` 答啱率，
   **做滿 10 題先入圍**（`WEAK_MIN_DONE`），唔夠就講
   「數據未夠」連做得最多嗰項題數；同答啱率題數多嗰項
@@ -724,6 +725,28 @@ favourites → app），十九份都係
   照還原）。朗讀經 `gameSpeak` 一次撳一次原文，唔加
   padding 唔重讀。搜尋「遊戲／配對／聽音／聽寫／練習」
   要有入口區。
+- **聲調辨音**（2026-12-28 加，`#/practice/tone`，排聽音
+  揀意思之後、數字價錢之前：收窄到淨係分聲調，難過一般
+  聽音；入門先教一對、得兩個選項，又易過聽價錢／填空）：
+  題池由現有詞彙即場砌 minimal pair（單音節拼音去聲調
+  符號後完全一樣、母音長短一樣、聲調同意思都唔同），
+  唔 hardcode、唔作新詞；同一音節同一聲調只留一個代表
+  （mâi 留 ไม่ 唔用 ไหม้、yâa 留 ย่า 唔用 หญ้า），
+  同字多義（ชา 茶／麻痺）、講者性別詞（ฉัน／เค้า）、
+  語氣功能詞（ป่ะ／จะ／ล่ะ 等）、意思太近（นี่／นี้）、
+  外來／口語變體（ไลน์／ไซซ์／เหรอย）全部剔走，名單
+  同原因寫喺 `practice-tone.js` 檔頭，唔好加返。入門
+  先教後考：出示一對詞（拼音＋中文＋聲調名＋朗讀掣，
+  撳先播）聽熟先作答，兩個中文意思揀一個——教嗰陣兩個
+  候選出齊、冇講邊個係答案，唔係俾答案再考；初階成組
+  兩三個聲調、揀意思／揀拼音交替（揀拼音選項淨拼音冇
+  中文解釋）；挑戰唔教直接考、優先三聲調組。每輪 10 題、
+  冇計時唔扣分、入題／換題／重做唔自動播音、顯示答案
+  當未識、重做唔重複計、換一題唔計分。成績 `gm.tone`
+  （key 詞穩定 id `wd:`），答錯入錯題本出處 `tone`，
+  備份驗證收 `tone` 遊戲同出處，舊備份冇當零照還原唔刪
+  現有。詞冇男女版，朗讀 pass 詞原文一次唔加禮貌尾。
+  搜尋「聲調／辨音」要有入口。
 - **情景對話遊戲**（2026-12-28 加，`#/practice/scenario`，
   排造句練習之後、聽寫拼音之前）：題目動態抽情景問答
   （40 情景／232 問／673 答），唔 hardcode、唔作新對話。

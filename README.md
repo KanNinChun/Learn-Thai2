@@ -21,13 +21,13 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 - **文法**：基本句型、實用功能詞、文法講解，
   教點樣自己砌句，唔使死記成句；自我介紹／造句產生器
   喺文法頁最尾。造句練習喺練習頁，文法頁唔重複放入口。
-- **練習**：練習頁係列表，十三項由易到難排，每張卡顯示
+- **練習**：練習頁係列表，十四項由易到難排，每張卡顯示
   進度摘要，撳入去各自一頁先開始嗰項，撳底 tab「練習」
   或者頁頂返回箭咀就返到列表：今日溫習（先溫到期錯題，
   再抽 10 句新句）→ 錯題本 → 每日小挑戰
   （今日 10 題混合練習，連續日數）→ 認詞配對（將
   中文同拼音配返一對）→ 聽音揀意思（聽讀音揀中文）
-  → 數字價錢（聽價錢揀金額、睇金額揀拼音）→ 詞彙測驗
+  → 聲調辨音（同一個音聲調唔同意思就唔同）→ 數字價錢（聽價錢揀金額、睇金額揀拼音）→ 詞彙測驗
   → 填空功能詞（睇中文，將功能詞填返入句）→ 造句練習
   → 情景對話（對方問，你揀啱嘅回覆）→ 點餐模擬
   （一步步砌成個 order）→ 跟讀錄音（聽原句，錄低
@@ -39,7 +39,7 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
   撳「顯示答案」（當未識，隔幾題會再出俾你溫），亦
   可以重做本題或者換一題。全部冇計時、唔扣分，答錯
   隔幾題會再出、下次開遊戲優先溫返，兼且入錯題本：
-  全部練習（今日溫習、每日小挑戰、配對、聽音、數字價錢、
+  全部練習（今日溫習、每日小挑戰、配對、聽音、聲調辨音、數字價錢、
   測驗、填空、造句、情景對話、點餐模擬、跟讀錄音、
   聽寫）
   答錯或者撳「顯示答案」嗰項會入錯題本，同一項只記
@@ -80,6 +80,14 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
   挑戰長句）。錄音淨係留喺部機記憶體，唔上傳、唔
   儲存、唔入備份，換句或者離開頁面即刻刪走；瀏覽器
   唔支援錄音或者冇俾咪權限，照可以聽原句跟住讀。
+  聲調辨音練分聲調：題目直接抽全站詞彙入面「同一個音、
+  淨係聲調唔同」嘅詞（例如 maa 嚟／mǎa 狗／máa 馬、
+  khâao 飯／khǎao 白），唔使另外寫題。入門會先出示一對
+  詞俾你撳朗讀聽熟兩個音有咩唔同，先至播其中一個俾你
+  喺兩個中文意思入面揀；初階出兩三個聲調，揀意思同揀
+  拼音交替；挑戰唔教直接考。答完會講明你聽到邊個聲調、
+  同邊個詞唔好撈亂。入題唔自動出聲，冇計時唔扣分，
+  答錯入錯題本。搜尋打「聲調」搵到入口。
   每日小挑戰每日一組 10 題混合練習（認詞、聽音、數字
   價錢、填空、情景對話、造句，由易到難），同一日入幾
   多次都係同一組題，聽日自動換新一組；中途離開返嚟
@@ -177,8 +185,9 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 | `assets/js/render.js` | 通用卡片（句子／詞語／逐詞拆解）、收藏去重、展開收合 |
 | `assets/js/search.js` | 主頁（連弱項分析面板）同全站搜尋 |
 | `assets/js/pages.js` | 句子、詞語、情景、文法頁 |
-| `assets/js/practice-list.js` | 練習列表（十三張卡、進度摘要）同造句練習頁入口 |
+| `assets/js/practice-list.js` | 練習列表（十四張卡、進度摘要）同造句練習頁入口 |
 | `assets/js/practice-games-basic.js` | 認詞配對／聽音揀意思／聽寫拼音（共用題池同引擎） |
+| `assets/js/practice-tone.js` | 聲調辨音（同音節唔同聲調，先教一對再分辨） |
 | `assets/js/practice-scenario.js` | 情景對話遊戲 |
 | `assets/js/practice-order.js` | 點餐模擬 |
 | `assets/js/practice-shadow.js` | 跟讀錄音 |
@@ -234,13 +243,13 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 - 改外觀（顏色、間距、卡片樣）改 `assets/style.css`；改功能先
   睇上面檔案結構表，入返對應嗰份 `assets/js/*.js` 改，唔好將
   新功能塞返入 `index.html`。
-- 嗰十九份 JS 係普通 script（唔係 module，冇 build 工具），
+- 嗰二十份 JS 係普通 script（唔係 module，冇 build 工具），
   載入次序寫死喺 `index.html` 底部：store → speak → data →
   ui → render → search → pages → practice-list →
-  practice-games-basic → practice-scenario → practice-order →
+  practice-games-basic → practice-tone → practice-scenario → practice-order →
   practice-shadow → practice-sentence → practice-fill-price →
   practice-daily → practice-mistakes → extras → favourites → app。
-  練習按項分咗九份 practice-*.js，改邊項練習就入返嗰份檔。
+  練習按項分咗十份 practice-*.js，改邊項練習就入返嗰份檔。
   後面嘅檔案會用前面定義嘅嘢，唔好調次序；加新檔案要喺
   `index.html` 加 script 標籤，同埋喺 `sw.js` 預載清單加返，
   唔係離線嗰陣會開唔到。

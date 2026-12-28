@@ -29,9 +29,9 @@ function setChrome(route) {
   var title = TITLES[route.head] || "泰文學習";
   if (route.head === "grammar" && route.tail === "patterns") title = "基本句型";
   if (route.head === "grammar" && route.tail === "function-words") title = "實用功能詞";
-  /* 練習十項各自一頁：標題跟嗰項，返回掣一律返練習列表。
+  /* 練習十四項各自一頁：標題跟嗰項，返回掣一律返練習列表。
      未知 tail 落返列表（標題「練習」），返回就返主頁。 */
-  var PRACTICE_TITLES = { review: "今日溫習", mistakes: "錯題本", match: "認詞配對", listen: "聽音揀意思", price: "數字價錢", quiz: "詞彙測驗", fill: "填空功能詞", exercises: "造句練習", scenario: "情景對話", order: "點餐模擬", dict: "聽寫拼音" };
+  var PRACTICE_TITLES = { review: "今日溫習", mistakes: "錯題本", daily: "每日小挑戰", match: "認詞配對", listen: "聽音揀意思", tone: "聲調辨音", price: "數字價錢", quiz: "詞彙測驗", fill: "填空功能詞", exercises: "造句練習", scenario: "情景對話", order: "點餐模擬", shadow: "跟讀錄音", dict: "聽寫拼音" };
   if (route.head === "practice" && PRACTICE_TITLES[route.tail]) title = PRACTICE_TITLES[route.tail];
   $("#hdrTitle").textContent = title;
   var back = $("#backBtn");
