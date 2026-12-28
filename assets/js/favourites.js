@@ -307,7 +307,7 @@ function renderFavorites() {
   }).catch(loadError);
 }
 function renderReview() {
-  /* 到期錯題要對返內容出題（loadMistakeIndex，practice.js），
+  /* 到期錯題要對返內容出題（loadMistakeIndex，practice-mistakes.js），
      跟住先係每日 10 句；錯題載入失敗都唔好拖死成頁，
      下面句子照出，錯題區顯示載入唔到。 */
   Promise.all([loadData(), ensureProgressReady(),

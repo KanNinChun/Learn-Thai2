@@ -401,7 +401,7 @@ var GAME_KEY_RE = /^(wd:w-\d+|gf:f-\d+)$/;
 var SCENARIO_KEY_RE = /^sa:a-\d+$/;
 /* 填空功能詞 key 係出處句子穩定 id（同造句 seen 同一套）；
    數字價錢係生成題，key 係 pr:<金額>（金額本身就係身份，
-   唔靠位置／文字，內容點改都對得返，見 practice.js）。 */
+   唔靠位置／文字，內容點改都對得返，見 practice-fill-price.js）。 */
 var PRICE_KEY_RE = /^pr:\d{1,7}$/;
 /* 點餐模擬 key 係菜式／飲品詞 id（wd:）或者辣度甜度冰度句 id（ph:）；
    跟讀錄音 key 係句子 id（ph:），同一條 regex 收晒。錄音本身唔入備份。 */

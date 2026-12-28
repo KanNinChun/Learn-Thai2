@@ -63,9 +63,13 @@
       <a href="#/practice" data-nav="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>練習</a>
     </nav>
 
-    <!-- 功能邏輯分拆喺 assets/js/（2026-12-28 由呢份檔拆出，行為冇改）。
-         次序唔好調：store → speak → data → ui → render → search →
-         pages → practice → extras → favourites → app，後面嘅檔案靠前面定義嘅嘢。
+    <!-- 功能邏輯分拆喺 assets/js/（2026-12-28 由呢份檔拆出，行為冇改；
+         練習再按項拆做九份 practice-*.js，邊項練習改邊份檔一睇名就知）。
+         次序唔好調：store → speak → data → ui → render → search → pages →
+         practice-list → practice-games-basic → practice-scenario →
+         practice-order → practice-shadow → practice-sentence →
+         practice-fill-price → practice-daily → practice-mistakes →
+         extras → favourites → app，後面嘅檔案靠前面定義嘅嘢。
          邊樣功能改邊份檔，見 README「檔案結構」同 AGENTS.md。 -->
     <script src="assets/js/store.js"></script>
     <script src="assets/js/speak.js"></script>
@@ -74,7 +78,15 @@
     <script src="assets/js/render.js"></script>
     <script src="assets/js/search.js"></script>
     <script src="assets/js/pages.js"></script>
-    <script src="assets/js/practice.js"></script>
+    <script src="assets/js/practice-list.js"></script>
+    <script src="assets/js/practice-games-basic.js"></script>
+    <script src="assets/js/practice-scenario.js"></script>
+    <script src="assets/js/practice-order.js"></script>
+    <script src="assets/js/practice-shadow.js"></script>
+    <script src="assets/js/practice-sentence.js"></script>
+    <script src="assets/js/practice-fill-price.js"></script>
+    <script src="assets/js/practice-daily.js"></script>
+    <script src="assets/js/practice-mistakes.js"></script>
     <script src="assets/js/extras.js"></script>
     <script src="assets/js/favourites.js"></script>
     <script src="assets/js/app.js"></script>
