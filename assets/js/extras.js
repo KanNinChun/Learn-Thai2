@@ -361,8 +361,8 @@ function currentProgressSummary() {
   var q = Store.data().quiz;
   var ex = Store.data().ex || { done: 0, correct: 0 };
   var gm = Store.data().gm || {};
-  var gameDone = ["match", "listen", "dict", "scenario", "fill", "price", "order", "daily", "shadow"].reduce(function (n, id) { return n + ((gm[id] && gm[id].done) || 0); }, 0);
-  var gameCorrect = ["match", "listen", "dict", "scenario", "fill", "price", "order", "daily", "shadow"].reduce(function (n, id) { return n + ((gm[id] && gm[id].correct) || 0); }, 0);
+  var gameDone = ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"].reduce(function (n, id) { return n + ((gm[id] && gm[id].done) || 0); }, 0);
+  var gameCorrect = ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"].reduce(function (n, id) { return n + ((gm[id] && gm[id].correct) || 0); }, 0);
   return {
     learnedPhrases: Store.count("lp"),
     learnedWords: Store.count("lw"),
@@ -373,7 +373,8 @@ function currentProgressSummary() {
     exerciseCorrect: ex.correct,
     gameDone: gameDone,
     gameCorrect: gameCorrect,
-    mistakeTotal: Store.mistakeCounts().total
+    mistakeTotal: Store.mistakeCounts().total,
+    srsTotal: Store.srsCounts().total
   };
 }
 function backupSummaryHtml(s) {
@@ -385,6 +386,7 @@ function backupSummaryHtml(s) {
     "<span>造句 <b>" + (s.exerciseDone || 0) + "</b> 題・答啱 <b>" + (s.exerciseCorrect || 0) + "</b> 題</span>" +
     "<span>遊戲 <b>" + (s.gameDone || 0) + "</b> 題・答啱 <b>" + (s.gameCorrect || 0) + "</b> 題</span>" +
     "<span>錯題本 <b>" + (s.mistakeTotal || 0) + "</b> 項</span>" +
+    "<span>詞彙溫習 <b>" + (s.srsTotal || 0) + "</b> 隻詞</span>" +
     "</div>";
 }
 function formatBackupDate(iso) {
@@ -530,7 +532,8 @@ function renderBackup() {
       exerciseCorrect: s.exerciseCorrect || 0,
       gameDone: s.gameDone || 0,
       gameCorrect: s.gameCorrect || 0,
-      mistakeTotal: s.mistakeTotal || 0
+      mistakeTotal: s.mistakeTotal || 0,
+      srsTotal: s.srsTotal || 0
     };
     var box = document.getElementById("backupConfirm");
     if (!box) return;

@@ -482,7 +482,7 @@ function renderHome(meta) {
     continueHtml() +
     '<section class="card flat weakpanel" id="weakPanel" data-weak-panel aria-label="弱項分析同學習進度">' + weakPanelHtml(meta) + "</section>" +
     '<div class="grid2">' +
-      navCard("#/practice/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
+      navCard("#/practice/review", "今日溫習", "到期錯題同詞彙先溫（每日上限 " + Store.SRS_CAP + " 題），再每日抽 10 句未學／未熟嘅句子出嚟練") +
       navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
       navCard("#/practice", "練習", "每日小挑戰" + (typeof dailyProgressText === "function" ? dailyProgressText() : "") + "；今日溫習、認詞配對、聽音揀意思、測驗、造句同聽寫拼音，由易到難") +
       navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、拆詞、情景、文法同俚語，按分類自動分組，集中練最想講嗰啲") +
@@ -873,9 +873,9 @@ function runSearch(qRaw, meta) {
     /* 練習入口：搜「遊戲／配對／聽音／聽寫／練習」要搵得到
        十四項各自一頁（由易到難同練習列表同一次序），
        唔好有功能但搜尋唔到（同測驗入口同一做法）。 */
-    if (/遊戲|配對|聽音|聽寫|練習|錯題|溫習|情景對話|填空|價錢|數字|點餐|落單|每日|挑戰|跟讀|錄音|聲調|辨音|讀音練習|弱項|學習進度/.test(qRaw)) {
+    if (/遊戲|配對|聽音|聽寫|練習|錯題|溫習|SRS|srs|間隔|到期|詞彙溫習|情景對話|填空|價錢|數字|點餐|落單|每日|挑戰|跟讀|錄音|聲調|辨音|讀音練習|弱項|學習進度/.test(qRaw)) {
       var practiceRows = [
-        ["#/practice/review", "今日溫習", "先溫到期錯題，再每日抽 10 句未學／未熟嘅句子出嚟練"],
+        ["#/practice/review", "今日溫習", "先溫到期錯題同詞彙（學咗嘅詞隔 1、3、7、14 日再溫，每日上限 20 題），再每日抽 10 句未學／未熟嘅句子出嚟練"],
         ["#/", "弱項分析＋學習進度", "主頁面板：邊個分類錯得最多、邊項練習最弱、學習路線去到第幾步，撳入去直接練"],
         ["#/practice/mistakes", "錯題本", "全部練習答錯嘅詞同句，隔 1、3、7、14 日再溫"],
         ["#/practice/daily", "每日小挑戰", "今日 10 題混合練習，由易到難，連續日數"],

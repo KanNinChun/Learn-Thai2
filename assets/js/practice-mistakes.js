@@ -146,8 +146,10 @@ function mbScheduleText(e) {
   return "下次 " + e.due + " 到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
 }
 /* 正解卡（到期溫習答完／錯題本清單共用）：中文＋泰文＋拼音＋
-   朗讀＋收藏。朗讀淨係撳掣先播，入頁／答題一律唔自動出聲。 */
-function mbTeachCardHtml(item, entry) {
+   朗讀＋收藏。朗讀淨係撳掣先播，入頁／答題一律唔自動出聲。
+   noteText 有俾就用嗰句（詞彙溫習嘅排程說明），冇就出錯題
+   出處嗰句。 */
+function mbTeachCardHtml(item, entry, noteText) {
   return '<article class="card gcard game-teach">' +
     '<div class="xs dim" style="font-weight:700">' + esc(item.label || "錯題") + "</div>" +
     '<div class="zh game-zh">' + gText("", item.zh, item.zh_m) + "</div>" +
@@ -156,21 +158,75 @@ function mbTeachCardHtml(item, entry) {
     '<div class="spkrow">' + spkBtn(phraseTh(item), false, "聽讀音", gPair(item)) +
     spkBtn(phraseTh(item), true, null, gPair(item)) +
     (item.favKind ? favBtn(item.favKind, item.favKey) : "") + "</div>" +
-    (entry ? '<p class="note">出處：' + esc(mbSourceText(entry)) + "・錯過 " + entry.wrong +
-      " 次・" + esc(mbScheduleText(entry)) + "</p>" : "") +
+    (noteText ? '<p class="note">' + esc(noteText) + "</p>"
+      : entry ? '<p class="note">出處：' + esc(mbSourceText(entry)) + "・錯過 " + entry.wrong +
+        " 次・" + esc(mbScheduleText(entry)) + "</p>" : "") +
     "</article>";
 }
+function srsScheduleText(e) {
+  if (!e) return "";
+  if (e.grad) return "詞彙溫習：已畢業，唔會再到期";
+  var today = Store.mbToday(0);
+  if (e.due && e.due <= today) return "詞彙溫習：今日到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
+  return "詞彙溫習：下次 " + e.due + " 到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
+}
 
-/* ---------- 到期錯題溫習（今日溫習最頂） ---------- */
-var mbReview = null; /* { queue, total, done, skipped, cur } */
-function mbStartReview() {
-  var keys = mbDueKeys();
-  var resolvable = keys.filter(function (k) { return !!mbEntryOf(k); });
+/* ---------- 到期溫習（今日溫習最頂：錯題＋詞彙 SRS） ----------
+   一條隊、一個每日上限（Store.SRS_CAP）：錯題本到期排最前
+   （逾期耐嘅先），跟住詞彙溫習到期舊詞（逾期耐嘅先），
+   最後新入池未溫過嘅詞。今日到期多過上限，餘下嘅聽日
+   再溫（畫面寫明數量，唔會無聲消失）；今日已經溫咗幾多
+   題持久化記住（srsDay），離開再入唔會重置上限。溫滿
+   上限之後用戶可以自己撳「再溫多一輪」超出上限，唔會
+   一入頁就塞幾百題俾人。 */
+var mbReview = null; /* { queue, total, done, skipped, cur, dueTotal, mbDue, srsDue, overflow, extra } */
+function mbStartReview(extra) {
+  var mbKeys = mbDueKeys();
+  var srsKeys = Store.srsDueKeys();
+  var all = mbKeys.map(function (k) { return { key: k, src: "mb" }; })
+    .concat(srsKeys.map(function (k) { return { key: k, src: "srs" }; }))
+    .filter(function (it) { return !!mbEntryOf(it.key); });
+  var skipped = (mbKeys.length + srsKeys.length) - all.length;
+  var cap = Store.reviewCapStatus();
+  var limit = extra ? all.length : cap.remaining;
+  var queue = all.slice(0, limit);
   mbReview = {
-    queue: resolvable.slice(), total: resolvable.length, done: 0,
-    skipped: keys.length - resolvable.length, cur: null
+    queue: queue, total: queue.length, done: 0,
+    skipped: skipped, cur: null,
+    dueTotal: all.length,
+    mbDue: all.filter(function (it) { return it.src === "mb"; }).length,
+    srsDue: all.filter(function (it) { return it.src === "srs"; }).length,
+    overflow: all.length - queue.length,
+    cap: cap.cap, doneToday: cap.doneToday, extra: !!extra
   };
   mbNextQuestion();
+}
+/* 詞彙溫習題型輪換（唔好次次同一種考法）：睇中文揀拼音 →
+   睇泰文揀意思 → 聽音揀意思，按詞 hash＋答啱次數定，
+   同一隻詞同一級永遠同一種題型，升級先換，refresh 唔跳。
+   拼音選項冇中文解釋；中文淨係喺中文本身係答案嗰陣先出。 */
+var SRS_FORMS = ["rom", "meaning", "listen"];
+function srsFormOf(key) {
+  var e = (Store.data().srs || {})[key];
+  var n = Store.srsHash(key) + (e ? e.right : 0);
+  return SRS_FORMS[n % SRS_FORMS.length];
+}
+function srsMeaningOptions(item) {
+  var opts = [{
+    id: item.key, right: true,
+    labelHtml: item.zh && item.zh.length <= 10
+      ? gText("", item.zh, item.zh_m) : esc(item.core)
+  }];
+  var usedCore = {};
+  usedCore[item.core] = 1;
+  gameShuffle((gamePool || []).filter(function (it) {
+    return it.key !== item.key && it.core !== item.core;
+  })).forEach(function (it) {
+    if (opts.length >= 4 || usedCore[it.core]) return;
+    usedCore[it.core] = 1;
+    opts.push({ id: it.key, right: false, labelHtml: esc(gameLabel(it)) });
+  });
+  return gameShuffle(opts);
 }
 function mbMakeOptions(item) {
   if (item.kind === "price") {
@@ -216,10 +272,13 @@ function mbNextQuestion() {
     mbRenderReview();
     return;
   }
-  var key = mbReview.queue[0];
-  var item = mbEntryOf(key);
+  var head = mbReview.queue[0];
+  var item = mbEntryOf(head.key);
+  var form = head.src === "srs" ? srsFormOf(head.key) : "mb";
   mbReview.cur = {
-    key: key, item: item, options: mbMakeOptions(item),
+    key: head.key, src: head.src, form: form, item: item,
+    options: (form === "meaning" || form === "listen")
+      ? srsMeaningOptions(item) : mbMakeOptions(item),
     picked: null, result: null, counted: false, redoAttempt: false
   };
   mbRenderReview();
@@ -228,67 +287,104 @@ function mbRenderReview() {
   var box = document.getElementById("mbReviewBox");
   if (!box || !mbReview) return;
   var c = Store.mistakeCounts();
+  var sc = Store.srsCounts();
+  var capLine = "今日到期 " + mbReview.dueTotal + " 項（錯題 " + mbReview.mbDue +
+    "・詞彙 " + mbReview.srsDue + "），溫習上限每日 " + mbReview.cap + " 題" +
+    (mbReview.doneToday ? "，今日已經溫咗 " + mbReview.doneToday + " 題" : "") +
+    (mbReview.overflow
+      ? "；今次溫 " + mbReview.total + " 題，餘下 " + mbReview.overflow + " 項聽日再溫"
+      : "");
   if (!mbReview.total) {
-    box.innerHTML = '<div class="card flat"><div class="zh">到期錯題</div>' +
-      '<p class="note">' + (c.total
-        ? "今日冇到期錯題。錯題本有 " + c.upcoming + " 項未到期、" + c.grad + " 項已畢業，到期嗰日會喺呢度出。"
-        : "錯題本係空嘅。練習答錯或者撳「顯示答案」，嗰項會入錯題本，隔 1、3、7、14 日再出俾你溫。") +
+    box.innerHTML = '<div class="card flat"><div class="zh">到期溫習</div>' +
+      '<p class="note">' + (mbReview.dueTotal
+        ? capLine + "。今日已經溫滿上限，餘下嘅聽日會再出；想而家溫埋可以撳下面再溫多一輪。"
+        : "今日冇到期嘢要溫。錯題本有 " + c.upcoming + " 項未到期、" + c.grad +
+          " 項已畢業；詞彙溫習池有 " + sc.upcoming + " 隻詞未到期、" + sc.grad +
+          " 隻已畢業。標記學咗嘅詞同遊戲答啱嘅詞會自動入詞彙溫習池，隔 1、3、7、14 日再出俾你溫。") +
       (mbReview.skipped ? "另有 " + mbReview.skipped + " 項內容已經更新、顯示唔到，去錯題本可以移除。" : "") +
-      '</p><div class="spkrow"><a class="spk plain" href="#/practice/mistakes" style="text-decoration:none">睇錯題本</a></div></div>';
+      '</p><div class="spkrow">' +
+      (mbReview.dueTotal
+        ? '<button class="spk speak" data-mb-extra>再溫多一輪（超出今日上限）</button>'
+        : "") +
+      '<a class="spk plain" href="#/practice/mistakes" style="text-decoration:none">睇錯題本</a></div></div>';
     return;
   }
   var pct = Math.round(mbReview.done / mbReview.total * 100);
   var html = '<div class="ex-panel"><div class="exprogress">' +
     '<div class="exprogress-row"><div class="exprogress-text" role="status">' +
-    '<span class="exround">到期錯題 <b>' + mbReview.done + " / " + mbReview.total + "</b> 題</span>" +
-    '<span class="exround-sub">' + (mbReview.cur ? "答啱升級，答錯聽日再溫" : "★ 今日到期錯題溫晒！") + "</span></div></div>" +
-    '<div class="exbar' + (mbReview.cur ? "" : " full") + '" role="progressbar" aria-label="到期錯題溫習進度" aria-valuemin="0" aria-valuemax="' +
+    '<span class="exround">到期溫習 <b>' + mbReview.done + " / " + mbReview.total + "</b> 題</span>" +
+    '<span class="exround-sub">' + (mbReview.cur ? "答啱升級，答錯聽日再溫" : "★ 今次到期溫習做晒！") + "</span></div></div>" +
+    '<div class="exbar' + (mbReview.cur ? "" : " full") + '" role="progressbar" aria-label="到期溫習進度" aria-valuemin="0" aria-valuemax="' +
     mbReview.total + '" aria-valuenow="' + mbReview.done + '"><span style="width:' + pct + '%"></span></div>' +
-    '<div class="exprogress-total">錯題本：到期 ' + c.due + " 項・未到期 " + c.upcoming + " 項・已畢業 " + c.grad + " 項" +
+    '<div class="exprogress-total">' + esc(capLine) +
+    "。錯題本到期 " + c.due + " 項・詞彙溫習池 " + sc.total + " 隻詞（到期 " + sc.due +
+    "・未到期 " + sc.upcoming + "・已畢業 " + sc.grad + "）" +
     (mbReview.skipped ? "・" + mbReview.skipped + " 項內容已更新顯示唔到" : "") + "</div></div></div>";
   if (!mbReview.cur) {
-    html += '<div class="card flat"><div class="zh">今日到期錯題溫晒！</div>' +
-      '<p class="note">答啱嘅已經排咗下次到期日，答錯嘅聽日會再出。下面係今日嘅 10 句新句。</p></div>';
+    html += '<div class="card flat"><div class="zh">今次到期溫習做晒！</div>' +
+      '<p class="note">答啱嘅已經排咗下次到期日，答錯嘅入咗錯題本聽日再出。' +
+      (mbReview.overflow
+        ? "今日到期仲有 " + mbReview.overflow + " 項超出上限，聽日會再出；想而家溫埋可以撳下面再溫多一輪。"
+        : "下面係今日嘅 10 句新句。") +
+      '</p>' + (mbReview.overflow
+        ? '<div class="spkrow"><button class="spk speak" data-mb-extra>再溫多一輪（超出今日上限）</button></div>'
+        : "") + "</div>";
     box.innerHTML = html;
     return;
   }
   var cur = mbReview.cur, item = cur.item;
-  var prompt = item.kind === "quiz" ? item.questionZh
-    : item.kind === "price" ? "「" + item.zh + "」嘅拼音係邊個？"
-    : item.kind === "word" ? "「" + (item.zh && item.zh.length <= 10 ? item.zh : item.core) + "」嘅拼音係邊個？"
-    : gText("", item.zh, item.zh_m);
-  var promptHtml = item.kind === "sentence"
-    ? '<div class="zh" style="margin:4px 0 8px">' + prompt + "</div>" +
-      '<p class="note" style="margin:0 0 8px">揀返啱嘅泰文句子（拼音）：</p>'
-    : '<div class="zh" style="margin:4px 0 8px">' + esc(prompt) + "</div>";
+  var promptHtml;
+  if (cur.form === "listen") {
+    /* 聽音揀意思：入題唔自動播音，撳「聽讀音」先播詞原文一次 */
+    promptHtml = '<div class="zh" style="margin:4px 0 8px">聽讀音，揀返啱嘅中文意思：</div>' +
+      '<div class="spkrow" style="margin:0 0 8px">' +
+      spkBtn(phraseTh(item), false, "聽讀音", gPair(item)) +
+      spkBtn(phraseTh(item), true, null, gPair(item)) + "</div>";
+  } else if (cur.form === "meaning") {
+    promptHtml = '<div class="zh" style="margin:4px 0 8px">呢個詞係咩意思？</div>' +
+      gThHtml(item) + gRomHtml(item);
+  } else if (item.kind === "sentence") {
+    promptHtml = '<div class="zh" style="margin:4px 0 8px">' + gText("", item.zh, item.zh_m) + "</div>" +
+      '<p class="note" style="margin:0 0 8px">揀返啱嘅泰文句子（拼音）：</p>';
+  } else {
+    var prompt = item.kind === "quiz" ? item.questionZh
+      : item.kind === "price" ? "「" + item.zh + "」嘅拼音係邊個？"
+      : "「" + (item.zh && item.zh.length <= 10 ? item.zh : item.core) + "」嘅拼音係邊個？";
+    promptHtml = '<div class="zh" style="margin:4px 0 8px">' + esc(prompt) + "</div>";
+  }
   var optsHtml = cur.options.map(function (o) {
     var cls = "optbtn game-opt";
     if (cur.result) {
       if (o.right) cls += " right";
       else if (cur.picked === o.id) cls += " wrong";
     }
-    var label = (Prefs.showThai ? gText("th", o.th, o.th_m) + " " : "") +
-      gText("romline rom", o.rom, o.rom_m) +
-      (cur.result && item.kind === "quiz" ? '<div class="small dim">' + esc(o.zh || "") + "</div>" : "");
+    var label = o.labelHtml ? o.labelHtml
+      : (Prefs.showThai ? gText("th", o.th, o.th_m) + " " : "") +
+        gText("romline rom", o.rom, o.rom_m) +
+        (cur.result && item.kind === "quiz" ? '<div class="small dim">' + esc(o.zh || "") + "</div>" : "");
     return '<button class="' + cls + '" data-mb-opt="' + esc(o.id) + '"' +
       (cur.result ? " disabled" : "") + ">" + label + "</button>";
   }).join("");
   var resultHtml = "";
   if (cur.result) {
-    var entry = (Store.data().mb || {})[cur.key];
+    var mbEntry = (Store.data().mb || {})[cur.key];
+    var srsEntry = (Store.data().srs || {})[cur.key];
+    var sched = mbEntry || srsEntry;
     var msg = cur.result === "revealed"
-      ? "唔識唔緊要，睇下正解跟讀一次；呢項當未識，聽日會再出。"
+      ? "唔識唔緊要，睇下正解跟讀一次；呢項當未識，入咗錯題本聽日會再出。"
       : cur.result === "right"
         ? (cur.redoAttempt ? "重做答啱！排程照第一次作答計，唔會重複升級。"
-          : entry && entry.grad ? "啱晒，呢項畢業啦，唔會再到期！"
-          : "啱晒！下次 " + (entry ? entry.due : "") + " 再溫。")
-        : "未啱，睇下正解，呢項聽日會再出俾你溫。";
+          : sched && sched.grad ? "啱晒，呢項畢業啦，唔會再到期！"
+          : "啱晒！下次 " + (sched ? sched.due : "") + " 再溫。")
+        : "未啱，睇下正解，呢項入咗錯題本聽日會再出俾你溫。";
     resultHtml = '<p style="font-weight:700;color:' +
       (cur.result === "right" ? "var(--accent)" : "var(--danger)") +
-      ';margin:8px 0 0" role="status">' + esc(msg) + "</p>" + mbTeachCardHtml(item, entry);
+      ';margin:8px 0 0" role="status">' + esc(msg) + "</p>" +
+      mbTeachCardHtml(item, mbEntry, srsEntry && !mbEntry ? srsScheduleText(srsEntry) : null);
   }
   html += '<article class="card gcard"><div class="xs dim" style="font-weight:700">' +
-    esc(item.label || "錯題") + "・到期錯題第 " + (mbReview.done + 1) + " 題</div>" +
+    esc(item.label || "錯題") + "・" + (cur.src === "srs" ? "詞彙溫習" : "到期錯題") +
+    "第 " + (mbReview.done + 1) + " 題</div>" +
     promptHtml + optsHtml + resultHtml +
     '<div class="spkrow">' +
     (cur.result
@@ -311,6 +407,7 @@ function mbAnswer(right, revealed) {
   }
   cur.counted = true;
   cur.result = revealed ? "revealed" : right ? "right" : "wrong";
+  Store.markReviewDone(); /* 今日上限計數：第一次作答先計，重做唔重複 */
   if (!Store.recordMistake(cur.key, "review", right && !revealed)) {
     toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
   }
@@ -322,7 +419,7 @@ var mbListState = { confirmRemove: null, confirmClear: false };
 function renderMistakesPage() {
   mbListState = { confirmRemove: null, confirmClear: false };
   viewEl().innerHTML = '<h2 class="page">錯題本</h2>' +
-    '<p class="lead">全部練習答錯或者撳「顯示答案」嘅詞同句都喺呢度，同一項只記一次。排程：答錯聽日到期，到期答啱先升級（隔 1 → 3 → 7 → 14 日），14 日嗰次再答啱就畢業；未到期答啱唔升級，再答錯就重置聽日。</p>' +
+    '<p class="lead">全部練習答錯或者撳「顯示答案」嘅詞同句都喺呢度，同一項只記一次。排程：答錯聽日到期，到期答啱先升級（隔 1 → 3 → 7 → 14 日），14 日嗰次再答啱就畢業；未到期答啱唔升級，再答錯就重置聽日。學咗但未答錯嘅詞唔喺呢度，喺今日溫習嘅詞彙溫習池到期出題；嗰邊答錯先會搬入嚟錯題本，同一隻詞唔會兩邊同時到期。</p>' +
     '<div id="mbListBox"><div class="skel"></div><p class="dim small" style="text-align:center">載入緊錯題…</p></div>';
   loadMistakeIndex().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "mistakes") return;
@@ -426,6 +523,11 @@ function mistakeClick(ev) {
     toast(savedU
       ? { type: "info", title: "已入錯題本", detail: "呢句聽日會喺今日溫習到期錯題再出俾你溫。" }
       : { type: "error", title: "儲存唔到", detail: "瀏覽器唔俾存進度，今次記錄閂咗會唔見。" });
+    return;
+  }
+  if (route.tail === "review" && ev.target.closest("[data-mb-extra]")) {
+    /* 用戶自己揀超出今日上限再溫一輪，唔係一入頁塞俾人 */
+    mbStartReview(true);
     return;
   }
   if (route.tail === "review" && mbReview && mbReview.cur) {

@@ -717,6 +717,13 @@ document.addEventListener("click", function (ev) {
   var keys = [key].concat(FAV_DUP[dupKind + ":" + key] || []);
   /* 內容相同嘅重複條目一齊開／關，唔好重複收藏 */
   keys.slice(1).forEach(function (k) { Store.set(kind, k, on); });
+  /* 詞彙全量 SRS：標記學咗即入詞彙溫習池（聽日到期，
+     重複條目淨係一個代表 key 入池）；取消學咗移出池。
+     已經喺錯題本嘅詞唔重複入池（單一排程，見 store.js）。 */
+  if (kind === "lw") {
+    if (on) { if (Store.enrollSrs(key, 1)) Store.save(); }
+    else Store.dropSrs(key);
+  }
   keys.forEach(function (k) {
     $all('[data-' + kind + '="' + k + '"]').forEach(function (x) {
       if (kind === "lp" || kind === "lw") {

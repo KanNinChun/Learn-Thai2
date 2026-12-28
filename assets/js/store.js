@@ -112,13 +112,38 @@ var Store = (function () {
   var MB_SOURCES = ["review", "match", "listen", "tone", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
   var MB_INTERVALS = [1, 3, 7, 14];
   var freshMistakes = function () { return {}; };
+  /* 詞彙全量 SRS（2026-12-28 加）：學咗嘅詞全部入間隔重複，
+     唔係淨係答錯嗰啲。入池訊號（精確定義，唔估）：
+     (1) lw 標記學咗嘅詞（wd:）；(2) 遊戲入面答啱過嘅詞
+     （gm seen 有、任何遊戲 wrong 都冇，wd:／gf:）。
+     已學句子（lp）入面嘅拆解詞唔入池：標記一句學咗唔等於
+     入面每隻功能詞都識，而且拆解詞冇穩定 id；嗰啲詞標記
+     學咗或者遊戲答啱嗰陣自然入池，句子本身照舊經每日
+     10 句同錯題本循環。
+     【單一排程權威】同一隻詞同一時間淨係喺一個排程：
+     錯題本 mb（答錯過，優先級最高）或者詞彙溫習 srs，
+     唔會兩邊同時到期。recordMistake 係唯一入口：答錯
+     即刻由 srs 搬去 mb（刪 srs 記錄、mb 重置聽日到期）；
+     答啱喺邊個排程就跟邊個升級；唔喺任何排程嘅詞答啱
+     就入 srs（聽日到期）。間隔同錯題本一樣 1 → 3 → 7 →
+     14 日，14 日嗰次答啱畢業；未到期答啱唔升級。
+     內容相同嘅重複條目（同泰文＋同意思、唔同 id）淨係用
+     一個代表 key（同組最細嗰個）入池，唔會同一隻詞出
+     兩次題。後加欄位 srs／srsSeeded／srsDay：舊記錄冇就
+     當未種子，開站 ensureProgressReady 之後 seedSrs()
+     一次過將現有已學詞分散種子（見 seedSrs），唔升版本。 */
+  var SRS_CAP = 20; /* 今日溫習每日上限（錯題＋詞彙合計） */
+  var SRS_SEED_SPREAD_DAYS = 14; /* 舊已學詞種子分散幾多日 */
+  var SRS_KEY_RE = /^(wd:w-\d+|gf:f-\d+)$/;
+  var freshSrs = function () { return {}; };
+  var freshSrsDay = function () { return { date: "", done: 0 }; };
   function mbToday(offsetDays) {
     var d = new Date();
     d.setDate(d.getDate() + (offsetDays || 0));
     var m = d.getMonth() + 1, day = d.getDate();
     return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
   }
-  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz(), ex: freshExercise(), gm: freshGames(), mb: freshMistakes() }; };
+  var freshData = function () { return { v: PROGRESS_VERSION, lp: {}, lw: {}, fp: {}, fw: {}, fx: {}, last: null, quiz: freshQuiz(), ex: freshExercise(), gm: freshGames(), mb: freshMistakes(), srs: freshSrs(), srsSeeded: 0, srsDay: freshSrsDay() }; };
   var data = freshData();
   /* 防呆：逐個欄位驗證形狀，壞咗嗰個就回復預設，唔好成份資料唔要 */
   function saneMap(x) {
@@ -248,6 +273,43 @@ var Store = (function () {
     }
     return out;
   }
+  /* 詞彙溫習防呆：同錯題本一樣逐條驗形狀，壞咗嗰條唔要。
+     new=1 係入池之後未溫過（排隊嗰陣排喺到期舊詞之後）。 */
+  function saneSrsEntry(x) {
+    if (!x || typeof x !== "object" || Object.prototype.toString.call(x) !== "[object Object]") return null;
+    var stage = Math.floor(+x.stage);
+    if (!isFinite(stage) || stage < 0) stage = 0;
+    if (stage > MB_INTERVALS.length - 1) stage = MB_INTERVALS.length - 1;
+    return {
+      stage: stage,
+      due: (typeof x.due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.due)) ? x.due : "",
+      grad: x.grad ? 1 : 0,
+      wrong: isFinite(+x.wrong) && +x.wrong > 0 ? Math.floor(+x.wrong) : 0,
+      right: isFinite(+x.right) && +x.right > 0 ? Math.floor(+x.right) : 0,
+      last: (typeof x.last === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.last)) ? x.last : "",
+      isNew: x.isNew ? 1 : 0
+    };
+  }
+  function saneSrs(x) {
+    var out = {};
+    if (x && typeof x === "object" && Object.prototype.toString.call(x) === "[object Object]") {
+      Object.keys(x).forEach(function (k) {
+        if (!SRS_KEY_RE.test(k)) return;
+        var e = saneSrsEntry(x[k]);
+        if (e) out[k] = e;
+      });
+    }
+    return out;
+  }
+  function saneSrsDay(x) {
+    var out = freshSrsDay();
+    if (x && typeof x === "object" &&
+        typeof x.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.date)) {
+      out.date = x.date;
+      if (isFinite(+x.done) && +x.done > 0) out.done = Math.floor(+x.done);
+    }
+    return out;
+  }
   /* 舊記錄冇 mb：用 gm 三個遊戲嘅 wrong 清單做種子，
      今日到期俾用戶溫返，唔好舊錯題無聲消失。 */
   function seedMistakesFromGames(gm) {
@@ -275,6 +337,12 @@ var Store = (function () {
         /* 舊記錄冇 mb：由 gm wrong 種子入嚟；有 mb（包括空
            物件，用戶清過錯題本）就照用，唔好種子返出嚟。 */
         data.mb = (p.mb === undefined) ? seedMistakesFromGames(data.gm) : saneMistakes(p.mb);
+        /* 詞彙溫習後加欄：舊記錄冇 srs 就當空、未種子，
+           ensureProgressReady 之後 seedSrs() 先種（要等
+           重複條目對照登記好，先唔會同一隻詞入兩次池）。 */
+        data.srs = saneSrs(p.srs);
+        data.srsSeeded = p.srsSeeded ? 1 : 0;
+        data.srsDay = saneSrsDay(p.srsDay);
         if (p.last && typeof p.last === "object" && typeof p.last.hash === "string") {
           data.last = { hash: p.last.hash, label: typeof p.last.label === "string" ? p.last.label : "" };
         }
@@ -374,20 +442,166 @@ var Store = (function () {
     data.ex = freshExercise();
     return save();
   }
-  /* 錯題本記一次作答（全部練習共用，呼叫方負責「第一次
-     作答先記」，重做唔好再叫，唔係會重複計）：
-     - 答錯／顯示答案：入本或者重置排程，聽日到期。
-     - 答啱：本入面有、未畢業、而且已經到期，先升級
-       （1 → 3 → 7 → 14 日，14 日嗰次答啱畢業）；
-       未到期答啱淨係記 right，排程唔郁，唔俾同一日刷。
-     - 唔喺本入面答啱：唔入本，冇事發生。
+  /* ---------- 詞彙全量 SRS（排程規則見上面 SRS 註解） ---------- */
+  /* 內容相同嘅重複條目兄弟 key（FAV_DUP 喺 render.js 登記，
+     開站 ensureProgressReady 之後先齊；未登記嗰陣當冇兄弟，
+     種子嗰陣唔會行到呢度未登記就種）。wd 詞跟 fw 組，
+     gf 功能詞跟 fx 組。 */
+  function srsSiblings(key) {
+    if (typeof FAV_DUP === "undefined") return [];
+    return FAV_DUP["fw:" + key] || FAV_DUP["fx:" + key] || [];
+  }
+  /* 代表 key：同組最細嗰個，同收藏計數 favCountOf 同一規則，
+     令同一隻詞全站淨係一個排程身份。 */
+  function srsCanonical(key) {
+    var best = key;
+    srsSiblings(key).forEach(function (k) { if (k < best) best = k; });
+    return best;
+  }
+  /* 呢隻詞（連兄弟）喺 srs 入面用邊個 key 排緊程，冇就 null */
+  function findSrsKey(key) {
+    if (!data.srs) data.srs = freshSrs();
+    if (data.srs[key]) return key;
+    var sibs = srsSiblings(key);
+    for (var i = 0; i < sibs.length; i++) if (data.srs[sibs[i]]) return sibs[i];
+    return null;
+  }
+  function inMistakeBook(key) {
+    if (!data.mb) data.mb = freshMistakes();
+    if (data.mb[key]) return true;
+    return srsSiblings(key).some(function (k) { return !!data.mb[k]; });
+  }
+  /* 確定性 hash（djb2）：種子分散同題型輪換用，同一隻詞
+     永遠同一個數，唔靠 Math.random，refresh 唔會跳。 */
+  function srsHash(key) {
+    var h = 5381;
+    for (var i = 0; i < key.length; i++) h = ((h << 5) + h + key.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  /* 入池一隻詞：已經喺 mb／srs（連兄弟）就唔重複入。
+     dueOffset 日後到期；新入池 isNew=1，第一次作答先清。 */
+  function enrollSrs(key, dueOffset) {
+    if (!SRS_KEY_RE.test(key || "")) return false;
+    if (!data.srs) data.srs = freshSrs();
+    if (findSrsKey(key) || inMistakeBook(key)) return false;
+    data.srs[srsCanonical(key)] = {
+      stage: 0, due: mbToday(dueOffset), grad: 0,
+      wrong: 0, right: 0, last: "", isNew: 1
+    };
+    return true;
+  }
+  /* 開站種子（淨係行一次，srsSeeded 旗記住）：將現有已學詞
+     全部入池，但到期日按 id hash 分散喺未來 14 日，
+     唔會第一日就幾百隻詞一齊到期塞爆今日溫習。
+     之後新學嘅詞經標記學咗／遊戲答啱即時入池（聽日到期），
+     唔使再種子；取消學咗移出池之後唔會俾種子加返。 */
+  function seedSrs() {
+    if (!data.srs) data.srs = freshSrs();
+    if (!data.mb) data.mb = freshMistakes();
+    /* 單一排程修復：萬一同一隻詞兩邊都有（舊備份合併、
+       手改記錄），錯題本優先，srs 嗰邊刪走。 */
+    var changed = false;
+    Object.keys(data.srs).forEach(function (k) {
+      if (inMistakeBook(k)) { delete data.srs[k]; changed = true; }
+    });
+    if (data.srsSeeded) { if (changed) save(); return changed; }
+    var pool = {};
+    Object.keys(data.lw || {}).forEach(function (k) {
+      if (SRS_KEY_RE.test(k)) pool[srsCanonical(k)] = 1;
+    });
+    var wrongAnywhere = {};
+    GAME_IDS.forEach(function (id) {
+      var g = (data.gm && data.gm[id]) || {};
+      Object.keys(g.wrong || {}).forEach(function (k) { wrongAnywhere[k] = 1; });
+    });
+    GAME_IDS.forEach(function (id) {
+      var g = (data.gm && data.gm[id]) || {};
+      Object.keys(g.seen || {}).forEach(function (k) {
+        if (SRS_KEY_RE.test(k) && !wrongAnywhere[k]) pool[srsCanonical(k)] = 1;
+      });
+    });
+    Object.keys(pool).forEach(function (k) {
+      if (enrollSrs(k, srsHash(k) % SRS_SEED_SPREAD_DAYS)) changed = true;
+    });
+    data.srsSeeded = 1;
+    save();
+    return true;
+  }
+  /* 取消學咗：移出詞彙溫習池（連兄弟 key）。錯題本唔郁——
+     答錯過嘅詞就算取消學咗都要溫返。 */
+  function dropSrs(key) {
+    if (!data.srs) data.srs = freshSrs();
+    var changed = false;
+    [key].concat(srsSiblings(key)).forEach(function (k) {
+      if (data.srs[k]) { delete data.srs[k]; changed = true; }
+    });
+    if (changed) save();
+    return changed;
+  }
+  /* 詞彙溫習統計：到期／未到期／已畢業，練習列表同溫習頁用 */
+  function srsCounts() {
+    var today = mbToday(0), due = 0, upcoming = 0, grad = 0;
+    var srs = data.srs || {};
+    Object.keys(srs).forEach(function (k) {
+      var e = srs[k];
+      if (e.grad) grad += 1;
+      else if (e.due && e.due <= today) due += 1;
+      else upcoming += 1;
+    });
+    return { due: due, upcoming: upcoming, grad: grad, total: due + upcoming + grad };
+  }
+  /* 到期詞彙排隊次序：溫過嘅舊詞先（逾期最耐排最前），
+     新入池未溫過嘅排最後（同樣逾期耐嘅先）。錯題本到期
+     喺成條隊更前（practice-mistakes 砌隊嗰陣排）。 */
+  function srsDueKeys() {
+    var today = mbToday(0);
+    var srs = data.srs || {};
+    return Object.keys(srs).filter(function (k) {
+      var e = srs[k];
+      return !e.grad && e.due && e.due <= today;
+    }).sort(function (a, b) {
+      var ea = srs[a], eb = srs[b];
+      if (!!ea.isNew !== !!eb.isNew) return ea.isNew ? 1 : -1;
+      if (ea.due !== eb.due) return ea.due < eb.due ? -1 : 1;
+      return a < b ? -1 : 1;
+    });
+  }
+  /* 今日溫習上限狀態：今日已溫幾多（srsDay 持久化，
+     中途離開再入唔會重置上限）、仲可以溫幾多。 */
+  function reviewCapStatus() {
+    var today = mbToday(0);
+    var done = (data.srsDay && data.srsDay.date === today) ? data.srsDay.done : 0;
+    return { cap: SRS_CAP, doneToday: done, remaining: Math.max(0, SRS_CAP - done) };
+  }
+  function markReviewDone() {
+    var today = mbToday(0);
+    if (!data.srsDay || data.srsDay.date !== today) data.srsDay = { date: today, done: 0 };
+    data.srsDay.done += 1;
+    return save();
+  }
+  /* 記一次作答（全部練習共用，呼叫方負責「第一次作答先記」，
+     重做唔好再叫，唔係會重複計）。呢度係錯題本＋詞彙溫習
+     嘅單一排程入口（見上面 SRS 註解）：
+     - 答錯／顯示答案：入錯題本或者重置排程，聽日到期；
+       原本喺詞彙溫習池嘅詞即刻搬走（刪 srs 記錄），
+       唔會兩邊同時排程。
+     - 答啱：喺錯題本就跟錯題本升級，喺詞彙溫習池就跟
+       詞彙溫習升級——都係到期先升級（1 → 3 → 7 → 14 日，
+       14 日嗰次答啱畢業），未到期答啱淨係記 right，
+       排程唔郁，唔俾同一日刷畢業。
+     - 唔喺任何排程答啱一隻詞（wd:／gf:）：入詞彙溫習池，
+       聽日到期——遊戲答啱過嘅詞全部要溫返，唔係淨係錯嗰啲。
+       句子／情景等非詞彙答啱唔入池，冇事發生。
      返 save() 結果，存唔到呼叫方要提示。 */
   function recordMistake(key, source, right) {
     if (!key) return true;
     if (!data.mb) data.mb = freshMistakes();
+    if (!data.srs) data.srs = freshSrs();
     var today = mbToday(0);
     var e = data.mb[key];
     if (!right) {
+      var srsKey = findSrsKey(key);
+      if (srsKey) delete data.srs[srsKey];
       if (!e) e = data.mb[key] = { stage: 0, due: "", grad: 0, wrong: 0, right: 0, src: {}, last: "" };
       e.stage = 0;
       e.grad = 0;
@@ -397,20 +611,43 @@ var Store = (function () {
       if (MB_SOURCES.indexOf(source) >= 0) e.src[source] = 1;
       return save();
     }
-    if (!e) return true;
-    e.right += 1;
-    e.last = today;
-    if (MB_SOURCES.indexOf(source) >= 0) e.src[source] = 1;
-    if (!e.grad && e.due && e.due <= today) {
-      if (e.stage >= MB_INTERVALS.length - 1) {
-        e.grad = 1;
-        e.due = "";
-      } else {
-        e.stage += 1;
-        e.due = mbToday(MB_INTERVALS[e.stage]);
+    if (e) {
+      e.right += 1;
+      e.last = today;
+      if (MB_SOURCES.indexOf(source) >= 0) e.src[source] = 1;
+      if (!e.grad && e.due && e.due <= today) {
+        if (e.stage >= MB_INTERVALS.length - 1) {
+          e.grad = 1;
+          e.due = "";
+        } else {
+          e.stage += 1;
+          e.due = mbToday(MB_INTERVALS[e.stage]);
+        }
       }
+      return save();
     }
-    return save();
+    var poolKey = findSrsKey(key);
+    if (poolKey) {
+      var s = data.srs[poolKey];
+      s.right += 1;
+      s.last = today;
+      s.isNew = 0;
+      if (!s.grad && s.due && s.due <= today) {
+        if (s.stage >= MB_INTERVALS.length - 1) {
+          s.grad = 1;
+          s.due = "";
+        } else {
+          s.stage += 1;
+          s.due = mbToday(MB_INTERVALS[s.stage]);
+        }
+      }
+      return save();
+    }
+    if (enrollSrs(key, MB_INTERVALS[0])) {
+      data.srs[findSrsKey(key)].right = 1; /* 入池嗰次答啱照計，isNew 留到第一次溫習 */
+      return save();
+    }
+    return true;
   }
   /* 錯題本統計：到期／未到期／已畢業，練習列表同錯題本頁用 */
   function mistakeCounts() {
@@ -622,6 +859,37 @@ var Store = (function () {
       keep.right = Math.max(a.right, b.right);
       next.mb[k] = keep;
     });
+    /* 詞彙溫試合併：同錯題本同一哲學，兩邊有嘅都保留，
+       同一隻詞排程跟 last 較新嗰邊（同日跟較進階、畢業
+       優先），次數取較多，isNew 兩邊都新先算新。舊備份
+       冇 srs：保留現時詞彙溫習，唔刪。合併完修復單一
+       排程：同一隻詞 mb 同 srs 都有，錯題本優先刪 srs。
+       srsSeeded 兩邊任一邊種過就算種過（唔好還原之後
+       將取消學咗嘅詞種返入池）；今日已溫數跟較新嗰日，
+       同一日取較多，唔好還原舊備份令今日上限重置。 */
+    var curSrs = saneSrs(next.srs);
+    var incSrs = (incoming.srs === undefined) ? {} : saneSrs(incoming.srs);
+    next.srs = curSrs;
+    Object.keys(incSrs).forEach(function (k) {
+      var a = next.srs[k], b = incSrs[k];
+      if (!a) { next.srs[k] = b; return; }
+      var pickB = (b.last > a.last) ||
+        (b.last === a.last && ((b.grad && !a.grad) || (b.grad === a.grad && b.stage > a.stage)));
+      var keep = pickB ? b : a;
+      keep.wrong = Math.max(a.wrong, b.wrong);
+      keep.right = Math.max(a.right, b.right);
+      keep.isNew = (a.isNew && b.isNew) ? 1 : 0;
+      next.srs[k] = keep;
+    });
+    Object.keys(next.srs).forEach(function (k) {
+      if (next.mb[k]) delete next.srs[k];
+    });
+    next.srsSeeded = (next.srsSeeded || incoming.srsSeeded) ? 1 : 0;
+    var curDay = saneSrsDay(next.srsDay), incDay = saneSrsDay(incoming.srsDay);
+    next.srsDay = incDay.date > curDay.date ? incDay
+      : incDay.date === curDay.date
+        ? { date: curDay.date, done: Math.max(curDay.done, incDay.done) }
+        : curDay;
     if (!next.last && incoming.last) next.last = clone(incoming.last);
     var nextPrefs = clone(Prefs);
     if (backup.prefs.gender === "m" || backup.prefs.gender === "f") nextPrefs.gender = backup.prefs.gender;
@@ -656,6 +924,10 @@ var Store = (function () {
     resetExercise: resetExercise,
     recordGame: recordGame, markGameSeen: markGameSeen, resetGame: resetGame,
     recordMistake: recordMistake, mistakeCounts: mistakeCounts,
+    seedSrs: seedSrs, enrollSrs: enrollSrs, dropSrs: dropSrs,
+    srsCounts: srsCounts, srsDueKeys: srsDueKeys, srsHash: srsHash,
+    reviewCapStatus: reviewCapStatus, markReviewDone: markReviewDone,
+    SRS_CAP: SRS_CAP,
     dailyStatus: dailyStatus, markDailyAnswered: markDailyAnswered, dateAdd: dateAdd,
     removeMistake: removeMistake, clearMistakes: clearMistakes,
     mbToday: mbToday, MB_INTERVALS: MB_INTERVALS, MB_SOURCES: MB_SOURCES,
