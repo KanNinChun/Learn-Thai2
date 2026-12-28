@@ -412,13 +412,19 @@ select.sel, input.txt {
    變白底，用戶話太白）；成功用全站青綠、警告用全站金，唔照抄
    參考圖白底。四種類型顏色喺 store.js toast() 上面有說明。
    全部 toast 統一右下角堆疊容器（#toastStack），坐回頂掣上面、
-   底部 tab 之上，兩邊都唔遮；好似 app 訊息咁新嘅喺最底升入
-   嚟、舊嘅向上推（高度慢慢撐開，唔跳位），逐個淡出向下滑
-   同時收起高度，其他順住滑埋。opacity＋transform＋height
-   一齊 transition，唔用 display／visibility 切換（嗰啲會令
-   fade out 中途突然縮細／消失，係舊版「fade 得奇怪」嘅原因；
-   ✕ 亦唔再喺 fade 開始嗰下消失）。退場完即刻由 JS 移除，
-   唔擋操作、唔留喺無障礙樹。 */
+   底部 tab 之上，兩邊都唔遮；好似 app 訊息咁新嘅喺最底由右
+   滑入淡入、舊嘅平滑向上推，逐個向右滑出、由深變淺淡出
+   （2026-12-28 用戶要求，之前向下滑＋收高度有 lag feel）。
+   動畫淨係用 transform＋opacity（GPU 合成，唔逼版面重排）：
+   唔再 animate height／margin／padding——嗰啲逐格改版面，
+   內容仲會俾 overflow 壓扁，就係 lag 同「fade 得奇怪」嘅
+   來源。堆疊位移（新入推舊上、退場後其他滑埋）由 JS 用
+   FLIP 做：量舊位置、改 DOM、用 transform 倒返再滑去新位，
+   見 store.js toast()。每隻 toast 包一層 .toast-slot，slot
+   負責直向 FLIP 位移、toast 本身負責橫向滑入滑出，兩個
+   transform 唔打交，連續觸發都唔跳。唔用 display／
+   visibility 切換；退場完即刻由 JS 移除，唔擋操作、
+   唔留喺無障礙樹。 */
 #toastStack {
   position: fixed; right: 14px; z-index: 60;
   width: min(320px, calc(100vw - 28px));
@@ -426,25 +432,25 @@ select.sel, input.txt {
   display: flex; flex-direction: column; align-items: flex-end;
   pointer-events: none; /* 容器唔擋撳，淨係 toast 本身撳得 */
 }
+/* slot 佔位＋直向 FLIP 位移（JS 用 WAAPI 郁 transform）；
+   間距放 slot，toast 本身唔再郁 height／margin */
+.toast-slot { max-width: 100%; margin-top: 8px; }
+#toastStack .toast-slot:first-child { margin-top: 0; }
 .toast {
   --toast-c: #4a90c9; /* 提示藍（預設，info） */
   --toast-icon-c: #fff;
   position: relative; pointer-events: auto;
-  max-width: 100%; margin-top: 8px;
   display: flex; align-items: flex-start; gap: 9px;
   background: #1d2421; color: #f0f3f0;
   border: 1px solid #35413b; border-radius: 12px;
   padding: 9px 8px 9px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.32);
   overflow: hidden;
-  opacity: 0; transform: translateY(12px);
-  transition: opacity .38s ease,
-    transform .38s cubic-bezier(.22, .61, .36, 1),
-    height .38s cubic-bezier(.22, .61, .36, 1),
-    margin-top .38s cubic-bezier(.22, .61, .36, 1),
-    padding-top .38s ease, padding-bottom .38s ease,
-    border-top-width .38s ease, border-bottom-width .38s ease;
+  /* 入場起點：右邊少少位＋全透明，滑入同時淡入 */
+  opacity: 0; transform: translate3d(56px, 0, 0);
+  will-change: transform, opacity;
+  transition: opacity .3s ease,
+    transform .36s cubic-bezier(.22, .61, .36, 1);
 }
-#toastStack .toast:first-child { margin-top: 0; }
 /* 左邊彩色直條：跟類型變色 */
 .toast::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;
@@ -454,10 +460,15 @@ select.sel, input.txt {
 .toast.t-error { --toast-c: #e05a4e; } /* 取消／移除／失敗紅色警示 */
 .toast.t-info { --toast-c: #4a90c9; }
 .toast.t-warning { --toast-c: #d9a84e; --toast-icon-c: #2c2005; } /* 全站金 */
-.toast.show { opacity: 1; transform: translateY(0); }
-/* 退場：淡出＋輕輕向下滑，高度同步收起（JS 設定），
-   其他 toast 平滑滑埋嚟，唔跳唔閃 */
-.toast.leaving { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.toast.show { opacity: 1; transform: translate3d(0, 0, 0); }
+/* 退場：向右滑出＋由深變淺淡出，好似訊息咁走；退場期間
+   照佔住個位（其他唔郁），淡完 JS 先移除兼 FLIP 其他滑埋，
+   唔跳唔閃。退場比入場快少少、尾段加速，唔拖泥帶水 */
+.toast.leaving {
+  opacity: 0; transform: translate3d(72px, 0, 0); pointer-events: none;
+  transition: opacity .28s ease,
+    transform .32s cubic-bezier(.55, .06, .68, .19);
+}
 .toast-icon {
   flex: none; width: 26px; height: 26px; border-radius: 50%;
   background: var(--toast-c); color: var(--toast-icon-c);
@@ -489,12 +500,13 @@ select.sel, input.txt {
   border-radius: 12px; padding: 9px 10px 9px 14px; font-size: 13.5px;
   display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.32);
   overflow: hidden;
-  opacity: 0; transform: translateY(14px); visibility: hidden; pointer-events: none;
-  transition: opacity .38s ease, transform .38s cubic-bezier(.22, .61, .36, 1), visibility 0s linear .38s;
+  /* 同 toast 一樣由右滑入淡入、向右滑出淡出 */
+  opacity: 0; transform: translate3d(56px, 0, 0); visibility: hidden; pointer-events: none;
+  transition: opacity .28s ease, transform .32s cubic-bezier(.55, .06, .68, .19), visibility 0s linear .32s;
 }
 #swUpdate.show {
-  opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto;
-  transition: opacity .38s ease, transform .38s cubic-bezier(.22, .61, .36, 1), visibility 0s;
+  opacity: 1; transform: translate3d(0, 0, 0); visibility: visible; pointer-events: auto;
+  transition: opacity .3s ease, transform .36s cubic-bezier(.22, .61, .36, 1), visibility 0s;
 }
 #swUpdate::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;

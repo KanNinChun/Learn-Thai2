@@ -506,13 +506,17 @@ render → search → pages → extras → favourites → app），十份都係
   （`assets/js/store.js`）：全部 toast 統一右下角堆疊容器
   `#toastStack`（2026-12-28 用戶要求，唔再有底部置中／
   `corner` 分兩種位置），好似 app 訊息咁疊起——新訊息喺最底
-  淡入升上、舊嘅平滑向上推（入場高度慢慢撐開，唔跳位），
-  每個各自計時，夠鐘／撳 ✕ 慢慢淡出向下滑同時收起高度，
-  其他順住滑埋；同時最多 4 個，超出最舊即刻淡出讓位。
-  標題＋說明兩行，唔好塞成句長文入標題。fade 唔好用
-  display／visibility 切換或者喺 fade 開始嗰下收埋 ✕，
-  嗰啲會令成嚿突然縮細／消失（舊版「fade 得奇怪」）；用
-  opacity＋transform＋height 一齊 transition，退場完即移除。
+  由右滑入淡入、舊嘅平滑向上推，每個各自計時，夠鐘／撳 ✕
+  向右滑出、由深變淺淡出（同日用戶要求，之前向下滑＋收
+  高度有 lag feel），淡完先移除、其他順住滑埋；同時最多
+  4 個，超出最舊即刻淡出讓位。標題＋說明兩行，唔好塞成句
+  長文入標題。動畫淨係 transform＋opacity，唔好 animate
+  height／margin／padding（逐格重排版面＋壓扁內容就係 lag
+  同「fade 得奇怪」來源），亦唔好用 display／visibility
+  切換或者喺 fade 開始嗰下收埋 ✕。堆疊位移用 FLIP：量舊
+  位 → 改 DOM → transform 倒返 → 滑去新位；每隻 toast 包
+  `.toast-slot` 做直向位移、toast 本身做橫向滑入滑出，
+  連續觸發唔打交唔跳位，退場完即移除。
   唔遮底部導覽同回頂掣（坐回頂掣上面），手機闊度上限
   螢幕減 28px，系統開咗「減少動態」就即出即收。有新版更新
   提示條（`#swUpdate`）同款深底＋左藍條，同樣右下角。
