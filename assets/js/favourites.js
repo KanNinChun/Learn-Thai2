@@ -270,7 +270,7 @@ function renderFavorites() {
     }
     if (unverified) {
       notices += '<div class="errbox">有 ' + unverified + ' 項舊拆詞收藏記錄對唔返而家嘅內容，暫時顯示唔到。記錄冇刪走，refresh 一次再睇；仲係顯示唔到嘅話，可以清除呢啲舊記錄，其他收藏唔受影響。<br><br>' +
-        '<button class="btn" id="clearUnverifiedBtn">清除顯示唔到嘅舊記錄</button></div>';
+        '<span id="clearUnverifiedActions"><button class="btn" id="clearUnverifiedBtn">清除顯示唔到嘅舊記錄</button></span></div>';
     }
     viewEl().innerHTML = '<h2 class="page">我嘅收藏</h2>' + notices +
       (total
@@ -283,21 +283,33 @@ function renderFavorites() {
             navCard("#/scenarios", "情景問答", "店員問咩、你點答") +
             navCard("#/grammar", "文法", "功能詞、句型、練習") +
           "</div>"));
+    /* 清除舊記錄係刪除動作：兩步確認＋取消出口，
+       同重置進度同一規矩，唔好一撳就刪冇得反悔。 */
     var clearBtn = $("#clearUnverifiedBtn");
-    if (clearBtn) clearBtn.addEventListener("click", function () {
-      var dd = Store.data();
-      Object.keys(dd.fx).forEach(function (k) {
-        if (k.indexOf("bw:") === 0 && !liveKeys.fx[k]) delete dd.fx[k];
+    if (clearBtn) clearBtn.addEventListener("click", function (ev) {
+      var actions = $("#clearUnverifiedActions");
+      actions.innerHTML = '<button class="btn ghost" id="clearUnverifiedCancelBtn" type="button">取消</button> ' +
+        '<button class="btn" id="clearUnverifiedConfirmBtn" type="button">確認清除</button>';
+      $("#clearUnverifiedCancelBtn").addEventListener("click", function (ev2) {
+        renderFavorites();
+        if (!ev2.detail) { var b = $("#clearUnverifiedBtn"); if (b) b.focus(); }
       });
-      Store.save();
-      renderFavorites();
+      $("#clearUnverifiedConfirmBtn").addEventListener("click", function () {
+        var dd = Store.data();
+        Object.keys(dd.fx).forEach(function (k) {
+          if (k.indexOf("bw:") === 0 && !liveKeys.fx[k]) delete dd.fx[k];
+        });
+        Store.save();
+        renderFavorites();
+      });
+      if (!ev.detail) $("#clearUnverifiedCancelBtn").focus();
     });
   }).catch(loadError);
 }
 function renderReview() {
   Promise.all([loadData(), ensureProgressReady()]).then(function (arr) {
     var data = arr[0];
-    if (parseHash().head !== "review") return;
+    if (parseHash().head !== "practice" || parseHash().tail !== "review") return;
     SPK = [];
     var d = new Date();
     var s = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
@@ -318,7 +330,7 @@ function renderReview() {
     var picks = unlearned.slice(0, 10);
     if (picks.length < 10) picks = picks.concat(learned.slice(0, 10 - picks.length));
     var dateStr = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
-    viewEl().innerHTML = '<h2 class="page">今日溫習</h2>' +
+    viewEl().innerHTML = practiceBackHtml() + '<h2 class="page">今日溫習</h2>' +
       '<p class="lead">' + dateStr + "：抽咗 " + picks.length + " 句出嚟溫（優先抽未學嘅）。全站仲有 " + unlearned.length + " 句未標記學咗；學識邊句就撳嗰張卡嘅「標記學咗」，聽日會再抽過。</p>" +
       (picks.length ? picks.map(function (it) { return phraseCard(it.p, it.c.title_zh, it.key); }).join("") : '<p class="dim">冇句子可抽。</p>');
   }).catch(loadError);

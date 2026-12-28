@@ -232,7 +232,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   `tools/registry-lib.js` 嗰個保持一致。
 - `assets/js/search.js`：主頁＋全站搜尋。
 - `assets/js/pages.js`：句子、詞語、情景、文法頁。
-- `assets/js/practice.js`：練習頁入口、學習遊戲（認詞配對／聽音揀意思／聽寫拼音）、造句練習動態出題（2026-12-28 由 pages.js 拆出）。
+- `assets/js/practice.js`：練習列表、學習遊戲（認詞配對／聽音揀意思／聽寫拼音）、造句練習獨立頁動態出題（2026-12-28 由 pages.js 拆出）。今日溫習畫面喺 favourites.js、詞彙測驗畫面喺 extras.js，路由統一經 app.js 入 `#/practice/review`／`#/practice/quiz`。
 - `assets/js/extras.js`：測驗、俚語、歌曲、產生器、備份頁畫面。
 - `assets/js/favourites.js`：收藏頁＋今日溫習。
 - `assets/js/app.js`：主路由 `render()`、啟動、SW 登記。最後載入。
@@ -354,10 +354,10 @@ render → search → pages → practice → extras → favourites → app），
   情景答案 `when_zh` 同附錄速查表標題曾經標咗 visible 但卡面
   冇顯示，命中又唔出摘要，張卡睇落唔關事（2026-12-21 全功能
   檢查搜「上面」再捉到）；卡面冇嘅欄一律標 hidden 加摘要標籤。
-  造句練習卡喺練習頁（動態題，key `dyn-current`）同搜尋結果
+  造句練習卡喺造句頁（動態題，key `dyn-current`）同搜尋結果
   （精選題，key `ex:e-####`）共用 `exerciseHtml`，
   `practiceClick`（practice.js）兩種都要認；`practiceClick` 要開頁即綁喺
-  viewEl，唔可以等入練習頁先綁，未入過練習頁就搜尋練習
+  viewEl，唔可以等入造句頁先綁，未入過造句頁就搜尋練習
   一樣會全死；未砌完撳檢查只提示砌埋，唔好當答錯即刻俾正解。
 - 每條句子／詞語應該齊泰文（`th`）、拼音（`rom`）、中文（`zh`）三樣；
   句子同例句要有逐詞拆解（`words` 陣列），而家覆蓋率係 100%，加新內容要跟返。
@@ -523,6 +523,15 @@ render → search → pages → practice → extras → favourites → app），
   提示條（`#swUpdate`）同款深底＋左藍條，同樣右下角。
   新增提示訊息跟呢個分類，唔好自創款式或者淨靠顏色分
   （標題文字本身要講明發生咩事）。
+- **兩步確認要有取消**（2026-12-28 用戶捉到重置進度冇「否」掣）：
+  所有刪除／清零類兩步確認，第一撳之後必須同時出「取消」同
+  「確認…」兩個掣，撳取消即還原原狀、唔刪任何嘢，兼有
+  toast／訊息講明進度冇郁；鍵盤操作嗰陣焦點落「取消」
+  （安全預設，唔好 Enter 就清零）。現有四處：造句重置
+  （`resetButtonsHtml`，遊戲共用）、學習遊戲重置、選單
+  清除全部學習進度、收藏頁清除顯示唔到嘅舊記錄；備份還原
+  確認框本來已有取消。新增同類確認跟返，唔好得一粒
+  「再撳一次確認」冇出口。
 - **漢堡選單開合動畫**（2026-12-28 用戶話 fade out 好硬、
   一下 snap 走）：選單同遮罩開閂都要平滑 fade＋slide，
   唔好用 display 硬切；收埋時 visibility 延遲到動畫完、
@@ -552,15 +561,21 @@ render → search → pages → practice → extras → favourites → app），
   manifest 同 icon 一齊上，唔係安裝圖示會唔見。
 - **主頁結構同導航次序**（2026-12-28 用戶批准 clean up）：底部六個
   tab 跟學習次序排——主頁 → 詞語 → 句子 → 文法 → 情景 → 練習
-  （`#/practice`：今日溫習 → 認詞配對 → 聽音揀意思 →
-  詞彙測驗 → 造句練習 → 聽寫拼音，由易到難；2026-12-28
-  加學習遊戲套裝，次序唔好亂調，亦唔好放未做好嘅佔位卡）。主頁（`renderHome`）淨係搜尋、統計數字、進度／
+  （`#/practice` 淨係列表：今日溫習 → 認詞配對 → 聽音揀意思 →
+  詞彙測驗 → 造句練習 → 聽寫拼音，由易到難，每張卡顯示進度
+  摘要，撳入各自一頁（`#/practice/review`／`match`／`listen`／
+  `quiz`／`exercises`／`dict`）先載嗰項，列表唔預載題池；
+  每個子頁頁頂要有可見「← 返練習列表」＋header 返回掣返列表。
+  2026-12-28 用戶要求各自一頁，唔好將任何遊戲／造句嵌返入
+  列表頁。舊連結 `#/review`／`#/quiz`／`#/grammar/exercises`
+  路由跳去對應新頁，進度／收藏唔郁。次序唔好亂調，
+  亦唔好放未做好嘅佔位卡）。主頁（`renderHome`）淨係搜尋、統計數字、進度／
   繼續學習、四張捷徑卡（今日溫習 → 學習路線 → 練習 → 收藏）
   同最底「探索」（俚語 → 歌曲），**唔好加返「句子分類」清單
   或者「專區同練習」雜物區**（2026-12-18、2026-12-28 用戶指出）。
   每樣嘢只有一個屋企：基本句型／實用功能詞淨係文法頁區塊
   （文法頁次序：基本句型 → 實用功能詞 → 文法講解
-  → 造句練習入口（去練習頁）＋產生器入口；搜尋結果寫
+  → 造句練習入口（去造句頁）＋產生器入口；搜尋結果寫
   「第幾個區塊」要跟返呢個次序）、
   全部對話入口喺句子頁分類清單之後、學習路線同四星期路線圖
   合併一頁（`#/roadmap` 入合併頁）、發音指南同附錄合併做
@@ -572,7 +587,8 @@ render → search → pages → practice → extras → favourites → app），
 - **學習遊戲套裝**（2026-12-28 用戶授權效益優先加）：
   認詞配對（`#/practice/match`）→ 聽音揀意思
   （`#/practice/listen`）→ 聽寫拼音（`#/practice/dict`，
-  排造句練習之後），全部喺 `assets/js/practice.js`。
+  排造句練習之後），全部喺 `assets/js/practice.js`，
+  各自一頁、頁頂返練習列表。
   題目動態抽全站詞彙（詞庫三階段＋分類詞彙＋實用功能詞，
   `loadGamePool`，同泰文＋同意思去重），唔 hardcode。
   零基礎規矩唔好退化：入門難度先教後考（教學卡出齊
@@ -583,7 +599,8 @@ render → search → pages → practice → extras → favourites → app），
   進度 `gm.<game>.wrong`，下次開遊戲優先再出、答啱先
   清走；每輪 10 題進度條＋「練習 x／10 題」金色大字
   （跟造句同款 `.ex-panel`／`.exbar`），有換一題／換一板
-  同重置進度（兩段確認，淨清嗰個遊戲）。作答前唔俾提示：
+  同重置進度（兩段確認＋取消掣，淨清嗰個遊戲；見下面
+  「兩步確認要有取消」）。作答前唔俾提示：
   聽音題唔出泰文／拼音、聽寫選項淨拼音冇中文，配對
   本身中文↔拼音兩邊都係題目；同一輪唔可以有同意思
   或者同拼音嘅詞（ผม／ฉัน 都係「我」，標籤保留
@@ -595,8 +612,9 @@ render → search → pages → practice → extras → favourites → app），
   padding 唔重讀。搜尋「遊戲／配對／聽音／聽寫／練習」
   要有入口區。
 - **造句練習動態出題**（2026-12-28 用戶要求，唔好 hardcode）：
-  練習頁（`#/practice`）嘅造句區入頁先載全站資料即場
+  造句頁（`#/practice/exercises`）入頁先載全站資料即場
   抽題（`loadExercisePool`，`assets/js/practice.js`，
+  練習列表唔預載；離開再返保留而家嗰題同已砌詞牌），
   2026-12-28 由 pages.js 拆出，邏輯原封不動）：句子分類主句＋例句、詞庫例句、
   情景答案、文法句型／功能詞／講解例句全部入池，加內容
   即刻多題，唔使另外寫題。原有 30 題（`grammar.json`
@@ -604,7 +622,7 @@ render → search → pages → practice → extras → favourites → app），
   ——有專寫講解，而且用戶可能已經收藏咗，刪走會令收藏
   無主；唔好刪、唔好改 id。文法頁唔再放造句區塊，淨係留
   入口去 `#/practice/exercises`；舊連結 `#/grammar/exercises`
-  路由跳去練習頁造句區。出題篩選唔好放寬：拆解卡要砌得返
+  路由跳去造句頁。出題篩選唔好放寬：拆解卡要砌得返
   原句（複合詞＋組成部分並列，`exSegmentTiles` 揀一組拼埋
   等於原句嘅詞牌，砌唔返唔出）、詞牌 2–8 個、泰文有數字／
   「...」佔位／人名唔出、男女版拼埋唔等於 `th_m` 唔出
@@ -624,7 +642,7 @@ render → search → pages → practice → extras → favourites → app），
   （done／correct／seen，後加欄位舊記錄當零，唔升版本；
   備份驗證同合併要跟住，舊備份冇 `ex` 照還原）。
   進度旁邊有「重置進度」掣（2026-12-28 用戶要求）：
-  兩段確認（跟選單清進度同一做法），淨清 `ex`
+  兩段確認＋取消掣（跟選單清進度同一做法），淨清 `ex`
   （`Store.resetExercise()`），學咗／收藏／測驗／設定
   全部唔郁；清零要連今次開頁抽過記錄同各卡已計分旗一齊清。
   進度條唔好用答啱率做（2026-12-28 用戶話下下都滿、
@@ -642,6 +660,17 @@ render → search → pages → practice → extras → favourites → app），
   「分類」標籤字（同日用戶要求），下拉全闊同難度格仔
   左右邊對齊，用途靠 `aria-label` 同選項文字講明，
   唔好加返標籤搞到唔對齊。
+- **Release workflow**（`.github/workflows/release.yml`，
+  2026-12-28 用戶要求）：唔好次次 push 就出新 tag。只喺
+  手動 `workflow_dispatch`（輸入版本號、只限 main）或者推
+  `v*` 大更新 tag 先觸發。zip 淨運行檔（`index.html`、
+  `assets/`、`sw.js`），排除所有 `.md`、`audits/`、`tools/`、
+  `.github/`、`.harness`、sync record、機密／`.env`；
+  workflow 入面有清單驗證，唔乾淨就停低唔出 release。
+  權限最小（淨 `contents: write`），唔寫入任何 secret，
+  用內置 `github.token`。同版本 release 已存在唔覆寫。
+  改打包範圍之前先本地照 workflow 步驟打包一次，驗 zip
+  清單乾淨先 push。
 - **俚語頁分類**（2026-12-23 用戶要求，唔使一直 scroll）：俚語按意思／
   用途分 9 組（讚好同驚嘆、開心同舒服、唔開心同壓力、形容人、
   日常反應、發洩用粗口、鬧人詞、粗魯稱呼同語氣、極粗俗詞），

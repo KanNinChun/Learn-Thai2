@@ -613,13 +613,16 @@ p.lead.ex-lead { margin-bottom: 8px; font-size: 13.5px; }
 .exround b { font-size: 23px; font-variant-numeric: tabular-nums; }
 .exround-sub { margin-left: 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
 .exprogress-total { margin-top: 6px; font-size: 12.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
-/* 重置進度掣：細掣放進度行右邊；撳咗第一下變紅色警告樣，
-   要再撳一次先真清零（兩段確認，唔怕撳錯） */
+/* 重置進度掣：細掣放進度行右邊；撳咗第一下出「取消」＋
+   紅色「確認清零」兩個掣，撳取消即還原唔清零
+   （兩段確認要有否出口，2026-12-28 用戶要求） */
 .spk.ex-reset {
   flex: none; font-size: 12.5px; padding: 4px 11px; min-height: 32px;
   background: var(--surface-alt); border-color: var(--chip-border); color: var(--dim); font-weight: 700;
 }
 .spk.ex-reset.armed { border-color: var(--danger); color: var(--danger); background: var(--surface); }
+.ex-reset-actions { display: inline-flex; gap: 6px; flex: none; }
+.spk.ex-reset-cancel { color: var(--text); }
 /* 進度條加粗加色（2026-12-28 用戶話幾乎睇唔到）：12px 高、
    軌道帶 accent 淡色（0 題都睇得清條軌），十格分隔線對返
    每輪 10 題，一格一題；填色 accent，滿輪轉金色。 */

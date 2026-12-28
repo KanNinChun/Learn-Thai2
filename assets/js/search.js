@@ -231,7 +231,7 @@ function renderHome(meta) {
     '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
     continueHtml() +
     '<div class="grid2">' +
-      navCard("#/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
+      navCard("#/practice/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
       navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
       navCard("#/practice", "練習", "今日溫習、認詞配對、聽音揀意思、測驗、造句同聽寫拼音，由易到難") +
       navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、拆詞、情景、文法同俚語，按分類自動分組，集中練最想講嗰啲") +
@@ -494,13 +494,13 @@ function runSearch(qRaw, meta) {
         (ex.answer_zh || "").length, { ex: ex });
     }));
     /* 造句練習搜尋：精選題逐張出卡即場砌；動態題抽全站例句，
-       搜句子本身已經搵到，呢度俾入口去練習頁造句區就夠，
+       搜句子本身已經搵到，呢度俾入口去造句練習頁就夠，
        唔好將幾千題塞入搜尋結果。題目用原句中文，唔用
        prompt_zh 情境包裝（2026-12-28 用戶投訴）。 */
     addSection(8, exHits,
       "<h3 class='sec'>造句練習（精選題 " + exHits.length + "）</h3>",
       function (h) { return withSearchSnippet(exerciseHtml(seedExerciseItem(h.ex), exerciseKey(h.ex)), h, query); },
-      '<a class="rowlink" href="#/practice/exercises"><span class="grow"><span class="t">造句練習</span><br><span class="d">喺練習頁：抽全站句子同例句出題，由短到長，撳「換一題」即抽新句</span></span>' + ICON_CHEV + "</a>");
+      '<a class="rowlink" href="#/practice/exercises"><span class="grow"><span class="t">造句練習</span><br><span class="d">抽全站句子同例句出題，由短到長，撳「換一題」即抽新句</span></span>' + ICON_CHEV + "</a>");
 
     var slangHits = collectSearchHits((extras.slang.entries || []).map(function (e) {
       var fields = primarySearchFields(e)
@@ -585,20 +585,28 @@ function runSearch(qRaw, meta) {
     }));
     if (quizHits.length) {
       addSection(12, [], "<h3 class='sec'>詞彙測驗（" + quizHits.length + "）</h3>", null,
-        '<a class="rowlink" href="#/quiz"><span class="grow"><span class="t">去做測驗</span><br><span class="d">有 ' +
+        '<a class="rowlink" href="#/practice/quiz"><span class="grow"><span class="t">去做測驗</span><br><span class="d">有 ' +
         quizHits.length + " 題同你搜尋嘅嘢有關</span>" +
         searchSnippetInline(quizHits[0], query) +
         "</span>" + ICON_CHEV + "</a>", quizHits[0].score, true);
     }
 
-    /* 學習遊戲入口：搜「遊戲／配對／聽音／聽寫／練習」要搵得到，
+    /* 練習入口：搜「遊戲／配對／聽音／聽寫／練習」要搵得到
+       六項各自一頁（由易到難同練習列表同一次序），
        唔好有功能但搜尋唔到（同測驗入口同一做法）。 */
     if (/遊戲|配對|聽音|聽寫|練習/.test(qRaw)) {
-      addSection(13, [], "<h3 class='sec'>學習遊戲</h3>", null,
-        '<a class="rowlink" href="#/practice/match"><span class="grow"><span class="t">認詞配對</span><br><span class="d">先睇五個詞，再將中文同拼音配返一對</span></span>' + ICON_CHEV + "</a>" +
-        '<a class="rowlink" href="#/practice/listen"><span class="grow"><span class="t">聽音揀意思</span><br><span class="d">聽泰文讀音，揀返啱嘅中文意思</span></span>' + ICON_CHEV + "</a>" +
-        '<a class="rowlink" href="#/practice/dict"><span class="grow"><span class="t">聽寫拼音</span><br><span class="d">聽泰文讀音，揀或者打返羅馬拼音</span></span>' + ICON_CHEV + "</a>",
-        1, true);
+      var practiceRows = [
+        ["#/practice/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練"],
+        ["#/practice/match", "認詞配對", "先睇五個詞，再將中文同拼音配返一對"],
+        ["#/practice/listen", "聽音揀意思", "聽泰文讀音，揀返啱嘅中文意思"],
+        ["#/practice/quiz", "詞彙測驗", "睇中文揀泰文，即時批改"],
+        ["#/practice/exercises", "造句練習", "睇中文，撳詞牌按泰文語序砌句"],
+        ["#/practice/dict", "聽寫拼音", "聽泰文讀音，揀或者打返羅馬拼音"]
+      ].map(function (r) {
+        return '<a class="rowlink" href="' + r[0] + '"><span class="grow"><span class="t">' + r[1] +
+          '</span><br><span class="d">' + r[2] + "</span></span>" + ICON_CHEV + "</a>";
+      }).join("");
+      addSection(13, [], "<h3 class='sec'>練習</h3>", null, practiceRows, 1, true);
     }
 
     sections.sort(function (a, b) {

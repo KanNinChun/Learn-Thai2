@@ -1,20 +1,24 @@
 /* ================================================================
-   assets/js/practice.js — 練習頁（今日溫習／學習遊戲／詞彙測驗入口
-     ＋造句練習）同學習遊戲（認詞配對／聽音揀意思／聽寫拼音）。
+   assets/js/practice.js — 練習列表（六張卡）同學習遊戲
+     （認詞配對／聽音揀意思／聽寫拼音）、造句練習獨立頁。
+     今日溫習畫面喺 favourites.js、詞彙測驗畫面喺 extras.js，
+     路由統一經 app.js 入 #/practice/review 同 #/practice/quiz。
    2026-12-28 由 pages.js 拆出打底（造句練習原有邏輯行為零改變，
    見下面造句一段），跟住加學習遊戲套裝，全部動態抽全站詞彙
    出題，唔 hardcode 題目，加詞即刻多題。
    載入次序固定（見 index.html 底部 script 標籤次序）：pages 之後、
    extras 之前；搜尋結果嘅造句卡共用呢度嘅 exerciseHtml，
-   practiceClick 開頁即綁，唔可以等入練習頁先綁。
+   practiceClick 開頁即綁，唔可以等入造句頁先綁。
    ================================================================ */
 "use strict";
 
 /* ================================================================
-   練習頁入口：由易到難排（2026-12-28 用戶批准次序）
+   練習列表：由易到難排（2026-12-28 用戶批准次序）
    今日溫習 → 認詞配對 → 聽音揀意思 → 詞彙測驗 → 造句練習
-   → 聽寫拼音。遊戲各自一頁（#/practice/match 等），造句
-   練習留喺練習頁下面（舊連結 #/practice/exercises 捲過去）。
+   → 聽寫拼音。列表淨係六張卡（每張帶進度摘要），唔預載
+   任何遊戲／題池；撳邊張先入邊頁載邊樣，唔影響其他嘢：
+   #/practice/review、/match、/listen、/quiz、/exercises、
+   /dict 各自一頁，頁頂返回掣返嚟呢個列表。
    ================================================================ */
 var GAME_DEFS = [
   { id: "match", title: "認詞配對", desc: "先睇五個詞，再將中文同拼音配返一對" },
@@ -24,41 +28,89 @@ var GAME_DEFS = [
 function gameDef(id) {
   return GAME_DEFS.filter(function (g) { return g.id === id; })[0] || null;
 }
+/* 列表卡進度摘要：未開始都講明，唔好留空俾用戶估。
+   數字全部讀返現有進度欄（lp／gm／quiz／ex），唔郁儲存格式。 */
 function gameProgressText(id) {
   var g = (Store.data().gm || {})[id];
-  if (!g || !g.done) return "";
+  if (!g || !g.done) return "・未開始";
   var wrongN = Object.keys(g.wrong || {}).length;
   return "・已做 " + g.done + " 題，答啱 " + g.correct + " 題" +
     (wrongN ? "，有 " + wrongN + " 個錯詞等溫" : "");
 }
+function reviewProgressText(meta) {
+  /* 用分類 key 清單實數已學句數，同溫習頁「仲有 N 句未學」
+     對得返；無主舊記錄唔計入，唔好同主頁數字打架嗰陣
+     呢度仲大過總數。登記表未到就退返總數封頂。 */
+  var learned = null;
+  if (typeof PROGRESS_INDEX !== "undefined" && PROGRESS_INDEX.catKeys) {
+    learned = 0;
+    Object.keys(PROGRESS_INDEX.catKeys).forEach(function (cid) {
+      PROGRESS_INDEX.catKeys[cid].forEach(function (k) { if (Store.has("lp", k)) learned += 1; });
+    });
+  }
+  if (learned === null) learned = Math.min(Store.count("lp"), meta.stats.phrases);
+  return "・已學 " + learned + " / " + meta.stats.phrases + " 句";
+}
+function quizProgressText(meta) {
+  var q = Store.data().quiz || { runs: 0, best: 0, total: 0 };
+  if (!q.runs) return "・未開始";
+  return "・做過 " + q.runs + " 次，最佳 " + q.best + " / " + (q.total || meta.quizCount) + " 題";
+}
+function exerciseProgressText() {
+  var ex = Store.data().ex || { done: 0, correct: 0 };
+  if (!ex.done) return "・未開始";
+  return "・已做 " + ex.done + " 題，答啱 " + ex.correct + " 題";
+}
+/* 重置兩步確認掣（遊戲＋造句共用）：第一撳變「取消」＋
+   「確認清零」兩個掣，撳取消即還原唔清零（2026-12-28
+   用戶指出冇「否」掣）。唔好改返得一粒確認掣。 */
+function resetButtonsHtml(armed, confirmAttr, cancelAttr, whatZh) {
+  if (!armed) {
+    return '<button class="spk plain ex-reset" ' + confirmAttr +
+      ' aria-pressed="false">重置進度</button>';
+  }
+  return '<span class="ex-reset-actions">' +
+    '<button class="spk plain ex-reset ex-reset-cancel" ' + cancelAttr +
+    ' aria-label="取消重置' + esc(whatZh) + '進度">取消</button>' +
+    '<button class="spk plain ex-reset armed" ' + confirmAttr +
+    ' aria-pressed="true" aria-label="確認清零' + esc(whatZh) + '進度">確認清零</button></span>';
+}
+/* 每個練習子頁頂部可見返回連結（頁頂箭咀之外再俾文字版，
+   用戶一眼知返去邊，唔使估箭咀去邊）。 */
+function practiceBackHtml() {
+  return '<p style="margin:0 0 8px"><a class="spk plain" href="#/practice" style="text-decoration:none">← 返練習列表</a></p>';
+}
 function renderPractice(meta, focus) {
   if (gameDef(focus)) { renderGamePage(focus); return; }
+  if (focus === "exercises") { renderExercisePage(); return; }
+  /* 列表頁：淨係六張卡，唔載任何題池／遊戲資料；
+     未知 tail 都落返列表，唔好誤載某個遊戲。 */
   viewEl().innerHTML = '<h2 class="page">練習</h2>' +
-    '<p class="lead">由易到難：先溫習同認詞，再聽音、測驗、砌句，最後聽寫拼音。全部冇計時、唔扣分，答錯隔幾題會再出俾你溫。</p>' +
+    '<p class="lead">由易到難揀一項嚟練，撳入去先開始嗰項。全部冇計時、唔扣分，答錯隔幾題會再出俾你溫。</p>' +
     '<div class="grid2">' +
-      navCard("#/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
+      navCard("#/practice/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗" + reviewProgressText(meta)) +
       navCard("#/practice/match", "認詞配對", GAME_DEFS[0].desc + gameProgressText("match")) +
       navCard("#/practice/listen", "聽音揀意思", GAME_DEFS[1].desc + gameProgressText("listen")) +
-      navCard("#/quiz", "詞彙測驗", "睇中文揀泰文・" + meta.quizCount + " 題即時批改") +
-    "</div>" +
-    '<section id="sentence-exercises" style="scroll-margin-top:calc(60px + env(safe-area-inset-top, 0px))">' +
-    "<h3 class='sec'>造句練習</h3>" +
-    '<p class="lead ex-lead">睇中文，撳詞牌按泰文語序砌句；檢查後先出正解同講解。</p>' +
-    '<div id="exerciseBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>' +
-    "</section>" +
-    '<div class="grid2" style="margin-top:12px">' +
+      navCard("#/practice/quiz", "詞彙測驗", "睇中文揀泰文・" + meta.quizCount + " 題即時批改" + quizProgressText(meta)) +
+      navCard("#/practice/exercises", "造句練習", "睇中文，撳詞牌按泰文語序砌句；檢查後先出正解同講解" + exerciseProgressText()) +
       navCard("#/practice/dict", "聽寫拼音", GAME_DEFS[2].desc + gameProgressText("dict")) +
     "</div>";
+}
+/* 造句練習獨立頁：入頁先載全站資料抽題，列表頁唔預載。
+   離開再返嚟保留而家嗰題同已砌詞牌（exerciseCards），
+   唔會因為返去列表睇一眼就換走題目；重置確認狀態唔保留，
+   返嚟唔好仲停喺「確認清零」等撳錯。 */
+function renderExercisePage() {
+  exerciseUi.confirmReset = false;
+  viewEl().innerHTML = practiceBackHtml() + '<h2 class="page">造句練習</h2>' +
+    '<p class="lead ex-lead">睇中文，撳詞牌按泰文語序砌句；檢查後先出正解同講解。</p>' +
+    '<div id="exerciseBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
   loadExercisePool().then(function () {
-    if (parseHash().head !== "practice") return;
-    renderExerciseSection();
-    if (focus === "exercises") {
-      var el = document.getElementById("sentence-exercises");
-      if (el) el.scrollIntoView({ block: "start", behavior: smoothBehavior() });
-    }
+    if (parseHash().head !== "practice" || parseHash().tail !== "exercises") return;
+    renderExerciseSection(!!exerciseCards["dyn-current"]);
   }).catch(function (e) {
     var box = document.getElementById("exerciseBox");
-    if (box && parseHash().head === "practice") {
+    if (box && parseHash().head === "practice" && parseHash().tail === "exercises") {
       box.innerHTML = '<div class="errbox">造句練習載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
     }
     if (window.console && console.error) console.error(e);
@@ -273,8 +325,7 @@ function gameProgressHtml(gameId, st) {
       : inRound ? "仲差 " + (GAME_ROUND_SIZE - inRound) + " 題完成一輪"
       : "做一題升一格") +
     "</span></div>" +
-    '<button class="spk plain ex-reset' + (armed ? " armed" : "") + '" data-game-reset aria-pressed="' + armed + '">' +
-    (armed ? "再撳一次確認清零" : "重置進度") + "</button></div>" +
+    resetButtonsHtml(armed, "data-game-reset", "data-game-reset-cancel", gameDef(gameId).title) + "</div>" +
     '<div class="exbar' + (roundDone ? " full" : "") + '" role="progressbar" aria-label="本輪練習進度" aria-valuemin="0" aria-valuemax="' +
     GAME_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="width:' + pct + '%"></span></div>' +
     '<div class="exprogress-total">累計已做 ' + g.done + " 題・答啱 " + g.correct + " 題" +
@@ -297,7 +348,7 @@ function renderGamePage(gameId) {
   var def = gameDef(gameId);
   if (!gameState[gameId]) gameState[gameId] = gameNewState(gameId);
   var st = gameState[gameId];
-  viewEl().innerHTML = '<h2 class="page">' + esc(def.title) + "</h2>" +
+  viewEl().innerHTML = practiceBackHtml() + '<h2 class="page">' + esc(def.title) + "</h2>" +
     '<p class="lead">' + esc(def.desc) + "。每輪 10 題，冇計時、唔扣分；答錯隔幾題會再出。</p>" +
     '<div id="gameBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
   loadGamePool().then(function () {
@@ -359,7 +410,7 @@ function renderGameSection(st) {
         ? "仲有 " + wrongN + " 個錯詞未溫返，下一輪會優先再出俾你練。"
         : "錯詞清晒，好勁。再嚟一輪抽新詞啦。") + "</p>" +
       '<div class="spkrow"><button class="spk speak" data-game-again>再嚟一輪</button>' +
-      '<a class="spk plain" href="#/practice" style="text-decoration:none">返練習頁</a></div></div>';
+      '<a class="spk plain" href="#/practice" style="text-decoration:none">返練習列表</a></div></div>';
   } else if (st.gameId === "match") {
     html += gameMatchHtml(st);
   } else if (st.phase === "teach") {
@@ -540,6 +591,13 @@ function gameClick(ev) {
     if (gamePool) gameStartRound(st);
     return;
   }
+  if (ev.target.closest("[data-game-reset-cancel]")) {
+    st.confirmReset = false;
+    toast({ type: "info", title: "已取消重置", detail: gameDef(st.gameId).title + "進度冇郁。" });
+    renderGameSection(st);
+    if (!ev.detail) { var rb = document.querySelector("[data-game-reset]"); if (rb) rb.focus(); }
+    return;
+  }
   if (ev.target.closest("[data-game-reset]")) {
     var g0 = (Store.data().gm || {})[st.gameId] || { done: 0, seen: {}, wrong: {} };
     if (!g0.done && !Object.keys(g0.seen || {}).length) {
@@ -550,8 +608,9 @@ function gameClick(ev) {
     }
     if (!st.confirmReset) {
       st.confirmReset = true;
-      toast({ type: "warning", title: "確認清零？", detail: "只會清" + gameDef(st.gameId).title + "進度（已做／答啱／錯詞記錄），收藏同其他學習進度唔郁。再撳一次「確認清零」先清。" });
+      toast({ type: "warning", title: "確認清零？", detail: "只會清" + gameDef(st.gameId).title + "進度（已做／答啱／錯詞記錄），收藏同其他學習進度唔郁。撳「確認清零」先清，撳「取消」唔清。" });
       renderGameSection(st);
+      if (!ev.detail) { var cb = document.querySelector("[data-game-reset-cancel]"); if (cb) cb.focus(); }
       return;
     }
     st.confirmReset = false;
@@ -909,7 +968,7 @@ function loadExercisePool() {
   }).catch(function (e) { exercisePoolPromise = null; throw e; });
   return exercisePoolPromise;
 }
-/* 練習頁造句區狀態：分類／難度選擇、今次開頁抽過邊啲句
+/* 造句頁狀態：分類／難度選擇、今次開頁抽過邊啲句
    （唔好連續重複）、而家嗰題。搜尋結果嘅精選題卡用返
    exerciseCards 逐張記狀態，兩邊共用 exerciseHtml 同檢查邏輯。 */
 var exerciseUi = { cat: "all", level: "easy", sessionTh: {}, confirmReset: false };
@@ -975,7 +1034,7 @@ function exProgressHtml() {
   /* 重置進度掣（2026-12-28 用戶要求）：放進度數字旁邊，
      兩段確認（跟選單「清除全部學習進度」同一做法）——
      第一撳變紅兼講明淨清造句、收藏同其他進度唔郁，
-     再撳一次先真係清零，唔怕撳錯。 */
+     撳「確認清零」先真清，撳「取消」即還原，唔怕撳錯。 */
   var armed = !!exerciseUi.confirmReset;
   /* 版面次序（2026-12-28 用戶要求）：「練習 x／10 題」標題
      下面即刻係進度條，累計已做／答啱細字放條下面，
@@ -988,15 +1047,14 @@ function exProgressHtml() {
       : st.done ? "第 " + roundNo + " 輪・仲差 " + (EX_ROUND_SIZE - inRound) + " 題完成一輪"
       : "做一題升一格") +
     "</span></div>" +
-    '<button class="spk plain ex-reset' + (armed ? " armed" : "") + '" data-ex-reset-progress aria-pressed="' + armed + '">' +
-    (armed ? "再撳一次確認清零" : "重置進度") + "</button></div>" +
+    resetButtonsHtml(armed, "data-ex-reset-progress", "data-ex-reset-cancel", "造句練習") + "</div>" +
     '<div class="exbar' + (roundDone ? " full" : "") + '" role="progressbar" aria-label="本輪練習進度" aria-valuemin="0" aria-valuemax="' +
     EX_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="width:' + roundPct + '%"></span></div>' +
     '<div class="exprogress-total">累計已做 ' + st.done + " 題・答啱 " + st.correct + " 題" +
     (st.done ? "（" + pct + "%）" : "") +
     "・練過 " + seenCount + " / " + (exercisePool || []).length + " 題</div></div>";
 }
-/* 練習頁造句區：進度（連重置掣）＋難度 chip＋分類下拉選單
+/* 造句頁：進度（連重置掣）＋難度 chip＋分類下拉選單
    （大類分組，見 EX_CAT_GROUPS，唔再幾十粒 chip 橫掃）＋
    一題卡。換分類／難度／換一題都淨係重繪呢個區，
    唔成頁重繪、唔跳頂。 */
@@ -1061,7 +1119,7 @@ function renderExerciseSection(keepCurrent) {
       : '<div class="card flat"><p class="lead" style="margin:0">呢個分類＋難度暫時冇啱砌嘅題目，試下揀「全部難度」或者其他分類。</p>' +
         '<div class="spkrow"><button class="spk speak" data-ex-reset>睇全部題目</button></div></div>');
 }
-/* 一題卡（練習頁動態題＋搜尋結果精選題共用）。
+/* 一題卡（造句頁動態題＋搜尋結果精選題共用）。
    作答前：中文題目＋詞牌（泰文・拼音，冇中文解釋，唔俾提示）。
    檢查後：正解泰文／拼音／中文＋講解＋逐詞拆解（中文解釋
    呢陣先出）＋朗讀掣讀成句（正常＋慢速）。
@@ -1127,7 +1185,7 @@ function seedExerciseItem(ex) {
     answer: { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m || null, rom_m: ex.answer_rom_m || null, zh: ex.answer_zh, zh_m: null },
     explainZh: ex.explain_zh || "", tiles: ex.words, level: exLevelOf(ex.words.length) };
 }
-/* 全站造句卡 click handler（開頁即綁，見下面）：練習頁動態題
+/* 全站造句卡 click handler（開頁即綁，見下面）：造句頁動態題
    （dyn-current）、搜尋結果精選題（ex:e-####）都經呢度處理
    砌詞／拎走／清除／檢查／換題／分類／難度。data-pick 係
    「key:詞牌序號」，key 本身有冒號，用最後一個冒號切。
@@ -1136,7 +1194,7 @@ function seedExerciseItem(ex) {
    由 pages.js grammarClick 拆出，邏輯原封不動。 */
 function practiceClick(ev) {
   if (!ev.target.closest) return;
-  /* 練習頁造句區控制：換一題（regen）／難度／重置進度
+  /* 造句頁控制：換一題（regen）／難度／重置進度
      （分類下拉選單行 change 事件，見下面綁定） */
   if (ev.target.closest("[data-ex-regen]")) { exerciseUi.confirmReset = false; renderExerciseSection(false); return; }
   var levelBtn = ev.target.closest("[data-ex-level]");
@@ -1144,6 +1202,13 @@ function practiceClick(ev) {
     exerciseUi.confirmReset = false;
     exerciseUi.level = levelBtn.getAttribute("data-ex-level");
     renderExerciseSection(false);
+    return;
+  }
+  if (ev.target.closest("[data-ex-reset-cancel]")) {
+    exerciseUi.confirmReset = false;
+    toast({ type: "info", title: "已取消重置", detail: "造句練習進度冇郁。" });
+    renderExerciseSection(true);
+    if (!ev.detail) { var rb2 = document.querySelector("[data-ex-reset-progress]"); if (rb2) rb2.focus(); }
     return;
   }
   if (ev.target.closest("[data-ex-reset-progress]")) {
@@ -1156,8 +1221,9 @@ function practiceClick(ev) {
     }
     if (!exerciseUi.confirmReset) {
       exerciseUi.confirmReset = true;
-      toast({ type: "warning", title: "確認清零？", detail: "只會清造句練習進度（已做／答啱／練過記錄），收藏同其他學習進度唔郁。再撳一次「確認清零」先清。" });
+      toast({ type: "warning", title: "確認清零？", detail: "只會清造句練習進度（已做／答啱／練過記錄），收藏同其他學習進度唔郁。撳「確認清零」先清，撳「取消」唔清。" });
       renderExerciseSection(true);
+      if (!ev.detail) { var cb2 = document.querySelector("[data-ex-reset-cancel]"); if (cb2) cb2.focus(); }
       return;
     }
     exerciseUi.confirmReset = false;
@@ -1234,7 +1300,7 @@ function practiceClick(ev) {
       }
       if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
     }
-    /* 練習頁動態題：重繪成個造句區，進度條即刻更新；
+    /* 造句頁動態題：重繪成個造句區，進度條即刻更新；
        搜尋卡淨係重繪嗰一題，唔成頁重繪、唔跳位。 */
     if (key === "dyn-current") { renderExerciseSection(true); return; }
     var cardEl = viewEl().querySelector('[data-ex-card="' + key + '"]');
@@ -1249,8 +1315,8 @@ function practiceClick(ev) {
     apply();
   });
 }
-/* practiceClick 要開頁即綁，唔可以等入練習頁先綁：搜尋結果
-   都有造句練習卡，用戶未入過練習頁就搜尋，啲詞牌會全部
+/* practiceClick 要開頁即綁，唔可以等入造句頁先綁：搜尋結果
+   都有造句練習卡，用戶未入過造句頁就搜尋，啲詞牌會全部
    撳唔郁（2026-12-21 全功能檢查實測到）。viewEl 係固定
    容器，綁一次全站生效。 */
 viewEl().addEventListener("click", practiceClick);

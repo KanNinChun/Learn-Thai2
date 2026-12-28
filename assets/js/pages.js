@@ -1,7 +1,7 @@
 /* ================================================================
    assets/js/pages.js — 句子分類／分類頁、全部對話、發音同附錄、學習路線、
      詞語三階段、情景問答、文法教室（基本句型／功能詞／講解）。
-     練習頁同學習遊戲喺 assets/js/practice.js（2026-12-28 拆出）。
+     練習列表同學習遊戲喺 assets/js/practice.js（2026-12-28 拆出）。
    載入次序固定（見 index.html 底部 script 標籤次序），全站共用
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
    ================================================================ */
@@ -106,7 +106,7 @@ function renderPath(data, meta) {
     ["學識砌句", "先睇文法頁嘅 " + meta.grammarPatternCount + " 個基本句型公式，再學主詞＋動詞＋受詞嘅語序同中文有咩唔同。", "#/grammar/patterns", "去基本句型"],
     ["食嘢點餐全套", "由叫嘢食、辣度甜度冰量，到埋單，一次學晒。", catId("food", "#/sentences"), "去食物分類"],
     ["練情景問答", meta.scenarios.length + " 個真實情景：店員會問咩、你點答，逐個練熟。", "#/scenarios", "去情景問答"],
-    ["試下自己幾多分", "詞彙測驗＋造句練習，check 下自己學到邊。", "#/quiz", "去做測驗"]
+    ["試下自己幾多分", "詞彙測驗＋造句練習，check 下自己學到邊。", "#/practice/quiz", "去做測驗"]
   ];
   viewEl().innerHTML = '<h2 class="page">學習路線</h2><p class="lead">零基礎唔使諗學咩先，跟住呢條次序行：每一步都係細細步，學完一步先下一步。</p>' +
     steps.map(function (s, i) {
@@ -195,7 +195,7 @@ function renderScenario(pack, id) {
 }
 
 /* ================================================================
-   文法教室（造句練習喺練習頁，見 practice.js）
+   文法教室（造句練習自己一頁，見 practice.js）
    ================================================================ */
 /* 文法／附錄例句嘅角色拆解詞片（同逐詞小卡分開：呢啲多咗角色標籤）。
    同逐詞卡一樣：撳詞片朗讀，右上角細星收藏（bdFavBtn）。 */
@@ -293,7 +293,7 @@ var grammarBound = false;
    入頁一眼睇晒有咩學；由「基本句型」／「實用功能詞」入口入嚟
    就自動展開嗰個區塊。開合淨係切換 hidden，唔成頁重繪，
    捲動位置、已展開嘅卡、男女聲原地換字全部唔受影響。
-   造句練習 2026-12-28 搬咗去練習頁（#/practice），文法頁
+   造句練習 2026-12-28 搬咗去自己一頁（#/practice/exercises），文法頁
    淨係留入口連結，唔好兩處重複放同一樣嘢。 */
 var grammarOpen = { fw: false, patterns: false, sections: false };
 function gblockHtml(key, id, step, title, count, desc, bodyHtml) {
@@ -337,13 +337,13 @@ function setGblock(key, open) {
 /* focus：由「基本句型」（#/grammar/patterns）或者「實用功能詞」
    （#/grammar/function-words）入口入嚟嗰陣，自動展開嗰個區塊
    兼捲去嗰度，唔使用戶自己碌搵。舊造句連結
-   #/grammar/exercises 喺 app.js 路由跳去練習頁，唔入到呢度。 */
+   #/grammar/exercises 喺 app.js 路由跳去造句頁，唔入到呢度。 */
 function renderGrammar(pack, focus) {
   var patterns = pack.sentence_patterns || [];
   var fwCount = ((pack.function_words && pack.function_words.groups) || []).reduce(function (n, gr) { return n + gr.items.length; }, 0);
   grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false };
   viewEl().innerHTML = '<h2 class="page">文法教室</h2>' +
-    '<div class="gleadrow"><p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。學完去練習頁自己砌句。</p>' +
+    '<div class="gleadrow"><p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。學完去造句練習自己砌句。</p>' +
     '<button class="toggle" data-gall>全部展開</button></div>' +
     gblockHtml("patterns", "basic-patterns", 1, "基本句型", patterns.length + " 個",
       "新手最常用嘅句型公式，換個詞就砌到新句，逐個有例句、朗讀同逐詞拆解",
@@ -357,7 +357,7 @@ function renderGrammar(pack, focus) {
       "語序、問句、時態、量詞…講清泰文點砌句、同中文有咩唔同，逐節有拆解例句",
       pack.sections.map(grammarSectionHtml).join("")) +
     '<div class="grid2" style="margin-top:12px">' +
-      navCard("#/practice/exercises", "造句練習", "喺練習頁：抽全站例句出題，自己砌完即刻對答案") +
+      navCard("#/practice/exercises", "造句練習", "抽全站例句出題，自己砌完即刻對答案") +
       navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
     "</div>";
   syncGallBtn();
