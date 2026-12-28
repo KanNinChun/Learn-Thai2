@@ -191,4 +191,243 @@ function buildRegistry(data, vocab, scen, gram, extras) {
   };
 }
 
-module.exports = { buildRegistry: buildRegistry, favContentKey: favContentKey };
+
+/* ================================================================
+   拆詞收藏對照表（bd-alias.json）產生器（2026-12-28 效能實測）
+   ----------------------------------------------------------------
+   做咩：預先計好「拆詞身份 bw:<hash> → 對得上嘅詞庫／分類
+   詞彙／功能詞／歌曲重點詞條目 key」對照，同埋對唔上嘅
+   寫法變體分組，寫入 assets/data/bd-alias.json（約 80KB，
+   brotli 約 24KB）。網站第一次 render 拆詞卡嗰陣淨係載
+   呢份細檔就知每粒星應該用邊條 key，唔使為咗起索引
+   背景載齊五份資料（合共約 9MB 原始、brotli 約 636KB）
+   再掃全站拆解位（Node 實測 buildBreakdownIndex 135ms，
+   手機更耐，仲會同用戶撳緊嘅頁搶主線程）。
+   收藏頁要顯示拆詞出處，仍然會載齊資料即場起完整索引
+   （BD_IDENT），嗰條路冇變；bd-alias 載唔到／數字對唔上
+   嗰陣網站自動退返舊路起完整索引，星星照樣升級。
+
+   ⚠️ 下面 bdCore／bdTokens／BD_SYN／contentHash 同掃描、
+   配對、串連、union-find 規則，必須同 assets/js/render.js
+   入面 buildBreakdownIndex 一模一樣，唔係預算對照同網站
+   即場起嘅索引會唔一致（收藏狀態可能分叉）。改其中一邊，
+   記得改埋另一邊；validate-data 會重新計一次對照檔案，
+   probe 亦會將呢份對照同網站即場起嘅索引逐項對比。
+   ================================================================ */
+function bdContentHash(str) {
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (var i = 0, ch; i < str.length; i++) {
+    ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+}
+function bdCore(zh) {
+  var s = String(zh == null ? "" : zh);
+  var c = s.replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+  if (c) return c;
+  var inner = s.replace(/[（）()]/g, "").trim();
+  return inner.split(/[：:=＝]/)[0].trim() || inner;
+}
+var BD_SYN = {
+  "係": "是", "唔": "不", "冇": "沒", "邊度": "哪裡", "邊": "哪", "邊個": "哪個",
+  "呢個": "這個", "呢度": "這裡", "呢啲": "這些", "嗰個": "那個", "嗰度": "那裡",
+  "嗰啲": "那些", "嚟": "來", "俾": "給", "嘅": "的", "喺": "在", "仲": "還",
+  "點樣": "怎麼", "咩": "什麼", "乜嘢": "什麼", "幾多": "多少", "點解": "為什麼",
+  "而家": "現在", "依家": "現在", "尋日": "昨天", "聽日": "明天", "今日": "今天", "咗": "了"
+};
+function bdNormToken(t) {
+  t = t.replace(/[？?。！!…]+$/, "");
+  if (t.length > 1) t = t.replace(/呀$/, "");
+  if (BD_SYN[t]) return BD_SYN[t];
+  t = t.replace(/女聲/g, "女仔").replace(/男聲/g, "男仔")
+       .replace(/女性/g, "女仔").replace(/男性/g, "男仔")
+       .replace(/語尾/g, "尾音");
+  return BD_SYN[t] || t;
+}
+function bdTokens(zh) {
+  var seen = {}, out = [];
+  bdCore(zh).split(/[／、，;；\/·・：:…\s]+/).forEach(function (t) {
+    t = bdNormToken(t.trim());
+    if (t && !seen[t]) { seen[t] = 1; out.push(t); }
+  });
+  return out;
+}
+function bdKeyOf(w) { return "bw:" + bdContentHash(String(w.th) + "\u0001" + bdCore(w.zh)); }
+function bdWordKey(w) {
+  if (!w || !w.th) return null;
+  return w.id ? "wd:" + w.id : "wd:" + bdContentHash(String(w.th) + "\u0001" + String(w.zh || ""));
+}
+function bdFxKey(type, item) {
+  if (!item) return null;
+  if (item.id) return type + ":" + item.id;
+  return type + ":" + bdContentHash(String(item.th || "") + "\u0001" + String(item.zh || ""));
+}
+
+function buildBdAlias(data, bank, scen, gram, extras) {
+  var candByTh = {};
+  function addCand(kind, key, th, zh, prio) {
+    if (!key || !th) return;
+    var tokenSet = {};
+    bdTokens(zh).forEach(function (t) { tokenSet[t] = 1; });
+    (candByTh[th] = candByTh[th] || []).push(
+      { kind: kind, key: key, zh: zh, core: bdCore(zh), tokenSet: tokenSet, prio: prio });
+  }
+  bank.groups.forEach(function (g) {
+    g.words.forEach(function (w) { addCand("fw", bdWordKey(w), w.th, w.zh, 0); });
+  });
+  ((gram.function_words && gram.function_words.groups) || []).forEach(function (g) {
+    g.items.forEach(function (w) { addCand("fx", bdFxKey("gf", w), w.th, w.zh, 1); });
+  });
+  data.categories.forEach(function (c) {
+    (c.vocab || []).forEach(function (w) { addCand("fw", bdWordKey(w), w.th, w.zh, 2); });
+  });
+  (extras.songs.songs || []).forEach(function (song) {
+    (song.vocab || []).forEach(function (v) { addCand("fx", bdFxKey("sv", v), v.th, v.zh, 3); });
+  });
+  var ident = {};
+  function scan(words) {
+    (words || []).forEach(function (w) {
+      if (!w || !w.th) return;
+      var k = bdKeyOf(w);
+      if (!ident[k]) {
+        ident[k] = { key: k, th: w.th, zh: w.zh, core: bdCore(w.zh), tokens: bdTokens(w.zh), target: null };
+      }
+    });
+  }
+  data.categories.forEach(function (c) {
+    c.phrases.forEach(function (p) {
+      scan(p.words);
+      if (p.example) scan(p.example.words);
+    });
+    (c.dialogue.lines || []).forEach(function (l) { scan(l.words); });
+  });
+  bank.groups.forEach(function (g) {
+    g.words.forEach(function (w) { if (w.example) scan(w.example.words); });
+  });
+  scen.scenarios.forEach(function (sc) {
+    sc.exchanges.forEach(function (e) {
+      scan(e.ask.words);
+      e.answers.forEach(function (a) { scan(a.words); });
+    });
+    (sc.full_dialogue || []).forEach(function (l) { scan(l.words); });
+  });
+  (gram.sentence_patterns || []).forEach(function (sp) { scan(sp.words); });
+  ((gram.function_words && gram.function_words.groups) || []).forEach(function (g) {
+    g.items.forEach(function (fw) {
+      fw.examples.forEach(function (e) { scan(e.words); });
+    });
+  });
+  (gram.sections || []).forEach(function (sec) {
+    sec.examples.forEach(function (e) { scan(e.breakdown); });
+  });
+  (gram.exercises || []).forEach(function (ex) { scan(ex.words); });
+  (extras.slang.entries || []).forEach(function (e) {
+    scan(e.words);
+    if (e.example) scan(e.example.words);
+  });
+  (extras.songs.songs || []).forEach(function (song) {
+    (song.chorus_lines || []).concat(song.lines || []).forEach(function (l) { scan(l.words); });
+    (song.vocab || []).forEach(function (v) {
+      if (v.example) scan(v.example.words);
+    });
+  });
+  ((extras.appendix && extras.appendix.sections) || []).forEach(function (sec) {
+    (sec.examples || []).forEach(function (e) { scan(e.breakdown); });
+  });
+  Object.keys(ident).forEach(function (k) {
+    var id = ident[k], best = null, bestScore = 0;
+    (candByTh[id.th] || []).forEach(function (c) {
+      var score = 0;
+      if (c.zh === id.zh) score = 100;
+      else {
+        var shared = 0;
+        id.tokens.forEach(function (t) { if (c.tokenSet[t]) shared++; });
+        score = shared * 10 + (c.core === id.core ? 5 : 0);
+      }
+      if (score > 0 && (score > bestScore || (score === bestScore && best && c.prio < best.prio))) {
+        best = c; bestScore = score;
+      }
+    });
+    id.target = best;
+  });
+  for (var round = 0; round < 5; round++) {
+    var byTh = {}, changed = false;
+    Object.keys(ident).forEach(function (k) {
+      (byTh[ident[k].th] = byTh[ident[k].th] || []).push(ident[k]);
+    });
+    Object.keys(byTh).forEach(function (th) {
+      var list = byTh[th];
+      list.forEach(function (id) {
+        if (id.target) return;
+        var best = null, bestShared = 0;
+        list.forEach(function (other) {
+          if (!other.target || other === id) return;
+          var otherTokens = {};
+          other.tokens.forEach(function (t) { otherTokens[t] = 1; });
+          var shared = 0;
+          id.tokens.forEach(function (t) { if (otherTokens[t]) shared++; });
+          if (shared > bestShared) { bestShared = shared; best = other; }
+        });
+        if (best) { id.target = best.target; changed = true; }
+      });
+    });
+    if (!changed) break;
+  }
+  var alias = {};
+  Object.keys(ident).forEach(function (k) {
+    var id = ident[k];
+    if (id.target) alias[k] = [id.target.kind, id.target.key];
+  });
+  var parent = {};
+  Object.keys(ident).forEach(function (k) { if (!ident[k].target) parent[k] = k; });
+  function findRoot(x) {
+    while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+    return x;
+  }
+  var unByTh = {};
+  Object.keys(parent).forEach(function (k) {
+    (unByTh[ident[k].th] = unByTh[ident[k].th] || []).push(k);
+  });
+  Object.keys(unByTh).forEach(function (th) {
+    var list = unByTh[th];
+    for (var i = 0; i < list.length; i++) {
+      for (var j = i + 1; j < list.length; j++) {
+        var a = ident[list[i]], bTokens = {};
+        ident[list[j]].tokens.forEach(function (t) { bTokens[t] = 1; });
+        var share = a.tokens.some(function (t) { return bTokens[t]; });
+        if (share) parent[findRoot(list[i])] = findRoot(list[j]);
+      }
+    }
+  });
+  var groups = {};
+  Object.keys(parent).forEach(function (k) {
+    var r = findRoot(k);
+    (groups[r] = groups[r] || []).push(k);
+  });
+  var dupGroups = Object.keys(groups).map(function (r) { return groups[r]; })
+    .filter(function (keys) { return keys.length > 1; });
+  var phraseCount = 0, catVocabCount = 0, bankSeen = {}, bankCount = 0;
+  data.categories.forEach(function (c) {
+    phraseCount += c.phrases.length;
+    catVocabCount += (c.vocab || []).length;
+  });
+  bank.groups.forEach(function (g) {
+    g.words.forEach(function (w) {
+      var k = bdWordKey(w);
+      if (k && !bankSeen[k]) { bankSeen[k] = 1; bankCount++; }
+    });
+  });
+  return {
+    v: 1,
+    counts: { phrases: phraseCount, words: bankCount, catVocab: catVocabCount },
+    alias: alias,
+    dupGroups: dupGroups
+  };
+}
+
+module.exports = { buildRegistry: buildRegistry, buildBdAlias: buildBdAlias, favContentKey: favContentKey };
+

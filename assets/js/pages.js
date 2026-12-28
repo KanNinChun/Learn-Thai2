@@ -214,7 +214,7 @@ function renderScenario(pack, id) {
    同逐詞卡一樣：撳詞片朗讀，右上角細星收藏（bdFavBtn）。 */
 function bdChipsHtml(breakdown, genderSwitch) {
   if (!breakdown || !breakdown.length) return "";
-  ensureBreakdownIndex();
+  ensureBreakdownAlias();
   return '<div class="wordchips" style="margin-top:6px">' + breakdown.map(function (b) {
     var sw = genderSwitch && b.th_m;
     var id = regSpk(sw ? phraseTh(b) : b.th, false, sw ? gPair(b) : null);

@@ -43,7 +43,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { buildRegistry } = require("./registry-lib.js");
+const { buildRegistry, buildBdAlias } = require("./registry-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -208,7 +208,14 @@ function main() {
      報錯；網站嗰邊對唔上 meta 數字亦會自動行返舊路，唔會死。 */
   const registry = buildRegistry(data, vocab, scen, gram, extras);
   fs.writeFileSync(path.join(DATA_DIR, "registry.json"), JSON.stringify(registry), "utf8");
-  console.log(`\n✅ 完成：新派 ${assigned} 個 id；資料檔、id-counters.json 同 registry.json 已更新。`);
+  /* 順手重新產生拆詞收藏對照表 bd-alias.json（約 85KB）：
+     網站 render 拆詞卡嗰陣淨係載呢份就知粒星用邊條 key，
+     唔使背景載齊五份資料起索引（見 registry-lib.js）。
+     改咗內容未跑呢支腳本，對照表就會過期，validate-data
+     會報錯；網站嗰邊對唔上 meta 數字亦會退返舊路。 */
+  const bdAlias = buildBdAlias(data, vocab, scen, gram, extras);
+  fs.writeFileSync(path.join(DATA_DIR, "bd-alias.json"), JSON.stringify(bdAlias), "utf8");
+  console.log(`\n✅ 完成：新派 ${assigned} 個 id；資料檔、id-counters.json、registry.json 同 bd-alias.json 已更新。`);
 }
 
 main();

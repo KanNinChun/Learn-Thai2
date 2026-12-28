@@ -346,6 +346,25 @@ favourites → app），二十份都係
   `tools/registry-lib.js` 嗰個，唔係登記表分組會同網站即場登記唔一致。
   平日加內容 push 嗰陣記得連 `registry.json` 一齊 push，漏咗網站會
   自動退舊路（唔會死，但冇咗慳流量效果）。
+- **拆詞對照表同搜尋快取**（2026-12-28 效能實測，報告
+  `audits/AUDIT-2026-12-28-performance.md`）：拆詞卡粒星靠
+  `assets/data/bd-alias.json`（約 85KB，`assign-ids` 自動產生、
+  唔好手改）知 bw 身份對得上邊條條目，第一次 render 拆詞卡
+  先懶載，唔好改返背景載齊五份資料起索引（舊版分類／詞語／
+  文法／情景頁全部俾佢拖到載晒約 9MB 資料）。收藏頁要出處
+  先行完整索引 `ensureBreakdownIndex()`；bd-alias 載唔到／
+  數字對唔上自動退返完整索引。改拆詞配對規則
+  （`bdCore`／`bdTokens`／`BD_SYN`／掃描次序）要同步改
+  `tools/registry-lib.js` 嘅 `buildBdAlias`，`validate-data`
+  會捉對照表過期，加內容 push 要連 `bd-alias.json` 一齊 push。
+  全站搜尋全部集合嘅欄位正規化都有快取＋haystack 快速排除
+  （`scoreSearchCached`，buildFields 淨係第一次行），唔好改返
+  每次搜尋重新 normalize；排除只准誤放唔准誤殺，改配對規則
+  要用 probe 逐個查詢對照舊結果。開站登記收藏去重嗰批
+  `Store.set` 包 `Store.batchSave` 一次過寫 localStorage，
+  淨係包同步 loop，唔好包跨 await 嘅嘢。效能改動要先量度
+  後先改，冇量度收益唔好改（嗰次 fillWordOf Map 就係量完
+  冇分別而 revert 咗）。
 - **「全部對話」頁**係展開先渲染（lazy）：每段對話第一次撳開嗰陣先起入面啲句子，
   唔好改返開頁 render 晒（530 句會起幾千個 DOM 節點，手機會窒）。
 - **搜尋配對同排序**（2026-12-21 用戶搜「上面」出 Wi-Fi 密碼、
