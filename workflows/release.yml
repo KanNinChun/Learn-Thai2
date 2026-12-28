@@ -1,0 +1,120 @@
+# Release 打包：唔好次次 push 就出新 tag／release。
+# 只喺兩個情況觸發：
+#   1. 手動 workflow_dispatch（Actions 頁撳 Run workflow，輸入版本號）
+#   2. 推 v* 大更新 tag（例如 git tag v1.0.0 再 push tag）
+# 打包純淨 zip：淨網站運行檔（index.html、assets/、sw.js），
+# 排除所有 .md、audits/、tools/、.github/、.harness、sync
+# record 同任何機密／.env 檔，zip 上傳做 GitHub Release asset。
+# 權限最小：淨係 contents: write（開 tag／release 要用），
+# 唔寫入任何 secret，GH_TOKEN 用 GitHub 內置 token。
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本號（例如 v1.0.0）"
+        required: true
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 定版本號同檢查
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+              echo "::error::手動 release 只可以喺 main branch 行（而家係 ${{ github.ref }}）"
+              exit 1
+            fi
+            VERSION="$INPUT_VERSION"
+          else
+            VERSION="${{ github.ref_name }}"
+          fi
+          if ! printf '%s' "$VERSION" | grep -Eq '^v[0-9]+(\.[0-9]+){0,2}([-.][0-9A-Za-z.-]+)?$'; then
+            echo "::error::版本號格式唔啱：$VERSION（要好似 v1.0.0）"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Release 版本：$VERSION"
+
+      - name: 打包純淨 zip（淨運行檔）
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          STAGE="dist/stage"
+          rm -rf dist
+          mkdir -p "$STAGE"
+          cp index.html sw.js "$STAGE/"
+          cp -R assets "$STAGE/"
+          # 防呆：assets 入面萬一混入文件／機密檔，一律拎走
+          find "$STAGE" -type f \( \
+            -name '*.md' -o -name '.env' -o -name '.env.*' \
+            -o -name '*.pem' -o -name '*.key' -o -name 'id_rsa*' \
+            -o -name '*secret*' -o -name '*credential*' \
+            -o -name '*.muse-github-snapshot-sync.json' \
+            -o -name '*.muse-github-snapshot-sync.json.tmp-*' \
+          \) -delete
+          # 驗證清單乾淨：唔准有文件、工具、audit、CI、harness
+          echo "== zip 內容清單 =="
+          (cd "$STAGE" && find . -type f | sort)
+          if (cd "$STAGE" && find . -type f | grep -Eq '(^|/)(\.github|\.harness|audits|tools)(/|$)|\.md$|(^|/)\.env'); then
+            echo "::error::zip 入面有唔應該入嘅檔案，停低唔出 release"
+            exit 1
+          fi
+          for f in index.html sw.js assets/style.css assets/js/app.js assets/data/meta.json; do
+            if [ ! -f "$STAGE/$f" ]; then
+              echo "::error::zip 欠運行檔：$f"
+              exit 1
+            fi
+          done
+          ZIP="learn-thai2-$VERSION.zip"
+          (cd "$STAGE" && find . -type f | sort | zip -X -q "../$ZIP" -@)
+          (cd dist && sha256sum "$ZIP" > "$ZIP.sha256")
+          echo "== 打包完成 =="
+          ls -lh "dist/$ZIP" "dist/$ZIP.sha256"
+          unzip -l "dist/$ZIP"
+
+      - name: 開 GitHub Release 上傳 zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "::error::Release $VERSION 已經存在，唔覆寫。請用新版本號。"
+            exit 1
+          fi
+          ZIP="dist/learn-thai2-$VERSION.zip"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            gh release create "$VERSION" "$ZIP" "$ZIP.sha256" \
+              --title "$VERSION" --generate-notes \
+              --target "${{ github.sha }}"
+          else
+            gh release create "$VERSION" "$ZIP" "$ZIP.sha256" \
+              --title "$VERSION" --generate-notes
+          fi
