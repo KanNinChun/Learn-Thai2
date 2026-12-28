@@ -1,6 +1,6 @@
 /* ================================================================
    assets/js/pages.js — 練習頁入口、句子分類／分類頁、全部對話、發音同附錄、學習路線、
-     詞語三階段、情景問答同文法教室（基本句型／功能詞／講解／造句練習）。
+     詞語三階段、情景問答、文法教室（基本句型／功能詞／講解）同練習頁造句練習。
    載入次序固定（見 index.html 底部 script 標籤次序），全站共用
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
    ================================================================ */
@@ -10,15 +10,37 @@
    句子：分類列表 + 分類頁（句子／分類詞彙／對話／分類朗讀）
    ================================================================ */
 /* 練習頁：現有練習集中一頁，由易到難排（溫習 → 測驗 → 造句）。
-   將來加學習遊戲都插入啱嘅難度位置，唔好堆喺尾。 */
-function renderPractice(meta) {
+   造句練習 2026-12-28 由文法頁搬嚟呢度（用戶要求）：題目唔再
+   hardcode，入頁先載全站資料即場抽例句出題（見下面
+   loadExercisePool），唔阻住上面兩張卡先顯示。
+   focusExercises=true 係舊連結 #/grammar/exercises 跳過嚟，
+   載完直接捲去造句區。將來加學習遊戲都插入啱嘅難度位置。 */
+function renderPractice(meta, focusExercises) {
   viewEl().innerHTML = '<h2 class="page">練習</h2>' +
     '<p class="lead">由易到難：先溫習學過嘅，再做測驗，最後自己砌句。</p>' +
     '<div class="grid2">' +
       navCard("#/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練，學識就標記學咗") +
       navCard("#/quiz", "詞彙測驗", "睇中文揀泰文・" + meta.quizCount + " 題即時批改") +
-      navCard("#/grammar/exercises", "造句練習", meta.grammarExerciseCount + " 題：自己砌完即刻對答案，砌啱先至真係識用") +
-    "</div>";
+    "</div>" +
+    '<section id="sentence-exercises" style="scroll-margin-top:calc(60px + env(safe-area-inset-top, 0px))">' +
+    "<h3 class='sec'>造句練習</h3>" +
+    '<p class="lead">題目直接抽全站句子同例句出：睇中文，撳詞牌按泰文語序砌返句句子。詞牌淨係泰文＋拼音，唔俾中文解釋，檢查完答案先出正解同逐詞講解。</p>' +
+    '<div id="exerciseBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>' +
+    "</section>";
+  loadExercisePool().then(function () {
+    if (parseHash().head !== "practice") return;
+    renderExerciseSection();
+    if (focusExercises) {
+      var el = document.getElementById("sentence-exercises");
+      if (el) el.scrollIntoView({ block: "start", behavior: smoothBehavior() });
+    }
+  }).catch(function (e) {
+    var box = document.getElementById("exerciseBox");
+    if (box && parseHash().head === "practice") {
+      box.innerHTML = '<div class="errbox">造句練習載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+    }
+    if (window.console && console.error) console.error(e);
+  });
 }
 function chipRow(meta, activeId) {
   return '<div class="chiprowwrap"><div class="chiprow">' +
@@ -205,7 +227,7 @@ function renderScenario(pack, id) {
 }
 
 /* ================================================================
-   文法教室 + 造句練習
+   文法教室（造句練習喺練習頁，見上面動態出題一段）
    ================================================================ */
 /* 文法／附錄例句嘅角色拆解詞片（同逐詞小卡分開：呢啲多咗角色標籤）。
    同逐詞卡一樣：撳詞片朗讀，右上角細星收藏（bdFavBtn）。 */
@@ -298,50 +320,414 @@ function grammarSectionHtml(s) {
     (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
     (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs + "</div></details>";
 }
+/* ================================================================
+   造句練習（2026-12-28 改動態出題，用戶要求唔好 hardcode）：
+   題目直接抽全站現有句子／例句——句子分類主句＋例句、詞庫
+   例句、情景答案、文法句型／功能詞／講解例句——加內容即刻
+   多題，唔使再人手寫題。原有 30 題（grammar.json exercises，
+   e-0001…e-0030）保留做「精選題」一齊入池：佢哋有專寫講解，
+   而且用戶可能已經收藏咗（ex:e-####），刪走會令收藏無主。
+   收藏身份用返出處條目本身（句子 ph:、詞語 wd:、情景 sa:、
+   精選 ex:…），喺練習收藏同喺原頁收藏係同一件事。
+
+   出題篩選（砌唔到／唔啱新手砌嘅唔出）：
+   - 拆解卡要砌得返原句：拆解卡有複合詞＋組成部分並列
+     （例如 เป็นยังไงบ้าง 同 เป็น／ยังไง／บ้าง 同時存在），
+     唔可以成串照搬做詞牌，要喺卡入面揀一組順序啱、拼埋
+     啱啱等於原句嘅詞牌（exSegmentTiles）。砌唔返就唔出。
+   - 詞牌 2–8 個：1 個冇得砌，9 個以上太長，唔出。
+   - 泰文有阿拉伯／泰文字數字（電話 191 嗰啲）、「...」佔位、
+     人名詞牌，唔出——新手估唔到，砌嚟冇意思。
+   - 男女版要砌得返：詞牌跟男女聲切換（ฉัน／ผม、ค่ะ／ครับ
+     分開兩張卡嗰陣自動配對），男版拼埋唔等於 th_m 嘅唔出
+     （例如男版換咗人名嗰啲），唔會男聲模式砌唔啱。
+   難度跟詞牌數：入門 2–3 詞、初階 4–5 詞、進階 6–8 詞，
+   預設入門，零基礎由短句開始。
+   ================================================================ */
 function normalizeThai(s) {
-  return String(s || "").replace(/\s+/g, "").replace(/(ค่ะ|คะ|ครับ)$/, "");
+  return String(s || "").replace(/[\s，。？！,.?!、：；:;'"“”‘’()（）·…]/g, "");
 }
-var exState = {};
-/* 練習 id 喺資料入面有重複（兩批資料都用 ex1–ex10），所以狀態一律用題目序號做 key，唔用 id */
-function exerciseHtml(ex, key) {
-  var st = exState[key];
-  if (!st) {
-    var order = ex.words.map(function (_, i) { return i; });
-    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
-    st = exState[key] = { order: order, picked: [], result: null };
+function normalizeRom(s) {
+  return String(s || "").toLowerCase().replace(/[\s\-]/g, "");
+}
+/* 禮貌尾音詞牌：拆解卡有時冇 ค่ะ／คะ 卡（禮貌尾唔使逐詞解），
+   砌句嗰陣要補返一張，唔係永遠砌唔齊句尾。 */
+var EX_PARTICLES = [
+  { th: "ค่ะ", rom: "khâ", th_m: "ครับ", rom_m: "khráp", zh: "女聲禮貌尾音", zh_m: "男聲禮貌尾音" },
+  { th: "คะ", rom: "khá", th_m: "ครับ", rom_m: "khráp", zh: "女聲禮貌尾音（問句）", zh_m: "男聲禮貌尾音" }
+];
+/* 喺拆解卡入面揀一組詞牌，順序拼埋啱啱等於原句（女版）。
+   每張卡最多用一次；ฉัน／ดิฉัน 同 ผม 分開兩張卡、ค่ะ／คะ
+   同 ครับ 分開兩張卡嗰陣，配對做一張跟男女聲切換嘅詞牌。
+   揀法偏向 4 張左右嘅粒度：複合詞拆返做組成部分，
+   新手先學到語序；太碎（9 張以上）由出題篩選擋走。
+   砌唔返原句返 null，嗰句唔出題。 */
+function exSegmentTiles(sent, words) {
+  var target = normalizeThai(sent && sent.th);
+  if (!target || !words || !words.length) return null;
+  var byTh = {};
+  words.forEach(function (w) { if (w && w.th && !byTh[w.th]) byTh[w.th] = w; });
+  var cand = [];
+  words.forEach(function (w, i) {
+    if (!w || !w.th || !w.rom || !w.zh) return;
+    var tile = w;
+    if (!w.th_m) {
+      var pairTh = (w.th === "ฉัน" || w.th === "ดิฉัน") ? "ผม"
+        : (w.th === "ค่ะ" || w.th === "คะ") ? "ครับ" : null;
+      var pair = pairTh ? byTh[pairTh] : null;
+      if (pair && pair.rom) {
+        tile = { th: w.th, rom: w.rom, zh: w.zh, th_m: pair.th, rom_m: pair.rom, zh_m: pair.zh };
+      }
+    }
+    cand.push({ tile: tile, idx: i, th: normalizeThai(w.th), synth: false });
+  });
+  EX_PARTICLES.forEach(function (p, i) {
+    if (target.indexOf(p.th) >= 0 && !byTh[p.th]) {
+      cand.push({ tile: p, idx: -1 - i, th: p.th, synth: true });
+    }
+  });
+  var memo = {};
+  function score(seq) {
+    var synth = 0;
+    seq.forEach(function (c) { if (c.synth) synth += 1; });
+    return Math.abs(seq.length - 4) * 10 + synth * 3 + seq.length;
   }
-  /* 砌句詞片同答案跟男女聲：有 th_m 嘅詞片（ค่ะ／ครับ、ฉัน／ผม）
-     原地換字，檢查答案嗰陣用返當時模式嘅版本嚟對。 */
-  var pickedHtml = st.picked.map(function (wi) {
-    var w = ex.words[wi];
-    return '<span class="wchip">' + (Prefs.showThai ? gText("", w.th, w.th_m) + " · " : "") + gText("r rom", w.rom, w.rom_m) + "</span>";
+  function solve(pos, usedKey, used) {
+    if (pos === target.length) return [];
+    var key = pos + "|" + usedKey;
+    if (key in memo) return memo[key];
+    var best = null;
+    cand.forEach(function (c) {
+      if (c.idx >= 0 && used[c.idx]) return;
+      if (target.substr(pos, c.th.length) !== c.th) return;
+      var nextUsed = {};
+      Object.keys(used).forEach(function (k) { nextUsed[k] = 1; });
+      if (c.idx >= 0) nextUsed[c.idx] = 1;
+      var rest = solve(pos + c.th.length,
+        Object.keys(nextUsed).sort().join(","), nextUsed);
+      if (rest) {
+        var seq = [c].concat(rest);
+        if (!best || score(seq) < score(best)) best = seq;
+      }
+    });
+    memo[key] = best;
+    return best;
+  }
+  var found = solve(0, "", {});
+  return found ? found.map(function (c) { return c.tile; }) : null;
+}
+function exLevelOf(tileCount) {
+  return tileCount <= 3 ? "easy" : tileCount <= 5 ? "mid" : "hard";
+}
+var EX_LEVELS = [
+  { id: "easy", title: "入門", desc: "2–3 詞" },
+  { id: "mid", title: "初階", desc: "4–5 詞" },
+  { id: "hard", title: "進階", desc: "6–8 詞" },
+  { id: "all", title: "全部難度", desc: "" }
+];
+/* 一條候選句變唔變到題目：唔啱砌返 null（原因見上面篩選說明）。
+   opts：catId／catLabel 分類、sourceLabel 出處、favKind／favKey
+   收藏身份、progressKey 練過記錄 key、explainZh 檢查後講解、
+   promptZh 題目中文（唔俾就用句子中文）。 */
+function exMakeItem(sent, words, opts) {
+  if (!sent || !sent.th || !sent.rom || !sent.zh) return null;
+  if (/[0-9๐-๙]/.test(sent.th) || /\.\.\.|…|\//.test(sent.th)) return null;
+  var tiles = exSegmentTiles(sent, words);
+  if (!tiles || tiles.length < 2 || tiles.length > 8) return null;
+  if (tiles.some(function (w) { return /人名/.test(w.zh || ""); })) return null;
+  var maleBuilt = tiles.map(function (w) { return w.th_m || w.th; }).join("");
+  if (normalizeThai(maleBuilt) !== normalizeThai(sent.th_m || sent.th)) return null;
+  /* 題目直接俾原句中文翻譯，唔加情境包裝、唔改寫成考試式
+     問題（2026-12-28 用戶截圖投訴「店員話四百五十蚊，你想
+     確認…」嗰種寫法）。原句中文開頭嘅「（店員講：）」講者
+     標籤同「（男聲版…）」註解都剝走，淨返句句子本身；
+     有 zh_m 就跟男女聲出對應版本。 */
+  var cleanZh = function (s) {
+    return String(s || "").replace(/^（[^）]*：）/, "")
+      .replace(/（[^）]*(男聲|女聲)[^）]*）/g, "").trim();
+  };
+  var promptZh = cleanZh(opts.promptZh || sent.zh);
+  var promptZhM = (opts.promptZhM || sent.zh_m) ? cleanZh(opts.promptZhM || sent.zh_m) : null;
+  return {
+    catId: opts.catId, catLabel: opts.catLabel, sourceLabel: opts.sourceLabel,
+    favKind: opts.favKind, favKey: opts.favKey, progressKey: opts.progressKey,
+    promptZh: promptZh, promptZhM: promptZhM,
+    answer: { th: sent.th, rom: sent.rom, th_m: sent.th_m || null, rom_m: sent.rom_m || null, zh: cleanZh(sent.zh), zh_m: sent.zh_m ? cleanZh(sent.zh_m) : null },
+    explainZh: opts.explainZh || "",
+    tiles: tiles, level: exLevelOf(tiles.length)
+  };
+}
+var exercisePool = null;      /* 全部題目（去重後） */
+var exerciseCats = [];        /* 分類 chip 清單（連題數） */
+var exercisePoolPromise = null;
+function loadExercisePool() {
+  if (exercisePool) return Promise.resolve(exercisePool);
+  if (exercisePoolPromise) return exercisePoolPromise;
+  exercisePoolPromise = Promise.all([
+    loadData(), loadVocab(), loadScenarios(), loadGrammar(), ensureProgressReady()
+  ]).then(function (arr) {
+    var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3];
+    var items = [], seenCatTh = {};
+    function add(item) {
+      if (!item) return;
+      var k = item.catId + "" + normalizeThai(item.answer.th);
+      if (seenCatTh[k]) return;
+      seenCatTh[k] = 1;
+      items.push(item);
+    }
+    /* 精選題：原有 30 題保留入池，收藏 id（ex:e-####）唔郁 */
+    (gram.exercises || []).forEach(function (ex) {
+      add(exMakeItem(
+        { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m, zh: ex.answer_zh },
+        ex.words,
+        { catId: "src-seed", catLabel: "精選題", sourceLabel: "精選造句",
+          favKind: "fx", favKey: exerciseKey(ex), progressKey: exerciseKey(ex),
+          explainZh: ex.explain_zh }));
+    });
+    /* 句子分類：主句＋例句，分類 chip 跟返句子分類 */
+    data.categories.forEach(function (c) {
+      c.phrases.forEach(function (p) {
+        add(exMakeItem(p, p.words,
+          { catId: c.id, catLabel: c.title_zh, sourceLabel: c.title_zh + "・句子",
+            favKind: "fp", favKey: phraseKey(p), progressKey: phraseKey(p),
+            explainZh: p.note_zh || "" }));
+        if (p.example) {
+          add(exMakeItem(p.example, p.example.words,
+            { catId: c.id, catLabel: c.title_zh, sourceLabel: c.title_zh + "・例句",
+              favKind: "fp", favKey: phraseKey(p), progressKey: phraseKey(p) + ":example" }));
+        }
+      });
+    });
+    /* 詞庫例句 */
+    bank.groups.forEach(function (g) {
+      g.words.forEach(function (w) {
+        if (!w.example) return;
+        add(exMakeItem(w.example, w.example.words,
+          { catId: "src-vocab", catLabel: "詞語例句", sourceLabel: "詞語例句・" + g.title_zh,
+            favKind: "fw", favKey: wordKey(w), progressKey: wordKey(w) + ":example" }));
+      });
+    });
+    /* 情景答案（用戶自己答嗰邊，跟男女聲；對方問句固定講者唔入池） */
+    scen.scenarios.forEach(function (sc) {
+      sc.exchanges.forEach(function (e) {
+        e.answers.forEach(function (a) {
+          add(exMakeItem(a, a.words,
+            { catId: "src-scenario", catLabel: "情景答案", sourceLabel: "情景答案・" + sc.title_zh,
+              favKind: "fx", favKey: answerKey(a), progressKey: answerKey(a) }));
+        });
+      });
+    });
+    /* 文法：基本句型＋功能詞例句＋講解例句 */
+    (gram.sentence_patterns || []).forEach(function (sp) {
+      add(exMakeItem(sp, sp.words,
+        { catId: "src-grammar", catLabel: "文法例句", sourceLabel: "文法・基本句型",
+          favKind: "fx", favKey: patternKey(sp), progressKey: patternKey(sp),
+          explainZh: (sp.pattern_zh ? "句型：" + sp.pattern_zh + "。" : "") + (sp.note_zh || "") }));
+    });
+    ((gram.function_words && gram.function_words.groups) || []).forEach(function (g) {
+      g.items.forEach(function (fw) {
+        (fw.examples || []).forEach(function (e) {
+          add(exMakeItem(e, e.words,
+            { catId: "src-grammar", catLabel: "文法例句", sourceLabel: "文法・功能詞",
+              favKind: "fx", favKey: funcWordKey(fw), progressKey: funcWordKey(fw) + ":example",
+              explainZh: fw.zh + "：" + (fw.usage_zh || "") }));
+        });
+      });
+    });
+    (gram.sections || []).forEach(function (sec) {
+      (sec.examples || []).forEach(function (e, ei) {
+        add(exMakeItem(e, e.breakdown,
+          { catId: "src-grammar", catLabel: "文法例句", sourceLabel: "文法・" + sec.title_zh,
+            favKind: "fx", favKey: grammarSectionKey(sec),
+            progressKey: grammarSectionKey(sec) + ":example" + ei,
+            explainZh: sec.pattern_zh || "" }));
+      });
+    });
+    exercisePool = items;
+    var counts = {};
+    items.forEach(function (it) { counts[it.catId] = (counts[it.catId] || 0) + 1; });
+    exerciseCats = [{ id: "all", title: "全部分類", count: items.length }];
+    [["src-seed", "精選題"], ["src-vocab", "詞語例句"],
+     ["src-scenario", "情景答案"], ["src-grammar", "文法例句"]].forEach(function (pair) {
+      if (counts[pair[0]]) exerciseCats.push({ id: pair[0], title: pair[1], count: counts[pair[0]] });
+    });
+    data.categories.forEach(function (c) {
+      if (counts[c.id]) exerciseCats.push({ id: c.id, title: c.title_zh, count: counts[c.id] });
+    });
+    return exercisePool;
+  }).catch(function (e) { exercisePoolPromise = null; throw e; });
+  return exercisePoolPromise;
+}
+/* 練習頁造句區狀態：分類／難度選擇、今次開頁抽過邊啲句
+   （唔好連續重複）、而家嗰題。搜尋結果嘅精選題卡用返
+   exerciseCards 逐張記狀態，兩邊共用 exerciseHtml 同檢查邏輯。 */
+var exerciseUi = { cat: "all", level: "easy", sessionTh: {} };
+var exerciseCards = {};
+function exShuffleOrder(tiles) {
+  var order = tiles.map(function (_, i) { return i; });
+  for (var tries = 0; tries < 12; tries++) {
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    var same = order.every(function (wi, pos) { return wi === pos; });
+    if (!same || order.length < 3) break;
+  }
+  return order;
+}
+function exNewCardState(item) {
+  return { item: item, order: exShuffleOrder(item.tiles), picked: [],
+    result: null, countedDone: false, countedCorrect: false };
+}
+function exFilteredPool() {
+  return (exercisePool || []).filter(function (it) {
+    if (exerciseUi.cat !== "all" && it.catId !== exerciseUi.cat) return false;
+    if (exerciseUi.level !== "all" && it.level !== exerciseUi.level) return false;
+    return true;
+  });
+}
+/* 抽一題：優先未練過嘅，唔好同今次開頁抽過嘅句重複
+   （同一句喺唔同分類出現都當同一句），抽晒先重置。 */
+function exPickNext() {
+  var pool = exFilteredPool();
+  if (!pool.length) return null;
+  var seen = (Store.data().ex && Store.data().ex.seen) || {};
+  var fresh = pool.filter(function (it) {
+    return !seen[it.progressKey] && !exerciseUi.sessionTh[normalizeThai(it.answer.th)];
+  });
+  var cands = fresh.length ? fresh : pool.filter(function (it) {
+    return !exerciseUi.sessionTh[normalizeThai(it.answer.th)];
+  });
+  if (!cands.length) { exerciseUi.sessionTh = {}; cands = pool; }
+  var item = cands[Math.floor(Math.random() * cands.length)];
+  exerciseUi.sessionTh[normalizeThai(item.answer.th)] = 1;
+  return item;
+}
+function exProgressHtml() {
+  var st = Store.data().ex || { done: 0, correct: 0, seen: {} };
+  var poolKeys = {};
+  (exercisePool || []).forEach(function (it) { poolKeys[it.progressKey] = 1; });
+  var seenCount = Object.keys(st.seen || {}).filter(function (k) { return poolKeys[k]; }).length;
+  var pct = st.done ? Math.round(st.correct / st.done * 100) : 0;
+  return '<div class="exprogress" role="status">' +
+    '<div class="exprogress-text">已做 <b>' + st.done + '</b> 題・答啱 <b>' + st.correct + "</b> 題" +
+    (st.done ? "（" + pct + "%）" : "") +
+    "・練過 " + seenCount + " / " + (exercisePool || []).length + " 題</div>" +
+    '<div class="exbar" aria-hidden="true"><span style="width:' + pct + '%"></span></div></div>';
+}
+/* 練習頁造句區：難度 chip＋分類 chip（橫捲，拖拉／滾輪跟全站
+   chip 行）＋進度＋一題卡。換分類／難度／換一題都淨係重繪
+   呢個區，唔成頁重繪、唔跳頂。 */
+function renderExerciseSection(keepCurrent) {
+  var box = document.getElementById("exerciseBox");
+  if (!box || !exercisePool) return;
+  if (!keepCurrent || !exerciseCards["dyn-current"]) {
+    var item = exPickNext();
+    exerciseCards["dyn-current"] = item ? exNewCardState(item) : null;
+  }
+  var levelChips = EX_LEVELS.map(function (lv) {
+    var n = (exercisePool || []).filter(function (it) {
+      return (exerciseUi.cat === "all" || it.catId === exerciseUi.cat) &&
+        (lv.id === "all" || it.level === lv.id);
+    }).length;
+    return '<button class="chip' + (exerciseUi.level === lv.id ? " on" : "") +
+      '" data-ex-level="' + lv.id + '" aria-pressed="' + (exerciseUi.level === lv.id) + '">' +
+      esc(lv.title) + (lv.desc ? "（" + lv.desc + "）" : "") + "・" + n + "</button>";
   }).join("");
-  /* 詞片作答前唔出中文解釋（2026-12-28 用戶要求，同測驗選項
-     同一原則）：淨係中文題目＋拼音（開咗顯示泰文字就加泰文），
-     逐字意思同講解等檢查完答案先喺正解嗰度出，唔好俾提示。 */
+  var catChips = exerciseCats.map(function (c) {
+    return '<button class="chip' + (exerciseUi.cat === c.id ? " on" : "") +
+      '" data-ex-cat="' + esc(c.id) + '" aria-pressed="' + (exerciseUi.cat === c.id) + '">' +
+      esc(c.title) + "</button>";
+  }).join("");
+  var cur = exerciseCards["dyn-current"];
+  box.innerHTML = exProgressHtml() +
+    '<div class="chiprow" style="margin-top:8px">' + levelChips + "</div>" +
+    '<div class="chiprow">' + catChips + "</div>" +
+    (cur ? exerciseHtml(cur.item, "dyn-current")
+      : '<div class="card flat"><p class="lead" style="margin:0">呢個分類＋難度暫時冇啱砌嘅題目，試下揀「全部難度」或者其他分類。</p>' +
+        '<div class="spkrow"><button class="spk speak" data-ex-reset>睇全部題目</button></div></div>');
+  /* 分類 chip 行橫捲去選中嗰粒：淨係捲 chip 行本身，
+     唔好用 scrollIntoView，唔係成頁會俾佢拉走跳位。 */
+  var onChip = box.querySelector('.chip.on[data-ex-cat]');
+  if (onChip && onChip.parentElement) {
+    var row = onChip.parentElement;
+    row.scrollLeft = Math.max(0, onChip.offsetLeft - row.clientWidth / 2 + onChip.clientWidth / 2);
+  }
+}
+/* 一題卡（練習頁動態題＋搜尋結果精選題共用）。
+   作答前：中文題目＋詞牌（泰文・拼音，冇中文解釋，唔俾提示）。
+   檢查後：正解泰文／拼音／中文＋講解＋逐詞拆解（中文解釋
+   呢陣先出）＋朗讀掣讀成句（正常＋慢速）。
+   「換一題」regen 掣常駐兼明顯：撳咗即抽新句打亂詞牌，
+   唔使 reload；答完變「再嚟一題」。搜尋卡冇得換題，唔出掣。 */
+function exerciseHtml(item, key) {
+  var st = exerciseCards[key];
+  if (!st || st.item !== item) st = exerciseCards[key] = exNewCardState(item);
+  var isDyn = key === "dyn-current";
+  var tileHtml = function (w) {
+    return (Prefs.showThai ? gText("", w.th, w.th_m) + " · " : "") + gText("r rom", w.rom, w.rom_m);
+  };
+  var pickedHtml = st.picked.map(function (wi, pos) {
+    var w = item.tiles[wi];
+    return '<button class="wchip picked" data-unpick="' + key + ":" + pos +
+      '" aria-label="移除呢個詞：' + esc(Prefs.gender === "m" && w.rom_m ? w.rom_m : w.rom) + '">' +
+      tileHtml(w) + "</button>";
+  }).join("");
   var chipsHtml = st.order.filter(function (wi) { return st.picked.indexOf(wi) < 0; }).map(function (wi) {
-    var w = ex.words[wi];
-    return '<button class="wchip" data-pick="' + key + ":" + wi + '">' + (Prefs.showThai ? gText("", w.th, w.th_m) + " · " : "") + gText("r rom", w.rom, w.rom_m) + "</button>";
+    var w = item.tiles[wi];
+    return '<button class="wchip" data-pick="' + key + ":" + wi + '"' +
+      (st.result === "right" ? " disabled" : "") + ">" + tileHtml(w) + "</button>";
   }).join("");
   var resultHtml = "";
   if (st.result === "right") resultHtml = '<p style="color:var(--accent);font-weight:700;margin:8px 0 0">啱晒！</p>';
-  if (st.result === "wrong") resultHtml = '<p style="color:var(--danger);font-weight:700;margin:8px 0 0">未啱，再試下。正解喺下面對照。</p>';
+  if (st.result === "wrong") resultHtml = '<p style="color:var(--danger);font-weight:700;margin:8px 0 0">未啱，睇下正解對照，撳已砌嘅詞可以拎走再砌過。</p>';
   if (st.result) {
-    var ans = { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m };
-    resultHtml += '<div class="exbox">' + gThHtml(ans) + gRomHtml(ans) + '<div class="small">' + esc(ex.answer_zh) + '</div><p class="note">' + esc(ex.explain_zh) + '</p><div class="spkrow">' + spkBtn(phraseTh(ans), false, null, gPair(ans)) + spkBtn(phraseTh(ans), true, null, gPair(ans)) + "</div></div>";
+    resultHtml += '<div class="exbox">' + gThHtml(item.answer) + gRomHtml(item.answer) +
+      '<div class="small">' + gText("", item.answer.zh, item.answer.zh_m) + "</div>" +
+      (item.explainZh ? '<p class="note">' + esc(item.explainZh) + "</p>" : "") +
+      '<div class="spkrow">' + spkBtn(phraseTh(item.answer), false, null, gPair(item.answer)) +
+      spkBtn(phraseTh(item.answer), true, null, gPair(item.answer)) + "</div>" +
+      '<div style="margin-top:8px">' + wordsHtml(item.tiles, "逐詞拆解（撳卡朗讀，撳星收藏）", true) + "</div></div>";
   }
-  return '<article class="card gcard" data-ex-card="' + key + '"><div class="zh">砌句：' + esc(ex.prompt_zh) + "</div>" +
-    '<div class="buildarea" style="margin-top:8px">' + (pickedHtml || '<span class="dim small">撳下面啲詞，按語序砌返句句子出嚟</span>') + "</div>" +
+  var levelTitle = (EX_LEVELS.filter(function (lv) { return lv.id === item.level; })[0] || {}).title || "";
+  return '<article class="card gcard" data-ex-card="' + key + '">' +
+    '<div class="xs dim" style="font-weight:700;margin-bottom:2px">' + esc(item.sourceLabel) +
+    "・" + esc(levelTitle) + "（" + item.tiles.length + ' 詞）</div>' +
+    '<div class="zh">' + gText("", item.promptZh, item.promptZhM) + "</div>" +
+    '<div class="buildarea" style="margin-top:8px">' +
+    (pickedHtml || '<span class="dim small">撳下面啲詞，按語序砌返句句子出嚟</span>') + "</div>" +
     '<div class="wordchips">' + chipsHtml + "</div>" +
-    '<div class="spkrow"><button class="spk" data-check="' + key + '">檢查答案</button><button class="spk plain" data-clear="' + key + '">清除重砌</button>' + favBtnFx(exerciseKey(ex)) + "</div>" +
+    '<div class="spkrow"><button class="spk speak" data-check="' + key + '">檢查答案</button>' +
+    '<button class="spk plain" data-clear="' + key + '">清除重砌</button>' +
+    (isDyn ? '<button class="spk regen" data-ex-regen>↻ ' + (st.result ? "再嚟一題" : "換一題") + "</button>" : "") +
+    favBtn(item.favKind, item.favKey) + "</div>" +
     resultHtml + "</article>";
 }
+/* 精選題（grammar.json exercises）變題目模型，搜尋結果用。
+   詞牌順序由 exSegmentTiles 揀返啱語序嗰組，唔用資料入面
+   打亂咗嘅次序；砌唔返（理論上唔會）就退返用全部詞片。 */
+function seedExerciseItem(ex) {
+  var item = exMakeItem(
+    { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m, zh: ex.answer_zh },
+    ex.words,
+    { catId: "src-seed", catLabel: "精選題", sourceLabel: "精選造句",
+      favKind: "fx", favKey: exerciseKey(ex), progressKey: exerciseKey(ex),
+      explainZh: ex.explain_zh });
+  if (item) return item;
+  return { catId: "src-seed", catLabel: "精選題", sourceLabel: "精選造句",
+    favKind: "fx", favKey: exerciseKey(ex), progressKey: exerciseKey(ex),
+    promptZh: ex.answer_zh, promptZhM: null,
+    answer: { th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m || null, rom_m: ex.answer_rom_m || null, zh: ex.answer_zh, zh_m: null },
+    explainZh: ex.explain_zh || "", tiles: ex.words, level: exLevelOf(ex.words.length) };
+}
 var grammarBound = false;
-/* 文法頁四個大區塊嘅開合狀態。每次入文法頁預設全部收合，
+/* 文法頁三個大區塊嘅開合狀態。每次入文法頁預設全部收合，
    入頁一眼睇晒有咩學；由「基本句型」／「實用功能詞」入口入嚟
    就自動展開嗰個區塊。開合淨係切換 hidden，唔成頁重繪，
-   捲動位置、已展開嘅卡、男女聲原地換字全部唔受影響。 */
-var grammarOpen = { fw: false, patterns: false, sections: false, exercises: false };
+   捲動位置、已展開嘅卡、男女聲原地換字全部唔受影響。
+   造句練習 2026-12-28 搬咗去練習頁（#/practice），文法頁
+   淨係留入口連結，唔好兩處重複放同一樣嘢。 */
+var grammarOpen = { fw: false, patterns: false, sections: false };
 function gblockHtml(key, id, step, title, count, desc, bodyHtml) {
   var open = !!grammarOpen[key];
   return '<section class="gblock' + (open ? " open" : "") + '" id="' + id + '" data-gblock-wrap="' + key + '">' +
@@ -382,13 +768,14 @@ function setGblock(key, open) {
 }
 /* focus：由「基本句型」（#/grammar/patterns）或者「實用功能詞」
    （#/grammar/function-words）入口入嚟嗰陣，自動展開嗰個區塊
-   兼捲去嗰度，唔使用戶自己碌搵。 */
+   兼捲去嗰度，唔使用戶自己碌搵。舊造句連結
+   #/grammar/exercises 喺 app.js 路由跳去練習頁，唔入到呢度。 */
 function renderGrammar(pack, focus) {
   var patterns = pack.sentence_patterns || [];
   var fwCount = ((pack.function_words && pack.function_words.groups) || []).reduce(function (n, gr) { return n + gr.items.length; }, 0);
-  grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false, exercises: focus === "exercises" };
+  grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false };
   viewEl().innerHTML = '<h2 class="page">文法教室</h2>' +
-    '<div class="gleadrow"><p class="lead">順住四個區塊學：基本句型 → 砌句零件 → 文法講解 → 造句練習。撳標題展開／收合。</p>' +
+    '<div class="gleadrow"><p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。學完去練習頁自己砌句。</p>' +
     '<button class="toggle" data-gall>全部展開</button></div>' +
     gblockHtml("patterns", "basic-patterns", 1, "基本句型", patterns.length + " 個",
       "新手最常用嘅句型公式，換個詞就砌到新句，逐個有例句、朗讀同逐詞拆解",
@@ -401,19 +788,23 @@ function renderGrammar(pack, focus) {
     gblockHtml("sections", "grammar-sections", 3, "文法講解", pack.sections.length + " 節",
       "語序、問句、時態、量詞…講清泰文點砌句、同中文有咩唔同，逐節有拆解例句",
       pack.sections.map(grammarSectionHtml).join("")) +
-    gblockHtml("exercises", "grammar-exercises", 4, "造句練習", pack.exercises.length + " 題",
-      "自己砌完即刻對答案，砌啱先至真係識用",
-      pack.exercises.map(function (ex, i) { return exerciseHtml(ex, "exi" + i); }).join("")) +
     '<div class="grid2" style="margin-top:12px">' +
+      navCard("#/practice/exercises", "造句練習", "喺練習頁：抽全站例句出題，自己砌完即刻對答案") +
       navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
     "</div>";
   syncGallBtn();
   if (!grammarBound) { grammarBound = true; viewEl().addEventListener("click", grammarClick); }
   if (focus) {
-    var el = document.getElementById(focus === "function-words" ? "function-words" : focus === "exercises" ? "grammar-exercises" : "basic-patterns");
+    var el = document.getElementById(focus === "function-words" ? "function-words" : "basic-patterns");
     if (el) el.scrollIntoView({ block: "start", behavior: smoothBehavior() });
   }
 }
+/* 全站造句卡＋文法區塊共用 click handler（開頁即綁，見下面）：
+   練習頁動態題（dyn-current）、搜尋結果精選題（ex:e-####）
+   都經呢度處理砌詞／拎走／清除／檢查／換題／分類／難度。
+   data-pick 係「key:詞牌序號」，key 本身有冒號，用最後
+   一個冒號切。搜尋卡狀態未登記嗰陣先載 grammar 補返模型，
+   唔好出現撳唔郁嘅死卡（2026-12-21 全功能檢查教訓）。 */
 function grammarClick(ev) {
   if (!ev.target.closest) return;
   var gall = ev.target.closest("[data-gall]");
@@ -428,61 +819,99 @@ function grammarClick(ev) {
     setGblock(gkey, !grammarOpen[gkey]);
     return;
   }
+  /* 練習頁造句區控制：換一題（regen）／分類／難度／重置 */
+  if (ev.target.closest("[data-ex-regen]")) { renderExerciseSection(false); return; }
+  var levelBtn = ev.target.closest("[data-ex-level]");
+  if (levelBtn) {
+    exerciseUi.level = levelBtn.getAttribute("data-ex-level");
+    renderExerciseSection(false);
+    return;
+  }
+  var catBtn = ev.target.closest("[data-ex-cat]");
+  if (catBtn) {
+    exerciseUi.cat = catBtn.getAttribute("data-ex-cat");
+    /* 呢個分類喺而家難度冇題（例如職場分類冇入門短句）：
+       自動放寬做全部難度，唔好俾用戶撞空頁自己諗。 */
+    if (!exFilteredPool().length) exerciseUi.level = "all";
+    renderExerciseSection(false);
+    return;
+  }
+  if (ev.target.closest("[data-ex-reset]")) {
+    exerciseUi.cat = "all"; exerciseUi.level = "all";
+    renderExerciseSection(false);
+    return;
+  }
   var pick = ev.target.closest("[data-pick]");
+  var unpick = ev.target.closest("[data-unpick]");
   var check = ev.target.closest("[data-check]");
   var clear = ev.target.closest("[data-clear]");
-  if (!pick && !check && !clear) return;
-  loadGrammar().then(function (pack) {
-    /* 練習卡 key 有兩種寫法都要認：文法頁用序號「exi<idx>」，
-       搜尋結果用收藏 key「ex:e-####」。之前 handler 淨係識 exi，
-       搜尋結果入面嘅練習卡詞片／檢查／清除全部撳唔郁
-       （2026-12-21 全功能檢查實測到）。data-pick 係
-       「key:詞片序號」，key 本身有冒號，要用最後一個冒號切。 */
-    var find = function (key) {
-      var k = String(key);
-      if (k.indexOf("exi") === 0) {
-        var idx = parseInt(k.slice(3), 10);
-        return isNaN(idx) ? null : (pack.exercises[idx] || null);
-      }
-      var found = null;
-      (pack.exercises || []).forEach(function (ex) { if (exerciseKey(ex) === k) found = ex; });
-      return found;
-    };
-    var key = null;
+  if (!pick && !unpick && !check && !clear) return;
+  var raw = pick ? pick.getAttribute("data-pick")
+    : unpick ? unpick.getAttribute("data-unpick")
+    : check ? check.getAttribute("data-check")
+    : clear.getAttribute("data-clear");
+  var key = (pick || unpick) ? raw.slice(0, raw.lastIndexOf(":")) : raw;
+  var apply = function () {
+    var st = exerciseCards[key];
+    if (!st) return;
+    var item = st.item;
     if (pick) {
-      var rawPick = pick.getAttribute("data-pick");
-      var cut = rawPick.lastIndexOf(":");
-      key = rawPick.slice(0, cut);
-      if (!find(key) || !exState[key]) return;
-      exState[key].picked.push(parseInt(rawPick.slice(cut + 1), 10));
-      exState[key].result = null;
+      if (st.result === "right") return;
+      st.picked.push(parseInt(raw.slice(raw.lastIndexOf(":") + 1), 10));
+      if (st.result === "wrong") st.result = null;
+    } else if (unpick) {
+      if (st.result === "right") return;
+      st.picked.splice(parseInt(raw.slice(raw.lastIndexOf(":") + 1), 10), 1);
+      if (st.result === "wrong") st.result = null;
     } else if (clear) {
-      key = clear.getAttribute("data-clear");
-      if (!find(key) || !exState[key]) return;
-      exState[key].picked = []; exState[key].result = null;
+      st.picked = []; st.result = null;
     } else if (check) {
-      key = check.getAttribute("data-check");
-      var ex3 = find(key); if (!ex3 || !exState[key]) return;
-      var st = exState[key];
       /* 未砌完就撳檢查：提用戶砌埋剩低啲詞，唔好當答錯兼
          即刻俾正解——唔小心撳到就冇得自己砌落去。 */
-      if (st.picked.length < ex3.words.length) {
-        toast("砌埋剩低 " + (ex3.words.length - st.picked.length) + " 個詞先檢查啦。");
+      if (st.picked.length < item.tiles.length) {
+        toast("砌埋剩低 " + (item.tiles.length - st.picked.length) + " 個詞先檢查啦。");
         return;
       }
-      var built = st.picked.map(function (wi) { return phraseTh(ex3.words[wi]); }).join(" ");
-      var answerTh = Prefs.gender === "m" && ex3.answer_th_m ? ex3.answer_th_m : ex3.answer_th;
-      st.result = normalizeThai(built) === normalizeThai(answerTh) ? "right" : "wrong";
+      var builtTh = st.picked.map(function (wi) { return phraseTh(item.tiles[wi]); }).join("");
+      var builtRom = st.picked.map(function (wi) {
+        var w = item.tiles[wi];
+        return Prefs.gender === "m" && w.rom_m ? w.rom_m : w.rom;
+      }).join("");
+      var answerTh = phraseTh(item.answer);
+      var answerRom = Prefs.gender === "m" && item.answer.rom_m ? item.answer.rom_m : item.answer.rom;
+      /* 泰文砌啱，或者拼音砌啱（隱藏泰文字嗰陣同音詞靠拼音分，
+         唔好因為揀咗同音另一隻字就判錯），都算啱。 */
+      var right = normalizeThai(builtTh) === normalizeThai(answerTh) ||
+        normalizeRom(builtRom) === normalizeRom(answerRom);
+      st.result = right ? "right" : "wrong";
+      var saved = true;
+      if (!st.countedDone) {
+        st.countedDone = true;
+        saved = Store.recordExerciseDone(item.progressKey);
+      }
+      if (right && !st.countedCorrect) {
+        st.countedCorrect = true;
+        saved = Store.recordExerciseCorrect() && saved;
+      }
+      if (!saved) toast("瀏覽器唔俾存進度，今次成績閂咗會唔見。");
     }
-    /* 淨係重繪嗰一題，唔好成頁重繪：區塊開合、其他卡嘅展開
-       狀態同捲動位置全部保留。搵唔到張卡先退返成頁重繪。 */
+    /* 練習頁動態題：重繪成個造句區，進度條即刻更新；
+       搜尋卡淨係重繪嗰一題，唔成頁重繪、唔跳位。 */
+    if (key === "dyn-current") { renderExerciseSection(true); return; }
     var cardEl = viewEl().querySelector('[data-ex-card="' + key + '"]');
-    if (cardEl) cardEl.outerHTML = exerciseHtml(find(key), key);
-    else renderGrammar(pack);
+    if (cardEl) cardEl.outerHTML = exerciseHtml(item, key);
+  };
+  if (exerciseCards[key]) { apply(); return; }
+  loadGrammar().then(function (pack) {
+    var found = null;
+    (pack.exercises || []).forEach(function (ex) { if (exerciseKey(ex) === key) found = ex; });
+    if (!found) return;
+    exerciseCards[key] = exNewCardState(seedExerciseItem(found));
+    apply();
   });
 }
 /* grammarClick 要開頁即綁，唔可以等入文法頁先綁：搜尋結果
-   都有造句練習卡，用戶未入過文法頁就搜尋，啲詞片會全部
+   都有造句練習卡，用戶未入過文法頁就搜尋，啲詞牌會全部
    撳唔郁（2026-12-21 全功能檢查實測到）。viewEl 係固定
    容器，綁一次全站生效；renderGrammar 入面嗰句保留做保險，
    grammarBound 旗保證唔會重複綁。 */

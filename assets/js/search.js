@@ -227,7 +227,7 @@ function renderHome(meta) {
     '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
     '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋句子、詞語、情景" placeholder="搜尋：中文／泰文／拼音" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
     '<div id="searchResults"></div>' +
-    '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span><span><b>" + meta.grammarExerciseCount + "</b> 題造句</span></div>" +
+    '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span><span>造句練習抽全站例句</span></div>" +
     '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
     continueHtml() +
     '<div class="grid2">' +
@@ -485,17 +485,22 @@ function runSearch(qRaw, meta) {
       '<a class="rowlink" href="#/grammar/function-words"><span class="grow"><span class="t">實用功能詞（砌句零件）</span><br><span class="d">喺文法頁第二個區塊，' + meta.grammarFunctionWordCount + ' 個功能詞逐個教用法位置同例句</span></span>' + ICON_CHEV + "</a>");
 
     var exHits = collectSearchHits((gram.exercises || []).map(function (ex) {
-      var fields = [[ex.prompt_zh, "zh"], [ex.answer_zh, "example", "答案", true],
+      var fields = [[ex.answer_zh, "zh"],
         [ex.answer_th, "example", "答案", true], [ex.answer_th_m, "example", "答案", true],
         [ex.answer_rom, "example", "答案", true], [ex.answer_rom_m, "example", "答案", true],
         [ex.explain_zh, "note", "講解", true]]
         .concat(wordsSearchFields(ex.words));
       return hitOf(scoreSearchFields(normalizeSearchFields(fields), query),
-        (ex.prompt_zh || "").length, { ex: ex });
+        (ex.answer_zh || "").length, { ex: ex });
     }));
+    /* 造句練習搜尋：精選題逐張出卡即場砌；動態題抽全站例句，
+       搜句子本身已經搵到，呢度俾入口去練習頁造句區就夠，
+       唔好將幾千題塞入搜尋結果。題目用原句中文，唔用
+       prompt_zh 情境包裝（2026-12-28 用戶投訴）。 */
     addSection(8, exHits,
-      "<h3 class='sec'>造句練習（" + exHits.length + "）</h3>",
-      function (h) { return withSearchSnippet(exerciseHtml(h.ex, exerciseKey(h.ex)), h, query); });
+      "<h3 class='sec'>造句練習（精選題 " + exHits.length + "）</h3>",
+      function (h) { return withSearchSnippet(exerciseHtml(seedExerciseItem(h.ex), exerciseKey(h.ex)), h, query); },
+      '<a class="rowlink" href="#/practice/exercises"><span class="grow"><span class="t">造句練習</span><br><span class="d">喺練習頁：抽全站句子同例句出題，由短到長，撳「換一題」即抽新句</span></span>' + ICON_CHEV + "</a>");
 
     var slangHits = collectSearchHits((extras.slang.entries || []).map(function (e) {
       var fields = primarySearchFields(e)

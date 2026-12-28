@@ -29,7 +29,7 @@ function setChrome(route) {
   var title = TITLES[route.head] || "泰文學習";
   if (route.head === "grammar" && route.tail === "patterns") title = "基本句型";
   if (route.head === "grammar" && route.tail === "function-words") title = "實用功能詞";
-  if (route.head === "grammar" && route.tail === "exercises") title = "造句練習";
+  if (route.head === "practice" && route.tail === "exercises") title = "造句練習";
   $("#hdrTitle").textContent = title;
   var back = $("#backBtn");
   if (BACKMAP[route.head]) { back.style.display = ""; back.onclick = function () { location.hash = BACKMAP[route.head]; }; }

@@ -471,6 +471,23 @@ table.tbl th { background: var(--surface-alt); }
   min-height: 52px; border: 1px dashed var(--border); border-radius: var(--radius);
   padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
 }
+/* 造句練習：已砌詞牌撳得走（拎走再砌），同未砌詞牌分得開；
+   「換一題」regen 掣要明顯（用戶要求），用 accent 描邊＋淡底，
+   唔好同檢查答案實心掣撞款；進度條幼身跟全站緊湊風格。 */
+.wchip.picked { background: var(--accent-soft); border-color: var(--accent); }
+.wchip:disabled { opacity: .45; }
+.spk.regen {
+  background: var(--accent-soft); border-color: var(--accent);
+  color: var(--accent); font-weight: 700;
+}
+.exprogress { margin: 4px 0 2px; }
+.exprogress-text { font-size: 13px; color: var(--dim); margin-bottom: 5px; }
+.exprogress-text b { color: var(--text); }
+.exbar {
+  height: 6px; border-radius: 999px; background: var(--surface-alt);
+  border: 1px solid var(--border); overflow: hidden;
+}
+.exbar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
 .errbox {
   border: 1px solid var(--danger); color: var(--danger); border-radius: var(--radius);
   padding: 12px; font-size: 14px; background: var(--surface);
@@ -479,7 +496,7 @@ table.tbl th { background: var(--surface-alt); }
 details.catd > summary { list-style: none; cursor: pointer; }
 details.catd > summary::-webkit-details-marker { display: none; }
 /* ---------- 文法頁收合區塊 ----------
-   四個大區塊（句型／功能詞／講解／練習）預設全部收合，入頁一眼
+   三個大區塊（句型／功能詞／講解）預設全部收合，入頁一眼
    睇晒有咩學，撳標題先展開；教學章節本身再逐節收合。
    展開／收合即時切換，唔做高度動畫，免捲動跳位。 */
 .gleadrow { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }

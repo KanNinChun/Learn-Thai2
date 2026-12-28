@@ -364,6 +364,36 @@ function validateBackupQuiz(value) {
   }
   return out;
 }
+/* 造句練習成績（後加欄位）：舊備份冇就當零，照還原。
+   seen key 係出處穩定 id（例句加 :example，文法講解例句
+   加 :example<序號>），格式唔啱就成份備份唔收，唔寫入。 */
+var EXERCISE_SEEN_RE = /^((ph:p-\d+|wd:w-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+|gf:f-\d+)(:example)?|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+)$/;
+function validateBackupExercise(value, counter) {
+  var out = { done: 0, correct: 0, seen: {} };
+  if (value === undefined) return out;
+  if (!isPlainObject(value)) backupFail("備份格式唔啱：造句練習成績應該係一個記錄。冇寫入任何進度。");
+  ["done", "correct"].forEach(function (field) {
+    if (value[field] === undefined) return;
+    if (typeof value[field] !== "number" || !isFinite(value[field]) ||
+        Math.floor(value[field]) !== value[field] || value[field] < 0 || value[field] > 1000000) {
+      backupFail("備份格式唔啱：造句練習成績有唔合法數字。冇寫入任何進度。");
+    }
+    out[field] = value[field];
+  });
+  if (out.correct > out.done) out.done = out.correct;
+  if (value.seen !== undefined) {
+    if (!isPlainObject(value.seen)) backupFail("備份格式唔啱：造句練習記錄應該係一個清單。冇寫入任何進度。");
+    Object.keys(value.seen).forEach(function (k) {
+      counter.total += 1;
+      if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+      if (k.length > 80 || !EXERCISE_SEEN_RE.test(k) || (value.seen[k] !== 1 && value.seen[k] !== true)) {
+        backupFail("備份格式唔啱：造句練習記錄入面有唔識認嘅題目。冇寫入任何進度。");
+      }
+      out.seen[k] = 1;
+    });
+  }
+  return out;
+}
 function validateBackupLast(value) {
   if (value === undefined || value === null) return null;
   if (!isPlainObject(value) || typeof value.hash !== "string" || value.hash.length > 200 ||
@@ -410,7 +440,8 @@ function validateProgressBackupObject(raw) {
     /* fx 係後加嘅其他收藏：舊備份冇呢個欄位就當空，照還原 */
     fx: validateBackupMap(raw.progress.fx, "fx", "其他收藏", counter),
     last: validateBackupLast(raw.progress.last),
-    quiz: validateBackupQuiz(raw.progress.quiz)
+    quiz: validateBackupQuiz(raw.progress.quiz),
+    ex: validateBackupExercise(raw.progress.ex, counter)
   };
   var prefs = {};
   if (raw.prefs.gender !== undefined) {
@@ -441,7 +472,9 @@ function validateProgressBackupObject(raw) {
       favoriteWords: Object.keys(progress.fw).length,
       favoriteExtra: Object.keys(progress.fx).length,
       quizRuns: progress.quiz.runs,
-      quizBest: progress.quiz.best
+      quizBest: progress.quiz.best,
+      exerciseDone: progress.ex.done,
+      exerciseCorrect: progress.ex.correct
     }
   };
 }
