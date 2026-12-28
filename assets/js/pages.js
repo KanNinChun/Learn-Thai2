@@ -296,8 +296,27 @@ var grammarBound = false;
    造句練習 2026-12-28 搬咗去練習頁自己一頁（#/practice/exercises），
    文法頁唔放入口（用戶要求刪走，練習頁已有，唔重複）。 */
 var grammarOpen = { fw: false, patterns: false, sections: false };
-function gblockHtml(key, id, step, title, count, desc, bodyHtml) {
+/* 文法頁 lazy render（2026-12-28 P3：三個區塊一次過起晒有
+   約 7,000 個 DOM 節點，手機入頁窒）：收合緊嘅區塊唔起內容，
+   第一次展開先起，之後收合唔拆（展開過嘅卡狀態保留）。
+   同「全部對話」頁展開先渲染同一做法。builder 用嗰刻嘅
+   Prefs.gender 出男女版，之後切換照 applyGender 原地換字。 */
+var grammarPack = null;
+var grammarRendered = { fw: false, patterns: false, sections: false };
+function grammarBodyHtml(key) {
+  var pack = grammarPack;
+  if (!pack) return "";
+  if (key === "patterns") {
+    return '<p class="lead">記熟公式，換走入面嘅名詞／動詞／地方，就講到自己想講嘅嘢。</p>' +
+      (pack.sentence_patterns || []).map(sentencePatternCard).join("");
+  }
+  if (key === "fw") return functionWordsHtml(pack);
+  return pack.sections.map(grammarSectionHtml).join("");
+}
+function gblockHtml(key, id, step, title, count, desc) {
   var open = !!grammarOpen[key];
+  var bodyHtml = "";
+  if (open) { bodyHtml = grammarBodyHtml(key); grammarRendered[key] = true; }
   return '<section class="gblock' + (open ? " open" : "") + '" id="' + id + '" data-gblock-wrap="' + key + '">' +
     '<button class="gblock-head" data-gblock="' + key + '" aria-expanded="' + open + '" aria-controls="gbody-' + key + '">' +
       '<span class="gstep" aria-hidden="true">' + step + "</span>" +
@@ -331,6 +350,10 @@ function setGblock(key, open) {
   wrap.classList.toggle("open", open);
   wrap.querySelector("[data-gblock]").setAttribute("aria-expanded", open ? "true" : "false");
   var body = wrap.querySelector(".gblock-body");
+  if (open && !grammarRendered[key]) {
+    body.innerHTML = grammarBodyHtml(key);
+    grammarRendered[key] = true;
+  }
   if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", "");
   syncGallBtn();
 }
@@ -341,21 +364,19 @@ function setGblock(key, open) {
 function renderGrammar(pack, focus) {
   var patterns = pack.sentence_patterns || [];
   var fwCount = ((pack.function_words && pack.function_words.groups) || []).reduce(function (n, gr) { return n + gr.items.length; }, 0);
+  grammarPack = pack;
+  grammarRendered = { fw: false, patterns: false, sections: false };
   grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false };
   viewEl().innerHTML = '<h2 class="page">文法教室</h2>' +
     '<div class="gleadrow"><p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。</p>' +
     '<button class="toggle" data-gall>全部展開</button></div>' +
     gblockHtml("patterns", "basic-patterns", 1, "基本句型", patterns.length + " 個",
-      "新手最常用嘅句型公式，換個詞就砌到新句，逐個有例句、朗讀同逐詞拆解",
-      '<p class="lead">記熟公式，換走入面嘅名詞／動詞／地方，就講到自己想講嘅嘢。</p>' +
-      patterns.map(sentencePatternCard).join("")) +
+      "新手最常用嘅句型公式，換個詞就砌到新句，逐個有例句、朗讀同逐詞拆解") +
     gblockHtml("fw", "function-words", 2,
       (pack.function_words && pack.function_words.title_zh) || "實用功能詞（砌句零件）", fwCount + " 個",
-      "時間狀態・加強語氣・日常實用三組 — 加喺動詞前後或者句尾，成句意思即刻唔同，識用就自己變到好多句",
-      functionWordsHtml(pack)) +
+      "時間狀態・加強語氣・日常實用三組 — 加喺動詞前後或者句尾，成句意思即刻唔同，識用就自己變到好多句") +
     gblockHtml("sections", "grammar-sections", 3, "文法講解", pack.sections.length + " 節",
-      "語序、問句、時態、量詞…講清泰文點砌句、同中文有咩唔同，逐節有拆解例句",
-      pack.sections.map(grammarSectionHtml).join("")) +
+      "語序、問句、時態、量詞…講清泰文點砌句、同中文有咩唔同，逐節有拆解例句") +
     '<div style="margin-top:12px">' +
       navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
     "</div>";

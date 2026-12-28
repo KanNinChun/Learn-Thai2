@@ -313,6 +313,12 @@ for (const c of D.categories) {
     const ctx = "分類 " + c.id + " 詞彙/" + (w.id || "?");
     regId(w.id, ctx);
     if (!isStr(w.th) || !isStr(w.rom) || !isStr(w.zh)) bad(ctx + "：分類詞缺 th/rom/zh");
+    /* P3（2026-12-28）：example_zh 係泰文例句＋中文，冇泰文
+       嗰啲係用法備註，要入 note_zh，唔好扮例句（曾經 318/787
+       條 example_zh 淨係中文備註）。 */
+    if (isStr(w.example_zh) && !/[\u0e00-\u0e7f]/.test(w.example_zh)) {
+      bad(ctx + "：example_zh 冇泰文例句，中文備註要入 note_zh：" + w.example_zh.slice(0, 40));
+    }
     checkExample(w.example, ctx, false);
     checkWordExample(w.th, w.example, ctx);
   }
@@ -745,6 +751,10 @@ const ROM_EXCEPTIONS = {
     ["จริงๆ", "真的"], ["มาก", "很／多"], ["มาก", "很／非常"],
     ["เพิ่ง", "剛剛"], ["กำลัง", "正在"], ["ยัง", "還／還沒"],
     ["อันไหน", "哪一個"], ["ใช่ไหม", "對嗎／是不是"],
+    /* P3（2026-12-28）：12-25／12-28 新內容普通話式 bare
+       gloss（มาก＝很、ที่นี่＝這裏…）同句子譯法對唔返。 */
+    ["มาก", "很"], ["ที่นี่", "這裏"], ["ตรงนี้", "這裏"],
+    ["ตรง", "那邊／位置"], ["เยอะ", "很多"], ["ได้", "可以"],
   ];
   const wrongSet = new Set([...KNOWN_WRONG, ...MANDARIN_GLOSS].map(([t, z]) => t + "\u0000" + z));
   const core = (s) => String(s || "").replace(/（[^）]*）/g, "").replace(/[。？！?!.、，\s]/g, "");
@@ -758,6 +768,13 @@ const ROM_EXCEPTIONS = {
     }
     if (Array.isArray(x)) return x.forEach((v, i) => scan(v, where + "[" + i + "]"));
     if (!x || typeof x !== "object") return;
+    /* P3（2026-12-28）：แล้ว 拆解卡唔准用通用 gloss「然後／已經」
+       （曾經 284 張，句首／動詞後／之後／咗未全部撈埋，新手
+       對唔返成句）；要按語境寫。詞庫詞條本身（有 id）除外，
+       嗰度係字典義，要寫明位置。 */
+    if (x.th === "แล้ว" && x.zh === "然後／已經" && !x.id) {
+      bad(where + "：แล้ว 拆解卡用通用 gloss「然後／已經」，要按語境寫（然後／咗／啦／之後／咗未…）");
+    }
     if (isStr(x.th) && isStr(x.zh) && wrongSet.has(x.th + "\u0000" + x.zh)) {
       bad(where + "：已知錯譯／普通話 gloss「" + x.th + " = " + x.zh + "」，唔准再出現（見 2026-12-21 翻譯核對記錄）");
     }

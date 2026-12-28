@@ -533,6 +533,7 @@ function catVocabCard(cat, v) {
   return '<article class="card"><div class="zh">' + esc(v.zh) + "</div>" + thHtml(v.th) +
     '<div class="romline rom">' + esc(v.rom) + "</div>" +
     (v.example_zh ? '<p class="note">' + esc(v.example_zh) + "</p>" : "") +
+    (v.note_zh ? '<p class="note">' + esc(v.note_zh) + "</p>" : "") +
     '<div class="spkrow">' + spkBtn(v.th, false) + spkBtn(v.th, true) + learnBtn("lw", key) + favBtn("fw", key) + "</div></article>";
 }
 
