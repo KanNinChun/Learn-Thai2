@@ -398,9 +398,10 @@ function validateBackupExercise(value, counter) {
    seen／wrong key 係詞語穩定 id（wd:w-####）或者功能詞
    id（gf:f-####），格式唔啱就成份備份唔收，唔寫入。 */
 var GAME_KEY_RE = /^(wd:w-\d+|gf:f-\d+)$/;
+var SCENARIO_KEY_RE = /^sa:a-\d+$/;
 function validateBackupGames(value, counter) {
   var out = {};
-  ["match", "listen", "dict"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
+  ["match", "listen", "dict", "scenario"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
   if (value === undefined) return out;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：學習遊戲成績應該係一個記錄。冇寫入任何進度。");
   Object.keys(value).forEach(function (id) {
@@ -422,7 +423,7 @@ function validateBackupGames(value, counter) {
       Object.keys(g[field]).forEach(function (k) {
         counter.total += 1;
         if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
-        if (k.length > 80 || !GAME_KEY_RE.test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
+        if (k.length > 80 || !(id === "scenario" ? SCENARIO_KEY_RE : GAME_KEY_RE).test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
           backupFail("備份格式唔啱：學習遊戲記錄入面有唔識認嘅詞。冇寫入任何進度。");
         }
         out[id][field][k] = 1;
@@ -437,7 +438,7 @@ function validateBackupGames(value, counter) {
    ex:／句型 gp:／測驗 qz:，例句加 :example，文法講解例句
    gs:<slug>:example<序號>），格式唔啱成份備份唔收。 */
 var MISTAKE_KEY_RE = /^((wd:w-\d+|gf:f-\d+|ph:p-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+)(:example)?|qz:[a-z0-9]+(-[a-z0-9]+)*|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+)$/;
-var MISTAKE_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict"];
+var MISTAKE_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario"];
 function validateBackupMistakes(value, counter) {
   if (value === undefined) return undefined;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：錯題本應該係一個清單。冇寫入任何進度。");
@@ -574,8 +575,8 @@ function validateProgressBackupObject(raw) {
       quizBest: progress.quiz.best,
       exerciseDone: progress.ex.done,
       exerciseCorrect: progress.ex.correct,
-      gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.dict.done,
-      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct,
+      gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.dict.done + progress.gm.scenario.done,
+      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct + progress.gm.scenario.correct,
       mistakeTotal: progress.mb ? Object.keys(progress.mb).length : 0
     }
   };
