@@ -561,11 +561,11 @@ render → search → pages → practice → extras → favourites → app），
   manifest 同 icon 一齊上，唔係安裝圖示會唔見。
 - **主頁結構同導航次序**（2026-12-28 用戶批准 clean up）：底部六個
   tab 跟學習次序排——主頁 → 詞語 → 句子 → 文法 → 情景 → 練習
-  （`#/practice` 淨係列表：今日溫習 → 錯題本 → 認詞配對 →
+  （`#/practice` 淨係列表：今日溫習 → 錯題本 → 每日小挑戰 → 認詞配對 →
   聽音揀意思 → 數字價錢 → 詞彙測驗 → 填空功能詞 → 造句練習
   → 情景對話 → 點餐模擬 → 聽寫拼音，由易到難，
   每張卡顯示進度摘要，撳入各自一頁（`#/practice/review`／
-  `mistakes`／`match`／`listen`／`price`／`quiz`／`fill`／
+  `mistakes`／`daily`／`match`／`listen`／`price`／`quiz`／`fill`／
   `exercises`／`scenario`／`order`／`dict`）
   先載嗰項，列表唔預載題池（錯題數字直接讀進度）；
   每個子頁靠 header 返回掣同底 tab「練習」返列表，頁頂唔再放
@@ -590,7 +590,7 @@ render → search → pages → practice → extras → favourites → app），
   選單唔列 64 個句子分類。新增入口之前先諗佢屬於邊個 tab、
   排喺邊個難度／學習位置，唔好隨意加卡。
 - **錯題本＋間隔重複**（2026-12-28 用戶授權效益優先加）：
-  全部練習（今日溫習唔識掣／認詞配對／聽音揀意思／
+  全部練習（今日溫習唔識掣／每日小挑戰／認詞配對／聽音揀意思／
   數字價錢／詞彙測驗／填空功能詞／造句練習／情景對話／點餐模擬／
   聽寫拼音）第一次作答答錯或者撳
   「顯示答案」，嗰項入進度 `mb` 欄（`Store.recordMistake`，
@@ -618,7 +618,7 @@ render → search → pages → practice → extras → favourites → app），
   錯題詞；遊戲／造句重置淨清自己成績，錯題本唔郁，
   確認文字要講明。備份包 `mb`，驗證嚴查 key／排程／
   出處，合併保留兩邊（排程跟 `last` 較新嗰邊），舊備份
-  冇 `mb` 照還原唔刪現有錯題。搜尋「錯題／溫習／情景對話／填空／價錢／數字／點餐」要搵到錯題本同今日溫習入口。
+  冇 `mb` 照還原唔刪現有錯題。搜尋「錯題／溫習／情景對話／填空／價錢／數字／點餐／每日／挑戰」要搵到錯題本、今日溫習同每日小挑戰入口。
 - **學習遊戲套裝**（2026-12-28 用戶授權效益優先加）：
   認詞配對（`#/practice/match`）→ 聽音揀意思
   （`#/practice/listen`）→ 聽寫拼音（`#/practice/dict`，
@@ -725,6 +725,26 @@ render → search → pages → practice → extras → favourites → app），
   版淨差禮貌尾，收藏用菜式詞 key。成績 `gm.order`
   每步一題；備份驗證收 `order` 同 `wd:`／`ph:` key，
   舊備份冇就當零。搜尋「點餐／落單」要有入口。
+- **每日小挑戰**（2026-12-28 加，`#/practice/daily` 排
+  錯題本之後、認詞配對之前）：每日 10 題混合題型由易
+  到難（認詞→聽音→價錢→填空→認詞全部→聽音全部→
+  價錢大金額→填空挑戰→情景→造句詞牌），全部抽現有
+  題池，唔 hardcode。用本地日期做種子 mulberry32
+  （`dailyBuildQuestions`）：同一日同一組題同一組選項，
+  聽日換新；抽題／干擾項唔准用 Math.random（填空干擾
+  候選要先排序定死輸入先種子洗牌，唔係同日會變）。
+  作答前唔顯示答案、拼音選項唔帶中文解釋（probe
+  assert）、入題唔自動播音、顯示答案當未識入錯題本
+  出處 `daily`、重做唔重複計、冇換一題。成績
+  `gm.daily`：done／correct／seen／wrong 加 days／
+  streak／best／last／today（今日已答題號，中途離開
+  接住做唔重複計）；做滿 10 題先記完成日，連續日數
+  由 days 清單重計，斷一日由頭計、唔出懲罰字眼；
+  完成後再練係練習模式唔計分唔郁錯題排程。主頁練習
+  卡同練習列表卡顯示今日狀態／連續日數。備份驗證收
+  `daily` 同混合 key、days／streak／today 合法性，
+  合併 days 兩邊合併重計 streak、today 跟較新嗰日，
+  舊備份冇照還原唔刪現有。永遠冇通知／push。
 - **造句練習動態出題**（2026-12-28 用戶要求，唔好 hardcode）：
   造句頁（`#/practice/exercises`）入頁先載全站資料即場
   抽題（`loadExercisePool`，`assets/js/practice.js`，

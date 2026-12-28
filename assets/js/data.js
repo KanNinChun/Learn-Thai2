@@ -405,9 +405,15 @@ var SCENARIO_KEY_RE = /^sa:a-\d+$/;
 var PRICE_KEY_RE = /^pr:\d{1,7}$/;
 /* 點餐模擬 key 係菜式／飲品詞 id（wd:）或者辣度甜度冰度句 id（ph:）。 */
 var ORDER_KEY_RE = /^(wd:w-\d+|ph:p-\d+)$/;
+/* 每日小挑戰混合題型，key 跟返出處嗰套：詞 wd:／功能詞
+   gf:／價錢 pr:／填空同造句出處句（EXERCISE_SEEN_RE）／
+   情景答案 sa:。 */
+var DAILY_KEY_RE = /^(wd:w-\d+|gf:f-\d+|sa:a-\d+|pr:\d{1,7}|(ph:p-\d+|wd:w-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+|gf:f-\d+)(:example)?|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+)$/;
 function validateBackupGames(value, counter) {
   var out = {};
-  ["match", "listen", "dict", "scenario", "fill", "price", "order"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
+  ["match", "listen", "dict", "scenario", "fill", "price", "order", "daily"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
+  out.daily.days = {}; out.daily.streak = 0; out.daily.best = 0; out.daily.last = "";
+  out.daily.today = { date: "", answered: {}, correct: 0 };
   if (value === undefined) return out;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：學習遊戲成績應該係一個記錄。冇寫入任何進度。");
   Object.keys(value).forEach(function (id) {
@@ -429,12 +435,61 @@ function validateBackupGames(value, counter) {
       Object.keys(g[field]).forEach(function (k) {
         counter.total += 1;
         if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
-        if (k.length > 80 || !(id === "scenario" ? SCENARIO_KEY_RE : id === "fill" ? EXERCISE_SEEN_RE : id === "price" ? PRICE_KEY_RE : id === "order" ? ORDER_KEY_RE : GAME_KEY_RE).test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
+        if (k.length > 80 || !(id === "scenario" ? SCENARIO_KEY_RE : id === "fill" ? EXERCISE_SEEN_RE : id === "price" ? PRICE_KEY_RE : id === "order" ? ORDER_KEY_RE : id === "daily" ? DAILY_KEY_RE : GAME_KEY_RE).test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
           backupFail("備份格式唔啱：學習遊戲記錄入面有唔識認嘅詞。冇寫入任何進度。");
         }
         out[id][field][k] = 1;
       });
     });
+    if (id === "daily") {
+      /* 每日小挑戰後加欄：舊備份冇就當零；有就要合法，
+         唔合法成份備份唔收（同其他遊戲同一標準）。 */
+      if (g.days !== undefined) {
+        if (!isPlainObject(g.days)) backupFail("備份格式唔啱：每日小挑戰完成日子應該係一個清單。冇寫入任何進度。");
+        Object.keys(g.days).forEach(function (d) {
+          counter.total += 1;
+          if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || (g.days[d] !== 1 && g.days[d] !== true)) {
+            backupFail("備份格式唔啱：每日小挑戰完成日子有唔合法日期。冇寫入任何進度。");
+          }
+          out.daily.days[d] = 1;
+        });
+      }
+      ["streak", "best"].forEach(function (field) {
+        if (g[field] === undefined) return;
+        if (typeof g[field] !== "number" || Math.floor(g[field]) !== g[field] || g[field] < 0 || g[field] > 100000) {
+          backupFail("備份格式唔啱：每日小挑戰連續日數唔合法。冇寫入任何進度。");
+        }
+        out.daily[field] = g[field];
+      });
+      if (out.daily.best < out.daily.streak) out.daily.best = out.daily.streak;
+      if (g.last !== undefined) {
+        if (typeof g.last !== "string" || (g.last !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(g.last))) {
+          backupFail("備份格式唔啱：每日小挑戰最近完成日唔合法。冇寫入任何進度。");
+        }
+        out.daily.last = g.last;
+      }
+      if (g.today !== undefined) {
+        if (!isPlainObject(g.today) || typeof g.today.date !== "string" ||
+            (g.today.date !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(g.today.date)) ||
+            (g.today.answered !== undefined && !isPlainObject(g.today.answered))) {
+          backupFail("備份格式唔啱：每日小挑戰今日進度唔合法。冇寫入任何進度。");
+        }
+        out.daily.today.date = g.today.date;
+        Object.keys(g.today.answered || {}).forEach(function (k) {
+          var idx = Math.floor(+k);
+          if (idx < 0 || idx >= 10 || String(idx) !== k ||
+              (g.today.answered[k] !== 0 && g.today.answered[k] !== 1 &&
+               g.today.answered[k] !== true && g.today.answered[k] !== false)) {
+            backupFail("備份格式唔啱：每日小挑戰今日進度有唔合法題號。冇寫入任何進度。");
+          }
+          out.daily.today.answered[k] = g.today.answered[k] ? 1 : 0;
+        });
+        out.daily.today.correct = Object.keys(out.daily.today.answered).filter(function (k) {
+          return out.daily.today.answered[k];
+        }).length;
+      }
+    }
   });
   return out;
 }
@@ -444,7 +499,7 @@ function validateBackupGames(value, counter) {
    ex:／句型 gp:／測驗 qz:，例句加 :example，文法講解例句
    gs:<slug>:example<序號>），格式唔啱成份備份唔收。 */
 var MISTAKE_KEY_RE = /^((wd:w-\d+|gf:f-\d+|ph:p-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+)(:example)?|qz:[a-z0-9]+(-[a-z0-9]+)*|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+|pr:\d{1,7})$/;
-var MISTAKE_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario", "fill", "price", "order"];
+var MISTAKE_SOURCES = ["review", "match", "listen", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily"];
 function validateBackupMistakes(value, counter) {
   if (value === undefined) return undefined;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：錯題本應該係一個清單。冇寫入任何進度。");
@@ -581,8 +636,8 @@ function validateProgressBackupObject(raw) {
       quizBest: progress.quiz.best,
       exerciseDone: progress.ex.done,
       exerciseCorrect: progress.ex.correct,
-      gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.dict.done + progress.gm.scenario.done + progress.gm.fill.done + progress.gm.price.done + progress.gm.order.done,
-      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct + progress.gm.scenario.correct + progress.gm.fill.correct + progress.gm.price.correct + progress.gm.order.correct,
+      gameDone: progress.gm.match.done + progress.gm.listen.done + progress.gm.dict.done + progress.gm.scenario.done + progress.gm.fill.done + progress.gm.price.done + progress.gm.order.done + progress.gm.daily.done,
+      gameCorrect: progress.gm.match.correct + progress.gm.listen.correct + progress.gm.dict.correct + progress.gm.scenario.correct + progress.gm.fill.correct + progress.gm.price.correct + progress.gm.order.correct + progress.gm.daily.correct,
       mistakeTotal: progress.mb ? Object.keys(progress.mb).length : 0
     }
   };
