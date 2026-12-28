@@ -457,8 +457,42 @@ function exMakeItem(sent, words, opts) {
     tiles: tiles, level: exLevelOf(tiles.length)
   };
 }
+/* 分類簡化（2026-12-28 用戶話分類太多、scroll 到出年）：
+   原本 64 個句子分類＋4 個例句來源逐粒 chip 橫掃，而家收做
+   一個分組下拉選單：預設「全部分類」，入面按大類分組
+   （日常傾計／食嘢飲嘢／買嘢金錢／出行住宿／健康緊急／
+   生活服務／關心傾計／精選例句），每組第一項係「成組全部」，
+   下面照列返原本分類（組內跟學習先後排），想練邊類都揀得返，
+   手機撳開原生選單揀，唔使喺頁面 scroll 長 list。
+   加新句子分類記得喺呢度入返啱嘅組；漏咗會自動入「其他」
+   組，唔會消失、唔會抽唔到。 */
+var EX_CAT_GROUPS = [
+  { id: "daily", title: "日常傾計", cats: ["greetings", "self-intro", "daily-chat", "feelings", "time", "people", "work-life", "plans", "phone-social", "help-polite", "particles", "questions", "polite-local-chat", "occasions", "polite-refusals", "everyday-talk"] },
+  { id: "food", title: "食嘢飲嘢", cats: ["food", "restaurant", "spice-sweet-ice", "tableware-requests", "dietary-allergy", "thai-dishes", "drinks-ordering", "foodcourt-hotpot", "dining-practical"] },
+  { id: "shop", title: "買嘢同金錢", cats: ["numbers", "shopping", "sightseeing-shopping", "money-exchange", "shopping-practical", "banking-practical", "convenience-practical"] },
+  { id: "travel", title: "出行同住宿", cats: ["transport", "places", "travel-transport", "hotel-stay", "airport-immigration", "directions-detail", "temple-etiquette", "transport-practical", "hotel-practical", "airport-practical"] },
+  { id: "health", title: "健康同緊急", cats: ["health", "emergency", "medical-practical", "emergency-practical"] },
+  { id: "life", title: "生活服務", cats: ["sim-internet", "laundry-services", "phone-internet-practical", "workplace-practical", "massage-practical", "daily-services-practical"] },
+  { id: "care", title: "關心同傾計", cats: ["getting-to-know", "caring-sentences", "invite-followup", "texting-daily", "deeper-care", "social-occasions", "love-care", "love-goodnight", "love-compliments", "love-sweet", "love-cute", "love-communication"] },
+  { id: "src", title: "精選同例句", cats: ["src-seed", "src-vocab", "src-scenario", "src-grammar"] }
+];
+/* 而家揀緊嘅分類係咪包括呢題：all＝全部、grp:<組id>＝成組、
+   其他＝原本分類 id。 */
+function exCatMatch(item) {
+  var sel = exerciseUi.cat;
+  if (sel === "all") return true;
+  if (sel.indexOf("grp:") === 0) {
+    var gid = sel.slice(4);
+    if (gid === "other") {
+      return !EX_CAT_GROUPS.some(function (g) { return g.cats.indexOf(item.catId) >= 0; });
+    }
+    var grp = EX_CAT_GROUPS.filter(function (g) { return g.id === gid; })[0];
+    return !!grp && grp.cats.indexOf(item.catId) >= 0;
+  }
+  return item.catId === sel;
+}
 var exercisePool = null;      /* 全部題目（去重後） */
-var exerciseCats = [];        /* 分類 chip 清單（連題數） */
+var exerciseCats = [];        /* 分類清單（連題數，下拉選單用） */
 var exercisePoolPromise = null;
 function loadExercisePool() {
   if (exercisePool) return Promise.resolve(exercisePool);
@@ -561,7 +595,7 @@ function loadExercisePool() {
 /* 練習頁造句區狀態：分類／難度選擇、今次開頁抽過邊啲句
    （唔好連續重複）、而家嗰題。搜尋結果嘅精選題卡用返
    exerciseCards 逐張記狀態，兩邊共用 exerciseHtml 同檢查邏輯。 */
-var exerciseUi = { cat: "all", level: "easy", sessionTh: {} };
+var exerciseUi = { cat: "all", level: "easy", sessionTh: {}, confirmReset: false };
 var exerciseCards = {};
 function exShuffleOrder(tiles) {
   var order = tiles.map(function (_, i) { return i; });
@@ -581,7 +615,7 @@ function exNewCardState(item) {
 }
 function exFilteredPool() {
   return (exercisePool || []).filter(function (it) {
-    if (exerciseUi.cat !== "all" && it.catId !== exerciseUi.cat) return false;
+    if (!exCatMatch(it)) return false;
     if (exerciseUi.level !== "all" && it.level !== exerciseUi.level) return false;
     return true;
   });
@@ -609,15 +643,23 @@ function exProgressHtml() {
   (exercisePool || []).forEach(function (it) { poolKeys[it.progressKey] = 1; });
   var seenCount = Object.keys(st.seen || {}).filter(function (k) { return poolKeys[k]; }).length;
   var pct = st.done ? Math.round(st.correct / st.done * 100) : 0;
-  return '<div class="exprogress" role="status">' +
-    '<div class="exprogress-text">已做 <b>' + st.done + '</b> 題・答啱 <b>' + st.correct + "</b> 題" +
+  /* 重置進度掣（2026-12-28 用戶要求）：放進度數字旁邊，
+     兩段確認（跟選單「清除全部學習進度」同一做法）——
+     第一撳變紅兼講明淨清造句、收藏同其他進度唔郁，
+     再撳一次先真係清零，唔怕撳錯。 */
+  var armed = !!exerciseUi.confirmReset;
+  return '<div class="exprogress">' +
+    '<div class="exprogress-row"><div class="exprogress-text" role="status">已做 <b>' + st.done + '</b> 題・答啱 <b>' + st.correct + "</b> 題" +
     (st.done ? "（" + pct + "%）" : "") +
     "・練過 " + seenCount + " / " + (exercisePool || []).length + " 題</div>" +
+    '<button class="spk plain ex-reset' + (armed ? " armed" : "") + '" data-ex-reset-progress aria-pressed="' + armed + '">' +
+    (armed ? "再撳一次確認清零" : "重置進度") + "</button></div>" +
     '<div class="exbar" aria-hidden="true"><span style="width:' + pct + '%"></span></div></div>';
 }
-/* 練習頁造句區：難度 chip＋分類 chip（橫捲，拖拉／滾輪跟全站
-   chip 行）＋進度＋一題卡。換分類／難度／換一題都淨係重繪
-   呢個區，唔成頁重繪、唔跳頂。 */
+/* 練習頁造句區：進度（連重置掣）＋難度 chip＋分類下拉選單
+   （大類分組，見 EX_CAT_GROUPS，唔再幾十粒 chip 橫掃）＋
+   一題卡。換分類／難度／換一題都淨係重繪呢個區，
+   唔成頁重繪、唔跳頂。 */
 function renderExerciseSection(keepCurrent) {
   var box = document.getElementById("exerciseBox");
   if (!box || !exercisePool) return;
@@ -627,32 +669,51 @@ function renderExerciseSection(keepCurrent) {
   }
   var levelChips = EX_LEVELS.map(function (lv) {
     var n = (exercisePool || []).filter(function (it) {
-      return (exerciseUi.cat === "all" || it.catId === exerciseUi.cat) &&
-        (lv.id === "all" || it.level === lv.id);
+      return exCatMatch(it) && (lv.id === "all" || it.level === lv.id);
     }).length;
     return '<button class="chip' + (exerciseUi.level === lv.id ? " on" : "") +
       '" data-ex-level="' + lv.id + '" aria-pressed="' + (exerciseUi.level === lv.id) + '">' +
       esc(lv.title) + (lv.desc ? "（" + lv.desc + "）" : "") + "・" + n + "</button>";
   }).join("");
-  var catChips = exerciseCats.map(function (c) {
-    return '<button class="chip' + (exerciseUi.cat === c.id ? " on" : "") +
-      '" data-ex-cat="' + esc(c.id) + '" aria-pressed="' + (exerciseUi.cat === c.id) + '">' +
-      esc(c.title) + "</button>";
-  }).join("");
+  /* 分類下拉：全部分類喺最頂，之後逐個大類一組——組頭
+     「成組全部」＋組內原本分類（跟學習先後），每項帶題數。
+     未入組嘅新分類自動落「其他」組，唔會揀唔到。 */
+  var catById = {};
+  exerciseCats.forEach(function (c) { catById[c.id] = c; });
+  var grouped = {};
+  var optHtml = function (value, label) {
+    return '<option value="' + esc(value) + '"' +
+      (exerciseUi.cat === value ? " selected" : "") + ">" + esc(label) + "</option>";
+  };
+  var catOptions = optHtml("all", "全部分類（" + (exercisePool || []).length + " 題）");
+  EX_CAT_GROUPS.forEach(function (g) {
+    var members = g.cats.filter(function (id) { return catById[id]; });
+    if (!members.length) return;
+    members.forEach(function (id) { grouped[id] = 1; });
+    var groupCount = members.reduce(function (sum, id) { return sum + catById[id].count; }, 0);
+    catOptions += '<optgroup label="' + esc(g.title) + '">' +
+      optHtml("grp:" + g.id, g.title + "・全部（" + groupCount + " 題）") +
+      members.map(function (id) {
+        return optHtml(id, catById[id].title + "（" + catById[id].count + " 題）");
+      }).join("") + "</optgroup>";
+  });
+  var others = exerciseCats.filter(function (c) { return c.id !== "all" && !grouped[c.id]; });
+  if (others.length) {
+    var otherCount = others.reduce(function (sum, c) { return sum + c.count; }, 0);
+    catOptions += '<optgroup label="其他">' +
+      optHtml("grp:other", "其他・全部（" + otherCount + " 題）") +
+      others.map(function (c) { return optHtml(c.id, c.title + "（" + c.count + " 題）"); }).join("") +
+      "</optgroup>";
+  }
   var cur = exerciseCards["dyn-current"];
   box.innerHTML = exProgressHtml() +
     '<div class="chiprow" style="margin-top:8px">' + levelChips + "</div>" +
-    '<div class="chiprow">' + catChips + "</div>" +
+    '<div class="ex-cat-row"><label class="ex-cat-label" for="exCatSelect">分類</label>' +
+    '<select class="sel" id="exCatSelect" data-ex-cat-select aria-label="揀造句練習分類">' +
+    catOptions + "</select></div>" +
     (cur ? exerciseHtml(cur.item, "dyn-current")
       : '<div class="card flat"><p class="lead" style="margin:0">呢個分類＋難度暫時冇啱砌嘅題目，試下揀「全部難度」或者其他分類。</p>' +
         '<div class="spkrow"><button class="spk speak" data-ex-reset>睇全部題目</button></div></div>');
-  /* 分類 chip 行橫捲去選中嗰粒：淨係捲 chip 行本身，
-     唔好用 scrollIntoView，唔係成頁會俾佢拉走跳位。 */
-  var onChip = box.querySelector('.chip.on[data-ex-cat]');
-  if (onChip && onChip.parentElement) {
-    var row = onChip.parentElement;
-    row.scrollLeft = Math.max(0, onChip.offsetLeft - row.clientWidth / 2 + onChip.clientWidth / 2);
-  }
 }
 /* 一題卡（練習頁動態題＋搜尋結果精選題共用）。
    作答前：中文題目＋詞牌（泰文・拼音，冇中文解釋，唔俾提示）。
@@ -819,24 +880,44 @@ function grammarClick(ev) {
     setGblock(gkey, !grammarOpen[gkey]);
     return;
   }
-  /* 練習頁造句區控制：換一題（regen）／分類／難度／重置 */
-  if (ev.target.closest("[data-ex-regen]")) { renderExerciseSection(false); return; }
+  /* 練習頁造句區控制：換一題（regen）／難度／重置進度
+     （分類下拉選單行 change 事件，見下面綁定） */
+  if (ev.target.closest("[data-ex-regen]")) { exerciseUi.confirmReset = false; renderExerciseSection(false); return; }
   var levelBtn = ev.target.closest("[data-ex-level]");
   if (levelBtn) {
+    exerciseUi.confirmReset = false;
     exerciseUi.level = levelBtn.getAttribute("data-ex-level");
     renderExerciseSection(false);
     return;
   }
-  var catBtn = ev.target.closest("[data-ex-cat]");
-  if (catBtn) {
-    exerciseUi.cat = catBtn.getAttribute("data-ex-cat");
-    /* 呢個分類喺而家難度冇題（例如職場分類冇入門短句）：
-       自動放寬做全部難度，唔好俾用戶撞空頁自己諗。 */
-    if (!exFilteredPool().length) exerciseUi.level = "all";
+  if (ev.target.closest("[data-ex-reset-progress]")) {
+    var st0 = Store.data().ex || { done: 0, correct: 0, seen: {} };
+    if (!st0.done && !Object.keys(st0.seen || {}).length) {
+      exerciseUi.confirmReset = false;
+      toast("未有造句練習進度，唔使重置。");
+      renderExerciseSection(true);
+      return;
+    }
+    if (!exerciseUi.confirmReset) {
+      exerciseUi.confirmReset = true;
+      toast("只會清造句練習進度（已做／答啱／練過記錄），收藏同其他學習進度唔郁。再撳一次「確認清零」先清。");
+      renderExerciseSection(true);
+      return;
+    }
+    exerciseUi.confirmReset = false;
+    var savedReset = Store.resetExercise();
+    /* 清零之後今次開頁抽過嘅記錄同各卡已計分旗一齊清，
+       唔係而家嗰題檢查咗都唔會再計分、抽題又避開練過嘅。 */
+    exerciseUi.sessionTh = {};
+    Object.keys(exerciseCards).forEach(function (k) {
+      if (exerciseCards[k]) { exerciseCards[k].countedDone = false; exerciseCards[k].countedCorrect = false; }
+    });
+    toast(savedReset ? "造句練習進度已清零，收藏同其他學習進度冇郁。" : "瀏覽器唔俾存進度，今次清零閂咗會唔見。");
     renderExerciseSection(false);
     return;
   }
   if (ev.target.closest("[data-ex-reset]")) {
+    exerciseUi.confirmReset = false;
     exerciseUi.cat = "all"; exerciseUi.level = "all";
     renderExerciseSection(false);
     return;
@@ -917,3 +998,14 @@ function grammarClick(ev) {
    grammarBound 旗保證唔會重複綁。 */
 grammarBound = true;
 viewEl().addEventListener("click", grammarClick);
+/* 分類下拉選單：揀完即換題池。呢個分類／大類喺而家難度
+   冇題（例如職場分類冇入門短句）就自動放寬做全部難度，
+   唔好俾用戶撞空頁自己諗。 */
+viewEl().addEventListener("change", function (ev) {
+  var sel = ev.target.closest ? ev.target.closest("[data-ex-cat-select]") : null;
+  if (!sel) return;
+  exerciseUi.confirmReset = false;
+  exerciseUi.cat = sel.value;
+  if (!exFilteredPool().length) exerciseUi.level = "all";
+  renderExerciseSection(false);
+});

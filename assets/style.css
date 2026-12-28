@@ -481,8 +481,17 @@ table.tbl th { background: var(--surface-alt); }
   color: var(--accent); font-weight: 700;
 }
 .exprogress { margin: 4px 0 2px; }
-.exprogress-text { font-size: 13px; color: var(--dim); margin-bottom: 5px; }
+.exprogress-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.exprogress-text { flex: 1; min-width: 0; font-size: 13px; color: var(--dim); }
 .exprogress-text b { color: var(--text); }
+/* 重置進度掣：細掣放進度行右邊；撳咗第一下變紅色警告樣，
+   要再撳一次先真清零（兩段確認，唔怕撳錯） */
+.spk.ex-reset { flex: none; font-size: 12.5px; padding: 4px 10px; min-height: 32px; }
+.spk.ex-reset.armed { border-color: var(--danger); color: var(--danger); font-weight: 700; }
+/* 分類下拉行：標籤＋選單一行過，唔再幾十粒 chip 橫掃 */
+.ex-cat-row { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; }
+.ex-cat-label { flex: none; font-size: 13px; font-weight: 700; color: var(--dim); }
+.ex-cat-row select.sel { flex: 1; min-width: 0; width: auto; }
 .exbar {
   height: 6px; border-radius: 999px; background: var(--surface-alt);
   border: 1px solid var(--border); overflow: hidden;
