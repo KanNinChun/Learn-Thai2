@@ -88,6 +88,7 @@ Cloudflare Pages 等靜態主機（全部相對路徑）。
 | `tools/registry-lib.js` | 維護工具：登記表產生邏輯（assign-ids 同 validate-data 共用） |
 | `tools/validate-data.js` | 維護工具：檢查資料有冇填漏、數字對唔對得返 |
 | `tools/id-counters.json` | 編號記錄，唔好刪、唔好手改 |
+| `audits/AUDIT-*.md` | 全站檢查（audit）報告，按日期命名；新報告一律放呢度，唔好放根目錄 |
 
 內容得一個來源：`assets/data/*.json`。加詞、加句、加分類
 淨係改呢度，唔使掂 `index.html`。
