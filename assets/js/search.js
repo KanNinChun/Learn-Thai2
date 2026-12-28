@@ -597,7 +597,7 @@ function runSearch(qRaw, meta) {
     if (/遊戲|配對|聽音|聽寫|練習/.test(qRaw)) {
       var practiceRows = [
         ["#/practice/review", "今日溫習", "每日抽 10 句未學／未熟嘅句子出嚟練"],
-        ["#/practice/match", "認詞配對", "先睇五個詞，再將中文同拼音配返一對"],
+        ["#/practice/match", "認詞配對", "將中文同拼音配返一對，作答前唔顯示答案"],
         ["#/practice/listen", "聽音揀意思", "聽泰文讀音，揀返啱嘅中文意思"],
         ["#/practice/quiz", "詞彙測驗", "睇中文揀泰文，即時批改"],
         ["#/practice/exercises", "造句練習", "睇中文，撳詞牌按泰文語序砌句"],

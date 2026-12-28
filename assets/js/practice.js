@@ -22,7 +22,7 @@
    （2026-12-28 用戶要求刪走頁頂「← 返練習列表」文字掣，唔好加返）。
    ================================================================ */
 var GAME_DEFS = [
-  { id: "match", title: "認詞配對", desc: "先睇五個詞，再將中文同拼音配返一對" },
+  { id: "match", title: "認詞配對", desc: "將中文同拼音配返一對" },
   { id: "listen", title: "聽音揀意思", desc: "聽泰文讀音，揀返啱嘅中文意思" },
   { id: "dict", title: "聽寫拼音", desc: "聽泰文讀音，揀或者打返羅馬拼音" }
 ];
@@ -117,8 +117,15 @@ function renderExercisePage() {
    學習遊戲共用引擎（2026-12-28 用戶要求：零基礎 friendly）
    - 題目動態抽全站詞彙：詞庫三階段＋分類詞彙＋實用功能詞，
      同一泰文＋同一意思去重（詞庫優先），加詞即刻多題。
-   - 先教後考：入門難度每題／每板先出教學卡（中文＋泰文＋
-     拼音＋朗讀＋例句），撳「記住喇」先考；挑戰難度直接考。
+   - 直接考，作答前唔俾答案（2026-12-28 用戶糾正：唔好
+     教完即刻考同一題，咁等於俾答案人睇先再考）：入門難度
+     抽簡單短詞、挑戰難度抽全部詞，兩邊都係入題即考——
+     聽音／聽寫即播讀音＋出選項，唔顯示泰文／拼音／中文
+     正解；配對淨係中文↔拼音兩邊題目。答完（或者撳
+     「顯示答案」當未識）先出正解卡（中文＋泰文＋拼音＋
+     朗讀＋例句）對照學習。唔識可以「顯示答案」（計未識、
+     入錯題隔幾題再出）、「重做本題／本板」（唔重複計分）
+     或者「換一題／換一板」（唔計分抽新題）。
    - 無計時、無扣分：答錯唔扣分，錯詞隔三題再出（配對就
      下一板再出），同時入進度 wrong 清單，下次開遊戲優先
      再出，答啱先清走。
@@ -131,8 +138,8 @@ function renderExercisePage() {
    ================================================================ */
 var GAME_ROUND_SIZE = 10;
 var GAME_LEVELS = [
-  { id: "easy", title: "入門", desc: "先教後考" },
-  { id: "hard", title: "挑戰", desc: "直接考" }
+  { id: "easy", title: "入門", desc: "簡單詞" },
+  { id: "hard", title: "挑戰", desc: "全部詞" }
 ];
 /* 入門唔抽嘅組：俚語／情侶／抽象感受對零基礎太難或者
    唔啱啱啱開始學就考，挑戰難度先出。 */
@@ -256,6 +263,22 @@ function gameDistractors(item, level, n) {
   return picked;
 }
 var gameSpkN = 0;
+/* 入題自動播音：裝置聲線清單已經有嘢但冇泰文聲嗰陣唔好
+   自動播，唔係每題彈「語音播唔到」toast 遮住選項；用戶
+   自己撳「聽讀音」照樣會出提示講明點加裝。清單未載入
+   （空）就照播，俾引擎自己等聲線。 */
+function gameAutoSpeak(item) {
+  try {
+    if ("speechSynthesis" in window) {
+      var voices = window.speechSynthesis.getVoices() || [];
+      var hasThai = voices.some(function (v) {
+        return (v.lang || "").toLowerCase().indexOf("th") === 0;
+      });
+      if (voices.length && !hasThai) return;
+    }
+  } catch (e) { /* 攞唔到清單就照播 */ }
+  gameSpeak(item, false, null);
+}
 function gameSpeak(item, slow, el) {
   if (!item) return;
   gameSpkN += 1;
@@ -269,7 +292,7 @@ function gameExampleHtml(item) {
     '<div class="spkrow">' + spkBtn(phraseTh(ex), false, null, gPair(ex)) +
     spkBtn(phraseTh(ex), true, null, gPair(ex)) + "</div></div>";
 }
-/* 教學卡：先教後考嗰陣出齊中文＋泰文＋拼音＋朗讀＋例句 */
+/* 正解卡：答完／顯示答案之後先出齊中文＋泰文＋拼音＋朗讀＋例句，作答前唔准出 */
 function gameTeachCardHtml(item, compact) {
   if (compact) {
     return '<article class="card gcard game-teach game-teach-compact">' +
@@ -336,7 +359,7 @@ function gameNewState(gameId) {
   return {
     gameId: gameId, level: "easy", phase: "loading",
     queue: [], pos: 0, completed: 0, current: null, options: [],
-    picked: null, result: null, counted: false, typed: "",
+    picked: null, result: null, counted: false, redoAttempt: false, typed: "",
     board: null, boardNo: 0, confirmReset: false, feedback: ""
   };
 }
@@ -345,7 +368,7 @@ function renderGamePage(gameId) {
   if (!gameState[gameId]) gameState[gameId] = gameNewState(gameId);
   var st = gameState[gameId];
   viewEl().innerHTML = '<h2 class="page">' + esc(def.title) + "</h2>" +
-    '<p class="lead">' + esc(def.desc) + "。每輪 10 題，冇計時、唔扣分；答錯隔幾題會再出。</p>" +
+    '<p class="lead">' + esc(def.desc) + "。每輪 10 題，冇計時、唔扣分；作答前唔會顯示答案，答完先出正解。唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
     '<div id="gameBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
   loadGamePool().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== gameId) return;
@@ -373,13 +396,15 @@ function gameStartQuestion(st) {
   st.picked = null;
   st.result = null;
   st.counted = false;
+  st.redoAttempt = false;
   st.typed = "";
   st.feedback = "";
   if (!st.current) { st.phase = "done"; renderGameSection(st); return; }
   st.options = gameShuffle([st.current].concat(gameDistractors(st.current, st.level, 3)));
-  st.phase = st.level === "easy" ? "teach" : "quiz";
-  if (st.phase === "teach") Store.markGameSeen(st.gameId, st.current.key);
+  st.phase = "quiz";
   renderGameSection(st);
+  /* 入題即播讀音（作答前淨係俾聲，唔俾泰文／拼音／中文正解） */
+  gameAutoSpeak(st.current);
 }
 function gameStartBoard(st, items) {
   st.boardNo += 1;
@@ -387,11 +412,11 @@ function gameStartBoard(st, items) {
     items: items,
     left: gameShuffle(items),
     right: gameShuffle(items),
-    selL: null, selR: null, matched: {}, wrongAttempt: {}
+    selL: null, selR: null, matched: {}, wrongAttempt: {},
+    counted: {}, revealed: false
   };
   st.feedback = "";
-  st.phase = st.level === "easy" ? "teach" : "board";
-  if (st.phase === "teach") items.forEach(function (it) { Store.markGameSeen(st.gameId, it.key); });
+  st.phase = "board";
   renderGameSection(st);
 }
 function renderGameSection(st) {
@@ -408,11 +433,6 @@ function renderGameSection(st) {
       '<div class="spkrow"><button class="spk speak" data-game-again>再嚟一輪</button></div></div>';
   } else if (st.gameId === "match") {
     html += gameMatchHtml(st);
-  } else if (st.phase === "teach") {
-    html += '<p class="lead ex-lead">先睇一睇呢個詞，撳「聽讀音」跟讀，記住先考。</p>' +
-      gameTeachCardHtml(st.current) +
-      '<div class="spkrow"><button class="spk speak" data-game-begin>記住喇，考我</button>' +
-      '<button class="spk regen" data-game-skip>↻ 換一題</button></div>';
   } else {
     html += gameQuizHtml(st);
   }
@@ -448,8 +468,13 @@ function gameQuizHtml(st) {
   var resultHtml = "";
   if (st.result) {
     var right = st.result === "right";
+    var msg = st.result === "revealed"
+      ? "唔識唔緊要，睇下正解跟讀一次；呢個詞當未識，隔幾題會再出俾你溫。"
+      : right
+        ? (st.redoAttempt ? "重做答啱！成績照第一次作答計，唔會重複計分。" : "啱晒！")
+        : "未啱，睇下正解，呢個詞隔幾題會再出俾你溫。";
     resultHtml = '<p style="font-weight:700;color:' + (right ? "var(--accent)" : "var(--danger)") + ';margin:8px 0 0" role="status">' +
-      (right ? "啱晒！" : "未啱，睇下正解，呢個詞隔幾題會再出俾你溫。") + "</p>" +
+      esc(msg) + "</p>" +
       gameTeachCardHtml(item);
   }
   return '<article class="card gcard"><div class="xs dim" style="font-weight:700">' +
@@ -461,18 +486,15 @@ function gameQuizHtml(st) {
     body + resultHtml +
     '<div class="spkrow">' +
     (st.result
-      ? '<button class="spk speak" data-game-next>' + (st.completed >= GAME_ROUND_SIZE ? "睇成績" : "下一題") + "</button>"
-      : '<button class="spk regen" data-game-skip>↻ 換一題</button>') +
+      ? '<button class="spk speak" data-game-next>' + (st.completed >= GAME_ROUND_SIZE ? "睇成績" : "下一題") + "</button>" +
+        '<button class="spk plain" data-game-redo>↻ 重做本題</button>'
+      : '<button class="spk plain" data-game-reveal>顯示答案</button>' +
+        '<button class="spk plain" data-game-redo>↻ 重做本題</button>' +
+        '<button class="spk regen" data-game-skip>↻ 換一題</button>') +
     "</div></article>";
 }
 function gameMatchHtml(st) {
   var b = st.board;
-  if (st.phase === "teach") {
-    return '<p class="lead ex-lead">先睇一睇呢五個詞，撳「聽讀音」跟讀，記住先配對。</p>' +
-      b.items.map(function (it) { return gameTeachCardHtml(it, true); }).join("") +
-      '<div class="spkrow"><button class="spk speak" data-game-begin>記住喇，開始配對</button>' +
-      '<button class="spk regen" data-game-skip>↻ 換一板</button></div>';
-  }
   var matchedN = Object.keys(b.matched).length;
   var leftHtml = b.left.map(function (it) {
     var done = !!b.matched[it.key];
@@ -486,7 +508,7 @@ function gameMatchHtml(st) {
     return '<button class="game-tile' + (done ? " matched" : "") + (b.selR === it.key ? " sel" : "") +
       '" data-game-right="' + esc(it.key) + '" aria-pressed="' + (b.selR === it.key) + '"' +
       (done ? " disabled" : "") + '><span class="romline rom">' + esc(it.rom) + "</span>" +
-      (Prefs.showThai ? '<span class="th game-tile-th">' + esc(it.th) + "</span>" : "") +
+      (done && Prefs.showThai ? '<span class="th game-tile-th">' + esc(it.th) + "</span>" : "") +
       (done ? '<span class="game-check" aria-hidden="true">✓</span>' : "") + "</button>";
   }).join("");
   return '<article class="card gcard"><div class="xs dim" style="font-weight:700">第 ' + st.boardNo +
@@ -497,14 +519,27 @@ function gameMatchHtml(st) {
     (st.feedback ? '<p class="note" role="status" style="font-weight:700">' + esc(st.feedback) + "</p>" : "") +
     '<div class="spkrow">' +
     (matchedN >= b.items.length
-      ? '<button class="spk speak" data-game-next>' + (st.completed >= GAME_ROUND_SIZE ? "睇成績" : "下一板") + "</button>"
-      : (matchedN === 0 ? '<button class="spk regen" data-game-skip>↻ 換一板</button>' : "")) +
-    "</div></article>";
+      ? '<button class="spk speak" data-game-next>' + (st.completed >= GAME_ROUND_SIZE ? "睇成績" : "下一板") + "</button>" +
+        '<button class="spk plain" data-game-redo>↻ 重做本板</button>'
+      : '<button class="spk plain" data-game-reveal>顯示答案</button>' +
+        '<button class="spk plain" data-game-redo>↻ 重做本板</button>' +
+        (matchedN === 0 ? '<button class="spk regen" data-game-skip>↻ 換一板</button>' : "")) +
+    "</div></article>" +
+    (b.revealed
+      ? '<p class="lead ex-lead">正解喺下面，撳「聽讀音」跟讀；未配好嘅詞當未識，下一板會再出。</p>' +
+        b.items.map(function (it) { return gameTeachCardHtml(it, true); }).join("")
+      : "");
 }
 /* 答完一題（聽音／聽寫）：記分，答錯隔三題再出（插返入
    本輪隊列，擠走最後一題未答嘅，總數保持 10 題）。 */
 function gameAnswer(st, right) {
-  if (st.counted) return;
+  if (st.counted) {
+    /* 重做本題：淨係顯示今次啱唔啱，成績照第一次作答，
+       唔重複計分、唔再插錯題入隊列。 */
+    st.result = right ? "right" : "wrong";
+    renderGameSection(st);
+    return;
+  }
   st.counted = true;
   st.result = right ? "right" : "wrong";
   st.completed += 1;
@@ -521,6 +556,80 @@ function gameAnswer(st, right) {
     toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
   }
   renderGameSection(st);
+}
+/* 顯示答案（聽音／聽寫／配對共用）：當未識計——記一題
+   答錯入錯題，隔幾題（配對就下一板）再出，先出正解卡
+   俾用戶跟讀學習。重做緊嗰陣再撳淨係顯示返，唔重複計。 */
+function gameReveal(st) {
+  if (st.gameId === "match") {
+    var b = st.board;
+    if (!b || b.revealed) return;
+    var savedAll = true;
+    b.items.forEach(function (it) {
+      if (b.matched[it.key]) return;
+      b.wrongAttempt[it.key] = 1;
+      b.matched[it.key] = 1;
+      if (!b.counted[it.key]) {
+        b.counted[it.key] = 1;
+        st.completed += 1;
+        if (!Store.recordGame(st.gameId, it.key, false)) savedAll = false;
+      }
+    });
+    b.selL = null;
+    b.selR = null;
+    b.revealed = true;
+    st.feedback = st.completed >= GAME_ROUND_SIZE
+      ? "正解喺下面，完成一輪。未配好嘅詞下一輪會優先再出。"
+      : "正解喺下面。未配好嘅詞當未識，下一板會再出俾你溫。";
+    if (!savedAll) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+    if (st.completed >= GAME_ROUND_SIZE) {
+      toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+    }
+    renderGameSection(st);
+    return;
+  }
+  if (!st.current || st.result) return;
+  if (st.counted) { st.result = "revealed"; renderGameSection(st); return; }
+  st.counted = true;
+  st.result = "revealed";
+  st.picked = null;
+  st.completed += 1;
+  var saved = Store.recordGame(st.gameId, st.current.key, false);
+  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  var insertAt = st.pos + 4;
+  if (insertAt < GAME_ROUND_SIZE) {
+    st.queue.splice(insertAt, 0, st.current);
+    if (st.queue.length > GAME_ROUND_SIZE) st.queue.pop();
+  }
+  if (st.completed >= GAME_ROUND_SIZE) {
+    toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+  }
+  renderGameSection(st);
+}
+/* 重做本題／本板：清走今次作答再試，已經計咗分嘅唔重複
+   計（counted 保留）；未作答就重做等於洗牌／清輸入再嚟。 */
+function gameRedo(st) {
+  if (st.gameId === "match") {
+    var b = st.board;
+    if (!b) return;
+    b.matched = {};
+    b.selL = null;
+    b.selR = null;
+    b.revealed = false;
+    b.left = gameShuffle(b.items);
+    b.right = gameShuffle(b.items);
+    st.feedback = "重做本板：已經計咗分嘅配對唔會重複計，照配返就得。";
+    renderGameSection(st);
+    return;
+  }
+  if (!st.current) return;
+  st.picked = null;
+  st.result = null;
+  st.typed = "";
+  st.redoAttempt = !!st.counted;
+  st.options = gameShuffle(st.options);
+  renderGameSection(st);
+  gameAutoSpeak(st.current);
 }
 function gameNext(st) {
   if (st.completed >= GAME_ROUND_SIZE) {
@@ -544,7 +653,6 @@ function gameNext(st) {
   }
   st.pos += 1;
   gameStartQuestion(st);
-  if (st.phase === "quiz" && st.current) gameSpeak(st.current, false, null);
 }
 /* 換一題／換一板：唔計分、唔入錯題，抽新詞頂上 */
 function gameSkip(st) {
@@ -555,6 +663,7 @@ function gameSkip(st) {
     gameStartBoard(st, items);
     return;
   }
+  if (st.counted) { gameNext(st); return; }
   var fresh = gamePickRound(st.gameId, st.level, 1)[0];
   if (fresh) st.queue[st.pos] = fresh;
   gameStartQuestion(st);
@@ -620,12 +729,8 @@ function gameClick(ev) {
     return;
   }
   if (ev.target.closest("[data-game-again]")) { gameStartRound(st); return; }
-  if (ev.target.closest("[data-game-begin]")) {
-    st.phase = st.gameId === "match" ? "board" : "quiz";
-    renderGameSection(st);
-    if (st.gameId !== "match" && st.current) gameSpeak(st.current, false, null);
-    return;
-  }
+  if (ev.target.closest("[data-game-reveal]")) { gameReveal(st); return; }
+  if (ev.target.closest("[data-game-redo]")) { gameRedo(st); return; }
   if (ev.target.closest("[data-game-skip]")) { gameSkip(st); return; }
   if (ev.target.closest("[data-game-next]")) { gameNext(st); return; }
   var opt = ev.target.closest("[data-game-opt]");
@@ -647,10 +752,13 @@ function gameClick(ev) {
       if (b.selL === b.selR) {
         var item = gameFindItem(b.selL);
         b.matched[b.selL] = 1;
-        st.completed += 1;
-        var firstTry = !b.wrongAttempt[b.selL];
-        var saved = Store.recordGame(st.gameId, b.selL, firstTry);
-        if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+        if (!b.counted[b.selL]) {
+          b.counted[b.selL] = 1;
+          st.completed += 1;
+          var firstTry = !b.wrongAttempt[b.selL];
+          var saved = Store.recordGame(st.gameId, b.selL, firstTry);
+          if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+        }
         st.feedback = "配啱咗：" + (item ? gameLabel(item) + "＝" + item.rom : "");
         if (Object.keys(b.matched).length >= b.items.length) {
           st.feedback = st.completed >= GAME_ROUND_SIZE
@@ -1119,7 +1227,10 @@ function renderExerciseSection(keepCurrent) {
    檢查後：正解泰文／拼音／中文＋講解＋逐詞拆解（中文解釋
    呢陣先出）＋朗讀掣讀成句（正常＋慢速）。
    「換一題」regen 掣常駐兼明顯：撳咗即抽新句打亂詞牌，
-   唔使 reload；答完變「再嚟一題」。搜尋卡冇得換題，唔出掣。 */
+   唔使 reload；答完變「再嚟一題」。搜尋卡冇得換題，唔出掣。
+   同其他遊戲統一（2026-12-28）：作答前唔顯示答案；唔識
+   撳「顯示答案」當未識（計已做、唔計答啱，之後清除重砌
+   再砌啱都唔會補返答啱分），先出正解＋拆解學習。 */
 function exerciseHtml(item, key) {
   var st = exerciseCards[key];
   if (!st || st.item !== item) st = exerciseCards[key] = exNewCardState(item);
@@ -1141,6 +1252,7 @@ function exerciseHtml(item, key) {
   var resultHtml = "";
   if (st.result === "right") resultHtml = '<p style="color:var(--accent);font-weight:700;margin:8px 0 0">啱晒！</p>';
   if (st.result === "wrong") resultHtml = '<p style="color:var(--danger);font-weight:700;margin:8px 0 0">未啱，睇下正解對照，撳已砌嘅詞可以拎走再砌過。</p>';
+  if (st.result === "revealed") resultHtml = '<p style="color:var(--danger);font-weight:700;margin:8px 0 0">唔識唔緊要，睇下正解同逐詞拆解；撳「清除重砌」可以跟住砌返一次練習。</p>';
   if (st.result) {
     resultHtml += '<div class="exbox">' + gThHtml(item.answer) + gRomHtml(item.answer) +
       '<div class="small">' + gText("", item.answer.zh, item.answer.zh_m) + "</div>" +
@@ -1158,6 +1270,7 @@ function exerciseHtml(item, key) {
     (pickedHtml || '<span class="dim small">撳下面啲詞，按語序砌返句句子出嚟</span>') + "</div>" +
     '<div class="wordchips">' + chipsHtml + "</div>" +
     '<div class="spkrow"><button class="spk speak" data-check="' + key + '">檢查答案</button>' +
+    (st.result ? "" : '<button class="spk plain" data-reveal="' + key + '">顯示答案</button>') +
     '<button class="spk plain" data-clear="' + key + '">清除重砌</button>' +
     (isDyn ? '<button class="spk regen" data-ex-regen>↻ ' + (st.result ? "再嚟一題" : "換一題") + "</button>" : "") +
     favBtn(item.favKind, item.favKey) + "</div>" +
@@ -1245,10 +1358,12 @@ function practiceClick(ev) {
   var unpick = ev.target.closest("[data-unpick]");
   var check = ev.target.closest("[data-check]");
   var clear = ev.target.closest("[data-clear]");
-  if (!pick && !unpick && !check && !clear) return;
+  var reveal = ev.target.closest("[data-reveal]");
+  if (!pick && !unpick && !check && !clear && !reveal) return;
   var raw = pick ? pick.getAttribute("data-pick")
     : unpick ? unpick.getAttribute("data-unpick")
     : check ? check.getAttribute("data-check")
+    : reveal ? reveal.getAttribute("data-reveal")
     : clear.getAttribute("data-clear");
   var key = (pick || unpick) ? raw.slice(0, raw.lastIndexOf(":")) : raw;
   var apply = function () {
@@ -1263,6 +1378,19 @@ function practiceClick(ev) {
       if (st.result === "right") return;
       st.picked.splice(parseInt(raw.slice(raw.lastIndexOf(":") + 1), 10), 1);
       if (st.result === "wrong") st.result = null;
+    } else if (reveal) {
+      /* 顯示答案當未識：計已做、唔計答啱；countedCorrect
+         鎖死，之後清除重砌砌啱都唔補分，唔可以睇完答案
+         照抄攞分。已經答啱／答錯出咗正解就唔使再顯示。 */
+      if (st.result) return;
+      st.result = "revealed";
+      var savedReveal = true;
+      if (!st.countedDone) {
+        st.countedDone = true;
+        savedReveal = Store.recordExerciseDone(item.progressKey);
+      }
+      st.countedCorrect = true;
+      if (!savedReveal) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
     } else if (clear) {
       st.picked = []; st.result = null;
     } else if (check) {
