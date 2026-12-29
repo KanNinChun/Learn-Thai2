@@ -3,7 +3,7 @@
 This directory is a web artifact — a lite static page: an `index.html`
 skeleton plus `assets/style.css`, `assets/js/*.js` and data/binary assets
 under `./assets/`, with no server, database,
-or migrations (see `space.json` for its runtime and slug).
+or migrations. Live site is learnthai2.ccwu.cc, auto-deployed from GitHub main.
 
 Build, audit, and ship it only through the web-artifact tools your builder
 instructions describe. Do not hand-edit the built bundle under
@@ -170,8 +170,8 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 
 ### 進度備份／還原（搬網址、換手機）
 
-進度存喺 localStorage，按網址（origin）分開：Muse 公開連結、Cloudflare
-`pages.dev`、用戶自己域名各自一份，唔會自動互通。網站有「進度備份／還原」頁
+進度存喺 localStorage，按網址（origin）分開：learnthai2.ccwu.cc
+同其他網址各自一份，唔會自動互通。網站有「進度備份／還原」頁
 （路由 `#/backup`，入口喺漢堡選單上半部、主頁進度數字旁邊，同選單底部
 設定／清除進度隔籬），俾用戶搬進度：
 

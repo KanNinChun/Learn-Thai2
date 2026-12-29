@@ -1,8 +1,0 @@
-{
-  "description": "Thai learning site for a Hong Kong beginner: vocabulary, sentences, grammar, scenarios and practice games with romanization, plain Chinese translations, word-by-word breakdowns and device Thai audio. Search covers vocabulary entries only, results on their own page. Progress, favourites, mistake book and spaced repetition saved on device.",
-  "entry": "index.html",
-  "name": "泰文學習",
-  "platformVersion": 15,
-  "runtime": "static",
-  "slug": "tai-wen-xue-xi-wang-zhan-chrome-ban"
-}
