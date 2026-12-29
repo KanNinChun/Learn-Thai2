@@ -9,6 +9,8 @@
 
 ### Changed（更改）
 
+- 自動測試同 CI：搜尋、備份還原、SRS 排程、每日挑戰出題有自動測試（Node 內建，唔加依賴）；CI workflow 暫存 `workflows/ci.yml`，搬去 `.github/workflows/` 後每次 push 自動跑語法、驗證、audit 同測試。
+
 - 安全整理：HTML 寫入統一經 setHtml，動態文字入 HTML 前 escape；
   CodeQL 誤報抑制改用正確 query id 同獨立一行格式；行為不變。
 - Code quality 全面整理：刪死函數、重複 toast／載入失敗畫面／錯誤記錄抽共用 helper、備份上限等數字入命名常數；行為不變。

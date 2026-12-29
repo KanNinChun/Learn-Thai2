@@ -1,0 +1,35 @@
+# CI 檢查：push 同 pull request 自動跑驗證，紅咗即係有嘢爛。
+# 呢份檔暫存喺 workflows/，要搬去 .github/workflows/ci.yml
+# 先會生效（connector 冇 .github/workflows 寫入權限）。
+# 檢查內容同本地一樣，唔加依賴：node --check、validate-data、
+# audit.js、node --test。權限最小：淨 contents: read。
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: JS 語法檢查
+        run: |
+          for f in assets/js/*.js tools/*.js sw.js; do
+            node --check "$f"
+          done
+      - name: 資料驗證
+        run: node tools/validate-data.js
+      - name: 全站 audit
+        run: node tools/audit.js
+      - name: 自動測試
+        run: node --test tools/tests.test.js
