@@ -1,5 +1,7 @@
 # 內容逐對人手 check 進度表
 
+文件：[README](../README.md) · [AGENTS](../AGENTS.md) · [CHANGELOG](../CHANGELOG.md) · [Audit 索引](README.md)
+
 全站泰中配對逐個慢慢人手 check，唔好抽樣當全查。
 呢份表記錄每一批讀咗邊段、修咗咩、同步幾多處，下一批由邊度接。
 

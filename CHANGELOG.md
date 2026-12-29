@@ -1,5 +1,7 @@
 # 更新記錄
 
+文件：[README](README.md) · [AGENTS](AGENTS.md) · [CHANGELOG](CHANGELOG.md) · [Audit 索引](audits/README.md)
+
 俾學習者睇嘅網站更新記錄，按日期由新到舊。改動嗰陣即刻寫，
 唔好事後由 commit 記錄拼湊。
 
