@@ -116,6 +116,7 @@ var SEARCH_SYNONYMS = [
   ["儲分", "積分"], ["火燭", "著火"], ["房匙", "鑰匙"],
   ["吹頭", "吹頭髮"], ["受不住", "受不了"], ["邊班", "哪一路"]
 ];
+/** @param {string} qRaw 用戶輸入 @returns {{q:string, variants:Array<{q:string,bare:string,pen:number}>, bigrams:string[]}} */
 function makeSearchQuery(qRaw) {
   var q = normQ(qRaw);
   var variants = [{ q: q, bare: looseForm(q), pen: 0}];
@@ -200,6 +201,8 @@ function searchFieldScore(f, query) {
   }
   return best;
 }
+/** @param {Array} normFields normalizeSearchFields 結果 @param {Object} query makeSearchQuery 結果
+ *  @returns {?{score:number, snipLabel:string, snipText:string}} 冇命中返 null */
 function scoreSearchFields(normFields, query) {
   var best = Infinity, bestField = null, snipField = null;
   normFields.forEach(function (f) {

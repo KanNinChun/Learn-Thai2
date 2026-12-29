@@ -341,6 +341,8 @@ function regSpk(text, slow, pair) {
   SPK.push({ id: id, text: text, slow: !!slow, textF: pair ? pair.f : null, textM: pair ? pair.m : null });
   return id;
 }
+/** @param {string} text 要讀嘅泰文原文 @param {boolean=} slow 慢速
+ *  @param {string=} label 按鈕標籤 @param {*=} pair 男女版配對 @returns {string} 按鈕 HTML */
 function spkBtn(text, slow, label, pair) {
   var id = regSpk(text, slow, pair);
   return '<button class="spk' + (slow ? " slow" : " speak") + '" data-spk="' + id + '">' + (slow ? ICON_SLOW : ICON_SPK) + esc(label || (slow ? "慢速" : "朗讀")) + "</button>";
