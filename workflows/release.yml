@@ -1,0 +1,166 @@
+# Release 打包，兩種模式：
+#   1. 每次 push main：自動打包純淨 zip，更新固定嘅
+#      「latest」release——舊 zip 同 .sha256 直接覆寫
+#      （--clobber），tag 移到最新 commit，唔累積舊檔。
+#      latest 標做 prerelease，唔搶正式版本嘅 Latest 位。
+#   2. 大版本更新先開新 release，保留唔刪，兩個方法：
+#      手動 workflow_dispatch 輸入版本號（例如 v1.0.0，
+#      只限 main），或者推 v* tag。同版本已存在唔覆寫。
+#      workflow_dispatch 唔輸入版本號＝即刻更新 latest。
+# zip 淨網站運行檔（index.html、assets/、sw.js），排除
+# 所有 .md、audits/、tools/、.github/、workflows/、
+# .harness、sync record 同任何機密／.env 檔。
+# 權限最小：淨係 contents: write，GH_TOKEN 用內置 token。
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "大版本號（例如 v1.0.0）；留空＝更新 latest"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 定模式同版本號
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          MODE="latest"
+          VERSION="latest"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+              echo "::error::手動 release 只可以喺 main branch 行（而家係 ${{ github.ref }}）"
+              exit 1
+            fi
+            if [ -n "$INPUT_VERSION" ]; then
+              MODE="version"
+              VERSION="$INPUT_VERSION"
+            fi
+          elif [ "${{ github.ref_type }}" = "tag" ]; then
+            MODE="version"
+            VERSION="${{ github.ref_name }}"
+          fi
+          if [ "$MODE" = "version" ]; then
+            if ! printf '%s' "$VERSION" | grep -Eq '^v[0-9]+(\.[0-9]+){0,2}([-.][0-9A-Za-z.-]+)?$'; then
+              echo "::error::版本號格式唔啱：$VERSION（要好似 v1.0.0）"
+              exit 1
+            fi
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "模式：$MODE，版本：$VERSION"
+
+      - name: 打包純淨 zip（淨運行檔）
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          STAGE="dist/stage"
+          rm -rf dist
+          mkdir -p "$STAGE"
+          cp index.html sw.js "$STAGE/"
+          cp -R assets "$STAGE/"
+          # 防呆：assets 入面萬一混入文件／機密檔，一律拎走
+          find "$STAGE" -type f \( \
+            -name '*.md' -o -name '.env' -o -name '.env.*' \
+            -o -name '*.pem' -o -name '*.key' -o -name 'id_rsa*' \
+            -o -name '*secret*' -o -name '*credential*' \
+            -o -name '*.muse-github-snapshot-sync.json' \
+            -o -name '*.muse-github-snapshot-sync.json.tmp-*' \
+          \) -delete
+          # 驗證清單乾淨：唔准有文件、工具、audit、CI、harness
+          echo "== zip 內容清單 =="
+          (cd "$STAGE" && find . -type f | sort)
+          if (cd "$STAGE" && find . -type f | grep -Eq '(^|/)(\.github|\.harness|audits|tools|workflows)(/|$)|\.md$|(^|/)\.env'); then
+            echo "::error::zip 入面有唔應該入嘅檔案，停低唔出 release"
+            exit 1
+          fi
+          for f in index.html sw.js assets/style.css assets/js/app.js assets/data/meta.json; do
+            if [ ! -f "$STAGE/$f" ]; then
+              echo "::error::zip 欠運行檔：$f"
+              exit 1
+            fi
+          done
+          ZIP="learn-thai2-$VERSION.zip"
+          (cd "$STAGE" && find . -type f | sort | zip -X -q "../$ZIP" -@)
+          (cd dist && sha256sum "$ZIP" > "$ZIP.sha256")
+          echo "== 打包完成 =="
+          ls -lh "dist/$ZIP" "dist/$ZIP.sha256"
+          unzip -l "dist/$ZIP"
+
+      - name: 更新 latest release（覆寫舊 zip）
+        if: steps.version.outputs.mode == 'latest'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ZIP="dist/learn-thai2-latest.zip"
+          NOTES="最新 main 自動打包（commit ${{ github.sha }}）。每次 push main 自動覆寫呢個 release 嘅 zip，唔累積舊檔。"
+          if gh release view latest >/dev/null 2>&1; then
+            # 同名 asset 直接覆寫；其他舊 asset 刪走，唔累積
+            gh release upload latest "$ZIP" "$ZIP.sha256" --clobber
+            gh release view latest --json assets --jq '.assets[].name' \
+              | while IFS= read -r name; do
+                  case "$name" in
+                    learn-thai2-latest.zip|learn-thai2-latest.zip.sha256) ;;
+                    *) gh release delete-asset latest "$name" --yes ;;
+                  esac
+                done
+            # tag 移到今次 commit，release 內容同 zip 對得返
+            gh api -X PATCH "repos/${{ github.repository }}/git/refs/tags/latest" \
+              -f sha="${{ github.sha }}" -F force=true >/dev/null
+            gh release edit latest --title "最新版（latest）" \
+              --notes "$NOTES" --prerelease
+          else
+            gh release create latest "$ZIP" "$ZIP.sha256" \
+              --title "最新版（latest）" --notes "$NOTES" \
+              --target "${{ github.sha }}" --prerelease
+          fi
+          echo "latest release 已更新到 ${{ github.sha }}"
+
+      - name: 開大版本 release（保留唔刪）
+        if: steps.version.outputs.mode == 'version'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "::error::Release $VERSION 已經存在，唔覆寫。請用新版本號。"
+            exit 1
+          fi
+          ZIP="dist/learn-thai2-$VERSION.zip"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            gh release create "$VERSION" "$ZIP" "$ZIP.sha256" \
+              --title "$VERSION" --generate-notes \
+              --target "${{ github.sha }}"
+          else
+            gh release create "$VERSION" "$ZIP" "$ZIP.sha256" \
+              --title "$VERSION" --generate-notes
+          fi

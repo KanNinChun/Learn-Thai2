@@ -283,9 +283,14 @@ UI／UX 守則，全部喺 `AGENTS.md`，俾 AI agent 維護嗰陣跟。
 
 ## 點出 release（打包 zip）
 
-平日 push 唔會自動出 tag／release。只有大更新先出，兩個方法：
+每次 push `main`，workflow 自動打包 zip，更新固定嘅
+「最新版（latest）」release：舊 zip 直接覆寫，唔累積
+舊檔。想即刻更新 latest 唔等 push，可以去 Actions →
+Release → Run workflow，版本號留空。
 
-1. **手動（推薦）**：GitHub repo → Actions → Release →
+大版本更新先開新 release，保留唔刪，兩個方法：
+
+1. **手動**：GitHub repo → Actions → Release →
    Run workflow，branch 揀 `main`，輸入版本號（例如
    `v1.0.0`），撳 Run。Workflow 會喺 main 開嗰個 tag 同
    release，附上 zip。
