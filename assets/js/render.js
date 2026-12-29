@@ -747,11 +747,11 @@ document.addEventListener("click", function (ev) {
   if (Store.saveFailed()) {
     toast({ type: "error", title: "儲存唔到", detail: "瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）。今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。" });
   } else if (kind === "fp" || kind === "fw" || kind === "fx") {
-    if (on) toast({ type: "success", title: "已收藏 ★", detail: "喺選單「我嘅收藏」睇返", ms: 1500 });
-    else toast({ type: "error", title: "已取消收藏", detail: "呢項已經喺「我嘅收藏」移除", ms: 1500 });
+    if (on) toast({ type: "success", title: "已收藏 ★", detail: "喺選單「我嘅收藏」睇返", ms: 1000 });
+    else toast({ type: "error", title: "已取消收藏", detail: "呢項已經喺「我嘅收藏」移除", ms: 1000 });
   } else if (kind === "lp" || kind === "lw") {
-    if (on) toast({ type: "success", title: "已標記學咗 ✓", detail: kind === "lw" ? "呢個詞入咗詞彙溫習池，聽日到期溫" : "呢句計入學咗進度", ms: 1500 });
-    else toast({ type: "error", title: "已取消學咗", detail: "呢項唔再計入學咗進度", ms: 1500 });
+    if (on) toast({ type: "success", title: "已標記學咗 ✓", detail: kind === "lw" ? "呢個詞入咗詞彙溫習池，聽日到期溫" : "呢句計入學咗進度", ms: 1000 });
+    else toast({ type: "error", title: "已取消學咗", detail: "呢項唔再計入學咗進度", ms: 1000 });
   }
 });
 function dialogueHtml(dlg, withSpeak) {
