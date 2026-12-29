@@ -898,6 +898,12 @@ const ROM_EXCEPTIONS = {
       if (k === "example_zh" && v.includes("ขอบคุณ") && v.includes("唔該") && !v.includes("多謝")) {
         bad(where + ".example_zh：ขอบคุณ 要譯「多謝」，唔好淨譯「唔該」：" + v.slice(0, 60));
       }
+      /* 第二批：男女共用 zh（有 th_m 冇 zh_m）唔准寫明
+         「女聲／男聲禮貌尾」，切換性別嗰陣標籤會錯，用中性
+         「禮貌尾」。 */
+      if (k === "zh" && x.th_m && !x.zh_m && /(女聲|男聲)(禮貌尾|問句尾)/.test(v)) {
+        bad(where + ".zh：男女共用中文唔好寫明女聲／男聲禮貌尾，改中性「禮貌尾」：" + v.slice(0, 60));
+      }
       if (k === "zh" && v.includes("成日") && isStr(x.th) && /(บ่อย|เสมอ)/.test(x.th) && !/ทั้งวัน/.test(x.th)) {
         bad(where + "：บ่อย／เสมอ係「經常」，唔好譯「成日」（成日係ทั้งวัน全日）：" + x.th + " = " + v.slice(0, 60));
       }
@@ -1037,6 +1043,14 @@ const ROM_EXCEPTIONS = {
     [/(?<![a-zà-ÿ])kaan(?![a-zà-ÿ])/, "การ係 gaan（ก 寫 g），唔係 kaan"],
     [/(?<![a-zà-ÿ])traa(?![a-zà-ÿ])/, "อัตรา係 àt-dtraa（dt 唔送氣），唔係 àt-traa"],
     [/(?<![a-zà-ÿ])òe(?![a-zà-ÿ])/, "เอ่อ全站統一寫 èe，唔係 òe"],
+    /* 逐對人手 check 第二批（2026-12-29，配對 1201–3600）：
+       成類拼音錯，唔准再出現。 */
+    [/méet/, "เมตร係 mêet（降調），唔係 méet"],
+    [/khân-tâm/, "ขั้นต่ำ係 khân-dtàm（ต่ำ低調＋dt），唔係 khân-tâm"],
+    [/sǐng-gà-bpoo/, "สิงคโปร์係 sǐng-khá-bpoo，唔係 sǐng-gà-bpoo"],
+    [/sim-gaat/, "ซิมการ์ด係 sim-gàat（低調），唔係 sim-gaat"],
+    [/dûai gan/, "ด้วยกัน拼音統一 dûai-gan，唔好寫 dûai gan"],
+    [/(nai|an)-nân/, "นั้น係 nán（高調），唔係 nân（นั่น先係 nân）"],
   ];
   const scan = (x, where) => {
     if (typeof x === "string") {

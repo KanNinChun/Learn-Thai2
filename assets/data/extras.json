@@ -2814,7 +2814,7 @@
      {
       "th": "ชิบหาย",
       "rom": "chíp-hǎai",
-      "zh": "慘爆"
+      "zh": "到爆（粗俗強化）"
      }
     ],
     "note_zh": "同 โคตร 一樣係 มาก 嘅粗俗版，兩個都只限朋友之間。"
@@ -4612,7 +4612,7 @@
      {
       "id": "l-0002",
       "th": "ทรมานเหลือเกินเมื่อไรจะวันนั้น",
-      "rom": "thoo-rá-maan lǔuea-gooen mûuea-rài jà wan nân",
+      "rom": "thoo-rá-maan lǔuea-gooen mûuea-rài jà wan nán",
       "zh": "真係太煎熬，嗰日幾時先到？",
       "words": [
        {
@@ -4656,7 +4656,7 @@
        },
        {
         "th": "นั้น",
-        "rom": "nân",
+        "rom": "nán",
         "zh": "嗰（個／度）",
         "pos_zh": "指示詞",
         "example": {
@@ -6909,7 +6909,7 @@
       "example": {
        "th": "คืนนี้เห็นดวงดาวชัดมาก",
        "rom": "khuuen-níi hěn duang-daao chát mâak",
-       "zh": "今晚見星好清楚。",
+       "zh": "今晚星星睇得好清楚。",
        "words": [
         {
          "th": "คืนนี้",
@@ -8184,7 +8184,7 @@
     "options": [
      {
       "th": "คนสิงคโปร์",
-      "rom": "khon sǐng-gà-bpoo",
+      "rom": "khon sǐng-khá-bpoo",
       "zh": "新加坡人"
      },
      {
@@ -8558,10 +8558,10 @@
     },
     {
      "th": "สิงคโปร์",
-     "rom": "sǐng-gà-bpoo",
+     "rom": "sǐng-khá-bpoo",
      "cn": "新加坡",
      "nat": "สิงคโปร์",
-     "natRom": "sǐng-gà-bpoo"
+     "natRom": "sǐng-khá-bpoo"
     },
     {
      "th": "มาเลเซีย",
