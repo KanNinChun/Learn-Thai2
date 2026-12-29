@@ -875,7 +875,7 @@ const ROM_EXCEPTIONS = {
       const v = x[k];
       if (!isStr(v)) continue;
       for (const b of HK_SLANG) {
-        if (v.includes(b)) bad(where + "." + k + "：翻譯硬用香港俚語「" + b + "」，改普通正常講法（見 audits/AUDIT-2026-12-23.md）：" + v.slice(0, 60));
+        if (v.includes(b)) bad(where + "." + k + "：翻譯硬用香港俚語「" + b + "」，改普通正常講法（見 audits/README.md）：" + v.slice(0, 60));
       }
       if (/\bsend\b/.test(v) || /\bhea\b/.test(v)) {
         bad(where + "." + k + "：翻譯夾英文俚語 send／hea，改傳／輕鬆：" + v.slice(0, 60));
