@@ -12,7 +12,7 @@
 "use strict";
 /* ================================================================
    點餐模擬（2026-12-28 用戶授權效益優先加）
-   一步步砌成個 order：揀菜式／飲品 → 辣度（食物）或者
+   一步步砌成個訂單：揀菜式／飲品 → 辣度（食物）或者
    甜度＋冰度（飲品）→ 份量／杯量 → 堂食定外賣，最後砌成
    完整禮貌句連逐詞拆解，撳朗讀掣先讀（唔自動播音）。
    全部材料嚟自現有數據，唔作新菜式／新句：菜式飲品用
@@ -104,7 +104,7 @@ function loadOrderPool() {
     }).catch(function (e) { orderPoolPromise = null; throw e; });
   return orderPoolPromise;
 }
-/* 抽一個 order 目標：食物飲品各半；步驟按類型砌，唔合場景
+/* 抽一個訂單目標：食物飲品各半；步驟按類型砌，唔合場景
    嘅步驟唔出（唔辣嘅餸唔問辣度、清水唔問甜度冰度）。 */
 function orderNewGoal() {
   var p = orderPool;
@@ -171,7 +171,7 @@ function renderOrderPage() {
   var st = orderState;
   st.confirmReset = false;
   setHtml(viewEl(), '<h2 class="page">點餐模擬</h2>' +
-    '<p class="lead">一步步砌成個 order：揀菜式／飲品、辣度甜度、份量杯量、堂食定外賣，最後成句讀出嚟。' +
+    '<p class="lead">一步步砌成個訂單：揀菜式／飲品、辣度甜度、份量杯量、堂食定外賣，最後成句讀出嚟。' +
     "唔自動出聲，撳朗讀掣先播；揀錯唔扣分，會提你啱嗰個點講。</p>" +
     '<div id="orderBox"><div class="skel"></div><p class="dim small" style="text-align:center">準備緊餐牌…</p></div>');
   loadOrderPool().then(function () {
@@ -263,7 +263,7 @@ function orderStepHtml(st) {
 function orderDoneHtml(st) {
   var s = orderAssemble(st.goal);
   return '<article class="card gcard game-teach">' +
-    '<div class="xs dim" style="font-weight:700">你個 order（' + esc(orderGoalZh(st.goal)) + "）</div>" +
+    '<div class="xs dim" style="font-weight:700">你個訂單（' + esc(orderGoalZh(st.goal)) + "）</div>" +
     gThHtml(s) + gRomHtml(s) +
     '<div class="small">' + esc(s.zh) + "</div>" +
     '<div class="spkrow">' + spkBtn(phraseTh(s), false, null, gPair(s)) +

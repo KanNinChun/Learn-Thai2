@@ -178,7 +178,7 @@
                 "rom": "ráan-níi bpang mâak",
                 "zh": "這家店好受歡迎。"
               },
-              "note_zh": "ráan-níi bpang mâak＝呢店好受歡迎；年輕人俚語，讚嘢好厲害。"
+              "note_zh": "ráan-níi bpang mâak＝呢間店好受歡迎；年輕人俚語，讚嘢好厲害。"
             },
             {
               "th": "มาก",
@@ -565,7 +565,7 @@
                 "rom": "phleeng-níi mûan mâak khâ",
                 "zh": "這首歌很歡樂。"
               },
-              "note_zh": "mûan係東北話，好玩、開心；mûan（卷）聲調唔同。"
+              "note_zh": "mûan 係東北話，好玩、開心；同 mûan（卷）同音，睇語境分。"
             },
             {
               "th": "มาก",
@@ -1067,7 +1067,7 @@
                 "rom": "mâi phèt loei khâ",
                 "zh": "一點都不辣。"
               },
-              "note_zh": "mâi...loei即係完全唔。"
+              "note_zh": "mâi...loei 即係完全唔…（加強否定）。"
             }
           ]
         },
@@ -2642,7 +2642,7 @@
                 "rom": "rót-fai òok gìi moong",
                 "zh": "火車幾點開？"
               },
-              "note_zh": "thǎam班次好常用。"
+              "note_zh": "thǎam 係問，問班次好常用。"
             },
             {
               "th": "ออก",
@@ -3178,7 +3178,7 @@
                 "rom": "yang mâi gin khâ",
                 "zh": "還沒吃。"
               },
-              "note_zh": "yang mâi = 仲未；gin yang = 吃了未（問句）。"
+              "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
             },
             {
               "th": "หน้า",
@@ -6024,7 +6024,7 @@
                   "rom": "mâi phèt loei khâ",
                   "zh": "一點都不辣。"
                 },
-                "note_zh": "mâi...loei即係完全唔。"
+                "note_zh": "mâi...loei 即係完全唔…（加強否定）。"
               }
             ]
           }

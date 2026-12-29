@@ -1449,7 +1449,11 @@ const ROM_EXCEPTIONS = {
    5. 聲調對比拼音前後重複（bpàa 低調 bpàa（森林）嗰類，
       拼音出現一次，聲調名入括號）
    6. 修訂史／編排說明外露（舊講法、詞庫入面都有嗰類）
-   7. 問句尾只講女聲（問句尾要用khá，男聲照跟會錯） */
+   7. 問句尾只講女聲（問句尾要用khá，男聲照跟會錯）
+   8. 同音詞誤稱聲調唔同（mâi 燶／唔、sôm 叉／橙嗰類其實同音，
+      要寫同音睇語境，唔好教錯聲調對比）
+   9. 「拼音 讀 拼音」重複（gan-yaa-yon 讀 gan-yaa-yon 嗰類廢話句，
+      拼音出現一次就得） */
 {
   const EXPLAIN_FIELDS = new Set(["note_zh", "explain_zh", "usage_zh", "rule_zh",
     "vs_chinese_zh", "when_zh", "desc_zh", "setting_zh", "body_zh", "pattern_zh",
@@ -1458,6 +1462,8 @@ const ROM_EXCEPTIONS = {
   const THAI_ROM_MIX = /[ก-๙][a-z]+[àáâèéêìíòóôùúûýǎǐǒǔ]/;
   const IMPL_LEAK = /網站實作|templates|th_male|th_female|rom_male|rom_female|fillTemplate|詞庫入面都有|舊講法|舊檔|健康分類已經有/;
   const TONE_DUP = /([a-z][a-z\-àáâèéêìíòóôùúûýǎǐǒǔ]*) (?:低調|跌調|高調|升調|中平|送氣|唔送氣|長音|短音) \1（/;
+  const SAME_TONE_WRONG = /(?:mâi（唔）|mûan（卷）|nîi（呢個）|sân（短）|sôm（橙）|rót（車）|yâa（奶奶）|phûuea（為咗）)聲調唔同/;
+  const READ_DUP = /([a-z][a-z\-àáâèéêìíòóôùúûýǎǐǒǔ]+) 讀 \1(?![a-z\-])/;
   const scanExplain = (x, where) => {
     if (Array.isArray(x)) return x.forEach((v, i) => scanExplain(v, where + "[" + i + "]"));
     if (!x || typeof x !== "object") return;
@@ -1471,13 +1477,16 @@ const ROM_EXCEPTIONS = {
         if (toneDup) bad(where + "." + k + "：聲調對比拼音重複「" + toneDup[0] + "」，拼音出現一次、聲調名入括號：" + v.slice(0, 60));
         if (v.includes("問句尾要用khá")) bad(where + "." + k + "：問句尾只講女聲，要分清男聲 khráp、女聲 khá：" + v.slice(0, 60));
         if (v.includes("唔有空")) bad(where + "." + k + "：「唔有空」係錯法，冇空先啱：" + v.slice(0, 60));
+        if (SAME_TONE_WRONG.test(v)) bad(where + "." + k + "：同音詞誤稱聲調唔同，要寫同音、睇語境分：" + v.slice(0, 60));
+        const readDup = v.match(READ_DUP);
+        if (readDup) bad(where + "." + k + "：「拼音 讀 拼音」重複「" + readDup[0] + "」，拼音出現一次就得：" + v.slice(0, 60));
       } else scanExplain(v, where + "." + k);
     }
   };
   scanExplain([D, V, S, G, E], "data");
   /* 已知中文亂句全欄位掃（翻譯欄都受管；exact replacement
      曾經漏咗長版變體「生氣正在我？聊一下先，我正在聽」） */
-  const GARBLED_ZH = /生氣正在|聊一下先|使不用|上正在|下正在|熱熱們|請客客|到了了|用不用可以/;
+  const GARBLED_ZH = /生氣正在|聊一下先|使不用|上正在|下正在|熱熱們|請客客|到了了|用不用可以|的時候時|泰國人人|真是什麼|包起來來|的飛請|店的以|聊到偈|對不合身|在在哪條|嗎呀？|少微辣|點剛才|腸胃唔妥屙|洗潔精（洗潔精）|抹布（抹布）|運動鞋／運動鞋|肥皂、肥皂|找零、找零/;
   const scanGarbled = (x, where) => {
     if (typeof x === "string") {
       const hit = x.match(GARBLED_ZH);
@@ -1488,6 +1497,14 @@ const ROM_EXCEPTIONS = {
     if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) scanGarbled(v, where + "." + k);
   };
   scanGarbled([D, V, S, G, E], "data");
+  /* UI 文字英文殘留（refresh／check／order 嗰類，UI 用中文講；
+     搜尋同義詞同專有名詞唔受呢條管） */
+  const UI_ENGLISH = /refresh 一次|check 下|個 order/;
+  for (const f of fs.readdirSync(path.join(ROOT, "assets", "js")).filter((f) => f.endsWith(".js"))) {
+    const text = fs.readFileSync(path.join(ROOT, "assets", "js", f), "utf8");
+    const hit = text.match(UI_ENGLISH);
+    if (hit) bad("assets/js/" + f + "：UI 文字英文殘留「" + hit[0] + "」，改返中文講法");
+  }
 }
 
 /* ---------- 總結 ---------- */

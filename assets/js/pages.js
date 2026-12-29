@@ -105,7 +105,7 @@ function renderPath(data, meta, focusStep) {
     ["學識砌句", "先睇文法頁嘅 " + meta.grammarPatternCount + " 個基本句型公式，再學主詞＋動詞＋受詞嘅語序同中文有咩唔同。", "#/grammar/patterns", "去基本句型"],
     ["食嘢點餐全套", "由叫嘢食、辣度甜度冰量，到埋單，一次學晒。", catId("food", "#/sentences"), "去食物分類"],
     ["練情景問答", meta.scenarios.length + " 個真實情景：店員會問咩、你點答，逐個練熟。", "#/scenarios", "去情景問答"],
-    ["試下自己幾多分", "詞彙測驗＋造句練習，check 下自己學到邊。", "#/practice/quiz", "去做測驗"]
+    ["試下自己幾多分", "詞彙測驗＋造句練習，檢查下自己學到邊。", "#/practice/quiz", "去做測驗"]
   ];
   setHtml(viewEl(), '<h2 class="page">學習路線</h2><p class="lead">零基礎唔使諗學咩先，跟住呢條次序行：每一步都係細細步，學完一步先下一步。</p>' +
     steps.map(function (s, i) {
