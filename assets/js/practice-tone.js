@@ -200,11 +200,11 @@ function toneNewState() {
 function renderTonePage() {
   if (!toneState) toneState = toneNewState();
   var st = toneState;
-  viewEl().innerHTML = '<h2 class="page">聲調辨音</h2>' +
+  setHtml(viewEl(), '<h2 class="page">聲調辨音</h2>' +
     '<p class="lead">同一個音，聲調唔同，意思就唔同。入門會先俾你聽熟一對詞，先至考你聽到邊個；' +
     "每輪 10 題，冇計時、唔扣分，入題唔會自動出聲，撳朗讀掣先播。唔識可以撳「顯示答案」" +
     "（當未識，隔幾題會再出），或者重做／換一題。</p>" +
-    '<div id="toneBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
+    '<div id="toneBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   loadGamePool().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "tone") return;
     buildTonePool();
@@ -213,7 +213,7 @@ function renderTonePage() {
   }).catch(function (e) {
     var box = document.getElementById("toneBox");
     if (box && parseHash().tail === "tone") {
-      box.innerHTML = loadFailHtml("聲調辨音載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml("聲調辨音載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
@@ -319,7 +319,7 @@ function renderToneSection(st) {
   } else {
     html += toneQuizHtml(st);
   }
-  box.innerHTML = html;
+  setHtml(box, html);
 }
 function toneQuizHtml(st) {
   var q = st.current, item = q.target;

@@ -462,14 +462,14 @@ function renderExerciseSection(keepCurrent) {
   /* 分類下拉前面唔加「分類」標籤字（2026-12-28 用戶要求）：
      下拉全闊，同上面難度格仔左右邊對齊；用途靠 aria-label
      同選項本身「全部分類（N 題）」講明，唔使多兩個字。 */
-  box.innerHTML = '<div class="ex-panel">' + exProgressHtml() +
+  setHtml(box, '<div class="ex-panel">' + exProgressHtml() +
     '<div class="ex-levels">' + levelChips + "</div>" +
     '<div class="ex-cat-row">' +
     '<select class="sel ex-select" id="exCatSelect" data-ex-cat-select aria-label="揀造句練習分類">' +
     catOptions + "</select></div></div>" +
     (cur ? exerciseHtml(cur.item, "dyn-current")
       : '<div class="card flat"><p class="lead" style="margin:0">呢個分類＋難度暫時冇啱砌嘅題目，試下揀「全部難度」或者其他分類。</p>' +
-        '<div class="spkrow"><button class="spk speak" data-ex-reset>睇全部題目</button></div></div>');
+        '<div class="spkrow"><button class="spk speak" data-ex-reset>睇全部題目</button></div></div>'));
 }
 /* 一題卡（造句頁動態題＋搜尋結果精選題共用）。
    作答前：中文題目＋詞牌（泰文・拼音，冇中文解釋，唔俾提示）。

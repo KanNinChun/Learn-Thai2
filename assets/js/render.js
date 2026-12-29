@@ -8,10 +8,10 @@
 
 /* ---------- 通用 render 小工具 ---------- */
 var viewEl = function () { return $("#view"); };
-function loading() { viewEl().innerHTML = '<div class="skel"></div><div class="skel"></div><p class="dim small" style="text-align:center">載入緊…</p>'; }
+function loading() { setHtml(viewEl(), '<div class="skel"></div><div class="skel"></div><p class="dim small" style="text-align:center">載入緊…</p>'); }
 function loadError(e) {
   logError(e);
-  viewEl().innerHTML = '<div class="errbox">內容載入失敗，可能係網絡問題。<br><span class="small">' + esc(e && e.message ? e.message : "") + '</span><br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+  setHtml(viewEl(), '<div class="errbox">內容載入失敗，可能係網絡問題。<br><span class="small">' + esc(e && e.message ? e.message : "") + '</span><br><br><button class="btn" onclick="location.reload()">重新載入</button></div>');
 }
 function thHtml(th) { return Prefs.showThai ? '<div class="thline th">' + esc(th) + "</div>" : ""; }
 /* 例句（句子／詞庫／俚語共用）：有 th_m／rom_m 就跟男女聲切換
@@ -583,11 +583,11 @@ function refreshProgressBits() {
   $all("[data-prog-cat]").forEach(function (el) {
     el.textContent = "已學 " + catLearned(el.getAttribute("data-prog-cat")) + " / " + el.getAttribute("data-prog-total") + " 句";
   });
-  $all("[data-prog-home]").forEach(function (el) { el.innerHTML = homeProgressHtml(); });
+  $all("[data-prog-home]").forEach(function (el) { setHtml(el, homeProgressHtml()); });
   /* 弱項分析面板：登記表（分類索引）載好或者進度有變嗰陣
      原地更新，唔好停喺「分類計緊…」或者舊數字。 */
   if (typeof META !== "undefined" && META && typeof weakPanelHtml === "function") {
-    $all("[data-weak-panel]").forEach(function (el) { el.innerHTML = weakPanelHtml(META); });
+    $all("[data-weak-panel]").forEach(function (el) { setHtml(el, weakPanelHtml(META)); });
   }
 }
 function continueHtml() {

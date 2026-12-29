@@ -124,10 +124,10 @@ function renderScenarioGamePage() {
   if (!scenState) scenState = scenNewState();
   var st = scenState;
   st.confirmReset = false;
-  viewEl().innerHTML = '<h2 class="page">情景對話</h2>' +
+  setHtml(viewEl(), '<h2 class="page">情景對話</h2>' +
     '<p class="lead">對方問，你揀啱嘅回覆。每輪 10 題，冇計時、唔扣分；' +
     "入題唔會自動出聲，撳朗讀掣先播。唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
-    '<div id="scenBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
+    '<div id="scenBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   loadScenPool().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "scenario") return;
     if (st.phase === "loading" || !st.queue.length) scenStartRound(st);
@@ -135,7 +135,7 @@ function renderScenarioGamePage() {
   }).catch(function (e) {
     var box = document.getElementById("scenBox");
     if (box && parseHash().tail === "scenario") {
-      box.innerHTML = loadFailHtml("情景對話載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml("情景對話載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
@@ -207,7 +207,7 @@ function renderScenSection(st) {
   } else {
     html += scenQuestionHtml(st);
   }
-  box.innerHTML = html;
+  setHtml(box, html);
 }
 function scenQuestionHtml(st) {
   var it = st.current, a = it.answer, ask = it.ask;

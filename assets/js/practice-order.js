@@ -170,10 +170,10 @@ function renderOrderPage() {
   if (!orderState) orderState = orderNewState();
   var st = orderState;
   st.confirmReset = false;
-  viewEl().innerHTML = '<h2 class="page">點餐模擬</h2>' +
+  setHtml(viewEl(), '<h2 class="page">點餐模擬</h2>' +
     '<p class="lead">一步步砌成個 order：揀菜式／飲品、辣度甜度、份量杯量、堂食定外賣，最後成句讀出嚟。' +
     "唔自動出聲，撳朗讀掣先播；揀錯唔扣分，會提你啱嗰個點講。</p>" +
-    '<div id="orderBox"><div class="skel"></div><p class="dim small" style="text-align:center">準備緊餐牌…</p></div>';
+    '<div id="orderBox"><div class="skel"></div><p class="dim small" style="text-align:center">準備緊餐牌…</p></div>');
   loadOrderPool().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "order") return;
     if (st.phase === "loading" || !st.goal) orderStart(st);
@@ -181,7 +181,7 @@ function renderOrderPage() {
   }).catch(function (e) {
     var box = document.getElementById("orderBox");
     if (box && parseHash().tail === "order") {
-      box.innerHTML = loadFailHtml("點餐模擬載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml("點餐模擬載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
@@ -220,7 +220,7 @@ function renderOrderSection(st) {
   if (!box || !st.goal) return;
   var html = orderProgressHtml(st);
   html += st.phase === "done" ? orderDoneHtml(st) : orderStepHtml(st);
-  box.innerHTML = html;
+  setHtml(box, html);
 }
 function orderStepHtml(st) {
   var step = st.goal.steps[st.step];

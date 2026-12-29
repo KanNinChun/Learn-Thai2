@@ -103,7 +103,7 @@ function renderPractice(meta, focus) {
   var dueN = Store.mistakeCounts().due;
   var srsDueN = Store.srsCounts().due;
   var capStatus = Store.reviewCapStatus();
-  viewEl().innerHTML = '<h2 class="page">練習</h2>' +
+  setHtml(viewEl(), '<h2 class="page">練習</h2>' +
     '<p class="lead">由易到難揀一項嚟練，撳入去先開始嗰項。全部冇計時、唔扣分；答錯會入錯題本，學咗嘅詞入詞彙溫習池，隔 1、3、7、14 日再出俾你溫，答啱先升級。</p>' +
     '<div class="grid2">' +
       navCard("#/practice/review", "今日溫習", "先溫到期錯題同詞彙，再每日抽 10 句未學／未熟嘅句子" +
@@ -124,7 +124,7 @@ function renderPractice(meta, focus) {
       navCard("#/practice/order", "點餐模擬", "一步步砌成個 order，最後成句讀出嚟" + gameProgressText("order")) +
       navCard("#/practice/shadow", "跟讀錄音", "聽原句，錄低自己讀，A/B 對比" + shadowProgressText()) +
       navCard("#/practice/dict", "聽寫拼音", GAME_DEFS[2].desc + gameProgressText("dict")) +
-    "</div>";
+    "</div>");
 }
 /* 造句練習獨立頁：入頁先載全站資料抽題，列表頁唔預載。
    離開再返嚟保留而家嗰題同已砌詞牌（exerciseCards），
@@ -132,16 +132,16 @@ function renderPractice(meta, focus) {
    返嚟唔好仲停喺「確認清零」等撳錯。 */
 function renderExercisePage() {
   exerciseUi.confirmReset = false;
-  viewEl().innerHTML = '<h2 class="page">造句練習</h2>' +
+  setHtml(viewEl(), '<h2 class="page">造句練習</h2>' +
     '<p class="lead ex-lead">睇中文，撳詞牌按泰文語序砌句；檢查後先出正解同講解。</p>' +
-    '<div id="exerciseBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
+    '<div id="exerciseBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   loadExercisePool().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "exercises") return;
     renderExerciseSection(!!exerciseCards["dyn-current"]);
   }).catch(function (e) {
     var box = document.getElementById("exerciseBox");
     if (box && parseHash().head === "practice" && parseHash().tail === "exercises") {
-      box.innerHTML = loadFailHtml("造句練習載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml("造句練習載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });

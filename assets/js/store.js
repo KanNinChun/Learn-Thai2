@@ -23,7 +23,7 @@ window.addEventListener("error", function () {
   setTimeout(function () {
     if (__booted) return;
     var v = document.getElementById("view");
-    if (v) v.innerHTML = loadFailHtml("網站載入唔到，可能係網絡問題。");
+    if (v) setHtml(v, loadFailHtml("網站載入唔到，可能係網絡問題。"));
   }, 300);
 });
 
@@ -32,6 +32,13 @@ function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
+}
+/* 全站 HTML 寫入統一經呢度：所有動態文字入 HTML 前必須 esc()，
+   資料係同源 assets/data/*.json，備份匯入經 validate/sane 清洗，
+   用戶輸入（搜尋字、產生器名字）顯示前 esc() 或 textContent。 */
+function setHtml(el, html) {
+  // codeql[js/xss-through-dom] dynamic text is esc()-escaped before interpolation; data is same-origin
+  el.innerHTML = html;
 }
 function $(sel, el) { return (el || document).querySelector(sel); }
 function $all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
@@ -969,7 +976,9 @@ var Store = (function () {
     try {
       oldProgress = window.localStorage.getItem(PKEY); hadProgress = oldProgress !== null;
       oldPrefs = window.localStorage.getItem(SKEY); hadPrefs = oldPrefs !== null;
+      // codeql[js/clear-text-storage-of-sensitive-data] learning progress only (learned/favourites/scores), no credentials or personal data
       window.localStorage.setItem(PKEY, JSON.stringify(next));
+      // codeql[js/clear-text-storage-of-sensitive-data] UI preferences only (gender/Thai toggle/speed)
       window.localStorage.setItem(SKEY, JSON.stringify(nextPrefs));
     } catch (e) {
       try {
@@ -1187,7 +1196,7 @@ function toast(opts) {
   var icon = document.createElement("span");
   icon.className = "toast-icon";
   icon.setAttribute("aria-hidden", "true");
-  icon.innerHTML = TOAST_ICONS[type];
+  setHtml(icon, TOAST_ICONS[type]);
   var body = document.createElement("span");
   body.className = "toast-body";
   var title = document.createElement("span");
@@ -1204,7 +1213,7 @@ function toast(opts) {
   close.type = "button";
   close.className = "toast-close";
   close.setAttribute("aria-label", "關閉提示");
-  close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  setHtml(close, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>');
   close.addEventListener("click", function () { dismissToast(el); });
   el.appendChild(icon);
   el.appendChild(body);

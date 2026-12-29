@@ -533,8 +533,7 @@ function weakPanelHtml(meta) {
 }
 function renderHome(meta) {
   var st = meta.stats, vs = meta.vocabStats;
-  viewEl().innerHTML =
-    '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
+  setHtml(viewEl(), '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
     '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋詞語" placeholder="搜尋詞語：中文／泰文／拼音" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
     '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span></div>" +
     '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
@@ -550,18 +549,17 @@ function renderHome(meta) {
     '<div class="grid2">' +
       navCard("#/slang", "俚語聽得明", meta.slangCount + " 則本地俚語同粗口，聽明唔亂講") +
       navCard("#/songs", "歌曲學泰文", meta.songCount + " 首歌・" + meta.songVocabCount + " 個重點詞") +
-    "</div>";
+    "</div>");
   bindSearchForm(meta, "");
 }
 /* 搜尋結果自成一頁（2026-12-29 用戶要求）：#/search/<字>
    獨立 route，有返回主頁、搜尋框（預填、✕ 清除）、結果
    淨係詞語卡；主頁唔再塞結果喺下面。 */
 function renderSearchPage(meta, qRaw) {
-  viewEl().innerHTML =
-    '<p style="margin:2px 0 10px"><a class="btn ghost" href="#/">← 返回主頁</a></p>' +
+  setHtml(viewEl(), '<p style="margin:2px 0 10px"><a class="btn ghost" href="#/">← 返回主頁</a></p>' +
     '<h2 class="sec" style="margin-top:0">搜尋詞語</h2>' +
     '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋詞語" placeholder="搜尋詞語：中文／泰文／拼音" autocomplete="off" value="' + esc(qRaw || "") + '"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
-    '<div id="searchResults"></div>';
+    '<div id="searchResults"></div>');
   bindSearchForm(meta, qRaw || "");
   if (qRaw) runSearch(qRaw, meta);
 }
@@ -576,7 +574,7 @@ function bindSearchForm(meta, qRaw) {
     searchSectionsState = [];
     sInput.value = "";
     var box = $("#searchResults");
-    if (box) box.innerHTML = "";
+    if (box) setHtml(box, "");
     syncSearchClear();
     sInput.focus();
   }
@@ -608,7 +606,7 @@ function runSearch(qRaw, meta) {
   var q = normQ(qRaw);
   var seq = ++searchSeq;
   searchSectionsState = [];
-  if (!q) { box.innerHTML = ""; return; }
+  if (!q) { setHtml(box, ""); return; }
   /* 「顯示更多」掣用事件委派：卡喺撳掣嗰陣先起 HTML，收藏／
      學咗／男女聲全部用嗰一刻嘅最新狀態；掣本身唔走位，
      出晒就變「已顯示全部」停用，鍵盤焦點唔會唔見。 */
@@ -620,7 +618,7 @@ function runSearch(qRaw, meta) {
       ev.preventDefault();
       searchSeq += 1;
       searchSectionsState = [];
-      box.innerHTML = "";
+      setHtml(box, "");
       var inp = document.getElementById("searchInput");
       if (inp) inp.value = "";
       var panel = document.getElementById("weakPanel");
@@ -646,7 +644,7 @@ function runSearch(qRaw, meta) {
       b.disabled = true;
     }
   };
-  box.innerHTML = '<p class="dim small">搜尋緊…</p>';
+  setHtml(box, '<p class="dim small">搜尋緊…</p>');
   /* 搜尋只搜詞語（2026-12-29 用戶要求）：淨係詞庫同分類
      詞彙詞條，句子／情景／文法／俚語／歌曲等唔出結果，
      所以只載 data（分類詞彙）同 vocab（詞庫）。 */
@@ -733,7 +731,7 @@ function runSearch(qRaw, meta) {
       budget -= sec.shown;
       return html;
     }).join("");
-    box.innerHTML = out || '<p class="search-empty" role="status"><span class="search-empty-icon" aria-hidden="true">!</span><span>搵唔到詞語「' + esc(qRaw) + "」（搜尋只搜詞語），試下用中文意思、泰文或者拼音（唔使打聲調符號）。</span></p>";
+    setHtml(box, out || '<p class="search-empty" role="status"><span class="search-empty-icon" aria-hidden="true">!</span><span>搵唔到詞語「' + esc(qRaw) + "」（搜尋只搜詞語），試下用中文意思、泰文或者拼音（唔使打聲調符號）。</span></p>");
   }).catch(function (e) { if (seq === searchSeq) loadError(e); });
 }
 

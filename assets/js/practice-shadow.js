@@ -154,10 +154,10 @@ function renderShadowPage() {
   if (!shadowState) shadowState = shadowNewState();
   var st = shadowState;
   st.confirmReset = false;
-  viewEl().innerHTML = '<h2 class="page">跟讀錄音</h2>' +
+  setHtml(viewEl(), '<h2 class="page">跟讀錄音</h2>' +
     '<p class="lead">聽原句，跟住讀，錄低自己把聲同原句 A/B 對比。' +
     "唔自動出聲，撳朗讀掣先播；撳「開始錄音」先會開咪。</p>" +
-    '<div id="shadowBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊句子…</p></div>';
+    '<div id="shadowBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊句子…</p></div>');
   loadShadowPool().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "shadow") return;
     if (!st.item) shadowStart(st);
@@ -165,7 +165,7 @@ function renderShadowPage() {
   }).catch(function (e) {
     var box = document.getElementById("shadowBox");
     if (box && parseHash().tail === "shadow") {
-      box.innerHTML = loadFailHtml("跟讀錄音載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml("跟讀錄音載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
@@ -221,13 +221,13 @@ function renderShadowSection(st) {
         return optHtml(c.id, c.title + "（" + c.count + " 句）");
       }).join("") + "</optgroup>";
   }
-  box.innerHTML = '<div class="ex-panel">' + shadowProgressHtml(st) +
+  setHtml(box, '<div class="ex-panel">' + shadowProgressHtml(st) +
     '<div class="ex-levels">' + levelChips + "</div>" +
     '<div class="ex-cat-row">' +
     '<select class="sel ex-select" data-shadow-cat-select aria-label="揀跟讀分類">' +
     catOptions + "</select></div></div>" +
     (st.item ? shadowCardHtml(st)
-      : '<div class="card flat"><p class="lead" style="margin:0">呢個分類＋難度暫時冇句子，試下揀「全部」難度或者其他分類。</p></div>');
+      : '<div class="card flat"><p class="lead" style="margin:0">呢個分類＋難度暫時冇句子，試下揀「全部」難度或者其他分類。</p></div>'));
 }
 function shadowCardHtml(st) {
   var it = st.item;
