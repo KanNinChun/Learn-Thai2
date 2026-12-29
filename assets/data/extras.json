@@ -2226,7 +2226,7 @@
       "zh": "我（極粗魯自稱）"
      }
     ],
-    "note_zh": "正常自稱：男聲 phǒm phǒm，女仔 chǎn chǎn／dì-chǎn dì-chǎn。guu 唔好學嚟用。"
+    "note_zh": "正常自稱：男聲 phǒm，女仔 chǎn／dì-chǎn。guu 唔好學嚟用。"
    },
    {
     "id": "slang-31",
@@ -7744,7 +7744,7 @@
     ],
     "answer_index": 2,
     "source": "old-course-unit12",
-    "explain_zh": "sà-baai-dii mǎi sà-baai-dii mǎi 係禮貌問候「你好嗎」。朋友之間仲可以講 bpen ngai bâang（最近怎麼樣呀）。"
+    "explain_zh": "sà-baai-dii mǎi 係禮貌問候「你好嗎」。朋友之間仲可以講 bpen ngai bâang（最近怎麼樣呀）。"
    },
    {
     "id": "quiz-old-3",
@@ -7844,7 +7844,7 @@
    },
    {
     "id": "quiz-old-7",
-    "question_zh": "「聽日得唔有空？」泰文點講？",
+    "question_zh": "「聽日有沒有空？」泰文點講？",
     "options": [
      {
       "th": "เมื่อวานว่างไหม",
@@ -7912,7 +7912,7 @@
     ],
     "answer_index": 1,
     "source": "old-course-unit12",
-    "explain_zh": "phûut cháa-cháa＝講慢啲；加 nòi dâi mǎi nòi dâi mǎi 變成禮貌請求。"
+    "explain_zh": "phûut cháa-cháa＝講慢啲；加 nòi dâi mǎi 變成禮貌請求。"
    },
    {
     "id": "quiz-old-10",
@@ -7984,7 +7984,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:colloquial-particles",
-    "explain_zh": "bpà 係朋友間超口語句尾，等於「……唔……？／要唔要？」，例如 bpai bpà（去唔去？）。一般場合用 mǎi mǎi 或 rǔue-bplàao rǔue-bplàao。"
+    "explain_zh": "bpà 係朋友間超口語句尾，等於「……唔……？／要唔要？」，例如 bpai bpà（去唔去？）。一般場合用 mǎi 或 rǔue-bplàao。"
    },
    {
     "id": "quiz-gen-3",
@@ -8320,7 +8320,7 @@
     ],
     "answer_index": 0,
     "source": "vocab-new:colloquial-slang-words",
-    "explain_zh": "fǎn-ráai（fǎn-ráai）即係「惡夢」。"
+    "explain_zh": "fǎn-ráai即係「惡夢」。"
    },
    {
     "id": "quiz-gen-17",
