@@ -181,9 +181,9 @@ function renderOrderPage() {
   }).catch(function (e) {
     var box = document.getElementById("orderBox");
     if (box && parseHash().tail === "order") {
-      box.innerHTML = '<div class="errbox">點餐模擬載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      box.innerHTML = loadFailHtml("點餐模擬載入唔到，可能係網絡問題。");
     }
-    if (window.console && console.error) console.error(e);
+    logError(e);
   });
 }
 function orderStart(st) {
@@ -279,7 +279,7 @@ function orderAnswer(st, pickedId) {
   st.picked = pickedId;
   st.result = right ? "right" : "wrong";
   var saved = Store.recordGame("order", step.answer.key, right);
-  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  if (!saved) toastSaveFail();
   renderOrderSection(st);
 }
 function orderClick(ev) {

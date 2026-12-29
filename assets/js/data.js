@@ -338,6 +338,9 @@ var BACKUP_TYPE = "progress-backup";
 var BACKUP_VERSION = 1;
 var BACKUP_MAX_CHARS = 2 * 1024 * 1024;
 var BACKUP_MAX_ENTRIES = 20000;
+var BACKUP_MAX_KEY_LEN = 80;   /* 備份 key 長度上限 */
+var BACKUP_MAX_COUNT = 100000; /* 備份計數欄位上限 */
+var BACKUP_MAX_TOTAL = 1000000; /* 備份累計欄位上限 */
 function isPlainObject(x) {
   return !!x && typeof x === "object" && Object.prototype.toString.call(x) === "[object Object]";
 }
@@ -374,7 +377,7 @@ function validateBackupMap(value, kind, label, counter) {
   Object.keys(value).forEach(function (k) {
     counter.total += 1;
     if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
-    if (k.length > 80 || !keyRe.test(k) || (value[k] !== 1 && value[k] !== true)) {
+    if (k.length > BACKUP_MAX_KEY_LEN || !keyRe.test(k) || (value[k] !== 1 && value[k] !== true)) {
       backupFail("備份格式唔啱：「" + label + "」入面有唔識認嘅記錄。冇寫入任何進度。");
     }
     out[k] = 1;
@@ -388,14 +391,14 @@ function validateBackupQuiz(value) {
   ["best", "total", "runs"].forEach(function (field) {
     if (value[field] === undefined) return;
     if (typeof value[field] !== "number" || !isFinite(value[field]) ||
-        Math.floor(value[field]) !== value[field] || value[field] < 0 || value[field] > 100000) {
+        Math.floor(value[field]) !== value[field] || value[field] < 0 || value[field] > BACKUP_MAX_COUNT) {
       backupFail("備份格式唔啱：測驗成績有唔合法數字。冇寫入任何進度。");
     }
     out[field] = value[field];
   });
   if (value.lastScore !== undefined && value.lastScore !== null) {
     if (typeof value.lastScore !== "number" || !isFinite(value.lastScore) ||
-        Math.floor(value.lastScore) !== value.lastScore || value.lastScore < 0 || value.lastScore > 100000) {
+        Math.floor(value.lastScore) !== value.lastScore || value.lastScore < 0 || value.lastScore > BACKUP_MAX_COUNT) {
       backupFail("備份格式唔啱：測驗成績有唔合法數字。冇寫入任何進度。");
     }
     out.lastScore = value.lastScore;
@@ -420,7 +423,7 @@ function validateBackupExercise(value, counter) {
   ["done", "correct"].forEach(function (field) {
     if (value[field] === undefined) return;
     if (typeof value[field] !== "number" || !isFinite(value[field]) ||
-        Math.floor(value[field]) !== value[field] || value[field] < 0 || value[field] > 1000000) {
+        Math.floor(value[field]) !== value[field] || value[field] < 0 || value[field] > BACKUP_MAX_TOTAL) {
       backupFail("備份格式唔啱：造句練習成績有唔合法數字。冇寫入任何進度。");
     }
     out[field] = value[field];
@@ -431,7 +434,7 @@ function validateBackupExercise(value, counter) {
     Object.keys(value.seen).forEach(function (k) {
       counter.total += 1;
       if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
-      if (k.length > 80 || !EXERCISE_SEEN_RE.test(k) || (value.seen[k] !== 1 && value.seen[k] !== true)) {
+      if (k.length > BACKUP_MAX_KEY_LEN || !EXERCISE_SEEN_RE.test(k) || (value.seen[k] !== 1 && value.seen[k] !== true)) {
         backupFail("備份格式唔啱：造句練習記錄入面有唔識認嘅題目。冇寫入任何進度。");
       }
       out.seen[k] = 1;
@@ -469,7 +472,7 @@ function validateBackupGames(value, counter) {
     ["done", "correct"].forEach(function (field) {
       if (g[field] === undefined) return;
       if (typeof g[field] !== "number" || !isFinite(g[field]) ||
-          Math.floor(g[field]) !== g[field] || g[field] < 0 || g[field] > 1000000) {
+          Math.floor(g[field]) !== g[field] || g[field] < 0 || g[field] > BACKUP_MAX_TOTAL) {
         backupFail("備份格式唔啱：學習遊戲成績有唔合法數字。冇寫入任何進度。");
       }
       out[id][field] = g[field];
@@ -481,7 +484,7 @@ function validateBackupGames(value, counter) {
       Object.keys(g[field]).forEach(function (k) {
         counter.total += 1;
         if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
-        if (k.length > 80 || !(id === "scenario" ? SCENARIO_KEY_RE : id === "fill" ? EXERCISE_SEEN_RE : id === "price" ? PRICE_KEY_RE : id === "order" || id === "shadow" ? ORDER_KEY_RE : id === "daily" ? DAILY_KEY_RE : GAME_KEY_RE).test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
+        if (k.length > BACKUP_MAX_KEY_LEN || !(id === "scenario" ? SCENARIO_KEY_RE : id === "fill" ? EXERCISE_SEEN_RE : id === "price" ? PRICE_KEY_RE : id === "order" || id === "shadow" ? ORDER_KEY_RE : id === "daily" ? DAILY_KEY_RE : GAME_KEY_RE).test(k) || (g[field][k] !== 1 && g[field][k] !== true)) {
           backupFail("備份格式唔啱：學習遊戲記錄入面有唔識認嘅詞。冇寫入任何進度。");
         }
         out[id][field][k] = 1;
@@ -503,7 +506,7 @@ function validateBackupGames(value, counter) {
       }
       ["streak", "best"].forEach(function (field) {
         if (g[field] === undefined) return;
-        if (typeof g[field] !== "number" || Math.floor(g[field]) !== g[field] || g[field] < 0 || g[field] > 100000) {
+        if (typeof g[field] !== "number" || Math.floor(g[field]) !== g[field] || g[field] < 0 || g[field] > BACKUP_MAX_COUNT) {
           backupFail("備份格式唔啱：每日小挑戰連續日數唔合法。冇寫入任何進度。");
         }
         out.daily[field] = g[field];
@@ -546,11 +549,11 @@ function validateBackupGames(value, counter) {
             if (!Array.isArray(c) || c.length !== 4 ||
                 typeof c[0] !== "string" || !c[0] || c[0].length > 60 ||
                 typeof c[1] !== "string" || c[1].indexOf("#/") !== 0 ||
-                c[1].length > 80 ||
+                c[1].length > BACKUP_MAX_KEY_LEN ||
                 typeof c[2] !== "number" || Math.floor(c[2]) !== c[2] ||
-                c[2] < 1 || c[2] > 100000 ||
+                c[2] < 1 || c[2] > BACKUP_MAX_COUNT ||
                 typeof c[3] !== "number" || Math.floor(c[3]) !== c[3] ||
-                c[3] < 1 || c[3] > 100000) {
+                c[3] < 1 || c[3] > BACKUP_MAX_COUNT) {
               backupFail("備份格式唔啱：每日小挑戰弱項快照唔合法。冇寫入任何進度。");
             }
             return [c[0], c[1], c[2], c[3]];
@@ -575,7 +578,7 @@ function validateBackupMistakes(value, counter) {
   Object.keys(value).forEach(function (k) {
     counter.total += 1;
     if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
-    if (k.length > 80 || !MISTAKE_KEY_RE.test(k)) {
+    if (k.length > BACKUP_MAX_KEY_LEN || !MISTAKE_KEY_RE.test(k)) {
       backupFail("備份格式唔啱：錯題本入面有唔識認嘅題目。冇寫入任何進度。");
     }
     var e = value[k];
@@ -602,7 +605,7 @@ function validateBackupMistakes(value, counter) {
     }
     ["wrong", "right"].forEach(function (field) {
       if (e[field] === undefined) return;
-      if (typeof e[field] !== "number" || Math.floor(e[field]) !== e[field] || e[field] < 0 || e[field] > 1000000) {
+      if (typeof e[field] !== "number" || Math.floor(e[field]) !== e[field] || e[field] < 0 || e[field] > BACKUP_MAX_TOTAL) {
         backupFail("備份格式唔啱：錯題次數唔合法。冇寫入任何進度。");
       }
       entry[field] = e[field];
@@ -631,7 +634,7 @@ function validateBackupSrs(value, counter) {
   Object.keys(value).forEach(function (k) {
     counter.total += 1;
     if (counter.total > BACKUP_MAX_ENTRIES) backupFail("備份內容太多，唔似係呢個網站嘅正常備份。冇寫入任何進度。");
-    if (k.length > 80 || !SRS_KEY_RE.test(k)) {
+    if (k.length > BACKUP_MAX_KEY_LEN || !SRS_KEY_RE.test(k)) {
       backupFail("備份格式唔啱：詞彙溫習入面有唔識認嘅詞。冇寫入任何進度。");
     }
     var e = value[k];
@@ -659,7 +662,7 @@ function validateBackupSrs(value, counter) {
     });
     ["wrong", "right"].forEach(function (field) {
       if (e[field] === undefined) return;
-      if (typeof e[field] !== "number" || Math.floor(e[field]) !== e[field] || e[field] < 0 || e[field] > 1000000) {
+      if (typeof e[field] !== "number" || Math.floor(e[field]) !== e[field] || e[field] < 0 || e[field] > BACKUP_MAX_TOTAL) {
         backupFail("備份格式唔啱：詞彙溫習次數唔合法。冇寫入任何進度。");
       }
       entry[field] = e[field];
@@ -675,7 +678,7 @@ function validateBackupSrsDay(value) {
        (typeof value.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.date))) ||
       (value.done !== undefined &&
        (typeof value.done !== "number" || Math.floor(value.done) !== value.done ||
-        value.done < 0 || value.done > 100000))) {
+        value.done < 0 || value.done > BACKUP_MAX_COUNT))) {
     backupFail("備份格式唔啱：今日溫習進度唔合法。冇寫入任何進度。");
   }
   return { date: value.date || "", done: value.done || 0 };

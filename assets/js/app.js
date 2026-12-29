@@ -121,7 +121,7 @@ loadMeta().then(function (meta) {
   Speak.updateVoiceHint();
   ensureProgressReady();
 }).catch(function () {
-  viewEl().innerHTML = '<div class="errbox">內容載入失敗，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+  viewEl().innerHTML = loadFailHtml("內容載入失敗，可能係網絡問題。");
 });
 
 /* ---------- service worker（離線學習） ----------

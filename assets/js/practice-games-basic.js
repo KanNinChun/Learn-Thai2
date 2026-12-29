@@ -274,9 +274,9 @@ function renderGamePage(gameId) {
   }).catch(function (e) {
     var box = document.getElementById("gameBox");
     if (box && parseHash().tail === gameId) {
-      box.innerHTML = '<div class="errbox">遊戲載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      box.innerHTML = loadFailHtml("遊戲載入唔到，可能係網絡問題。");
     }
-    if (window.console && console.error) console.error(e);
+    logError(e);
   });
 }
 function gameStartRound(st) {
@@ -322,7 +322,7 @@ function renderGameSection(st) {
   if (st.phase === "done") {
     var g = (Store.data().gm || {})[st.gameId] || { wrong: {} };
     var wrongN = Object.keys(g.wrong || {}).length;
-    html += '<div class="card flat game-done"><div class="zh">完成一輪 10 題！</div>' +
+    html += '<div class="card flat game-done"><div class="zh">完成一輪 " + GAME_ROUND_SIZE + " 題！</div>' +
       '<p class="note">' + (wrongN
         ? "仲有 " + wrongN + " 個錯詞未溫返，下一輪會優先再出俾你練。"
         : "錯詞清晒，好勁。再嚟一輪抽新詞啦。") + "</p>" +
@@ -440,7 +440,7 @@ function gameAnswer(st, right) {
   st.result = right ? "right" : "wrong";
   st.completed += 1;
   var saved = Store.recordGame(st.gameId, st.current.key, right);
-  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  if (!saved) toastSaveFail();
   if (!right) {
     var insertAt = st.pos + 4;
     if (insertAt < GAME_ROUND_SIZE) {
@@ -449,7 +449,7 @@ function gameAnswer(st, right) {
     }
   }
   if (st.completed >= GAME_ROUND_SIZE) {
-    toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+    toastRoundDone();
   }
   renderGameSection(st);
 }
@@ -477,9 +477,9 @@ function gameReveal(st) {
     st.feedback = st.completed >= GAME_ROUND_SIZE
       ? "正解喺下面，完成一輪。未配好嘅詞下一輪會優先再出。"
       : "正解喺下面。未配好嘅詞當未識，下一板會再出俾你溫。";
-    if (!savedAll) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+    if (!savedAll) toastSaveFail();
     if (st.completed >= GAME_ROUND_SIZE) {
-      toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+      toastRoundDone();
     }
     renderGameSection(st);
     return;
@@ -491,14 +491,14 @@ function gameReveal(st) {
   st.picked = null;
   st.completed += 1;
   var saved = Store.recordGame(st.gameId, st.current.key, false);
-  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  if (!saved) toastSaveFail();
   var insertAt = st.pos + 4;
   if (insertAt < GAME_ROUND_SIZE) {
     st.queue.splice(insertAt, 0, st.current);
     if (st.queue.length > GAME_ROUND_SIZE) st.queue.pop();
   }
   if (st.completed >= GAME_ROUND_SIZE) {
-    toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+    toastRoundDone();
   }
   renderGameSection(st);
 }
@@ -651,7 +651,7 @@ function gameClick(ev) {
           st.completed += 1;
           var firstTry = !b.wrongAttempt[b.selL];
           var saved = Store.recordGame(st.gameId, b.selL, firstTry);
-          if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+          if (!saved) toastSaveFail();
         }
         st.feedback = "配啱咗：" + (item ? gameLabel(item) + "＝" + item.rom : "");
         if (Object.keys(b.matched).length >= b.items.length) {
@@ -659,7 +659,7 @@ function gameClick(ev) {
             ? "成板配晒，完成一輪！"
             : "成板配晒，下一板繼續。配錯過嘅詞會喺下一板再出。";
           if (st.completed >= GAME_ROUND_SIZE) {
-            toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+            toastRoundDone();
           }
         }
       } else {

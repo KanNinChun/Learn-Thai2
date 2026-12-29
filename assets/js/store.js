@@ -23,7 +23,7 @@ window.addEventListener("error", function () {
   setTimeout(function () {
     if (__booted) return;
     var v = document.getElementById("view");
-    if (v) v.innerHTML = '<div class="errbox">網站載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+    if (v) v.innerHTML = loadFailHtml("網站載入唔到，可能係網絡問題。");
   }, 300);
 });
 
@@ -48,6 +48,21 @@ var SPEAK_RATE = { slow: 0.6, sentence: 0.85, shortWord: 1.0,
                    sequence: 0.95, min: 0.5, max: 1.1 }; /* 朗讀基速同上下限 */
 var SEQ_PAUSE_MS = { slow: 900, normal: 450 }; /* 成段朗讀行與行之間停頓 */
 var GAME_ROUND_SIZE = 10;              /* 練習每輪題數（全站共用） */
+var DAILY_WEAK_QUOTA = 4;              /* 每日挑戰弱項題最多佔幾題 */
+var TAP_DEBOUNCE_MS = 300;             /* 同一張卡連撳防重複朗讀間隔 */
+var TOAST_LEN = { short: 24, mid: 60 }; /* toast 按文字長度揀顯示時間嘅界線 */
+
+/* 共用小工具：錯誤記錄、載入失敗畫面、常用 toast（全站一份，唔複製貼上） */
+function logError(e) { if (window.console && console.error) console.error(e); }
+function loadFailHtml(msg) {
+  return '<div class="errbox">' + msg + '<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+}
+function toastSaveFail() {
+  toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+}
+function toastRoundDone() {
+  toast({ type: "success", title: "完成一輪 " + GAME_ROUND_SIZE + " 題！", detail: "撳「睇成績」睇下今輪點。" });
+}
 
 /* ---------- 全域設定（存 localStorage，見下面 Store） ---------- */
 var Prefs = { gender: "f", showThai: true, speed: DEFAULT_SPEED };
@@ -1213,6 +1228,6 @@ function toast(opts) {
     flipToastSlots(tops);
   }
   var len = (opts.title || "").length + (opts.detail || "").length;
-  var wait = opts.ms || (len <= 24 ? TOAST_MS.short : len <= 60 ? TOAST_MS.mid : TOAST_MS.long);
+  var wait = opts.ms || (len <= TOAST_LEN.short ? TOAST_MS.short : len <= TOAST_LEN.mid ? TOAST_MS.mid : TOAST_MS.long);
   el._toastTimer = setTimeout(function () { dismissToast(el); }, wait);
 }

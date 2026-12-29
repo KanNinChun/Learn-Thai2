@@ -165,9 +165,9 @@ function renderShadowPage() {
   }).catch(function (e) {
     var box = document.getElementById("shadowBox");
     if (box && parseHash().tail === "shadow") {
-      box.innerHTML = '<div class="errbox">跟讀錄音載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      box.innerHTML = loadFailHtml("跟讀錄音載入唔到，可能係網絡問題。");
     }
-    if (window.console && console.error) console.error(e);
+    logError(e);
   });
 }
 function shadowProgressHtml(st) {
@@ -352,7 +352,7 @@ function shadowJudge(st, right) {
   st.judgedRight = right;
   st.sessionDone += 1;
   var saved = Store.recordGame("shadow", st.item.key, right);
-  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  if (!saved) toastSaveFail();
   else toast(right
     ? { type: "success", title: "識讀", detail: "記低咗，下一句繼續。" }
     : { type: "info", title: "入咗錯題本", detail: "之後會喺今日溫習再出俾你讀。" });

@@ -141,9 +141,9 @@ function renderExercisePage() {
   }).catch(function (e) {
     var box = document.getElementById("exerciseBox");
     if (box && parseHash().head === "practice" && parseHash().tail === "exercises") {
-      box.innerHTML = '<div class="errbox">造句練習載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      box.innerHTML = loadFailHtml("造句練習載入唔到，可能係網絡問題。");
     }
-    if (window.console && console.error) console.error(e);
+    logError(e);
   });
 }
 

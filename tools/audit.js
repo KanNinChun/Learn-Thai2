@@ -302,7 +302,34 @@ function audit() {
   const uiSrc = fs.readFileSync(path.join(ROOT, "assets/js/ui.js"), "utf8");
   if (uiSrc.indexOf("scrollLeft") < 0) problems.push("ui.js 冇分類 bar scrollLeft 保存邏輯");
 
-  /* 6. 檔案大細（效能，量度唔估） */
+  /* 6. Code quality：死函數、重複 toast/errbox 字面、散寫 toast 秒數。
+        函數名喺全站 JS 只出現一次（即定義本身）= 冇人用。 */
+  const allJs = jsFiles.map((f) =>
+    fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8")).join("\n");
+  const fnNames = Array.from(allJs.matchAll(/function\s+([A-Za-z_$][\w$]*)\s*\(/g))
+    .map((m) => m[1]);
+  const deadFns = fnNames.filter((name) => {
+    if (name === "$" || name === "$all") {
+      return (allJs.split(name + "(").length - 1) <= 1;
+    }
+    return (allJs.match(new RegExp("\\b" + name + "\\b", "g")) || []).length <= 1;
+  });
+  if (deadFns.length) problems.push("死函數（定義咗冇人用）：" + deadFns.join("、"));
+  const dupLit = [
+    ["成績儲存唔到", 1, "toastSaveFail"],
+    ["title: \"完成一輪 ", 1, "toastRoundDone"],
+    ["console.error(e)", 1, "logError"],
+  ];
+  dupLit.forEach(([lit, max, helper]) => {
+    const n = allJs.split(lit).length - 1;
+    if (n > max) problems.push("重複字面「" + lit + "」出現 " + n +
+      " 處，應該用 " + helper + "()");
+  });
+  const scatteredMs = (allJs.match(/\bms:\s*\d+/g) || []).length;
+  if (scatteredMs) problems.push("散寫 toast 秒數 " + scatteredMs +
+    " 處，應該用 TOAST_MS 常數");
+
+  /* 7. 檔案大細（效能，量度唔估） */
   const sizes = ["data", "vocab", "scenarios", "grammar", "extras", "meta",
     "registry", "bd-alias"].map((name) => {
     const kb = Math.round(fs.statSync(path.join(DATA_DIR, name + ".json")).size / 1024);
@@ -335,6 +362,7 @@ function audit() {
   lines.push("- 靜態 UI/PWA：JS " + jsFiles.length + " 份預載齊、manifest icon 齊、" +
     "冇 analytics/push、tap highlight 熄、scrollbar 單色、" +
     "確認取消掣標記 " + cancelCount + " 處、分類 bar scrollLeft 保存邏輯存在。");
+  lines.push("- Code quality：函數 " + fnNames.length + " 個、死函數 " + deadFns.length + " 個、散寫 toast 秒數 " + scatteredMs + " 處。");
   lines.push("- 檔案大細：" + sizes + "。");
   lines.push("");
   lines.push("## 搵到嘅問題（" + problems.length + "）");

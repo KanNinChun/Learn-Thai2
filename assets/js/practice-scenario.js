@@ -135,9 +135,9 @@ function renderScenarioGamePage() {
   }).catch(function (e) {
     var box = document.getElementById("scenBox");
     if (box && parseHash().tail === "scenario") {
-      box.innerHTML = '<div class="errbox">情景對話載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      box.innerHTML = loadFailHtml("情景對話載入唔到，可能係網絡問題。");
     }
-    if (window.console && console.error) console.error(e);
+    logError(e);
   });
 }
 function scenStartRound(st) {
@@ -199,7 +199,7 @@ function renderScenSection(st) {
   if (st.phase === "done") {
     var g = (Store.data().gm || {}).scenario || { wrong: {} };
     var wrongN = Object.keys(g.wrong || {}).length;
-    html += '<div class="card flat game-done"><div class="zh">完成一輪 10 題！</div>' +
+    html += '<div class="card flat game-done"><div class="zh">完成一輪 " + GAME_ROUND_SIZE + " 題！</div>' +
       '<p class="note">' + (wrongN
         ? "仲有 " + wrongN + " 題錯題未溫返，下一輪會優先再出俾你練。"
         : "錯題清晒，好勁。再嚟一輪抽新情景啦。") + "</p>" +
@@ -268,7 +268,7 @@ function scenQuestionHtml(st) {
 }
 function scenRecord(st, right) {
   var saved = Store.recordGame("scenario", st.current.key, right);
-  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  if (!saved) toastSaveFail();
   if (!right) {
     var insertAt = st.pos + 4;
     if (insertAt < GAME_ROUND_SIZE) {
@@ -277,7 +277,7 @@ function scenRecord(st, right) {
     }
   }
   if (st.completed >= GAME_ROUND_SIZE) {
-    toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+    toastRoundDone();
   }
 }
 function scenAnswer(st, right) {

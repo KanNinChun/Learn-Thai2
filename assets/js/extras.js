@@ -76,7 +76,7 @@ function renderQuiz(extras) {
       if (!quizState.counted) {
         if (quizState.picked === q.answer_index) quizState.score += 1;
         if (!Store.recordMistake(quizKey(q), "quiz", quizState.picked === q.answer_index)) {
-          toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+          toastSaveFail();
         }
       }
       quizState.counted = true;
@@ -87,7 +87,7 @@ function renderQuiz(extras) {
   if (rv) rv.addEventListener("click", function () {
     /* 顯示答案當未識入錯題本；重做緊（counted 已真）唔重複計 */
     if (!quizState.counted && !Store.recordMistake(quizKey(q), "quiz", false)) {
-      toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+      toastSaveFail();
     }
     quizState.revealed = true;
     quizState.counted = true;
