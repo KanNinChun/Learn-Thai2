@@ -284,10 +284,10 @@ function renderDailyPage() {
   }
   var st = dailyState;
   st.confirmReset = false;
-  viewEl().innerHTML = '<h2 class="page">每日小挑戰</h2>' +
+  setHtml(viewEl(), '<h2 class="page">每日小挑戰</h2>' +
     '<p class="lead">今日 10 題混合練習，由易到難，同一日入幾多次都係同一組題。' +
     "冇計時、唔扣分；入題唔會自動出聲，撳播放掣先播。唔識可以撳「顯示答案」（當未識，入錯題本）。</p>" +
-    '<div id="dailyBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊今日題目…</p></div>';
+    '<div id="dailyBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊今日題目…</p></div>');
   Promise.all([loadGamePool(), loadScenPool(), loadFillPool()]).then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "daily") return;
     if (!st.questions.length) {
@@ -323,7 +323,7 @@ function renderDailyPage() {
   }).catch(function (e) {
     var box = document.getElementById("dailyBox");
     if (box && parseHash().tail === "daily") {
-      box.innerHTML = loadFailHtml("每日小挑戰載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml("每日小挑戰載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
@@ -545,7 +545,7 @@ function dailyRender(st) {
   } else {
     html += dailyQuestionHtml(st);
   }
-  box.innerHTML = html;
+  setHtml(box, html);
 }
 function dailyRecord(st, right) {
   var q = st.questions[st.pos];

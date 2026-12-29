@@ -46,8 +46,7 @@ function setChrome(route) {
 /* ---------- 漢堡選單 ---------- */
 function buildDrawer(meta) {
   var d = $("#drawer");
-  d.innerHTML =
-    '<div style="display:flex;align-items:center;gap:4px;height:42px">' +
+  setHtml(d, '<div style="display:flex;align-items:center;gap:4px;height:42px">' +
       '<div style="flex:1;font-weight:700;font-size:16px">選單</div>' +
       '<button class="iconbtn" id="drawerClose" aria-label="關閉選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
     "</div>" +
@@ -84,7 +83,7 @@ function buildDrawer(meta) {
     '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">' +
     '<button class="spk plain" id="clearProg">清除全部學習進度</button>' +
     '<button class="spk plain" id="clearProgCancel" hidden>取消</button></div>' +
-    '<p class="small" id="clearProgMsg" style="margin:6px 0 0"></p>';
+    '<p class="small" id="clearProgMsg" style="margin:6px 0 0"></p>');
   $("#drawerClose").addEventListener("click", closeDrawer);
   syncDrawerSettings();
   /* 全屏／安裝掣每次重建選單都要重新綁＋同步顯示狀態 */
@@ -235,7 +234,7 @@ function syncFullscreenUI() {
   var hb = $("#fsBtn");
   if (hb) {
     hb.hidden = !canFs;
-    hb.innerHTML = inFs ? FS_ICON_COMPRESS : FS_ICON_EXPAND;
+    setHtml(hb, inFs ? FS_ICON_COMPRESS : FS_ICON_EXPAND);
     hb.setAttribute("aria-label", inFs ? "退出全屏" : "進入全屏");
     hb.title = inFs ? "退出全屏（Esc）" : "全屏";
   }

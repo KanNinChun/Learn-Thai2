@@ -9,6 +9,7 @@
 
 ### Changed（更改）
 
+- 安全整理：HTML 寫入統一經 setHtml，動態文字入 HTML 前 escape；行為不變。
 - Code quality 全面整理：刪死函數、重複 toast／載入失敗畫面／錯誤記錄抽共用 helper、備份上限等數字入命名常數；行為不變。
 
 - Toast 顯示時間再縮短：短訊息 1.2 秒、中 1.5 秒、

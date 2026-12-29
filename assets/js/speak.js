@@ -73,7 +73,7 @@ var Speak = (function () {
     var hint = $("#voiceHint");
     if (!hint) return;
     if (thaiVoiceAvailable() === false) {
-      hint.innerHTML = "你部裝置未有泰文語音，朗讀暫時用唔到（逐句、逐詞、分類慢速跟讀同自然對話都係用裝置語音讀出）。去裝置設定加裝泰文語音包之後，就會即撳即讀。";
+      setHtml(hint, "你部裝置未有泰文語音，朗讀暫時用唔到（逐句、逐詞、分類慢速跟讀同自然對話都係用裝置語音讀出）。去裝置設定加裝泰文語音包之後，就會即撳即讀。");
       hint.classList.add("show");
     } else {
       hint.classList.remove("show");

@@ -295,7 +295,7 @@ function mbRenderReview() {
       ? "；今次溫 " + mbReview.total + " 題，餘下 " + mbReview.overflow + " 項聽日再溫"
       : "");
   if (!mbReview.total) {
-    box.innerHTML = '<div class="card flat"><div class="zh">到期溫習</div>' +
+    setHtml(box, '<div class="card flat"><div class="zh">到期溫習</div>' +
       '<p class="note">' + (mbReview.dueTotal
         ? capLine + "。今日已經溫滿上限，餘下嘅聽日會再出；想而家溫埋可以撳下面再溫多一輪。"
         : "今日冇到期嘢要溫。錯題本有 " + c.upcoming + " 項未到期、" + c.grad +
@@ -306,7 +306,7 @@ function mbRenderReview() {
       (mbReview.dueTotal
         ? '<button class="spk speak" data-mb-extra>再溫多一輪（超出今日上限）</button>'
         : "") +
-      '<a class="spk plain" href="#/practice/mistakes" style="text-decoration:none">睇錯題本</a></div></div>';
+      '<a class="spk plain" href="#/practice/mistakes" style="text-decoration:none">睇錯題本</a></div></div>');
     return;
   }
   var pct = Math.round(mbReview.done / mbReview.total * 100);
@@ -329,7 +329,7 @@ function mbRenderReview() {
       '</p>' + (mbReview.overflow
         ? '<div class="spkrow"><button class="spk speak" data-mb-extra>再溫多一輪（超出今日上限）</button></div>'
         : "") + "</div>";
-    box.innerHTML = html;
+    setHtml(box, html);
     return;
   }
   var cur = mbReview.cur, item = cur.item;
@@ -394,7 +394,7 @@ function mbRenderReview() {
         '<button class="spk plain" data-mb-redo>↻ 重做本題</button>' +
         '<button class="spk regen" data-mb-skip>↻ 換一題</button>') +
     "</div></article>";
-  box.innerHTML = html;
+  setHtml(box, html);
 }
 function mbAnswer(right, revealed) {
   var cur = mbReview && mbReview.cur;
@@ -418,16 +418,16 @@ function mbAnswer(right, revealed) {
 var mbListState = { confirmRemove: null, confirmClear: false };
 function renderMistakesPage() {
   mbListState = { confirmRemove: null, confirmClear: false };
-  viewEl().innerHTML = '<h2 class="page">錯題本</h2>' +
+  setHtml(viewEl(), '<h2 class="page">錯題本</h2>' +
     '<p class="lead">全部練習答錯或者撳「顯示答案」嘅詞同句都喺呢度，同一項只記一次。排程：答錯聽日到期，到期答啱先升級（隔 1 → 3 → 7 → 14 日），14 日嗰次再答啱就畢業；未到期答啱唔升級，再答錯就重置聽日。學咗但未答錯嘅詞唔喺呢度，喺今日溫習嘅詞彙溫習池到期出題；嗰邊答錯先會搬入嚟錯題本，同一隻詞唔會兩邊同時到期。</p>' +
-    '<div id="mbListBox"><div class="skel"></div><p class="dim small" style="text-align:center">載入緊錯題…</p></div>';
+    '<div id="mbListBox"><div class="skel"></div><p class="dim small" style="text-align:center">載入緊錯題…</p></div>');
   loadMistakeIndex().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "mistakes") return;
     mbRenderList();
   }).catch(function (e) {
     var box = document.getElementById("mbListBox");
     if (box && parseHash().tail === "mistakes") {
-      box.innerHTML = loadFailHtml("錯題本載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml("錯題本載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
@@ -505,7 +505,7 @@ function mbRenderList() {
         g.keys.map(function (k) { return mbListCardHtml(k, mb[k]); }).join("");
     });
   }
-  box.innerHTML = html;
+  setHtml(box, html);
 }
 /* 錯題本／到期溫習／今日溫習「唔識」掣共用 click handler，
    開頁即綁（同 practiceClick 一樣，唔等入頁先綁）。 */

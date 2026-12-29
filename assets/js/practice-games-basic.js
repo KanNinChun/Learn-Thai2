@@ -262,11 +262,11 @@ function renderGamePage(gameId) {
   var def = gameDef(gameId);
   if (!gameState[gameId]) gameState[gameId] = gameNewState(gameId);
   var st = gameState[gameId];
-  viewEl().innerHTML = '<h2 class="page">' + esc(def.title) + "</h2>" +
+  setHtml(viewEl(), '<h2 class="page">' + esc(def.title) + "</h2>" +
     '<p class="lead">' + esc(def.desc) + "。每輪 10 題，冇計時、唔扣分；作答前唔會顯示答案，答完先出正解。" +
     (gameId === "match" ? "撳牌唔會出聲，正解卡撳「聽讀音」先播。" : "入題唔會自動出聲，撳「聽讀音」先播。") +
     "唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
-    '<div id="gameBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
+    '<div id="gameBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   loadGamePool().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== gameId) return;
     if (st.phase === "loading" || !st.queue.length) gameStartRound(st);
@@ -274,7 +274,7 @@ function renderGamePage(gameId) {
   }).catch(function (e) {
     var box = document.getElementById("gameBox");
     if (box && parseHash().tail === gameId) {
-      box.innerHTML = loadFailHtml("遊戲載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml("遊戲載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
@@ -332,7 +332,7 @@ function renderGameSection(st) {
   } else {
     html += gameQuizHtml(st);
   }
-  box.innerHTML = html;
+  setHtml(box, html);
   var input = box.querySelector("[data-game-input]");
   if (input && st.phase === "quiz" && !st.result) input.focus();
 }

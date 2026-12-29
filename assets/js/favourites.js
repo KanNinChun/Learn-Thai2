@@ -272,7 +272,7 @@ function renderFavorites() {
       notices += '<div class="errbox">有 ' + unverified + ' 項舊拆詞收藏記錄對唔返而家嘅內容，暫時顯示唔到。記錄冇刪走，refresh 一次再睇；仲係顯示唔到嘅話，可以清除呢啲舊記錄，其他收藏唔受影響。<br><br>' +
         '<span id="clearUnverifiedActions"><button class="btn" id="clearUnverifiedBtn">清除顯示唔到嘅舊記錄</button></span></div>';
     }
-    viewEl().innerHTML = '<h2 class="page">我嘅收藏</h2>' + notices +
+    setHtml(viewEl(), '<h2 class="page">我嘅收藏</h2>' + notices +
       (total
         ? '<p class="lead">共 <span data-fav-total>' + total + "</span> 項，按原本分類自動分組。</p>" + body
         : (unverified ? "" :
@@ -282,14 +282,14 @@ function renderFavorites() {
             navCard("#/vocab", "詞語", "去詞語頁逐詞收藏") +
             navCard("#/scenarios", "情景問答", "店員問咩、你點答") +
             navCard("#/grammar", "文法", "基本句型、功能詞、文法講解") +
-          "</div>"));
+          "</div>")));
     /* 清除舊記錄係刪除動作：兩步確認＋取消出口，
        同重置進度同一規矩，唔好一撳就刪冇得反悔。 */
     var clearBtn = $("#clearUnverifiedBtn");
     if (clearBtn) clearBtn.addEventListener("click", function (ev) {
       var actions = $("#clearUnverifiedActions");
-      actions.innerHTML = '<button class="btn ghost" id="clearUnverifiedCancelBtn" type="button">取消</button> ' +
-        '<button class="btn" id="clearUnverifiedConfirmBtn" type="button">確認清除</button>';
+      setHtml(actions, '<button class="btn ghost" id="clearUnverifiedCancelBtn" type="button">取消</button> ' +
+        '<button class="btn" id="clearUnverifiedConfirmBtn" type="button">確認清除</button>');
       $("#clearUnverifiedCancelBtn").addEventListener("click", function (ev2) {
         renderFavorites();
         if (!ev2.detail) { var b = $("#clearUnverifiedBtn"); if (b) b.focus(); }
@@ -334,7 +334,7 @@ function renderReview() {
     var picks = unlearned.slice(0, 10);
     if (picks.length < 10) picks = picks.concat(learned.slice(0, 10 - picks.length));
     var dateStr = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
-    viewEl().innerHTML = '<h2 class="page">今日溫習</h2>' +
+    setHtml(viewEl(), '<h2 class="page">今日溫習</h2>' +
       '<p class="lead">' + dateStr + "：先溫到期錯題同詞彙（學咗嘅詞全部入詞彙溫習池，隔 1、3、7、14 日再溫，每日上限 " + Store.SRS_CAP + " 題，超出嘅聽日再溫），跟住抽咗 " + picks.length + " 句出嚟溫（優先抽未學嘅）。全站仲有 " + unlearned.length + " 句未標記學咗；學識邊句就撳嗰張卡嘅「標記學咗」，唔識就撳「唔識，入錯題本」，聽日會再出俾你溫。</p>" +
       '<div id="mbReviewBox"></div>' +
       '<h3 class="sec">今日句子（' + picks.length + "）</h3>" +
@@ -345,11 +345,11 @@ function renderReview() {
           '<div class="spkrow mb-unknown-row"><button class="spk plain" data-mb-unknown="' + esc(it.key) + '"' +
           (inBook ? " disabled" : "") + ">" +
           (inBook ? "已喺錯題本" : "唔識，入錯題本") + "</button></div>";
-      }).join("") : '<p class="dim">冇句子可抽。</p>');
+      }).join("") : '<p class="dim">冇句子可抽。</p>'));
     if (arr[2]) mbStartReview();
     else {
       var mbBox = document.getElementById("mbReviewBox");
-      if (mbBox) mbBox.innerHTML = '<div class="errbox">到期錯題載入唔到，可能係網絡問題。下面句子照常溫，refresh 一次再試錯題。</div>';
+      if (mbBox) setHtml(mbBox, '<div class="errbox">到期錯題載入唔到，可能係網絡問題。下面句子照常溫，refresh 一次再試錯題。</div>');
     }
   }).catch(loadError);
 }

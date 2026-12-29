@@ -25,11 +25,11 @@ function renderQuiz(extras) {
   if (quizState.idx >= total) {
     if (!quizState.recorded) { quizState.recorded = true; Store.recordQuiz(quizState.score, total); }
     var qz = Store.data().quiz;
-    viewEl().innerHTML = '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
+    setHtml(viewEl(), '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
       '<div class="card flat" style="text-align:center;padding:22px 12px"><div style="font-size:19px;font-weight:700">完成！你答啱 ' + quizState.score + " / " + total + ' 題</div>' +
       '<p class="note">' + (quizState.score === total ? "全對，好勁！" : "返去句子同詞語頁溫多陣，再嚟過。") + '</p>' +
       '<p class="note">最佳成績：' + qz.best + " / " + total + "・共做過 " + qz.runs + ' 次</p>' +
-      '<button class="btn" id="quizRestart">再嚟一次</button></div>';
+      '<button class="btn" id="quizRestart">再嚟一次</button></div>');
     $("#quizRestart").addEventListener("click", function () { quizState = null; renderQuiz(extras); window.scrollTo(0, 0); });
     return;
   }
@@ -62,12 +62,12 @@ function renderQuiz(extras) {
     fb = '<div class="spkrow"><button class="spk plain" id="quizReveal">顯示答案</button>' +
       '<button class="spk regen" id="quizSkip">↻ 換一題</button></div>';
   }
-  viewEl().innerHTML = '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
+  setHtml(viewEl(), '<h2 class="page">' + esc(extras.quiz.title_zh) + "</h2>" +
     '<p class="lead">' + esc(extras.quiz.desc_zh) + "</p>" +
     '<p class="small dim">第 ' + (quizState.idx + 1) + " / " + total + " 題・目前答啱 " + quizState.score + " 題</p>" +
     (quizState.idx === 0 && Store.data().quiz.runs ? '<p class="small dim">上次成績：' + Store.data().quiz.lastScore + " / " + Store.data().quiz.total + "（" + esc(Store.data().quiz.lastDate) + "）・最佳：" + Store.data().quiz.best + " / " + Store.data().quiz.total + "</p>" : "") +
     '<article class="card flat"><div class="zh" style="margin-bottom:10px">' + esc(q.question_zh) + "</div>" + opts + fb + "</article>" +
-    '<p class="small dim">做完測驗，去<a href="#/practice/exercises">造句練習</a>自己砌句，題目抽全站例句出，砌完即刻對答案。</p>';
+    '<p class="small dim">做完測驗，去<a href="#/practice/exercises">造句練習</a>自己砌句，題目抽全站例句出，砌完即刻對答案。</p>');
   $all("[data-opt]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (quizState.picked >= 0 || quizState.revealed) return;
@@ -172,9 +172,9 @@ function renderSlang(extras) {
       return '<button class="chip' + (on ? " on" : "") + '" data-slang-cat="' + esc(g.id) +
         '" aria-pressed="' + on + '">' + esc(g.title_zh) + "（" + g.entries.length + "）</button>";
     }).join("");
-  viewEl().innerHTML = '<h2 class="page">' + esc(s.title_zh) + '</h2><p class="lead">' + esc(s.desc_zh) + "</p>" +
+  setHtml(viewEl(), '<h2 class="page">' + esc(s.title_zh) + '</h2><p class="lead">' + esc(s.desc_zh) + "</p>" +
     '<div class="chiprowwrap"><div class="chiprow" id="slangRow">' + chips + "</div></div>" +
-    '<div id="slangList">' + listHtml() + "</div>";
+    '<div id="slangList">' + listHtml() + "</div>");
   /* 之前揀嘅組喺 chip 行右邊嗰陣，入頁捲到俾人見到粒 chip */
   ensureActiveChipsVisible(); /* 可見就唔郁，唔好 center 亂跳 */
   $("#slangRow").addEventListener("click", function (ev) {
@@ -192,7 +192,7 @@ function renderSlang(extras) {
     var wrap = $(".chiprowwrap"), list = $("#slangList");
     var wrapRect = wrap.getBoundingClientRect(), listRect = list.getBoundingClientRect();
     var scrolledIntoList = listRect.top < wrapRect.bottom - 1;
-    list.innerHTML = listHtml();
+    setHtml(list, listHtml());
     if (scrolledIntoList) {
       stopPageScrollAnim();
       window.scrollTo({ top: window.scrollY + listRect.top - wrapRect.bottom, behavior: smoothBehavior() });
@@ -201,7 +201,7 @@ function renderSlang(extras) {
 }
 function renderSongs(extras) {
   var s = extras.songs;
-  viewEl().innerHTML = '<h2 class="page">' + esc(s.title_zh) + "</h2>" +
+  setHtml(viewEl(), '<h2 class="page">' + esc(s.title_zh) + "</h2>" +
     s.songs.map(function (song) {
       var chorus = song.chorus_lines.map(function (l) {
         return '<div class="exbox">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(songLineKey(l)) + "</div>" +
@@ -227,7 +227,7 @@ function renderSongs(extras) {
         "<h4 style='margin:12px 0 4px;font-size:15px'>副歌重點句</h4>" + chorus + lines +
         "<h4 style='margin:12px 0 4px;font-size:15px'>重點詞（" + song.vocab.length + "）</h4>" + vocab +
         '<p class="note">' + esc(song.note_zh) + "</p></article>";
-    }).join("");
+    }).join(""));
 }
 /* 附錄章節（附錄頁＋收藏頁共用） */
 function appendixSectionHtml(s) {
@@ -311,8 +311,7 @@ function renderGenerator(extras) {
     if (allowNone) btns = '<button class="wchip" data-build="' + key + ':-1">（唔用）</button>' + btns;
     return '<p class="small dim" style="margin:10px 0 5px;font-weight:700">' + esc(label) + '</p><div class="wordchips">' + btns + "</div>";
   };
-  viewEl().innerHTML =
-    '<h2 class="page">' + esc(si.title_zh) + '</h2><p class="lead">' + esc(si.desc_zh) + "</p>" +
+  setHtml(viewEl(), '<h2 class="page">' + esc(si.title_zh) + '</h2><p class="lead">' + esc(si.desc_zh) + "</p>" +
     '<div class="card flat"><label class="small" style="display:block;margin-bottom:10px"><span class="dim">你個名（英文拼音照打）</span>' +
     '<input class="txt" id="genName" type="text" placeholder="例如 Peter" value="' + esc(genState.name) + '"></label>' +
     optionSelect("來自邊度", "countries", si.options.countries, genState.country, "country") +
@@ -329,7 +328,7 @@ function renderGenerator(extras) {
     pickRow("受詞（可唔用）", b.objects, "obj", genState.obj, true) +
     pickRow("語氣尾（可唔用）", b.particles, "particle", genState.particle, true) +
     '<div class="exbox" style="margin-top:12px"><div class="zh">' + esc(bZh) + "</div>" + thHtml(bTh) +
-    '<div class="romline rom">' + esc(bRom) + '</div><div class="spkrow">' + spkBtn(bTh, false) + spkBtn(bTh, true) + "</div></div></div>";
+    '<div class="romline rom">' + esc(bRom) + '</div><div class="spkrow">' + spkBtn(bTh, false) + spkBtn(bTh, true) + "</div></div></div>");
   $("#genName").addEventListener("input", function (ev) { genState.name = ev.target.value; renderGeneratorSoft(extras); });
   $all("[data-gen]").forEach(function (sel) {
     sel.addEventListener("change", function () { genState[sel.getAttribute("data-gen")] = parseInt(sel.value, 10); renderGenerator(extras); });
@@ -453,8 +452,7 @@ function copyTextToClipboard(text) {
 }
 function renderBackup() {
   var pendingBackup = null;
-  viewEl().innerHTML =
-    '<h2 class="page">進度備份／還原</h2>' +
+  setHtml(viewEl(), '<h2 class="page">進度備份／還原</h2>' +
     '<p class="lead">搬去新網址或者換手機之前，先喺舊網址備份，再喺新網址還原。進度跟住網址分開存，所以唔備份就帶唔過去。</p>' +
     '<div class="card flat"><div class="zh">而家呢個網址嘅進度</div>' +
       '<div id="backupCurrentSummary">' + backupSummaryHtml(currentProgressSummary()) + "</div>" +
@@ -481,7 +479,7 @@ function renderBackup() {
       '<div class="backup-status" id="backupImportStatus" role="status" aria-live="polite"></div>' +
       '<div class="backup-confirm" id="backupConfirm" role="alertdialog" aria-labelledby="backupConfirmTitle" aria-describedby="backupConfirmDesc"></div>' +
     "</div>" +
-    '<p class="note">還原完成後會自動重新載入，進度即刻生效。舊版進度備份都還原到，系統會自動轉做現行格式；唔使清除瀏覽器資料。</p>';
+    '<p class="note">還原完成後會自動重新載入，進度即刻生效。舊版進度備份都還原到，系統會自動轉做現行格式；唔使清除瀏覽器資料。</p>');
 
   function showStatus(id, type, message) {
     var el = document.getElementById(id);
@@ -508,7 +506,7 @@ function renderBackup() {
   function hideConfirm() {
     pendingBackup = null;
     var box = document.getElementById("backupConfirm");
-    if (box) { box.className = "backup-confirm"; box.innerHTML = ""; }
+    if (box) { box.className = "backup-confirm"; setHtml(box, ""); }
   }
   function prepareImport(text, sourceLabel) {
     var backup;
@@ -536,8 +534,7 @@ function renderBackup() {
     };
     var box = document.getElementById("backupConfirm");
     if (!box) return;
-    box.innerHTML =
-      '<h3 id="backupConfirmTitle" tabindex="-1">確認合併還原？</h3>' +
+    setHtml(box, '<h3 id="backupConfirmTitle" tabindex="-1">確認合併還原？</h3>' +
       '<p id="backupConfirmDesc">呢份備份嚟自' + esc(sourceLabel) + "，備份時間：" + esc(formatBackupDate(backup.exportedAt)) + "。</p>" +
       backupSummaryHtml(summary) +
       "<p>撳確認後，備份入面嘅學咗同收藏會合併入現時進度，<b>唔會刪走現有記錄</b>；測驗保留較好成績；男女聲、顯示同語速設定會跟備份。完成後會自動重新載入。</p>" +
@@ -547,7 +544,7 @@ function renderBackup() {
       '<div class="backup-actions">' +
         '<button class="btn ghost" id="backupCancelBtn" type="button">取消</button>' +
         '<button class="btn" id="backupConfirmBtn" type="button">確認合併還原</button>' +
-      "</div>";
+      "</div>");
     box.className = "backup-confirm show";
     showStatus("backupImportStatus", "ok", "備份格式正確。請睇清楚下面內容，確認先會寫入進度。");
     $("#backupCancelBtn").addEventListener("click", function () {
@@ -570,7 +567,7 @@ function renderBackup() {
       }
       pendingBackup = null;
       box.className = "backup-confirm";
-      box.innerHTML = "";
+      setHtml(box, "");
       showStatus("backupImportStatus", "ok", "還原成功，正在重新載入，進度即刻生效…");
       setTimeout(function () { location.reload(); }, 700);
     });
@@ -643,6 +640,6 @@ function renderBackup() {
   });
   ensureProgressReady().then(function () {
     var el = document.getElementById("backupCurrentSummary");
-    if (el && parseHash().head === "backup") el.innerHTML = backupSummaryHtml(currentProgressSummary());
+    if (el && parseHash().head === "backup") setHtml(el, backupSummaryHtml(currentProgressSummary()));
   }).catch(function () {});
 }

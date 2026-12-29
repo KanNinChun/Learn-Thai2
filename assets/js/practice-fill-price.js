@@ -380,10 +380,10 @@ function renderQgPage(gameId) {
   if (!qgState[gameId]) qgState[gameId] = qgNewState(gameId);
   var st = qgState[gameId];
   st.confirmReset = false;
-  viewEl().innerHTML = '<h2 class="page">' + esc(def.title) + "</h2>" +
+  setHtml(viewEl(), '<h2 class="page">' + esc(def.title) + "</h2>" +
     '<p class="lead">' + esc(def.lead) +
     "每輪 10 題，冇計時、唔扣分；唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
-    '<div id="qgBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>';
+    '<div id="qgBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   def.load().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== gameId) return;
     if (st.phase === "loading" || !st.queue.length) qgStartRound(st);
@@ -391,7 +391,7 @@ function renderQgPage(gameId) {
   }).catch(function (e) {
     var box = document.getElementById("qgBox");
     if (box && parseHash().tail === gameId) {
-      box.innerHTML = loadFailHtml(esc(def.title) + "載入唔到，可能係網絡問題。");
+      setHtml(box, loadFailHtml(esc(def.title) + "載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
@@ -457,7 +457,7 @@ function qgRender(st) {
         ? "仲有 " + wrongN + " 題錯題未溫返，下一輪會優先再出俾你練。"
         : "錯題清晒，好勁。再嚟一輪啦。") + "</p>" +
       '<div class="spkrow"><button class="spk speak" data-qg-again>再嚟一輪</button></div></div>';
-    box.innerHTML = html;
+    setHtml(box, html);
     return;
   }
   var opts = st.options.map(function (o) {
@@ -489,7 +489,7 @@ function qgRender(st) {
         '<button class="spk plain" data-qg-redo>↻ 重做本題</button>' +
         '<button class="spk regen" data-qg-skip>↻ 換一題</button>') +
     "</div></article>";
-  box.innerHTML = html;
+  setHtml(box, html);
 }
 function qgRecord(st, right) {
   var saved = Store.recordGame(st.gameId, st.current.key, right);

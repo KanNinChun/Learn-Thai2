@@ -18,21 +18,21 @@ function chipRow(meta, activeId) {
     }).join("") + "</div></div>";
 }
 function renderSentences(meta) {
-  viewEl().innerHTML = chipRow(meta, null) +
+  setHtml(viewEl(), chipRow(meta, null) +
     '<p class="lead">' + meta.stats.categories + " 個分類、" + meta.stats.phrases + ' 句日常對話句。每個分類入面撳「分類朗讀」，就可以成段跟讀（慢速逐句＋自然對話），用裝置語音即場讀出。撳分類入去學。</p>' +
     meta.categories.map(function (c) {
       return '<a class="rowlink" href="#/category/' + esc(c.id) + '"><span class="grow"><span class="t">' + esc(c.title_zh) + '</span><br><span class="d">' + esc(c.desc_zh) + "・" + c.phraseCount + " 句・" + c.vocabCount + ' 詞</span></span>' + ICON_CHEV + "</a>";
     }).join("") +
     "<h3 class='sec'>全部對話</h3>" +
-    '<a class="rowlink" href="#/dialogues"><span class="grow"><span class="t">全部對話</span><br><span class="d">' + meta.stats.dialogues + ' 段分類對話，一次睇晒，撳掣成段讀出嚟</span></span>' + ICON_CHEV + "</a>";
+    '<a class="rowlink" href="#/dialogues"><span class="grow"><span class="t">全部對話</span><br><span class="d">' + meta.stats.dialogues + ' 段分類對話，一次睇晒，撳掣成段讀出嚟</span></span>' + ICON_CHEV + "</a>");
 }
 function renderCategory(meta, data, id) {
   var cat = null;
   data.categories.forEach(function (c) { if (c.id === id) cat = c; });
-  if (!cat) { viewEl().innerHTML = '<p class="dim">搵唔到呢個分類。</p>'; return; }
+  if (!cat) { setHtml(viewEl(), '<p class="dim">搵唔到呢個分類。</p>'); return; }
   $("#hdrTitle").textContent = cat.title_zh;
   var vocabHtml = cat.vocab.map(function (v) { return catVocabCard(cat, v); }).join("");
-  viewEl().innerHTML = chipRow(meta, id) +
+  setHtml(viewEl(), chipRow(meta, id) +
     '<p class="lead">' + esc(cat.desc_zh) + "</p>" +
     '<p class="small dim" data-prog-cat="' + esc(cat.id) + '" data-prog-total="' + cat.phrases.length + '">已學 ' + catLearned(cat.id) + " / " + cat.phrases.length + " 句</p>" +
     '<div class="card flat"><div style="font-weight:700">分類朗讀</div>' +
@@ -44,7 +44,7 @@ function renderCategory(meta, data, id) {
     "<h3 class='sec'>句子（" + cat.phrases.length + "）</h3>" +
     cat.phrases.map(function (p) { return phraseCard(p, null, phraseKey(p)); }).join("") +
     "<h3 class='sec'>本分類詞彙（" + cat.vocab.length + "）</h3>" + vocabHtml +
-    dialogueHtml(cat.dialogue, true);
+    dialogueHtml(cat.dialogue, true));
   /* active chip 可見就唔郁條 bar（唔好 center 亂跳，見 ui.js） */
   ensureActiveChipsVisible();
 }
@@ -54,26 +54,25 @@ function renderCategory(meta, data, id) {
    DOM 會去到幾千個節點，手機開頁明顯窒。所以每段只起殼，第一次
    展開嗰陣先起入面啲句子（lazy render），起過就唔再起。 */
 function renderDialogues(data) {
-  viewEl().innerHTML = '<h2 class="page">全部對話</h2><p class="lead">' + data.categories.length + ' 個分類各一段情境對話。撳開一段，撳「成段讀出」就會用裝置泰文語音以自然語速成段讀出嚟。</p>' +
+  setHtml(viewEl(), '<h2 class="page">全部對話</h2><p class="lead">' + data.categories.length + ' 個分類各一段情境對話。撳開一段，撳「成段讀出」就會用裝置泰文語音以自然語速成段讀出嚟。</p>' +
     data.categories.map(function (c, i) {
       return '<details class="card catd" data-dlg="' + i + '"><summary><span class="zh">' + esc(c.title_zh) + '</span> <span class="dim small">・ ' + c.dialogue.lines.length + ' 句對話</span></summary>' +
         '<div class="dlg-body"><p class="dim small">載入緊…</p></div></details>';
-    }).join("");
+    }).join(""));
   $all("details[data-dlg]").forEach(function (det) {
     det.addEventListener("toggle", function () {
       if (!det.open || det.getAttribute("data-done")) return;
       det.setAttribute("data-done", "1");
       var c = data.categories[parseInt(det.getAttribute("data-dlg"), 10)];
       if (!c) return;
-      det.querySelector(".dlg-body").innerHTML =
-        seqBlock("自然對話", c.dialogue.lines.map(function (l) { return l.th; }), "natural") +
+      setHtml(det.querySelector(".dlg-body"), seqBlock("自然對話", c.dialogue.lines.map(function (l) { return l.th; }), "natural") +
         c.dialogue.lines.map(function (l) {
           return '<div class="dline"><div class="who">' + esc(l.speaker) + '</div><div style="flex:1;min-width:0">' + thHtml(l.th) +
             '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + "</div>" +
             '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(dialogueKey(l)) + "</div>" +
             (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") +
             "</div></div>";
-        }).join("");
+        }).join(""));
     });
   });
 }
@@ -82,13 +81,13 @@ function renderDialogues(data) {
 function renderGuideAppendix(data, extras, focusAppendix) {
   var g = data.pronunciation_guide;
   var a = extras.appendix;
-  viewEl().innerHTML = '<h2 class="page">發音同附錄</h2>' +
+  setHtml(viewEl(), '<h2 class="page">發音同附錄</h2>' +
     "<h3 class='sec'>" + esc(g.title_zh) + "</h3>" +
     g.sections.map(function (sec) {
       return '<div class="card flat prose"><h4 style="margin-top:0">' + esc(sec.heading_zh) + "</h4><p>" + esc(sec.body_zh) + "</p></div>";
     }).join("") +
     "<h3 class='sec' id='appendixPart'>" + esc(a.title_zh) + "</h3>" +
-    a.sections.map(appendixSectionHtml).join("");
+    a.sections.map(appendixSectionHtml).join(""));
   if (focusAppendix) {
     var el = document.getElementById("appendixPart");
     if (el) el.scrollIntoView({ block: "start", behavior: smoothBehavior() });
@@ -108,7 +107,7 @@ function renderPath(data, meta, focusStep) {
     ["練情景問答", meta.scenarios.length + " 個真實情景：店員會問咩、你點答，逐個練熟。", "#/scenarios", "去情景問答"],
     ["試下自己幾多分", "詞彙測驗＋造句練習，check 下自己學到邊。", "#/practice/quiz", "去做測驗"]
   ];
-  viewEl().innerHTML = '<h2 class="page">學習路線</h2><p class="lead">零基礎唔使諗學咩先，跟住呢條次序行：每一步都係細細步，學完一步先下一步。</p>' +
+  setHtml(viewEl(), '<h2 class="page">學習路線</h2><p class="lead">零基礎唔使諗學咩先，跟住呢條次序行：每一步都係細細步，學完一步先下一步。</p>' +
     steps.map(function (s, i) {
       return '<div class="card flat" id="pathStep' + (i + 1) + '"><div class="zh"><span class="badge" style="margin-right:6px">第 ' + (i + 1) + " 步</span>" + esc(s[0]) + '</div><p class="note">' + esc(s[1]) + '</p><div style="margin-top:8px"><a class="btn ghost" href="' + s[2] + '">' + esc(s[3]) + "</a></div></div>";
     }).join("") +
@@ -117,7 +116,7 @@ function renderPath(data, meta, focusStep) {
       return '<div class="card flat"><div class="zh">第 ' + w.week + " 週：" + esc(w.focus_zh) + '</div>' +
         "<ul style='margin:6px 0;padding-left:20px;font-size:14px'>" + w.goals_zh.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
         '<p class="note">每日練習：' + esc(w.daily_practice_zh) + "</p></div>";
-    }).join("");
+    }).join(""));
   /* #/path/<步數>（主頁弱項面板／搜尋入口用）：捲去嗰一步，
      步數唔啱就停喺頁頂，唔好出錯。 */
   var focusN = parseInt(focusStep, 10);
@@ -152,13 +151,12 @@ function renderVocab(bank, focusGroupId) {
   var cur = null;
   groups.forEach(function (g) { if (g.id === vocabState.groupId) cur = g; });
   var stageInfo = bank.stages.filter(function (s) { return s.stage === vocabState.stage; })[0];
-  viewEl().innerHTML =
-    '<h2 class="page">' + esc(bank.title_zh) + "</h2>" +
+  setHtml(viewEl(), '<h2 class="page">' + esc(bank.title_zh) + "</h2>" +
     '<p class="lead">' + bank.groups.reduce(function (n, g) { return n + g.words.length; }, 0) + ' 個詞，分三個階段學：先骨架詞，再動詞形容詞，最後主題名詞。</p>' +
     '<div class="chiprowwrap"><div class="chiprow" id="stageRow">' + stageChips + "</div></div>" +
     (stageInfo ? '<p class="note" style="margin:2px 0 8px">' + esc(stageInfo.desc_zh) + " 目標：" + esc(stageInfo.goal_zh) + "</p>" : "") +
     '<div class="chiprowwrap"><div class="chiprow" id="groupRow">' + groupChips + "</div></div>" +
-    (cur ? '<h3 class="sec">' + esc(cur.title_zh) + '</h3><p class="lead">' + esc(cur.desc_zh) + "</p>" + cur.words.map(function (w) { return bankWordCard(w, null, wordKey(w)); }).join("") : "");
+    (cur ? '<h3 class="sec">' + esc(cur.title_zh) + '</h3><p class="lead">' + esc(cur.desc_zh) + "</p>" + cur.words.map(function (w) { return bankWordCard(w, null, wordKey(w)); }).join("") : ""));
   $("#stageRow").addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-stage]"); if (!b) return;
     var keep = captureChipState();
@@ -185,16 +183,16 @@ function renderVocab(bank, focusGroupId) {
    情景問答
    ================================================================ */
 function renderScenarios(pack) {
-  viewEl().innerHTML = '<h2 class="page">情景問答</h2><p class="lead">' + pack.scenarios.length + ' 個真實場景：當地人／店員會問咩，你可以點答。逐個情景入去練熟你嗰邊嘅對答。</p>' +
+  setHtml(viewEl(), '<h2 class="page">情景問答</h2><p class="lead">' + pack.scenarios.length + ' 個真實場景：當地人／店員會問咩，你可以點答。逐個情景入去練熟你嗰邊嘅對答。</p>' +
     pack.scenarios.map(function (s) {
       var answers = s.exchanges.reduce(function (n, e) { return n + e.answers.length; }, 0);
       return '<a class="rowlink" href="#/scenario/' + esc(s.id) + '"><span class="grow"><span class="t">' + esc(s.title_zh) + '</span><br><span class="d">' + esc(s.setting_zh) + "・" + s.exchanges.length + " 問・" + answers + ' 答</span></span>' + ICON_CHEV + "</a>";
-    }).join("");
+    }).join(""));
 }
 function renderScenario(pack, id) {
   var sc = null;
   pack.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
-  if (!sc) { viewEl().innerHTML = '<p class="dim">搵唔到呢個情景。</p>'; return; }
+  if (!sc) { setHtml(viewEl(), '<p class="dim">搵唔到呢個情景。</p>'); return; }
   $("#hdrTitle").textContent = sc.title_zh;
   var exHtml = sc.exchanges.map(function (e, i) {
     var answers = e.answers.map(function (a) {
@@ -212,7 +210,7 @@ function renderScenario(pack, id) {
       (e.note_zh ? '<p class="note">' + esc(e.note_zh) + "</p>" : "") + "</article>";
   }).join("");
   var dlg = { title_zh: "完整對話示範", lines: sc.full_dialogue };
-  viewEl().innerHTML = '<p class="lead">' + esc(sc.setting_zh) + "</p>" + exHtml + dialogueHtml(dlg, true);
+  setHtml(viewEl(), '<p class="lead">' + esc(sc.setting_zh) + "</p>" + exHtml + dialogueHtml(dlg, true));
 }
 
 /* ================================================================
@@ -372,7 +370,7 @@ function setGblock(key, open) {
   wrap.querySelector("[data-gblock]").setAttribute("aria-expanded", open ? "true" : "false");
   var body = wrap.querySelector(".gblock-body");
   if (open && !grammarRendered[key]) {
-    body.innerHTML = grammarBodyHtml(key);
+    setHtml(body, grammarBodyHtml(key));
     grammarRendered[key] = true;
   }
   if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", "");
@@ -388,7 +386,7 @@ function renderGrammar(pack, focus) {
   grammarPack = pack;
   grammarRendered = { fw: false, patterns: false, sections: false };
   grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false };
-  viewEl().innerHTML = '<h2 class="page">文法教室</h2>' +
+  setHtml(viewEl(), '<h2 class="page">文法教室</h2>' +
     '<div class="gleadrow"><p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。</p>' +
     '<button class="toggle" data-gall>全部展開</button></div>' +
     gblockHtml("patterns", "basic-patterns", 1, "基本句型", patterns.length + " 個",
@@ -400,7 +398,7 @@ function renderGrammar(pack, focus) {
       "語序、問句、時態、量詞…講清泰文點砌句、同中文有咩唔同，逐節有拆解例句") +
     '<div style="margin-top:12px">' +
       navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
-    "</div>";
+    "</div>");
   syncGallBtn();
   if (!grammarBound) { grammarBound = true; viewEl().addEventListener("click", grammarClick); }
   if (focus) {

@@ -23,3 +23,8 @@ tools/audit.js 新增 code quality 自動檢查（死函數、重複字面、散
 
 驗證：node --check 全站 JS、validate-data、tools/audit.js 全過（死函數 0、散寫 toast 秒數 0）。
 未實測：真機手感、真出聲。
+
+## CodeQL High（15 個）處理
+
+- Clear text storage（2）：localStorage 存學習進度（學咗／收藏／成績）同介面設定（男女聲／顯示泰文／速度），冇密碼、冇個人資料；加 codeql 抑制註解寫明。
+- Client-side XSS（13）：資料係同源 JSON，備份匯入經 validate/sane 清洗，用戶輸入（搜尋字、產生器名字）顯示前 esc() 或 textContent；全站 79 處 innerHTML 寫入統一經 setHtml()，抑制理由寫一處；另修 1 處未 escape 嘅 p.zh。

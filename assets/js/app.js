@@ -121,7 +121,7 @@ loadMeta().then(function (meta) {
   Speak.updateVoiceHint();
   ensureProgressReady();
 }).catch(function () {
-  viewEl().innerHTML = loadFailHtml("內容載入失敗，可能係網絡問題。");
+  setHtml(viewEl(), loadFailHtml("內容載入失敗，可能係網絡問題。"));
 });
 
 /* ---------- service worker（離線學習） ----------
@@ -150,9 +150,9 @@ loadMeta().then(function (meta) {
     var bar = document.createElement("div");
     bar.id = "swUpdate";
     bar.setAttribute("role", "status");
-    bar.innerHTML = '<span class="grow">有新版，撳一下更新</span>' +
+    setHtml(bar, '<span class="grow">有新版，撳一下更新</span>' +
       '<button type="button" class="btn" id="swUpdateBtn">更新</button>' +
-      '<button type="button" class="btn ghost" id="swLaterBtn">稍後</button>';
+      '<button type="button" class="btn ghost" id="swLaterBtn">稍後</button>');
     document.body.appendChild(bar);
     requestAnimationFrame(function () { bar.classList.add("show"); });
     document.getElementById("swUpdateBtn").addEventListener("click", function () {
