@@ -2170,11 +2170,11 @@
          "rom": "bpai rǔue-bplàao",
          "zh": "去不去？"
         },
-        "note_zh": "口語常縮成 รึเปล่า；問「係定唔係」。"
+        "note_zh": "口語常縮成 rúe-bplàao；問「係定唔係」。"
        }
       ]
      },
-     "note_zh": "口語常縮成 รึเปล่า；問「係定唔係」。"
+     "note_zh": "口語常縮成 rúe-bplàao；問「係定唔係」。"
     },
     {
      "id": "w-0044",
@@ -14562,11 +14562,11 @@
          "rom": "maa sǎai sà-mǒoe khâ",
          "zh": "每次都遲到。"
         },
-        "note_zh": "放句尾表總是；口語亦常用dtà-lòot/ประจำ，sà-mǒoe稍正式但日常都明。"
+        "note_zh": "放句尾表總是；口語亦常用dtà-lòot/bprà-jam，sà-mǒoe稍正式但日常都明。"
        }
       ]
      },
-     "note_zh": "放句尾表總是；口語亦常用dtà-lòot/ประจำ，sà-mǒoe稍正式但日常都明。"
+     "note_zh": "放句尾表總是；口語亦常用dtà-lòot/bprà-jam，sà-mǒoe稍正式但日常都明。"
     },
     {
      "id": "w-0294",
@@ -16205,7 +16205,7 @@
          "rom": "wan-ang-khaan wâang khâ",
          "zh": "星期二有空。"
         },
-        "note_zh": "อังคาร 讀 ang-khaan，ng 尾音要收。"
+        "note_zh": "ang-khaan 讀 ang-khaan，ng 尾音要收。"
        },
        {
         "th": "ว่าง",
@@ -16221,7 +16221,7 @@
        }
       ]
      },
-     "note_zh": "อังคาร 讀 ang-khaan，ng 尾音要收。"
+     "note_zh": "ang-khaan 讀 ang-khaan，ng 尾音要收。"
     },
     {
      "id": "w-0327",
@@ -16246,7 +16246,7 @@
          "rom": "wan-phút bpai riian khâ",
          "zh": "星期三去上課。"
         },
-        "note_zh": "พุธ 係高聲短音，讀 phút。"
+        "note_zh": "phút 係高聲短音，讀 phút。"
        },
        {
         "th": "ไป",
@@ -16268,7 +16268,7 @@
        }
       ]
      },
-     "note_zh": "พุธ 係高聲短音，讀 phút。"
+     "note_zh": "phút 係高聲短音，讀 phút。"
     },
     {
      "id": "w-0328",
@@ -16300,7 +16300,7 @@
        }
       ]
      },
-     "note_zh": "口語縮短講 วันพฤหัส 就夠，唔使講足。"
+     "note_zh": "口語縮短講 wan-phá-rúe-hàt 就夠，唔使講足。"
     },
     {
      "id": "w-0329",
@@ -16323,7 +16323,7 @@
          "rom": "wan-sùk bpai gin khâao gan",
          "zh": "星期五一起去吃飯。"
         },
-        "note_zh": "ศุกร์ 讀 sùk，字尾 k 要收音。"
+        "note_zh": "sùk 讀 sùk，字尾 k 要收音。"
        },
        {
         "th": "ไป",
@@ -16375,7 +16375,7 @@
        }
       ]
      },
-     "note_zh": "ศุกร์ 讀 sùk，字尾 k 要收音。"
+     "note_zh": "sùk 讀 sùk，字尾 k 要收音。"
     },
     {
      "id": "w-0330",
@@ -16530,7 +16530,7 @@
          "rom": "duean má-gà-raa-khom aa-gàat dii khâ",
          "zh": "一月天氣好。"
         },
-        "note_zh": "月份全部以 khom 或 ยน 結尾：khom 係 31 日嘅月，ยน 係 30 日嘅月。"
+        "note_zh": "月份全部以 khom 或 yon 結尾：khom 係 31 日嘅月，yon 係 30 日嘅月。"
        },
        {
         "th": "อากาศ",
@@ -16554,7 +16554,7 @@
        }
       ]
      },
-     "note_zh": "月份全部以 khom 或 ยน 結尾：khom 係 31 日嘅月，ยน 係 30 日嘅月。"
+     "note_zh": "月份全部以 khom 或 yon 結尾：khom 係 31 日嘅月，yon 係 30 日嘅月。"
     },
     {
      "id": "w-0333",
@@ -16591,7 +16591,7 @@
          "rom": "duean gum-phaa-phan sân khâ",
          "zh": "二月比較短。"
         },
-        "note_zh": "二月係唯一以 พันธ์ 結尾嘅月份。"
+        "note_zh": "二月係唯一以 phan 結尾嘅月份。"
        },
        {
         "th": "สั้น",
@@ -16607,7 +16607,7 @@
        }
       ]
      },
-     "note_zh": "二月係唯一以 พันธ์ 結尾嘅月份。"
+     "note_zh": "二月係唯一以 phan 結尾嘅月份。"
     },
     {
      "id": "w-0334",
@@ -17896,7 +17896,7 @@
          "rom": "má-ruuen-níi bpai thîiao gan ná khráp",
          "zh": "後天一起去玩啦。"
         },
-        "note_zh": "phrûng-níi＝聽日，má-ruuen-níi＝後天；มะรืน單獨講都明。"
+        "note_zh": "phrûng-níi＝聽日，má-ruuen-níi＝後天；má-ruuen單獨講都明。"
        },
        {
         "th": "ไป",
@@ -17935,7 +17935,7 @@
        }
       ]
      },
-     "note_zh": "phrûng-níi＝聽日，má-ruuen-níi＝後天；มะรืน單獨講都明。"
+     "note_zh": "phrûng-níi＝聽日，má-ruuen-níi＝後天；má-ruuen單獨講都明。"
     },
     {
      "id": "w-0357",
@@ -19654,7 +19654,7 @@
        }
       ]
      },
-     "note_zh": "講下晝嗰段時間；口語講บ่ายๆ都係同一意思。"
+     "note_zh": "講下晝嗰段時間；口語講bàai-bàai都係同一意思。"
     },
     {
      "id": "w-0384",
@@ -20104,11 +20104,11 @@
          "rom": "bprà-thêet thai chái bpii phút-thá-sàk-gà-ràat khráp",
          "zh": "泰國用佛曆紀年。"
         },
-        "note_zh": "泰國官方年份，簡寫พ.ศ.；佛曆＝西曆＋543，例：2026年＝2569佛曆。"
+        "note_zh": "泰國官方年份，簡寫phoo.sǒo.；佛曆＝西曆＋543，例：2026年＝2569佛曆。"
        }
       ]
      },
-     "note_zh": "泰國官方年份，簡寫พ.ศ.；佛曆＝西曆＋543，例：2026年＝2569佛曆。"
+     "note_zh": "泰國官方年份，簡寫phoo.sǒo.；佛曆＝西曆＋543，例：2026年＝2569佛曆。"
     },
     {
      "id": "w-0391",
@@ -20167,11 +20167,11 @@
          "rom": "nǎng-sǔue doen-thaang chái bpii khrít-sàk-gà-ràat khráp",
          "zh": "護照用西曆紀年。"
         },
-        "note_zh": "簡寫ค.ศ.，護照同國際文件用西曆；泰國日常文件多數用佛曆。"
+        "note_zh": "簡寫khoo.sǒo.，護照同國際文件用西曆；泰國日常文件多數用佛曆。"
        }
       ]
      },
-     "note_zh": "簡寫ค.ศ.，護照同國際文件用西曆；泰國日常文件多數用佛曆。"
+     "note_zh": "簡寫khoo.sǒo.，護照同國際文件用西曆；泰國日常文件多數用佛曆。"
     },
     {
      "id": "w-0392",
@@ -20276,7 +20276,7 @@
          "rom": "muueang níi sǔai khâ",
          "zh": "這個城市很好看。"
         },
-        "note_zh": "muueang-thai＝泰國（口語），เมืองหลวง＝首都。"
+        "note_zh": "muueang-thai＝泰國（口語），muueang-lǔang＝首都。"
        },
        {
         "th": "ไทย",
@@ -20345,7 +20345,7 @@
          "rom": "sîn bpii jà mii ngaan líiang khráp",
          "zh": "年底會有聚會。"
         },
-        "note_zh": "สิ้น＝完結；sîn bpii＝年尾，สิ้นเดือน＝月尾。"
+        "note_zh": "sîn＝完結；sîn bpii＝年尾，sîn duean＝月尾。"
        },
        {
         "th": "จะ",
@@ -20391,7 +20391,7 @@
        }
       ]
      },
-     "note_zh": "สิ้น＝完結；sîn bpii＝年尾，สิ้นเดือน＝月尾。"
+     "note_zh": "sîn＝完結；sîn bpii＝年尾，sîn duean＝月尾。"
     },
     {
      "id": "w-0395",
@@ -20416,7 +20416,7 @@
          "rom": "rú-dùu róon aa-gàat róon mâak khráp",
          "zh": "夏季天氣很熱。"
         },
-        "note_zh": "泰國3至5月最熱；ฤดู係季節。"
+        "note_zh": "泰國3至5月最熱；rú-dùu係季節。"
        },
        {
         "th": "อากาศ",
@@ -20449,7 +20449,7 @@
        }
       ]
      },
-     "note_zh": "泰國3至5月最熱；ฤดู係季節。"
+     "note_zh": "泰國3至5月最熱；rú-dùu係季節。"
     },
     {
      "id": "w-0396",
@@ -20836,7 +20836,7 @@
          "rom": "lûuk-sǎao nâa-rák khâ",
          "zh": "女兒很可愛。"
         },
-        "note_zh": "สาว 係少女，lûuk-sǎao 直譯即係女。"
+        "note_zh": "sǎao 係少女，lûuk-sǎao 直譯即係女。"
        },
        {
         "th": "น่ารัก",
@@ -20852,7 +20852,7 @@
        }
       ]
      },
-     "note_zh": "สาว 係少女，lûuk-sǎao 直譯即係女。"
+     "note_zh": "sǎao 係少女，lûuk-sǎao 直譯即係女。"
     },
     {
      "id": "w-0403",
@@ -21102,7 +21102,7 @@
          "rom": "sǎa-mii tham-ngaan thîi grung-thêep khâ",
          "zh": "丈夫在曼谷工作。"
         },
-        "note_zh": "口語常講 ผัว（phǔa）但比較粗，正式場合用 sǎa-mii。"
+        "note_zh": "口語常講 phǔa（phǔa）但比較粗，正式場合用 sǎa-mii。"
        },
        {
         "th": "ทำงาน",
@@ -21135,7 +21135,7 @@
        }
       ]
      },
-     "note_zh": "口語常講 ผัว（phǔa）但比較粗，正式場合用 sǎa-mii。"
+     "note_zh": "口語常講 phǔa（phǔa）但比較粗，正式場合用 sǎa-mii。"
     },
     {
      "id": "w-0408",
@@ -21160,7 +21160,7 @@
          "rom": "phan-rá-yaa khǒong khǎo nâa-rák khâ",
          "zh": "他太太很可愛。"
         },
-        "note_zh": "口語 เมีย（mia）好常見但對陌生人講唔夠禮貌，用 phan-rá-yaa 安全啲。"
+        "note_zh": "口語 mia（mia）好常見但對陌生人講唔夠禮貌，用 phan-rá-yaa 安全啲。"
        },
        {
         "th": "ของ",
@@ -21200,7 +21200,7 @@
        }
       ]
      },
-     "note_zh": "口語 เมีย（mia）好常見但對陌生人講唔夠禮貌，用 phan-rá-yaa 安全啲。"
+     "note_zh": "口語 mia（mia）好常見但對陌生人講唔夠禮貌，用 phan-rá-yaa 安全啲。"
     },
     {
      "id": "w-0409",
@@ -22120,7 +22120,7 @@
          "rom": "roong-phá-yaa-baan yùu nǎi khá",
          "zh": "醫院在哪裡？"
         },
-        "note_zh": "口語常縮短講 รพ.，傾偈講足都得。"
+        "note_zh": "口語常縮短講 roo-phoo.，傾偈講足都得。"
        },
        {
         "th": "อยู่",
@@ -22148,7 +22148,7 @@
        }
       ]
      },
-     "note_zh": "口語常縮短講 รพ.，傾偈講足都得。"
+     "note_zh": "口語常縮短講 roo-phoo.，傾偈講足都得。"
     },
     {
      "id": "w-0427",
@@ -22291,7 +22291,7 @@
          "rom": "ráan-kháa bpìt láew khâ",
          "zh": "商店關門了。"
         },
-        "note_zh": "ค้า＝買賣，ráan-kháa 係一般商店。"
+        "note_zh": "kháa＝買賣，ráan-kháa 係一般商店。"
        },
        {
         "th": "ปิด",
@@ -22319,7 +22319,7 @@
        }
       ]
      },
-     "note_zh": "ค้า＝買賣，ráan-kháa 係一般商店。"
+     "note_zh": "kháa＝買賣，ráan-kháa 係一般商店。"
     },
     {
      "id": "w-0430",
@@ -22409,7 +22409,7 @@
          "rom": "muueang níi sǔai khâ",
          "zh": "這個城市很好看。"
         },
-        "note_zh": "muueang-thai＝泰國（口語），เมืองหลวง＝首都。"
+        "note_zh": "muueang-thai＝泰國（口語），muueang-lǔang＝首都。"
        },
        {
         "th": "นี้",
@@ -22430,7 +22430,7 @@
        }
       ]
      },
-     "note_zh": "muueang-thai＝泰國（口語），เมืองหลวง＝首都。"
+     "note_zh": "muueang-thai＝泰國（口語），muueang-lǔang＝首都。"
     },
     {
      "id": "w-0432",
@@ -22655,7 +22655,7 @@
        }
       ]
      },
-     "note_zh": "口語常淨講 ครัว，唔使講 hôong。"
+     "note_zh": "口語常淨講 khrua，唔使講 hôong。"
     },
     {
      "id": "w-0436",
@@ -22993,7 +22993,7 @@
          "rom": "chaai-hàat sǔai mâak khâ",
          "zh": "海灘很好看。"
         },
-        "note_zh": "หาด 單獨講都得，chaai-hàat 係完整講法。"
+        "note_zh": "hàat 單獨講都得，chaai-hàat 係完整講法。"
        },
        {
         "rom": "sǔai",
@@ -23014,7 +23014,7 @@
        }
       ]
      },
-     "note_zh": "หาด 單獨講都得，chaai-hàat 係完整講法。"
+     "note_zh": "hàat 單獨講都得，chaai-hàat 係完整講法。"
     },
     {
      "id": "w-0443",
@@ -23170,7 +23170,7 @@
          "rom": "gò níi sǔai khâ",
          "zh": "這個島很好看。"
         },
-        "note_zh": "เกาะสมุย＝蘇梅島，เกาะภูเก็ต＝布吉島。"
+        "note_zh": "gò sà-mǔi＝蘇梅島，gò phuu-gèt＝布吉島。"
        },
        {
         "th": "นี้",
@@ -23191,7 +23191,7 @@
        }
       ]
      },
-     "note_zh": "เกาะสมุย＝蘇梅島，เกาะภูเก็ต＝布吉島。"
+     "note_zh": "gò sà-mǔi＝蘇梅島，gò phuu-gèt＝布吉島。"
     },
     {
      "id": "w-0447",
@@ -24525,7 +24525,7 @@
          "rom": "dtôm-khàa-gài mâi phèt khâ",
          "zh": "椰奶雞湯不辣。"
         },
-        "note_zh": "ข่า＝南薑，ต้มข่า 係椰奶湯底。"
+        "note_zh": "khàa＝南薑，dtôm-khàa 係椰奶湯底。"
        },
        {
         "th": "ไม่",
@@ -24553,7 +24553,7 @@
        }
       ]
      },
-     "note_zh": "ข่า＝南薑，ต้มข่า 係椰奶湯底。"
+     "note_zh": "khàa＝南薑，dtôm-khàa 係椰奶湯底。"
     },
     {
      "id": "w-0476",
@@ -24578,7 +24578,7 @@
          "rom": "phàt gà-phrao mǔu khâ",
          "zh": "打拋豬肉。"
         },
-        "note_zh": "泰國國民菜，กะเพรา 係打拋葉，唔知食咩就叫呢個。"
+        "note_zh": "泰國國民菜，gà-phrao 係打拋葉，唔知食咩就叫呢個。"
        },
        {
         "th": "หมู",
@@ -24594,7 +24594,7 @@
        }
       ]
      },
-     "note_zh": "泰國國民菜，กะเพรา 係打拋葉，唔知食咩就叫呢個。"
+     "note_zh": "泰國國民菜，gà-phrao 係打拋葉，唔知食咩就叫呢個。"
     },
     {
      "id": "w-0477",
@@ -25035,7 +25035,7 @@
        }
       ]
      },
-     "note_zh": "口語泰國人講 ไอติม，正式先講 ai-sà-griim。"
+     "note_zh": "口語泰國人講 ai-tim，正式先講 ai-sà-griim。"
     },
     {
      "id": "w-0488",
@@ -25675,7 +25675,7 @@
          "rom": "gâaew-mang-goon sǐi-daeng khâ",
          "zh": "紅肉火龍果。"
         },
-        "note_zh": "มังกร＝龍，gâaew-mang-goon 直譯龍珠。"
+        "note_zh": "mang-goon＝龍，gâaew-mang-goon 直譯龍珠。"
        },
        {
         "th": "สีแดง",
@@ -25684,7 +25684,7 @@
        }
       ]
      },
-     "note_zh": "มังกร＝龍，gâaew-mang-goon 直譯龍珠。"
+     "note_zh": "mang-goon＝龍，gâaew-mang-goon 直譯龍珠。"
     },
     {
      "id": "w-0504",
@@ -25709,7 +25709,7 @@
          "rom": "sǎo-wá-rót bprîiao khâ",
          "zh": "百香果很酸。"
         },
-        "note_zh": "เสาวรสน้ำผึ้ง＝百香果蜜糖飲品，好受歡迎。"
+        "note_zh": "sǎo-wá-rót náam-phûeng＝百香果蜜糖飲品，好受歡迎。"
        },
        {
         "th": "เปรี้ยว",
@@ -25719,7 +25719,7 @@
        }
       ]
      },
-     "note_zh": "เสาวรสน้ำผึ้ง＝百香果蜜糖飲品，好受歡迎。"
+     "note_zh": "sǎo-wá-rót náam-phûeng＝百香果蜜糖飲品，好受歡迎。"
     },
     {
      "id": "w-0505",
@@ -25949,7 +25949,7 @@
        }
       ]
      },
-     "note_zh": "lûuk-phaae成個詞係梨，แพร์係英文 pear 借字；泰國買到嘅梨多數係入口貨。"
+     "note_zh": "lûuk-phaae成個詞係梨，phaae係英文 pear 借字；泰國買到嘅梨多數係入口貨。"
     },
     {
      "id": "w-2357",
@@ -25981,7 +25981,7 @@
        }
       ]
      },
-     "note_zh": "พีช係英文 peach 借字；熟咗嘅桃好香，買嗰陣聞一聞就知熟唔熟。"
+     "note_zh": "phîit係英文 peach 借字；熟咗嘅桃好香，買嗰陣聞一聞就知熟唔熟。"
     },
     {
      "id": "w-2358",
@@ -26250,7 +26250,7 @@
          "rom": "gà-làm-plii sòt khâ",
          "zh": "捲心菜很新鮮。"
         },
-        "note_zh": "gà-làm-plii 係椰菜，กะหล่ำดอก 係椰菜花。"
+        "note_zh": "gà-làm-plii 係椰菜，gà-làm-dòok 係椰菜花。"
        },
        {
         "example": {
@@ -26266,7 +26266,7 @@
        }
       ]
      },
-     "note_zh": "gà-làm-plii 係椰菜，กะหล่ำดอก 係椰菜花。"
+     "note_zh": "gà-làm-plii 係椰菜，gà-làm-dòok 係椰菜花。"
     },
     {
      "id": "w-0511",
@@ -26332,7 +26332,7 @@
          "rom": "má-khǔuea-thêet sòt khâ",
          "zh": "番茄很新鮮。"
         },
-        "note_zh": "má-khǔuea 係茄科總稱，加 เทศ 先係番茄。"
+        "note_zh": "má-khǔuea 係茄科總稱，加 thêet 先係番茄。"
        },
        {
         "example": {
@@ -26348,7 +26348,7 @@
        }
       ]
      },
-     "note_zh": "má-khǔuea 係茄科總稱，加 เทศ 先係番茄。"
+     "note_zh": "má-khǔuea 係茄科總稱，加 thêet 先係番茄。"
     },
     {
      "id": "w-0513",
@@ -26448,7 +26448,7 @@
          "rom": "phrík phèt mâak khâ",
          "zh": "辣椒很辣。"
         },
-        "note_zh": "พริกขี้หนู 係指天椒，泰國最辣嗰種。"
+        "note_zh": "phrík khîi-nǔu 係指天椒，泰國最辣嗰種。"
        },
        {
         "th": "เผ็ด",
@@ -26476,7 +26476,7 @@
        }
       ]
      },
-     "note_zh": "พริกขี้หนู 係指天椒，泰國最辣嗰種。"
+     "note_zh": "phrík khîi-nǔu 係指天椒，泰國最辣嗰種。"
     },
     {
      "id": "w-0516",
@@ -26595,7 +26595,7 @@
          "rom": "hèt à-ròi khâ",
          "zh": "菇好吃。"
         },
-        "note_zh": "เห็ดฟาง＝草菇，冬陰功常用。"
+        "note_zh": "hèt faang＝草菇，冬陰功常用。"
        },
        {
         "th": "อร่อย",
@@ -26611,7 +26611,7 @@
        }
       ]
      },
-     "note_zh": "เห็ดฟาง＝草菇，冬陰功常用。"
+     "note_zh": "hèt faang＝草菇，冬陰功常用。"
     },
     {
      "id": "w-0519",
@@ -26793,7 +26793,7 @@
          "rom": "má-khǔuea yaao khâ",
          "zh": "長茄子。"
         },
-        "note_zh": "má-khǔuea yaao＝長茄，มะเขือเปราะ＝圓茄，青咖喱常用。"
+        "note_zh": "má-khǔuea yaao＝長茄，má-khǔuea bprò＝圓茄，青咖喱常用。"
        },
        {
         "th": "ยาว",
@@ -26809,7 +26809,7 @@
        }
       ]
      },
-     "note_zh": "má-khǔuea yaao＝長茄，มะเขือเปราะ＝圓茄，青咖喱常用。"
+     "note_zh": "má-khǔuea yaao＝長茄，má-khǔuea bprò＝圓茄，青咖喱常用。"
     },
     {
      "id": "w-2347",
@@ -26968,7 +26968,7 @@
        }
       ]
      },
-     "note_zh": "ฟักทองสังขยา係泰式南瓜布甸甜點，街市同甜點檔都有。"
+     "note_zh": "fák-thoong sǎng-khà-yǎa係泰式南瓜布甸甜點，街市同甜點檔都有。"
     },
     {
      "id": "w-2351",
@@ -27731,7 +27731,7 @@
          "rom": "phǐi-sûuea sǔai khâ",
          "zh": "蝴蝶很好看。"
         },
-        "note_zh": "ผี＝鬼，sûuea＝衫，phǐi-sûuea 直譯鬼衫，好得意嘅字。"
+        "note_zh": "phǐi＝鬼，sûuea＝衫，phǐi-sûuea 直譯鬼衫，好得意嘅字。"
        },
        {
         "rom": "sǔai",
@@ -27740,7 +27740,7 @@
        }
       ]
      },
-     "note_zh": "ผี＝鬼，sûuea＝衫，phǐi-sûuea 直譯鬼衫，好得意嘅字。"
+     "note_zh": "phǐi＝鬼，sûuea＝衫，phǐi-sûuea 直譯鬼衫，好得意嘅字。"
     },
     {
      "id": "w-0539",
@@ -27997,7 +27997,7 @@
          "rom": "bpuu dtua yài khâ",
          "zh": "蟹很大隻。"
         },
-        "note_zh": "ปูผัดผงกะหรี่＝咖喱炒蟹，泰國名菜。"
+        "note_zh": "bpuu phàt phǒng gà-rìi＝咖喱炒蟹，泰國名菜。"
        },
        {
         "th": "ตัว",
@@ -28025,7 +28025,7 @@
        }
       ]
      },
-     "note_zh": "ปูผัดผงกะหรี่＝咖喱炒蟹，泰國名菜。"
+     "note_zh": "bpuu phàt phǒng gà-rìi＝咖喱炒蟹，泰國名菜。"
     },
     {
      "id": "w-0545",
@@ -28149,7 +28149,7 @@
        }
       ]
      },
-     "note_zh": "สัตว์係動物，líiang係養，合埋就係屋企養嘅寵物；傾寵物嗰陣成日用到。"
+     "note_zh": "sàt係動物，líiang係養，合埋就係屋企養嘅寵物；傾寵物嗰陣成日用到。"
     },
     {
      "id": "w-2324",
@@ -28245,7 +28245,7 @@
        }
       ]
      },
-     "note_zh": "bplaa係魚，thoong係金，合埋就係金魚；wâai-náam係游水，ว่าย係游、náam係水。"
+     "note_zh": "bplaa係魚，thoong係金，合埋就係金魚；wâai-náam係游水，wâai係游、náam係水。"
     },
     {
      "id": "w-2327",
@@ -28649,7 +28649,7 @@
       "th_m": "เป็นหวัดครับ จมูกตันมากครับ",
       "rom_m": "bpen-wàt khráp jà-mùuk dtan mâak khráp"
      },
-     "note_zh": "傷風鼻塞可以講 คัดจมูก。"
+     "note_zh": "傷風鼻塞可以講 khát jà-mùuk。"
     },
     {
      "id": "w-0553",
@@ -29594,7 +29594,7 @@
          "rom": "chôop fang sǐiang hǔa-ró khǒong thoe mâak loei ná",
          "zh": "我很喜歡聽你笑聲。"
         },
-        "note_zh": "sǐiang＝聲音，หัวเราะ＝大笑；chôop fang sǐiang hǔa-ró khǒong thoe＝鍾意聽你笑。"
+        "note_zh": "sǐiang＝聲音，hǔa-ró＝大笑；chôop fang sǐiang hǔa-ró khǒong thoe＝鍾意聽你笑。"
        },
        {
         "th": "ของ",
@@ -29645,7 +29645,7 @@
        }
       ]
      },
-     "note_zh": "sǐiang＝聲音，หัวเราะ＝大笑；chôop fang sǐiang hǔa-ró khǒong thoe＝鍾意聽你笑。"
+     "note_zh": "sǐiang＝聲音，hǔa-ró＝大笑；chôop fang sǐiang hǔa-ró khǒong thoe＝鍾意聽你笑。"
     },
     {
      "id": "w-0574",
@@ -30406,7 +30406,7 @@
          "rom": "khom-phiu-tôoe cháa mâak",
          "zh": "部電腦很慢。"
         },
-        "note_zh": "口語成日縮做 คอม。"
+        "note_zh": "口語成日縮做 khom。"
        },
        {
         "th": "ช้า",
@@ -30434,7 +30434,7 @@
        }
       ]
      },
-     "note_zh": "口語成日縮做 คอม。"
+     "note_zh": "口語成日縮做 khom。"
     },
     {
      "id": "w-0588",
@@ -31428,7 +31428,7 @@
          "rom": "luuem ao bpraeeng-sǐi-fan maa khráp",
          "zh": "忘記帶牙刷來。"
         },
-        "note_zh": "แปรง＝刷；牙膏係yaa-sǐi-fan，一齊記。"
+        "note_zh": "bpraeeng＝刷；牙膏係yaa-sǐi-fan，一齊記。"
        },
        {
         "th": "มา",
@@ -31444,7 +31444,7 @@
        }
       ]
      },
-     "note_zh": "แปรง＝刷；牙膏係yaa-sǐi-fan，一齊記。"
+     "note_zh": "bpraeeng＝刷；牙膏係yaa-sǐi-fan，一齊記。"
     },
     {
      "id": "w-0606",
@@ -31845,7 +31845,7 @@
        }
       ]
      },
-     "note_zh": "mái＝木／棍，กวาด＝掃，夾埋就係掃地用嘅棍。กวาดพื้น＝掃地。"
+     "note_zh": "mái＝木／棍，gwàat＝掃，夾埋就係掃地用嘅棍。gwàat phúuen＝掃地。"
     },
     {
      "id": "w-2300",
@@ -31924,7 +31924,7 @@
        }
       ]
      },
-     "note_zh": "dai嚟自英文 dryer，เป่า＝吹，phǒm＝頭髮（呢度唔係「我」）。入住酒店問風筒就用例句嗰句。"
+     "note_zh": "dai嚟自英文 dryer，bpào＝吹，phǒm＝頭髮（呢度唔係「我」）。入住酒店問風筒就用例句嗰句。"
     },
     {
      "id": "w-2302",
@@ -31961,7 +31961,7 @@
        }
       ]
      },
-     "note_zh": "แขวน＝掛，แขวนเสื้อ＝掛衫，mái＝棍。酒店唔夠衣架嗰陣可以打去櫃檯要多幾個。"
+     "note_zh": "khwǎaen＝掛，khwǎaen-sûuea＝掛衫，mái＝棍。酒店唔夠衣架嗰陣可以打去櫃檯要多幾個。"
     },
     {
      "id": "w-2331",
@@ -32136,7 +32136,7 @@
        }
       ]
      },
-     "note_zh": "ปลอก＝套（包住嘢嗰層外套），mǒon＝枕頭；換枕頭套就係bplìian bplòok-mǒon。"
+     "note_zh": "bplòok＝套（包住嘢嗰層外套），mǒon＝枕頭；換枕頭套就係bplìian bplòok-mǒon。"
     },
     {
      "id": "w-2336",
@@ -32369,7 +32369,7 @@
        }
       ]
      },
-     "note_zh": "ราว＝架／桿、dtàak phâa＝晾衣服，夾埋就係晾衫用嘅架；dtàak phâa本身係晾衣服呢個動作。"
+     "note_zh": "raao＝架／桿、dtàak phâa＝晾衣服，夾埋就係晾衫用嘅架；dtàak phâa本身係晾衣服呢個動作。"
     },
     {
      "id": "w-2382",
@@ -32573,7 +32573,7 @@
        }
       ]
      },
-     "note_zh": "แปรง＝刷、khàt＝刷洗、phúuen＝地面，夾埋就係刷地板用嘅刷子；bpraeeng-sǐi-fan就係牙刷。"
+     "note_zh": "bpraeeng＝刷、khàt＝刷洗、phúuen＝地面，夾埋就係刷地板用嘅刷子；bpraeeng-sǐi-fan就係牙刷。"
     }
    ]
   },
@@ -33438,7 +33438,7 @@
        }
       ]
      },
-     "note_zh": "ยืด本義係「拉長、有彈性」，sûuea-yûuet就係T恤。量詞用dtua，講顏色放後面：sûuea-yûuet sǐi khǎao＝白色T恤。"
+     "note_zh": "yûuet本義係「拉長、有彈性」，sûuea-yûuet就係T恤。量詞用dtua，講顏色放後面：sûuea-yûuet sǐi khǎao＝白色T恤。"
     },
     {
      "id": "w-2288",
@@ -33480,7 +33480,7 @@
        }
       ]
      },
-     "note_zh": "口語成日簡稱ยีนส์。量詞用dtua，唔好用an。"
+     "note_zh": "口語成日簡稱yiin。量詞用dtua，唔好用an。"
     },
     {
      "id": "w-2289",
@@ -33643,7 +33643,7 @@
        }
       ]
      },
-     "note_zh": "เชิ้ต嚟自英文 shirt。返工着嘅襯衫就係sûuea-chóet，量詞用dtua。"
+     "note_zh": "chóet嚟自英文 shirt。返工着嘅襯衫就係sûuea-chóet，量詞用dtua。"
     },
     {
      "id": "w-2293",
@@ -33926,7 +33926,7 @@
        }
       ]
      },
-     "note_zh": "grà-bpǎo＝袋，เป้指背囊嗰款。sài khǒong dâi yóe＝裝到好多嘢；量詞用bai。"
+     "note_zh": "grà-bpǎo＝袋，bpêe指背囊嗰款。sài khǒong dâi yóe＝裝到好多嘢；量詞用bai。"
     },
     {
      "id": "w-2343",
@@ -34562,7 +34562,7 @@
          "rom": "moo-tôoe-sai reo mâak",
          "zh": "摩托車很快。"
         },
-        "note_zh": "口語成日縮做 มอไซค์。"
+        "note_zh": "口語成日縮做 moo-sai。"
        },
        {
         "th": "เร็ว",
@@ -34590,7 +34590,7 @@
        }
       ]
      },
-     "note_zh": "口語成日縮做 มอไซค์。"
+     "note_zh": "口語成日縮做 moo-sai。"
     },
     {
      "id": "w-0633",
@@ -34613,7 +34613,7 @@
          "rom": "jàk-grà-yaan khan-níi gào",
          "zh": "這架自行車很舊。"
         },
-        "note_zh": "踩單車講 ขี่จักรยาน。"
+        "note_zh": "踩單車講 khìi jàk-grà-yaan。"
        },
        {
         "th": "คัน",
@@ -34653,7 +34653,7 @@
        }
       ]
      },
-     "note_zh": "踩單車講 ขี่จักรยาน。"
+     "note_zh": "踩單車講 khìi jàk-grà-yaan。"
     },
     {
      "id": "w-0634",
@@ -35941,7 +35941,7 @@
          "rom": "win moo-tôoe-sai yùu bpàak sooi khráp",
          "zh": "摩托車出租站在巷口。"
         },
-        "note_zh": "วิน係電單車出租車站/司機；moo-tôoe-sai單獨講係電單車本身。巷口最常見。"
+        "note_zh": "win係電單車出租車站/司機；moo-tôoe-sai單獨講係電單車本身。巷口最常見。"
        },
        {
         "th": "อยู่",
@@ -35969,7 +35969,7 @@
        }
       ]
      },
-     "note_zh": "วิน係電單車出租車站/司機；moo-tôoe-sai單獨講係電單車本身。巷口最常見。"
+     "note_zh": "win係電單車出租車站/司機；moo-tôoe-sai單獨講係電單車本身。巷口最常見。"
     },
     {
      "id": "w-2315",
@@ -36043,7 +36043,7 @@
        }
       ]
      },
-     "note_zh": "字面係「斑馬路」：ม้าลาย係斑馬，黑白間條好似斑馬紋咁。"
+     "note_zh": "字面係「斑馬路」：máa-laai係斑馬，黑白間條好似斑馬紋咁。"
     },
     {
      "id": "w-2317",
@@ -36186,7 +36186,7 @@
        }
       ]
      },
-     "note_zh": "ลัด係抄近路；塞車嗰陣可以問司機有冇thaang-lát行。"
+     "note_zh": "lát係抄近路；塞車嗰陣可以問司機有冇thaang-lát行。"
     },
     {
      "id": "w-2321",
@@ -36260,7 +36260,7 @@
        }
       ]
      },
-     "note_zh": "mùak係帽，กันน็อก係防撞；揸或者坐電單車都要戴，量詞用bai。"
+     "note_zh": "mùak係帽，gan-nók係防撞；揸或者坐電單車都要戴，量詞用bai。"
     }
    ]
   },
@@ -36679,7 +36679,7 @@
          "rom": "phrá-jan sǔai khuuen-níi",
          "zh": "今晚個月亮很好看。"
         },
-        "note_zh": "月圓講 พระจันทร์เต็มดวง。"
+        "note_zh": "月圓講 phrá-jan dtem duang。"
        },
        {
         "th": "สวย",
@@ -36700,7 +36700,7 @@
        }
       ]
      },
-     "note_zh": "月圓講 พระจันทร์เต็มดวง。"
+     "note_zh": "月圓講 phrá-jan dtem duang。"
     },
     {
      "id": "w-0665",
@@ -38300,7 +38300,7 @@
          "rom": "jâo-khǒong ráan jai-dii",
          "zh": "店主人很好。"
         },
-        "note_zh": "เจ้าของ 係主人/擁有人。"
+        "note_zh": "jâo-khǒong 係主人/擁有人。"
        },
        {
         "th": "ใจดี",
@@ -38316,7 +38316,7 @@
        }
       ]
      },
-     "note_zh": "เจ้าของ 係主人/擁有人。"
+     "note_zh": "jâo-khǒong 係主人/擁有人。"
     },
     {
      "id": "w-0689",
@@ -38512,7 +38512,7 @@
          "rom": "má-hǎa-wít-thá-yaa-lai yài dii",
          "zh": "大學很大、很好。"
         },
-        "note_zh": "口語成日縮做 มหา'ลัย。"
+        "note_zh": "口語成日縮做 má-hǎa'lai。"
        },
        {
         "th": "ใหญ่",
@@ -38540,7 +38540,7 @@
        }
       ]
      },
-     "note_zh": "口語成日縮做 มหา'ลัย。"
+     "note_zh": "口語成日縮做 má-hǎa'lai。"
     },
     {
      "id": "w-0693",
@@ -38722,7 +38722,7 @@
          "rom": "khôo-sòop yâak mâak",
          "zh": "份試卷好難。"
         },
-        "note_zh": "ข้อ 係題目嘅量詞。"
+        "note_zh": "khôo 係題目嘅量詞。"
        },
        {
         "th": "ยาก",
@@ -38750,7 +38750,7 @@
        }
       ]
      },
-     "note_zh": "ข้อ 係題目嘅量詞。"
+     "note_zh": "khôo 係題目嘅量詞。"
     },
     {
      "id": "w-0697",
@@ -39117,7 +39117,7 @@
          "rom": "jâo-naai jai-dii",
          "zh": "老闆人很好。"
         },
-        "note_zh": "jâo-naai 用喺上司，老闆亦可講 เถ้าแก่（潮州話借詞）。"
+        "note_zh": "jâo-naai 用喺上司，老闆亦可講 thâo-gàe（潮州話借詞）。"
        },
        {
         "th": "ใจดี",
@@ -39133,7 +39133,7 @@
        }
       ]
      },
-     "note_zh": "jâo-naai 用喺上司，老闆亦可講 เถ้าแก่（潮州話借詞）。"
+     "note_zh": "jâo-naai 用喺上司，老闆亦可講 thâo-gàe（潮州話借詞）。"
     },
     {
      "id": "w-0705",
@@ -39156,7 +39156,7 @@
          "rom": "phûuean rûam-ngaan chûai dii",
          "zh": "同事很幫忙。"
         },
-        "note_zh": "ร่วมงาน 係一齊做嘢。"
+        "note_zh": "rûam-ngaan 係一齊做嘢。"
        },
        {
         "th": "ช่วย",
@@ -39184,7 +39184,7 @@
        }
       ]
      },
-     "note_zh": "ร่วมงาน 係一齊做嘢。"
+     "note_zh": "rûam-ngaan 係一齊做嘢。"
     },
     {
      "id": "w-0706",
@@ -39448,7 +39448,7 @@
          "rom": "àp-dèet dtaa-raang wee-laa hâi láew ná",
          "zh": "已經幫你更新時間表啦。"
         },
-        "note_zh": "ตาราง＝表格；àp-dèet dtaa-raang wee-laa＝更新時間表。"
+        "note_zh": "dtaa-raang＝表格；àp-dèet dtaa-raang wee-laa＝更新時間表。"
        },
        {
         "th": "ให้",
@@ -39484,7 +39484,7 @@
        }
       ]
      },
-     "note_zh": "ตาราง＝表格；àp-dèet dtaa-raang wee-laa＝更新時間表。"
+     "note_zh": "dtaa-raang＝表格；àp-dèet dtaa-raang wee-laa＝更新時間表。"
     },
     {
      "id": "w-0711",
@@ -39711,7 +39711,7 @@
          "rom": "khroong-gaan-níi sǎm-rèt dûai dii",
          "zh": "這個項目圓滿成功。"
         },
-        "note_zh": "โครงการสำเร็จ＝項目成功完成；講「做得好」可以講sǎm-rèt dûai dii。"
+        "note_zh": "khroong-gaan sǎm-rèt＝項目成功完成；講「做得好」可以講sǎm-rèt dûai dii。"
        },
        {
         "th": "ด้วย",
@@ -39733,7 +39733,7 @@
        }
       ]
      },
-     "note_zh": "โครงการสำเร็จ＝項目成功完成；講「做得好」可以講sǎm-rèt dûai dii。"
+     "note_zh": "khroong-gaan sǎm-rèt＝項目成功完成；講「做得好」可以講sǎm-rèt dûai dii。"
     },
     {
      "id": "w-0715",
@@ -40623,11 +40623,11 @@
          "rom": "sài nâa-gàak à-naa-mai",
          "zh": "戴口罩。"
         },
-        "note_zh": "口語成日縮講 แมสก์。"
+        "note_zh": "口語成日縮講 mâaet。"
        }
       ]
      },
-     "note_zh": "口語成日縮講 แมสก์。"
+     "note_zh": "口語成日縮講 mâaet。"
     },
     {
      "id": "w-0732",
@@ -42616,11 +42616,11 @@
          "rom": "dòok-máai sǐi lǔueang",
          "zh": "黃色的花。"
         },
-        "note_zh": "เหลือง 亦係星期一嘅代表色。"
+        "note_zh": "lǔueang 亦係星期一嘅代表色。"
        }
       ]
      },
-     "note_zh": "เหลือง 亦係星期一嘅代表色。"
+     "note_zh": "lǔueang 亦係星期一嘅代表色。"
     },
     {
      "id": "w-0766",
@@ -42808,11 +42808,11 @@
          "rom": "dòok-máai sǐi mûang",
          "zh": "紫色的花。"
         },
-        "note_zh": "ม่วง 係紫色。"
+        "note_zh": "mûang 係紫色。"
        }
       ]
      },
-     "note_zh": "ม่วง 係紫色。"
+     "note_zh": "mûang 係紫色。"
     },
     {
      "id": "w-0770",
@@ -43034,7 +43034,7 @@
       "th_m": "ขอบคุณสำหรับความรักนะครับ",
       "rom_m": "khòop-khun sǎm-ràp khwaam-rák ná khráp"
      },
-     "note_zh": "ความ 加形容詞/動詞變抽象名詞。"
+     "note_zh": "khwaam 加形容詞/動詞變抽象名詞。"
     },
     {
      "id": "w-0775",
@@ -43270,7 +43270,7 @@
       "th_m": "ชีวิตในกรุงเทพฯ สะดวกมากครับ",
       "rom_m": "chii-wít nai grung-thêep sà-dùuak mâak khráp"
      },
-     "note_zh": "ชีวิตประจำวัน 係日常生活。"
+     "note_zh": "chii-wít bprà-jam-wan 係日常生活。"
     },
     {
      "id": "w-0780",
@@ -43485,7 +43485,7 @@
       "th_m": "ยังมีความหวังครับ สู้ต่อไปครับ",
       "rom_m": "yang mii khwaam-wǎng khráp sûu dtòo-bpai khráp"
      },
-     "note_zh": "หวัง 係希望/期望。"
+     "note_zh": "wǎng 係希望/期望。"
     },
     {
      "id": "w-0785",
@@ -45089,11 +45089,11 @@
          "rom": "phàt phàk mâi sài núuea-sàt khráp",
          "zh": "炒菜不要加肉。"
         },
-        "note_zh": "เนื้อสัตว์＝肉類（泛稱）；食齋講gin jee或者mang-sà-wí-rát更清楚。"
+        "note_zh": "núuea-sàt＝肉類（泛稱）；食齋講gin jee或者mang-sà-wí-rát更清楚。"
        }
       ]
      },
-     "note_zh": "เนื้อสัตว์＝肉類（泛稱）；食齋講gin jee或者mang-sà-wí-rát更清楚。"
+     "note_zh": "núuea-sàt＝肉類（泛稱）；食齋講gin jee或者mang-sà-wí-rát更清楚。"
     },
     {
      "id": "w-0818",
@@ -47402,7 +47402,7 @@
          "rom": "ai-tim à-ròi khâ",
          "zh": "冰淇淋好吃。"
         },
-        "note_zh": "口語泰國人講 ไอติม，正式先講 ai-sà-griim。"
+        "note_zh": "口語泰國人講 ai-tim，正式先講 ai-sà-griim。"
        },
        {
         "rom": "gà-thí",
@@ -48230,7 +48230,7 @@
          "rom": "khâao khǎa-mǔu sài khài phá-lóo nùeng foong khráp",
          "zh": "一份豬腳飯加一隻滷蛋，謝謝。"
         },
-        "note_zh": "豬腳飯、滷味入面嗰隻滷蛋；พะโล้係五香滷水。"
+        "note_zh": "豬腳飯、滷味入面嗰隻滷蛋；phá-lóo係五香滷水。"
        },
        {
         "th": "หนึ่ง",
@@ -48258,7 +48258,7 @@
        }
       ]
      },
-     "note_zh": "豬腳飯、滷味入面嗰隻滷蛋；พะโล้係五香滷水。"
+     "note_zh": "豬腳飯、滷味入面嗰隻滷蛋；phá-lóo係五香滷水。"
     },
     {
      "id": "w-0873",
@@ -48847,7 +48847,7 @@
          "rom": "khǒo bpoo-bpía thôot nùeng jaan khráp",
          "zh": "請一份炸春卷。"
         },
-        "note_zh": "thôot＝炸；生春卷（唔炸）講ปอเปี๊ยะสด。"
+        "note_zh": "thôot＝炸；生春卷（唔炸）講bpoo-bpía sòt。"
        },
        {
         "th": "หนึ่ง",
@@ -48875,7 +48875,7 @@
        }
       ]
      },
-     "note_zh": "thôot＝炸；生春卷（唔炸）講ปอเปี๊ยะสด。"
+     "note_zh": "thôot＝炸；生春卷（唔炸）講bpoo-bpía sòt。"
     },
     {
      "id": "w-0882",
@@ -49437,7 +49437,7 @@
        }
       ]
      },
-     "note_zh": "燒肉嗰種脆皮豬肉；配飯講khâao mǔu gròop，齋叫講หมูกรอบเปล่าๆ。"
+     "note_zh": "燒肉嗰種脆皮豬肉；配飯講khâao mǔu gròop，齋叫講mǔu gròop bplàao-bplàao。"
     },
     {
      "id": "w-0889",
@@ -49468,7 +49468,7 @@
          "rom": "khǒo bà-mìi lǔueang hâeng nùeng chaam khráp",
          "zh": "請一碗乾撈黃蛋麵。"
         },
-        "note_zh": "bà-mìi係蛋麵；เหลือง＝黃色。乾撈講hâeng，湯麵講náam。"
+        "note_zh": "bà-mìi係蛋麵；lǔueang＝黃色。乾撈講hâeng，湯麵講náam。"
        },
        {
         "th": "แห้ง",
@@ -49508,7 +49508,7 @@
        }
       ]
      },
-     "note_zh": "bà-mìi係蛋麵；เหลือง＝黃色。乾撈講hâeng，湯麵講náam。"
+     "note_zh": "bà-mìi係蛋麵；lǔueang＝黃色。乾撈講hâeng，湯麵講náam。"
     },
     {
      "id": "w-0890",
@@ -51146,7 +51146,7 @@
          "th": "เอาน้ำแร่ค่ะ",
          "zh": "要礦泉水。"
         },
-        "note_zh": "แร่ 即礦物。",
+        "note_zh": "râae 即礦物。",
         "pos_zh": "名詞",
         "rom": "náam râae",
         "th": "น้ำแร่",
@@ -51154,7 +51154,7 @@
        }
       ]
      },
-     "note_zh": "แร่ 即礦物。",
+     "note_zh": "râae 即礦物。",
      "pos_zh": "名詞",
      "rom": "náam râae",
      "th": "น้ำแร่",
@@ -52070,7 +52070,7 @@
          "rom": "dtoon-cháao chôop gin nom thùua-lǔueang ùn-ùn",
          "zh": "早上喜歡喝暖暖的豆漿。"
         },
-        "note_zh": "ถั่วเหลือง＝黃豆；泰國豆漿早餐常見，熱飲講ùn-ùn（暖暖哋）。"
+        "note_zh": "thùua-lǔueang＝黃豆；泰國豆漿早餐常見，熱飲講ùn-ùn（暖暖哋）。"
        },
        {
         "rom": "ùn-ùn",
@@ -52079,7 +52079,7 @@
        }
       ]
      },
-     "note_zh": "ถั่วเหลือง＝黃豆；泰國豆漿早餐常見，熱飲講ùn-ùn（暖暖哋）。"
+     "note_zh": "thùua-lǔueang＝黃豆；泰國豆漿早餐常見，熱飲講ùn-ùn（暖暖哋）。"
     }
    ]
   },
@@ -53704,7 +53704,7 @@
          "rom": "khǒo yaa-gan-yung nòi khâ",
          "zh": "請給我防蚊藥。"
         },
-        "note_zh": "蚊係yung；防蚊噴霧叫สเปรย์กันยุง。"
+        "note_zh": "蚊係yung；防蚊噴霧叫sà-bpree gan-yung。"
        },
        {
         "th": "หน่อยค่ะ",
@@ -53716,7 +53716,7 @@
        }
       ]
      },
-     "note_zh": "蚊係yung；防蚊噴霧叫สเปรย์กันยุง。"
+     "note_zh": "蚊係yung；防蚊噴霧叫sà-bpree gan-yung。"
     },
     {
      "id": "w-0970",
@@ -53823,7 +53823,7 @@
          "rom": "phaa-wôoe-báeng yùu nǎi khá",
          "zh": "行動電源在哪裡？"
         },
-        "note_zh": "本地口語直接用英文 power bank 讀音，正式先叫แบตเตอรี่สำรอง。"
+        "note_zh": "本地口語直接用英文 power bank 讀音，正式先叫bàet-toe-rîi sǎm-roong。"
        },
        {
         "th": "อยู่",
@@ -53851,7 +53851,7 @@
        }
       ]
      },
-     "note_zh": "本地口語直接用英文 power bank 讀音，正式先叫แบตเตอรี่สำรอง。"
+     "note_zh": "本地口語直接用英文 power bank 讀音，正式先叫bàet-toe-rîi sǎm-roong。"
     },
     {
      "id": "w-0972",
@@ -56405,7 +56405,7 @@
          "rom": "phûu-dooi-sǎan yóe mâak khâ",
          "zh": "乘客很多。"
         },
-        "note_zh": "ผู้ 係人，dooi-sǎan 係乘搭。"
+        "note_zh": "phûu 係人，dooi-sǎan 係乘搭。"
        },
        {
         "th": "เยอะ",
@@ -56433,7 +56433,7 @@
        }
       ]
      },
-     "note_zh": "ผู้ 係人，dooi-sǎan 係乘搭。"
+     "note_zh": "phûu 係人，dooi-sǎan 係乘搭。"
     },
     {
      "id": "w-1026",
@@ -56458,7 +56458,7 @@
          "rom": "jùt-dtrùat khwaam-bplòot-phai yùu dtrong-nǎi khá",
          "zh": "安檢在哪裡呀？"
         },
-        "note_zh": "ความปลอดภัย 係安全。"
+        "note_zh": "khwaam-bplòot-phai 係安全。"
        },
        {
         "th": "อยู่",
@@ -56479,7 +56479,7 @@
        }
       ]
      },
-     "note_zh": "ความปลอดภัย 係安全。"
+     "note_zh": "khwaam-bplòot-phai 係安全。"
     },
     {
      "id": "w-1027",
@@ -56504,7 +56504,7 @@
          "rom": "aa-khaan phûu-dooi-sǎan sǒong yùu nǎi khá",
          "zh": "二號航站樓在哪裡呀？"
         },
-        "note_zh": "อาคาร 係大樓。"
+        "note_zh": "aa-khaan 係大樓。"
        },
        {
         "th": "สอง",
@@ -56544,7 +56544,7 @@
        }
       ]
      },
-     "note_zh": "อาคาร 係大樓。"
+     "note_zh": "aa-khaan 係大樓。"
     }
    ]
   },
@@ -57057,11 +57057,11 @@
          "rom": "mâi-mii sèet-ngoen khâ",
          "zh": "沒有零錢。"
         },
-        "note_zh": "เศษ 係碎/餘數。"
+        "note_zh": "sèet 係碎/餘數。"
        }
       ]
      },
-     "note_zh": "เศษ 係碎/餘數。"
+     "note_zh": "sèet 係碎/餘數。"
     },
     {
      "id": "w-1039",
@@ -58512,11 +58512,11 @@
          "rom": "wian-hǔa khâ",
          "zh": "頭暈。"
         },
-        "note_zh": "เวียน 係轉，hǔa 係頭，頭轉轉吓就係暈。"
+        "note_zh": "wian 係轉，hǔa 係頭，頭轉轉吓就係暈。"
        }
       ]
      },
-     "note_zh": "เวียน 係轉，hǔa 係頭，頭轉轉吓就係暈。"
+     "note_zh": "wian 係轉，hǔa 係頭，頭轉轉吓就係暈。"
     },
     {
      "id": "w-1069",
@@ -58541,11 +58541,11 @@
          "rom": "khlûen-sâi khâ",
          "zh": "想吐。"
         },
-        "note_zh": "คลื่น 係波浪，作嘔嗰種翻騰感。"
+        "note_zh": "khlûen 係波浪，作嘔嗰種翻騰感。"
        }
       ]
      },
-     "note_zh": "คลื่น 係波浪，作嘔嗰種翻騰感。"
+     "note_zh": "khlûen 係波浪，作嘔嗰種翻騰感。"
     },
     {
      "id": "w-1070",
@@ -58609,11 +58609,11 @@
          "rom": "phǐu dàet-phǎo khâ",
          "zh": "皮膚曬傷了。"
         },
-        "note_zh": "dàet 係陽光，เผา 係燒。"
+        "note_zh": "dàet 係陽光，phǎo 係燒。"
        }
       ]
      },
-     "note_zh": "dàet 係陽光，เผา 係燒。"
+     "note_zh": "dàet 係陽光，phǎo 係燒。"
     },
     {
      "id": "w-1072",
@@ -58638,7 +58638,7 @@
          "rom": "yung-gàt khâ khan mâak",
          "zh": "被蚊子咬了，很癢。"
         },
-        "note_zh": "กัด 係咬，khan 係痕。"
+        "note_zh": "gàt 係咬，khan 係痕。"
        },
        {
         "th": "คัน",
@@ -58666,7 +58666,7 @@
        }
       ]
      },
-     "note_zh": "กัด 係咬，khan 係痕。"
+     "note_zh": "gàt 係咬，khan 係痕。"
     },
     {
      "id": "w-1073",
@@ -58894,11 +58894,11 @@
          "rom": "thóong-phùuk khâ",
          "zh": "便秘。"
         },
-        "note_zh": "ผูก 係綁住，肚綁住即係屙唔出。"
+        "note_zh": "phùuk 係綁住，肚綁住即係屙唔出。"
        }
       ]
      },
-     "note_zh": "ผูก 係綁住，肚綁住即係屙唔出。"
+     "note_zh": "phùuk 係綁住，肚綁住即係屙唔出。"
     },
     {
      "id": "w-1080",
@@ -58923,11 +58923,11 @@
          "rom": "bpen-wàt khâ",
          "zh": "我感冒。"
         },
-        "note_zh": "หวัด 係感冒，bpen-wàt 成句講。"
+        "note_zh": "wàt 係感冒，bpen-wàt 成句講。"
        }
       ]
      },
-     "note_zh": "หวัด 係感冒，bpen-wàt 成句講。"
+     "note_zh": "wàt 係感冒，bpen-wàt 成句講。"
     },
     {
      "id": "w-1081",
@@ -59469,11 +59469,11 @@
          "rom": "thà-nǒn nám-thûam khâ",
          "zh": "條路水浸。"
         },
-        "note_zh": "ท่วม 係浸，曼谷雨季成日聽到。"
+        "note_zh": "thûam 係浸，曼谷雨季成日聽到。"
        }
       ]
      },
-     "note_zh": "ท่วม 係浸，曼谷雨季成日聽到。"
+     "note_zh": "thûam 係浸，曼谷雨季成日聽到。"
     },
     {
      "id": "w-1095",
@@ -60060,7 +60060,7 @@
        }
       ]
      },
-     "note_zh": "直譯係「彩虹飲水」，泰國人就係咁叫彩虹，齋講รุ้ง都得。"
+     "note_zh": "直譯係「彩虹飲水」，泰國人就係咁叫彩虹，齋講rûng都得。"
     },
     {
      "id": "w-2306",
@@ -60087,7 +60087,7 @@
        }
       ]
      },
-     "note_zh": "ปรอยๆ即係雨絲細細、密密咁落。落大雨就係fǒn-dtòk-nàk，啱啱相反。"
+     "note_zh": "bprooi-bprooi即係雨絲細細、密密咁落。落大雨就係fǒn-dtòk-nàk，啱啱相反。"
     },
     {
      "id": "w-2307",
@@ -60161,7 +60161,7 @@
        }
       ]
      },
-     "note_zh": "เหงื่อ＝汗，òok＝出嚟，夾埋就係出汗。熱到出汗講róon jon ngùuea-òok。"
+     "note_zh": "ngùuea＝汗，òok＝出嚟，夾埋就係出汗。熱到出汗講róon jon ngùuea-òok。"
     },
     {
      "id": "w-2309",
@@ -60250,7 +60250,7 @@
        }
       ]
      },
-     "note_zh": "กาง＝張開、撐開。收遮就係หุบร่ม，帶遮喺身就係phók rôm。"
+     "note_zh": "gaang＝張開、撐開。收遮就係hùp-rôm，帶遮喺身就係phók rôm。"
     }
    ]
   },
@@ -66954,7 +66954,7 @@
          "rom": "khon-níi bpen phûuean sà-nìt dtâng-dtàae dèk",
          "zh": "這位是我由細到大的好朋友。"
         },
-        "note_zh": "สนิท＝親密；phûuean係朋友，phûuean sà-nìt係好熟嗰種。"
+        "note_zh": "sà-nìt＝親密；phûuean係朋友，phûuean sà-nìt係好熟嗰種。"
        },
        {
         "th": "ตั้งแต่",
@@ -66975,7 +66975,7 @@
        }
       ]
      },
-     "note_zh": "สนิท＝親密；phûuean係朋友，phûuean sà-nìt係好熟嗰種。"
+     "note_zh": "sà-nìt＝親密；phûuean係朋友，phûuean sà-nìt係好熟嗰種。"
     },
     {
      "id": "w-1223",
@@ -69396,7 +69396,7 @@
          "rom": "bprà-khóp sà-mǔn-phrai ùn-ùn dii mâak loei khráp",
          "zh": "暖的草藥熱敷好好。"
         },
-        "note_zh": "用草藥球（ลูกประคบ）熱敷；ùn-ùn＝暖暖哋，好舒服。"
+        "note_zh": "用草藥球（lûuk-bprà-khóp）熱敷；ùn-ùn＝暖暖哋，好舒服。"
        },
        {
         "rom": "ùn-ùn",
@@ -69441,7 +69441,7 @@
        }
       ]
      },
-     "note_zh": "用草藥球（ลูกประคบ）熱敷；ùn-ùn＝暖暖哋，好舒服。"
+     "note_zh": "用草藥球（lûuk-bprà-khóp）熱敷；ùn-ùn＝暖暖哋，好舒服。"
     }
    ]
   },
@@ -70728,7 +70728,7 @@
          "rom": "phèt mâak mâi glâa gin yóe loei",
          "zh": "很辣，不敢吃太多。"
         },
-        "note_zh": "phèt mâak mâi glâa gin yóe＝好辣，唔敢食咁多。กล้า＝敢。"
+        "note_zh": "phèt mâak mâi glâa gin yóe＝好辣，唔敢食咁多。glâa＝敢。"
        },
        {
         "th": "กิน",
@@ -70762,7 +70762,7 @@
        }
       ]
      },
-     "note_zh": "phèt mâak mâi glâa gin yóe＝好辣，唔敢食咁多。กล้า＝敢。"
+     "note_zh": "phèt mâak mâi glâa gin yóe＝好辣，唔敢食咁多。glâa＝敢。"
     },
     {
      "id": "w-1269",
@@ -71116,7 +71116,7 @@
          "rom": "chûai gwàat bâan nòi dâi mǎi",
          "zh": "可不可以幫忙掃下地？"
         },
-        "note_zh": "กวาด＝掃；chûai gwàat bâan nòi＝幫手掃下地。"
+        "note_zh": "gwàat＝掃；chûai gwàat bâan nòi＝幫手掃下地。"
        },
        {
         "th": "หน่อย",
@@ -71156,7 +71156,7 @@
        }
       ]
      },
-     "note_zh": "กวาด＝掃；chûai gwàat bâan nòi＝幫手掃下地。"
+     "note_zh": "gwàat＝掃；chûai gwàat bâan nòi＝幫手掃下地。"
     },
     {
      "id": "w-1274",
@@ -71482,7 +71482,7 @@
          "rom": "wan-níi dàet dii dtàak phâa dâi",
          "zh": "今天太陽好，可以曬衣服。"
         },
-        "note_zh": "ตาก＝曬；dàet dii dtàak phâa dâi＝太陽好，可以曬衫。"
+        "note_zh": "dtàak＝曬；dàet dii dtàak phâa dâi＝太陽好，可以曬衫。"
        },
        {
         "th": "ได้",
@@ -71498,7 +71498,7 @@
        }
       ]
      },
-     "note_zh": "ตาก＝曬；dàet dii dtàak phâa dâi＝太陽好，可以曬衫。"
+     "note_zh": "dtàak＝曬；dàet dii dtàak phâa dâi＝太陽好，可以曬衫。"
     },
     {
      "id": "w-1278",
@@ -71575,7 +71575,7 @@
        }
       ]
      },
-     "note_zh": "cháat bàet係口語，正式講ชาร์จแบตเตอรี่；充電線講sǎai-cháat。khǒo cháat bàet nòi dâi mǎi＝可唔可以充下電？"
+     "note_zh": "cháat bàet係口語，正式講cháat bàet-toe-rîi；充電線講sǎai-cháat。khǒo cháat bàet nòi dâi mǎi＝可唔可以充下電？"
     },
     {
      "id": "w-1279",
@@ -72550,7 +72550,7 @@
          "rom": "òok gam-lang-gaai bòi châi mǎi hùn dii jang",
          "zh": "你經常做運動是不是？身材真好。"
         },
-        "note_zh": "หุ่น＝身材；讚人之前諗下熟唔熟，唔好太唐突。"
+        "note_zh": "hùn＝身材；讚人之前諗下熟唔熟，唔好太唐突。"
        },
        {
         "th": "จัง",
@@ -72560,7 +72560,7 @@
        }
       ]
      },
-     "note_zh": "หุ่น＝身材；讚人之前諗下熟唔熟，唔好太唐突。"
+     "note_zh": "hùn＝身材；讚人之前諗下熟唔熟，唔好太唐突。"
     },
     {
      "id": "w-1293",
@@ -73931,11 +73931,11 @@
          "rom": "phûuean phǒm maa jàak gao-lǐi dtâi",
          "zh": "我朋友來自南韓。"
         },
-        "note_zh": "gao-lǐi dtâi＝南韓；北韓講เกาหลีเหนือ。"
+        "note_zh": "gao-lǐi dtâi＝南韓；北韓講gao-lǐi nǔuea。"
        }
       ]
      },
-     "note_zh": "gao-lǐi dtâi＝南韓；北韓講เกาหลีเหนือ。"
+     "note_zh": "gao-lǐi dtâi＝南韓；北韓講gao-lǐi nǔuea。"
     },
     {
      "id": "w-1315",
@@ -74489,7 +74489,7 @@
          "rom": "phûuean rûam-ngaan chûai dii",
          "zh": "同事很幫忙。"
         },
-        "note_zh": "ร่วมงาน 係一齊做嘢。"
+        "note_zh": "rûam-ngaan 係一齊做嘢。"
        },
        {
         "th": "เป็น",
@@ -75578,7 +75578,7 @@
        }
       ]
      },
-     "note_zh": "khǎo phûut phaa-sǎa jiin gèng＝佢中文講得好；廣東話講ภาษากวางตุ้ง。"
+     "note_zh": "khǎo phûut phaa-sǎa jiin gèng＝佢中文講得好；廣東話講phaa-sǎa gwaang-dtûng。"
     },
     {
      "id": "w-1339",
@@ -82323,7 +82323,7 @@
          "rom": "khǒo laa-ngaan nùeng wan dâi mǎi",
          "zh": "可不可以請一天假？"
         },
-        "note_zh": "khǒo laa-ngaan nùeng wan dâi mǎi＝可唔可以請一天假？ลา＝告假。"
+        "note_zh": "khǒo laa-ngaan nùeng wan dâi mǎi＝可唔可以請一天假？laa＝告假。"
        },
        {
         "th": "หนึ่ง",
@@ -82375,7 +82375,7 @@
        }
       ]
      },
-     "note_zh": "khǒo laa-ngaan nùeng wan dâi mǎi＝可唔可以請一天假？ลา＝告假。"
+     "note_zh": "khǒo laa-ngaan nùeng wan dâi mǎi＝可唔可以請一天假？laa＝告假。"
     },
     {
      "id": "w-1446",
