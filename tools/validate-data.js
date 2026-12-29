@@ -1507,6 +1507,25 @@ const ROM_EXCEPTIONS = {
   }
 }
 
+  /* 代詞指人／指物一致（มัน 主要指物「它」，指人粗俗係次要警告；
+     gloss 次序、例句譯法、拆解卡上下文義要對得返，唔好例句譯「它」
+     但 gloss 主義寫「他」；油膩／炸魚餅嘅 man 唔係代詞） */
+  const PRONOUN_WRONG = /他（粗俗，慎用）；那個東西|他（這個東西）|算啦、不理他/;
+  const scanPronoun = (x, where) => {
+    if (typeof x === "string") {
+      const hit = x.match(PRONOUN_WRONG);
+      if (hit) bad(where + "：代詞指人／指物寫法唔一致「" + hit[0] + "」，มัน 主要指物「它」，指人粗俗放後面警告");
+      return;
+    }
+    if (Array.isArray(x)) return x.forEach((v, i) => scanPronoun(v, where + "[" + i + "]"));
+    if (x && typeof x === "object") {
+      if (x.th === "มัน" && x.zh === "他")
+        bad(where + "：มัน 拆解卡 gloss 淨寫「他」，要俾上下文義（指物「它」／油膩／炸魚餅名稱）");
+      for (const [k, v] of Object.entries(x)) scanPronoun(v, where + "." + k);
+    }
+  };
+  scanPronoun([D, V, S, G, E], "data");
+
 /* ---------- 總結 ---------- */
 console.log("驗證範圍：句子 " + phraseCount + "、詞庫詞 " + vocabCount + "、分類詞 " + catVocabCount + "、情景答案 " + answerCount + "、id 共 " + ids.size + " 個");
 if (problems.length) {
