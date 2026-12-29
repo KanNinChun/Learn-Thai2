@@ -1467,6 +1467,19 @@ const ROM_EXCEPTIONS = {
     }
   };
   scanExplain([D, V, S, G, E], "data");
+  /* 已知中文亂句全欄位掃（翻譯欄都受管；exact replacement
+     曾經漏咗長版變體「生氣正在我？聊一下先，我正在聽」） */
+  const GARBLED_ZH = /生氣正在|聊一下先|使不用|上正在|下正在|熱熱們|請客客|到了了|用不用可以/;
+  const scanGarbled = (x, where) => {
+    if (typeof x === "string") {
+      const hit = x.match(GARBLED_ZH);
+      if (hit) bad(where + "：已知中文亂句「" + hit[0] + "」，語序要改返正常中文：" + x.slice(0, 60));
+      return;
+    }
+    if (Array.isArray(x)) return x.forEach((v, i) => scanGarbled(v, where + "[" + i + "]"));
+    if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) scanGarbled(v, where + "." + k);
+  };
+  scanGarbled([D, V, S, G, E], "data");
 }
 
 /* ---------- 總結 ---------- */
