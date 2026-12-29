@@ -170,7 +170,7 @@ var Speak = (function () {
      用戶揀嘅速度，慢速掣亦唔受影響（撳慢速就係想慢）。 */
   function rateOf(base) {
     var r = base * Prefs.speed;
-    return Math.max(0.5, Math.min(1.1, r));
+    return Math.max(SPEAK_RATE.min, Math.min(SPEAK_RATE.max, r));
   }
   function isShortWord(text) {
     return text.length <= 6 && !/\s/.test(text);
@@ -267,7 +267,7 @@ var Speak = (function () {
     prepare(id, mySession, function (synth, voice) {
       if (mySession !== session) return;
       interrupt(synth, wasSpeaking);
-      utterOnce(synth, voice, clean, rateOf(slow ? 0.6 : (isShortWord(clean) ? 1.0 : 0.85)), mySession, id, null);
+      utterOnce(synth, voice, clean, rateOf(slow ? SPEAK_RATE.slow : (isShortWord(clean) ? SPEAK_RATE.shortWord : SPEAK_RATE.sentence)), mySession, id, null);
     });
   }
   function stop() {
@@ -301,8 +301,8 @@ var Speak = (function () {
     clearLater();
     seqId = id;
     setSpeaking(id, el);
-    var rate = rateOf(mode === "slow" ? 0.6 : 0.95);
-    var pause = mode === "slow" ? 900 : 450;
+    var rate = rateOf(mode === "slow" ? SPEAK_RATE.slow : SPEAK_RATE.sequence);
+    var pause = mode === "slow" ? SEQ_PAUSE_MS.slow : SEQ_PAUSE_MS.normal;
     var i = 0;
     prepare(id, mySession, function (synth, voice) {
       if (mySession !== session) return;

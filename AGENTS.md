@@ -594,8 +594,15 @@ favourites → app），二十份都係
   `#toastStack`，好似 app 訊息咁疊起——新訊息喺最底
   由右滑入淡入、舊嘅平滑向上推，每個各自計時，夠鐘／撳 ✕
   向右滑出、由深變淺淡出，淡完先移除、其他順住滑埋；同時最多
-  4 個，超出最舊即刻淡出讓位。顯示時間按文字長度分三級：
-  短 1.5 秒、中 2.1 秒、長 3 秒。標題＋說明兩行，唔好塞成句
+  4 個，超出最舊即刻淡出讓位。顯示時間按文字長度分三級，
+  集中定義喺 `assets/js/store.js` 嘅 `TOAST_MS`
+  （`short`／`mid`／`long`）：改時間只改常數，全站呼叫
+  用常數名（例如 `ms: TOAST_MS.short`），唔准散寫秒數數字。
+  同一原則：重複出現／會調整／跨檔案共用嘅設定（朗讀速度
+  `SPEAK_RATE`、預設速度 `DEFAULT_SPEED`、成段停頓
+  `SEQ_PAUSE_MS`、每輪題數 `GAME_ROUND_SIZE`）集中定義喺
+  `assets/js/store.js` 全域設定常數區，呼叫處用名；一次性、
+  就地易明嘅數字唔抽，唔好過度抽象。標題＋說明兩行，唔好塞成句
   長文入標題。動畫淨係 transform＋opacity，唔好 animate
   height／margin／padding（逐格重排版面＋壓扁內容就係 lag
   同「fade 得奇怪」來源），亦唔好用 display／visibility
