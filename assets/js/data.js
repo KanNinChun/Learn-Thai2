@@ -459,7 +459,7 @@ function validateBackupGames(value, counter) {
   var out = {};
   ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
   out.daily.days = {}; out.daily.streak = 0; out.daily.best = 0; out.daily.last = "";
-  out.daily.today = { date: "", answered: {}, correct: 0 };
+  out.daily.today = { date: "", answered: {}, correct: 0, weak: null };
   if (value === undefined) return out;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：學習遊戲成績應該係一個記錄。冇寫入任何進度。");
   Object.keys(value).forEach(function (id) {
@@ -534,6 +534,28 @@ function validateBackupGames(value, counter) {
         out.daily.today.correct = Object.keys(out.daily.today.answered).filter(function (k) {
           return out.daily.today.answered[k];
         }).length;
+        /* 弱項快照（2026-12-29 後加）：舊備份冇就當未鎖定；
+           有就要合法（分類名＋站內路由＋錯次數），唔合法
+           成份備份唔收，同其他欄同一標準。 */
+        if (g.today.weak !== undefined && g.today.weak !== null) {
+          if (!isPlainObject(g.today.weak) || !Array.isArray(g.today.weak.cats) ||
+              g.today.weak.cats.length > 5) {
+            backupFail("備份格式唔啱：每日小挑戰弱項快照唔合法。冇寫入任何進度。");
+          }
+          out.daily.today.weak = { cats: g.today.weak.cats.map(function (c) {
+            if (!Array.isArray(c) || c.length !== 4 ||
+                typeof c[0] !== "string" || !c[0] || c[0].length > 60 ||
+                typeof c[1] !== "string" || c[1].indexOf("#/") !== 0 ||
+                c[1].length > 80 ||
+                typeof c[2] !== "number" || Math.floor(c[2]) !== c[2] ||
+                c[2] < 1 || c[2] > 100000 ||
+                typeof c[3] !== "number" || Math.floor(c[3]) !== c[3] ||
+                c[3] < 1 || c[3] > 100000) {
+              backupFail("備份格式唔啱：每日小挑戰弱項快照唔合法。冇寫入任何進度。");
+            }
+            return [c[0], c[1], c[2], c[3]];
+          }) };
+        }
       }
     }
   });

@@ -90,13 +90,36 @@ var Store = (function () {
      key 係本地日期 YYYY-MM-DD）、streak（連續完成日數）、
      best（最長連續）、last（最近完成日）同 today（今日做到
      第幾題，俾中途離開返嚟接住做、唔重複計分）。
+     today.weak（2026-12-29 加，弱項加重）：今日第一次開
+     每日小挑戰嗰陣，由錯題本計出嚟嘅弱項分類快照
+     { cats: [[分類名, 路由, 錯次數, 項數], …] }，鎖定之後
+     今日成日用返同一份出題——唔可以直接讀即時錯題本，
+     唔係答錯一題、reload 就變題，今日已答題號會對唔返。
+     weak=null 即係未鎖定；cats=[] 即係鎖定咗但冇弱項
+     （或者升級當日已經答咗幾題，為咗唔變題鎖空）。
      後加欄位：舊記錄冇就當零，唔使遷移、唔升版本。 */
   var freshDaily = function () {
     var g = freshGame();
     g.days = {}; g.streak = 0; g.best = 0; g.last = "";
-    g.today = { date: "", answered: {}, correct: 0 };
+    g.today = { date: "", answered: {}, correct: 0, weak: null };
     return g;
   };
+  /* 弱項快照防呆：形狀唔啱就當未鎖定，唔好成份進度唔要。
+     分類最多 5 個（出題只用頭幾個，唔好俾壞資料塞爆）。 */
+  function saneDailyWeak(x) {
+    if (!x || typeof x !== "object" || !Array.isArray(x.cats)) return null;
+    var cats = [];
+    x.cats.slice(0, 5).forEach(function (c) {
+      if (!Array.isArray(c) || typeof c[0] !== "string" || !c[0] ||
+          c[0].length > 60 || typeof c[1] !== "string" ||
+          c[1].indexOf("#/") !== 0 || c[1].length > 80) return;
+      var wrong = Math.floor(+c[2]), items = Math.floor(+c[3]);
+      if (!isFinite(wrong) || wrong < 1 || wrong > 100000) return;
+      if (!isFinite(items) || items < 1 || items > 100000) items = 1;
+      cats.push([c[0], c[1], wrong, items]);
+    });
+    return { cats: cats };
+  }
   var freshGames = function () { var o = {}; GAME_IDS.forEach(function (id) { o[id] = id === "daily" ? freshDaily() : freshGame(); }); return o; };
   /* 錯題本＋間隔重複（2026-12-28 加）：全部練習（今日溫習／
      認詞配對／聽音揀意思／詞彙測驗／造句練習／聽寫拼音）答錯
@@ -212,6 +235,7 @@ var Store = (function () {
         g.today.correct = Object.keys(g.today.answered).filter(function (k) {
           return g.today.answered[k];
         }).length;
+        g.today.weak = saneDailyWeak(x.today.weak);
       }
     }
     return g;
@@ -717,8 +741,24 @@ var Store = (function () {
     return {
       date: today, answered: answered, doneN: doneN,
       correctN: Object.keys(answered).filter(function (k) { return answered[k]; }).length,
-      completed: completed, streak: streak, best: g.best || 0, last: g.last || ""
+      completed: completed, streak: streak, best: g.best || 0, last: g.last || "",
+      weak: (g.today && g.today.date === today) ? (g.today.weak || null) : null
     };
+  }
+  /* 鎖定今日弱項快照（第一次開每日小挑戰嗰陣叫一次）：
+     已鎖定就原封不動返出嚟，今日之內唔會俾新錯題改到出題。
+     cats 係 [[分類名, 路由, 錯次數, 項數], …]，可以係空陣列
+     （冇弱項，或者升級當日已答咗題要保持舊題組）。 */
+  function lockDailyWeak(cats) {
+    if (!data.gm) data.gm = freshGames();
+    if (!data.gm.daily) data.gm.daily = freshDaily();
+    var g = data.gm.daily, today = mbToday(0);
+    if (!g.today || g.today.date !== today) {
+      g.today = { date: today, answered: {}, correct: 0, weak: null };
+    }
+    if (g.today.weak) return { weak: g.today.weak, saved: true };
+    g.today.weak = saneDailyWeak({ cats: cats || [] }) || { cats: [] };
+    return { weak: g.today.weak, saved: save() };
   }
   /* 記今日第 idx 題答啱定錯（第一次作答先叫，重做唔叫）：
      做滿 10 題嗰下先記完成日同連續日數，同一日再練唔會
@@ -727,7 +767,9 @@ var Store = (function () {
     if (!data.gm) data.gm = freshGames();
     if (!data.gm.daily) data.gm.daily = freshDaily();
     var g = data.gm.daily, today = mbToday(0);
-    if (!g.today || g.today.date !== today) g.today = { date: today, answered: {}, correct: 0 };
+    if (!g.today || g.today.date !== today) {
+      g.today = { date: today, answered: {}, correct: 0, weak: null };
+    }
     if (g.today.answered[idx] !== undefined) return { saved: true, completedNow: false };
     g.today.answered[idx] = right ? 1 : 0;
     g.today.correct = Object.keys(g.today.answered).filter(function (k) {
@@ -818,6 +860,10 @@ var Store = (function () {
       mergedDaily.today = incDaily.today;
     } else if (incDaily.today.date === curDaily.today.date && incDaily.today.date) {
       mergedDaily.today = curDaily.today;
+      /* 弱項快照：現時嗰份優先（今日題組跟佢出），現時未鎖
+         先用備份嗰份；兩邊都鎖咗唔同快照嗰陣，已答題號
+         本來就冇可能兩邊都對得返，保留現時嗰份唔變題。 */
+      if (!mergedDaily.today.weak) mergedDaily.today.weak = incDaily.today.weak;
       Object.keys(incDaily.today.answered).forEach(function (k) {
         if (mergedDaily.today.answered[k] === undefined || incDaily.today.answered[k]) {
           mergedDaily.today.answered[k] = incDaily.today.answered[k];
@@ -928,7 +974,8 @@ var Store = (function () {
     srsCounts: srsCounts, srsDueKeys: srsDueKeys, srsHash: srsHash,
     reviewCapStatus: reviewCapStatus, markReviewDone: markReviewDone,
     SRS_CAP: SRS_CAP,
-    dailyStatus: dailyStatus, markDailyAnswered: markDailyAnswered, dateAdd: dateAdd,
+    dailyStatus: dailyStatus, markDailyAnswered: markDailyAnswered,
+    lockDailyWeak: lockDailyWeak, dateAdd: dateAdd,
     removeMistake: removeMistake, clearMistakes: clearMistakes,
     mbToday: mbToday, MB_INTERVALS: MB_INTERVALS, MB_SOURCES: MB_SOURCES,
     savePrefs: savePrefs, save: save, batchSave: batchSave, snapshot: snapshot, importBackup: importBackup,

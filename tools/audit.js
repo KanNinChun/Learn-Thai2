@@ -1,0 +1,360 @@
+/* ================================================================
+   tools/audit.js — 每日 audit 減負工具（2026-12-29 用戶批准）
+   ----------------------------------------------------------------
+   以前每日 audit 要人手逐樣重複檢查（配對數量、拼音一致、
+   男女版、TTS 模擬、搜尋同義、靜態 UI/PWA、檔案大細），
+   報告又長又多「冇事」行。呢支工具將重複檢查固化，一條
+   指令跑晒，輸出精簡報告：verdict（方法＋數量唔可以唔報）、
+   搵到嘅問題、未實測清單。冇問題嘅類別淨係一行數字，
+   唔再逐行寫「冇事」。
+
+   用法（喺網站根目錄）：
+     node tools/audit.js              精簡 audit 報告（stdout）
+     node tools/audit.js --pairs 0 400
+         印出第 1–400 對唯一泰中配對（按泰文排序），
+         俾人手逐對 check 用；下一批 --pairs 400 400，如此類推。
+         進度記喺 audits/CONTENT-CHECK-LEDGER.md。
+     node tools/audit.js --pairs-count
+         淨印配對總數（人手 check 嘅分母）。
+
+   ⚠️ 呢支工具唔會改任何檔案、唔會自動修嘢。佢搵到問題，
+   要人手（或者 agent）跟進修正，修正後再跑一次確認。
+   佢亦唔係翻譯檢查：配對數量同掃描只係搵候選，
+   翻譯啱唔啱要逐對人手讀（--pairs 就係俾咁用）。
+   真撳、真出聲、真機手感佢驗唔到，報告會老實列入未實測。
+   ================================================================ */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const { execFileSync } = require("child_process");
+
+const ROOT = path.join(__dirname, "..");
+const DATA_DIR = path.join(ROOT, "assets", "data");
+const DATA_FILES = ["data", "vocab", "scenarios", "grammar", "extras"];
+
+function readJSON(name) {
+  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, name + ".json"), "utf8"));
+}
+function walk(obj, fn) {
+  if (Array.isArray(obj)) { obj.forEach((x) => walk(x, fn)); return; }
+  if (obj && typeof obj === "object") {
+    fn(obj);
+    Object.values(obj).forEach((x) => walk(x, fn));
+  }
+}
+
+/* ---------- 唯一泰中配對抽取（人手逐對 check 嘅全集） ----------
+   一對 = 一個泰文字串＋佢嘅中文翻譯。來源欄位：
+   - th + zh（主句、例句、詞條、拆解卡、情景、文法、俚語…）
+   - th_m + zh_m（冇 zh_m 就用 zh）：男版句子同佢嘅翻譯，
+     同女版係唔同泰文字串，要分開讀（曾經男版實詞唔同、
+     中文淨譯女版，見 AGENTS.md 2026-12-24 深查）。
+   - answer_th/answer_th_m + answer_zh（精選造句題）
+   - th_female/th_male + zh（附錄男女講法對照）
+   - th + cn（產生器國籍清單）
+   - example_zh 入面「泰文 = 中文」格式嘅例句對
+   note_zh/when_zh/title_zh 唔係翻譯配對，唔入全集；
+   example_zh 冇「 = 」嗰啲係用法說明，唔入（validator
+   另外把關泰中夾雜）。去重用泰文＋中文做身份，
+   同一對出現幾多次都淨係讀一次，修正嗰陣同步晒所有出處。 */
+function extractPairs() {
+  const byKey = new Map();
+  function add(th, zh, rom, file) {
+    if (typeof th !== "string" || typeof zh !== "string") return;
+    th = th.trim(); zh = zh.trim();
+    if (!th || !zh) return;
+    const key = th + "\u0001" + zh;
+    let p = byKey.get(key);
+    if (!p) {
+      p = { th: th, zh: zh, roms: new Set(), occ: 0, files: new Set() };
+      byKey.set(key, p);
+    }
+    p.occ += 1;
+    if (rom) p.roms.add(rom);
+    p.files.add(file);
+  }
+  DATA_FILES.forEach((file) => {
+    walk(readJSON(file), (o) => {
+      if (o.th && o.zh) add(o.th, o.zh, o.rom, file);
+      if (o.th_m && (o.zh_m || o.zh)) add(o.th_m, o.zh_m || o.zh, o.rom_m, file);
+      if (o.answer_th && o.answer_zh) add(o.answer_th, o.answer_zh, o.answer_rom, file);
+      if (o.answer_th_m && o.answer_zh) add(o.answer_th_m, o.answer_zh, o.answer_rom_m, file);
+      if (o.th_female && o.zh) add(o.th_female, o.zh, o.rom_female, file);
+      if (o.th_male && o.zh) add(o.th_male, o.zh, o.rom_male, file);
+      if (o.th && o.cn) add(o.th, o.cn, o.rom, file);
+      if (typeof o.example_zh === "string") {
+        const m = /^(.+?)\s+=\s+(.+)$/.exec(o.example_zh.trim());
+        if (m && /[\u0e00-\u0e7f]/.test(m[1])) add(m[1], m[2], "", file);
+      }
+    });
+  });
+  /* 按泰文 codepoint 排序：次序定死，唔受加內容影響位置
+     （新配對插入自己位置，舊批次範圍用首尾泰文對返） */
+  return Array.from(byKey.values()).sort((a, b) =>
+    a.th < b.th ? -1 : a.th > b.th ? 1 : (a.zh < b.zh ? -1 : a.zh > b.zh ? 1 : 0));
+}
+
+function printPairs(offset, limit) {
+  const pairs = extractPairs();
+  const slice = pairs.slice(offset, offset + limit);
+  console.log("唯一泰中配對共 " + pairs.length + " 對；今批第 " +
+    (offset + 1) + "–" + (offset + slice.length) + " 對");
+  slice.forEach((p, i) => {
+    console.log((offset + i + 1) + ". " + p.th + " | " +
+      (Array.from(p.roms).join("/") || "-") + " | " + p.zh +
+      " | ×" + p.occ + " " + Array.from(p.files).join(","));
+  });
+}
+
+/* ---------- 精簡 audit ---------- */
+function runTool(script, args) {
+  try {
+    const out = execFileSync(process.execPath,
+      [path.join(__dirname, script)].concat(args || []),
+      { cwd: ROOT, encoding: "utf8" });
+    return { ok: true, out: out };
+  } catch (e) {
+    return { ok: false, out: String(e.stdout || "") + String(e.stderr || "") };
+  }
+}
+
+function audit() {
+  const problems = [];
+  const lines = [];
+  const today = new Date().toISOString().slice(0, 10);
+
+  /* 1. id + validator（拼音一致、男女版、拆解覆蓋、翻譯
+        防再犯、變體統一、對比度、登記表過期全部喺入面） */
+  const ids = runTool("assign-ids.js", ["--check"]);
+  const val = runTool("validate-data.js");
+  if (!ids.ok) problems.push("assign-ids --check 失敗：\n" + ids.out.trim());
+  if (!val.ok) problems.push("validate-data 失敗：\n" + val.out.trim());
+  const valScope = (val.out.match(/驗證範圍：[^\n]+/) || [""])[0];
+
+  /* 2. 配對數量（人手 check 分母）＋拼音掃描數量 */
+  const pairs = extractPairs();
+  const pairOcc = pairs.reduce((n, p) => n + p.occ, 0);
+  let romTh = 0, genderObj = 0;
+  const thRom = new Map();
+  DATA_FILES.forEach((file) => {
+    walk(readJSON(file), (o) => {
+      if (o.th && o.rom) {
+        if (!thRom.has(o.th)) thRom.set(o.th, new Set());
+        thRom.get(o.th).add(o.rom.replace(/[\s\-.,·…!?]+/g, ""));
+      }
+      if (o.th_m) genderObj += 1;
+    });
+  });
+  romTh = thRom.size;
+  const romMulti = Array.from(thRom.entries())
+    .filter(([, roms]) => roms.size > 1)
+    .map(([th, roms]) => th + "（" + Array.from(roms).join("/") + "）");
+  /* น้ำ 湯麵語境縮讀 nám 係已定例外（validator 有名單），
+     呢度照列出嚟俾人眼確認，唔當問題 */
+  const romUnexpected = romMulti.filter((s) => s.indexOf("น้ำ") !== 0);
+  if (romUnexpected.length) {
+    problems.push("拼音唔一致（同一泰文多個拼音）：" + romUnexpected.join("、"));
+  }
+
+  /* 3. TTS 模擬：用真 speak.js 嘅 ttsText 跑晒全部 th/th_m，
+        改動只可以係數字逐位同จึ้ง→จึง（見 AGENTS.md 朗讀段） */
+  let ttsTotal = 0, ttsChanged = 0;
+  const ttsUnexpected = [];
+  try {
+    const sandbox = { window: {}, console: console, setTimeout: setTimeout };
+    sandbox.$ = () => null;
+    sandbox.toast = () => {};
+    sandbox.document = { addEventListener: () => {} };
+    vm.createContext(sandbox);
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/speak.js"), "utf8"), sandbox);
+    const ttsText = sandbox.window.ThaiTTS.text;
+    DATA_FILES.forEach((file) => {
+      walk(readJSON(file), (o) => {
+        ["th", "th_m", "answer_th", "answer_th_m"].forEach((field) => {
+          if (typeof o[field] !== "string") return;
+          ttsTotal += 1;
+          const out = ttsText(o[field]);
+          if (out !== o[field]) {
+            ttsChanged += 1;
+            const expected = o[field].replace(/จึ้ง/g, "จึง");
+            if (out !== expected && !/[0-9๐-๙]/.test(o[field]) &&
+                o[field].indexOf("/") < 0) {
+              ttsUnexpected.push(o[field] + " → " + out);
+            }
+          }
+        });
+      });
+    });
+  } catch (e) {
+    problems.push("TTS 模擬跑唔到：" + e.message);
+  }
+  if (ttsUnexpected.length) {
+    problems.push("TTS 文字有預期外改動（唔係數字/จึ้ง/斜線）：" +
+      ttsUnexpected.slice(0, 10).join("；"));
+  }
+  const speakCalls = [];
+  fs.readdirSync(path.join(ROOT, "assets/js")).forEach((f) => {
+    const src = fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, ""); /* 剝註解，唔好計埋說明文字 */
+    const n = (src.match(/synth\.speak\(/g) || []).length;
+    if (n) speakCalls.push(f + "×" + n);
+  });
+  if (speakCalls.length !== 1 || speakCalls[0].indexOf("speak.js") !== 0) {
+    problems.push("synth.speak 呼叫點唔係淨係 speak.js 一處：" + speakCalls.join("、"));
+  }
+
+  /* 4. 搜尋同義：每對至少一邊喺資料中文欄出現，
+        唔係嗰對同義擴展永遠搵唔到嘢（死同義）。
+        呢個係靜態存在檢查，唔等於站內排序實測。 */
+  const searchSrc = fs.readFileSync(path.join(ROOT, "assets/js/search.js"), "utf8");
+  const synBlock = (searchSrc.match(/var SEARCH_SYNONYMS = \[([\s\S]*?)\];/) || [])[1] || "";
+  const synPairs = [];
+  synBlock.replace(/\[\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\]/g, (m, a, b) => {
+    synPairs.push([a, b]); return m;
+  });
+  let zhText = "";
+  DATA_FILES.forEach((file) => {
+    walk(readJSON(file), (o) => {
+      Object.keys(o).forEach((field) => {
+        if (/_zh$/.test(field) && typeof o[field] === "string") {
+          zhText += o[field] + "\n";
+        }
+      });
+    });
+  });
+  /* 同義係鏈式擴展（咩嘢↔咩、咩↔什麼）：成個連通組入面
+     有一個詞喺資料出現，成組都搵得到嘢，唔算死同義 */
+  const synGraph = new Map();
+  synPairs.forEach(([a, b]) => {
+    if (!synGraph.has(a)) synGraph.set(a, new Set());
+    if (!synGraph.has(b)) synGraph.set(b, new Set());
+    synGraph.get(a).add(b);
+    synGraph.get(b).add(a);
+  });
+  const synAlive = new Set();
+  synGraph.forEach((_, term) => {
+    if (zhText.indexOf(term) >= 0) synAlive.add(term);
+  });
+  let grew = true;
+  while (grew) {
+    grew = false;
+    synGraph.forEach((neighbours, term) => {
+      if (synAlive.has(term)) return;
+      for (const n of neighbours) {
+        if (synAlive.has(n)) { synAlive.add(term); grew = true; break; }
+      }
+    });
+  }
+  const deadSyn = synPairs.filter(([a, b]) => !synAlive.has(a) && !synAlive.has(b));
+  if (deadSyn.length) {
+    problems.push("搜尋同義兩邊都喺資料搵唔到（死同義）：" +
+      deadSyn.map((p) => p.join("↔")).join("、"));
+  }
+  ["上面", "但係", "一起", "一齊"].forEach((term) => {
+    if (zhText.indexOf(term) < 0) problems.push("搜尋基準詞喺資料消失咗：" + term);
+  });
+
+  /* 5. 靜態 UI/PWA：預載清單齊、manifest icon 存在、
+        冇 analytics/push、tap highlight 熄、scrollbar 冇漸變、
+        toast 堆疊容器、確認取消掣、分類 bar scrollLeft 保存 */
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const cssSrc = fs.readFileSync(path.join(ROOT, "assets/style.css"), "utf8");
+  const jsFiles = Array.from(indexHtml.matchAll(/assets\/js\/([\w-]+\.js)/g))
+    .map((m) => m[1]);
+  jsFiles.forEach((f) => {
+    if (swSrc.indexOf(f) < 0) problems.push("sw.js 預載清單漏咗 " + f);
+    if (!fs.existsSync(path.join(ROOT, "assets/js", f))) {
+      problems.push("index.html 載入嘅 " + f + " 唔存在");
+    }
+  });
+  ["style.css", "meta.json", "registry.json", "bd-alias.json"].forEach((f) => {
+    if (swSrc.indexOf(f) < 0) problems.push("sw.js 預載清單漏咗 " + f);
+  });
+  try {
+    const manifest = JSON.parse(fs.readFileSync(
+      path.join(ROOT, "assets/manifest.webmanifest"), "utf8"));
+    (manifest.icons || []).forEach((icon) => {
+      const p = path.join(ROOT, "assets", path.basename(icon.src));
+      if (!fs.existsSync(p)) problems.push("manifest icon 唔存在：" + icon.src);
+    });
+  } catch (e) {
+    problems.push("manifest 讀唔到：" + e.message);
+  }
+  const allSrc = indexHtml + swSrc + jsFiles.map((f) =>
+    fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8")).join("\n");
+  ["gtag", "google-analytics", "pushManager", "Notification.requestPermission"]
+    .forEach((bad) => {
+      if (allSrc.indexOf(bad) >= 0) problems.push("搵到唔應該有嘅嘢：" + bad);
+    });
+  if (cssSrc.indexOf("-webkit-tap-highlight-color: transparent") < 0) {
+    problems.push("style.css 冇熄 tap highlight");
+  }
+  const scrollbarBlock = (cssSrc.match(/::-webkit-scrollbar[^{]*\{[^}]*\}/g) || []).join("");
+  if (/gradient/.test(scrollbarBlock)) problems.push("scrollbar 有漸變（用戶要求單色）");
+  if (indexHtml.indexOf('id="toastStack"') < 0) problems.push("index.html 冇 toastStack 容器");
+  const cancelCount = (allSrc.match(/data-[\w-]*cancel/g) || []).length;
+  if (cancelCount < 4) problems.push("確認取消掣數量異常少：" + cancelCount);
+  const uiSrc = fs.readFileSync(path.join(ROOT, "assets/js/ui.js"), "utf8");
+  if (uiSrc.indexOf("scrollLeft") < 0) problems.push("ui.js 冇分類 bar scrollLeft 保存邏輯");
+
+  /* 6. 檔案大細（效能，量度唔估） */
+  const sizes = ["data", "vocab", "scenarios", "grammar", "extras", "meta",
+    "registry", "bd-alias"].map((name) => {
+    const kb = Math.round(fs.statSync(path.join(DATA_DIR, name + ".json")).size / 1024);
+    return name + " " + kb + "KB";
+  }).join("、");
+
+  /* ---------- 精簡報告 ---------- */
+  lines.push("# Audit " + today + "（tools/audit.js 自動檢查）");
+  lines.push("");
+  lines.push("## Verdict：" + (problems.length ? "有問題要跟進" : "自動檢查全過") +
+    "（部分完整 partial——冇真撳、冇真機出聲）");
+  lines.push("方法：assign-ids --check＋validate-data＋本工具掃描" +
+    "（配對/拼音/TTS 模擬/搜尋同義/靜態 UI-PWA/檔案大細）。" +
+    "掃描唔係翻譯檢查，翻譯要逐對人手讀，進度見 " +
+    "audits/CONTENT-CHECK-LEDGER.md。");
+  lines.push("");
+  lines.push("- " + valScope + "；id 檢查" + (ids.ok ? "通過" : "失敗") +
+    "，validator " + (val.ok ? "通過" : "失敗") + "。");
+  lines.push("- 唯一泰中配對 " + pairs.length + " 對（出現 " + pairOcc +
+    " 處，含男版/精選題/example_zh 例句對）；拼音掃描 " + romTh +
+    " 個泰文，唔一致 " + romMulti.length + " 個" +
+    (romMulti.length ? "（" + romMulti.join("、") + "）" : "") +
+    "；男女版物件 " + genderObj + " 個（validator 把關完整性）。");
+  lines.push("- TTS 模擬 " + ttsTotal + " 個可讀欄位，改動 " + ttsChanged +
+    " 個（數字逐位/จึ้ง→จึง/斜線防呆），預期外改動 " +
+    ttsUnexpected.length + " 個；synth.speak 呼叫點：" +
+    (speakCalls.join("、") || "冇") + "。");
+  lines.push("- 搜尋同義 " + synPairs.length + " 對，死同義 " + deadSyn.length +
+    " 對；基準詞上面/但係/一起/一齊存在（靜態檢查，排序未實測）。");
+  lines.push("- 靜態 UI/PWA：JS " + jsFiles.length + " 份預載齊、manifest icon 齊、" +
+    "冇 analytics/push、tap highlight 熄、scrollbar 單色、" +
+    "確認取消掣標記 " + cancelCount + " 處、分類 bar scrollLeft 保存邏輯存在。");
+  lines.push("- 檔案大細：" + sizes + "。");
+  lines.push("");
+  lines.push("## 搵到嘅問題（" + problems.length + "）");
+  if (problems.length) problems.forEach((p) => lines.push("- " + p));
+  else lines.push("- 冇（自動檢查範圍內）。");
+  lines.push("");
+  lines.push("## 修咗咩");
+  lines.push("- （人手填：今次跟進修正咗邊啲，連同步數量；冇修就寫冇。）");
+  lines.push("");
+  lines.push("## 未實測");
+  lines.push("- 真機出聲、收藏/搜尋/分類 bar 手感、PWA 安裝更新、" +
+    "INP/CLS、screen reader、live manifest icon 載入、站內搜尋排序。");
+  console.log(lines.join("\n"));
+  if (problems.length) process.exit(1);
+}
+
+const args = process.argv.slice(2);
+if (args[0] === "--pairs") {
+  printPairs(parseInt(args[1], 10) || 0, parseInt(args[2], 10) || 400);
+} else if (args[0] === "--pairs-count") {
+  const pairs = extractPairs();
+  console.log("唯一泰中配對共 " + pairs.length + " 對，出現 " +
+    pairs.reduce((n, p) => n + p.occ, 0) + " 處");
+} else {
+  audit();
+}

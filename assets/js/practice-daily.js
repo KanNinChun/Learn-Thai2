@@ -25,7 +25,15 @@
    唔帶中文解釋（聽音揀意思、聽價錢揀金額中文本身係答案
    先出中文）；入題唔自動播音，撳播放掣先播；顯示答案當
    未識入錯題本；重做唔重複計分；冇換一題（每日固定一組，
-   換走就唔係今日嗰組）。成績 gm.daily（見 store.js）：
+   換走就唔係今日嗰組）。
+   弱項加重（2026-12-29 用戶批准）：今日第一次開嗰陣由
+   錯題本計弱項分類快照並鎖定（Store.lockDailyWeak），
+   出題嗰陣非價錢嘅 8 題入面最多 4 題偏重抽弱項分類
+   （分類按錯次數加權，唔係抽返錯嗰項本身——到期錯題
+   溫習係今日溫習嘅工作，呢度係練返嗰類）。快照鎖定後
+   今日答錯幾多、reload 幾多次都係同一組題；聽日重新計。
+   冇弱項（新用戶／錯題畢業晒）就同以前一樣純日期種子。
+   成績 gm.daily（見 store.js）：
    今日進度存 today，中途離開返嚟接住做唔重複計；做滿
    10 題記完成日同連續日數，斷一日由頭計、唔出懲罰字眼；
    完成後再練係練習模式，唔計分、唔郁錯題本排程。
@@ -70,13 +78,96 @@ function dailyWordDistractors(item, pool, n, rng) {
   });
   return picked;
 }
-function dailyBuildQuestions(dateStr) {
+/* 由錯題本計弱項分類（同主頁弱項分析同一口徑：未畢業
+   錯題按分類加埋 wrong 次數，分類對照嚟自 registry
+   weakCats 經 weakCatOf）。數字價錢本身已經固定 2 題、
+   詞彙測驗唔喺每日小挑戰入面，嗰兩個「分類」唔入快照，
+   唔好畫面講偏重但實際冇偏重到。返頭 5 個分類。 */
+function dailyWeakSnapshot() {
+  var mb = Store.data().mb || {};
+  var agg = {}, order = [];
+  Object.keys(mb).forEach(function (k) {
+    var e = mb[k] || {};
+    if (e.grad) return;
+    var cat = (typeof weakCatOf === "function") ? weakCatOf(k) : null;
+    if (!cat || cat[1] === "#/practice/price" || cat[1] === "#/practice/quiz") return;
+    var id = cat[0] + "\u0001" + cat[1];
+    if (!agg[id]) {
+      agg[id] = [cat[0], cat[1], 0, 0];
+      order.push(id);
+    }
+    agg[id][2] += Math.max(1, Math.floor(+e.wrong) || 1);
+    agg[id][3] += 1;
+  });
+  return order.map(function (id) { return agg[id]; })
+    .sort(function (a, b) {
+      return (b[2] - a[2]) || (b[3] - a[3]) ||
+        (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+    })
+    .slice(0, 5);
+}
+function dailyBuildQuestions(dateStr, weakCats) {
   var rng = dailyRng("daily:" + dateStr);
   var used = {};
   var questions = [];
+  /* 弱項加權狀態：非價錢題共 8 題（take 叫 8 次），
+     最多 4 題偏重弱項分類。冇弱項嗰陣完全行返舊路，
+     rng 消耗同以前一樣，題組唔變。 */
+  var weakWrong = {};
+  (weakCats || []).forEach(function (c) {
+    weakWrong[c[0] + "\u0001" + c[1]] = c[2];
+  });
+  var weakQuota = 4, weakPicked = 0, weakSlotsLeft = 8;
+  function weakCatIdOf(it) {
+    var cat = (typeof weakCatOf === "function") ? weakCatOf(it.key) : null;
+    if (!cat) return null;
+    var id = cat[0] + "\u0001" + cat[1];
+    return weakWrong[id] ? id : null;
+  }
   function take(pool) {
-    var cands = dailyShuffle(pool.filter(function (it) { return !used[it.key]; }), rng);
-    var it = cands[0] || null;
+    var cands = pool.filter(function (it) { return !used[it.key]; });
+    var it = null;
+    if (Object.keys(weakWrong).length && weakPicked < weakQuota) {
+      var weakCands = cands.filter(function (c) { return weakCatIdOf(c); });
+      /* 偏重機會 65%，但剩返嘅題位啱啱夠填滿配額嗰陣
+         強制偏重，保證有弱項候選嗰陣真係抽到弱項題，
+         唔會成日都係「加重咗但一題都冇中」。 */
+      var mustWeak = weakSlotsLeft <= weakQuota - weakPicked;
+      if (weakCands.length && (mustWeak || rng() < 0.65)) {
+        /* 先按分類錯次數加權揀分類，再喺分類入面隨機揀項，
+           唔好俾大分類（詞多）淹沒錯得更多嘅細分類 */
+        var byCat = {}, catIds = [];
+        weakCands.forEach(function (c) {
+          var id = weakCatIdOf(c);
+          if (!byCat[id]) { byCat[id] = []; catIds.push(id); }
+          byCat[id].push(c);
+        });
+        catIds.sort();
+        var totalWrong = catIds.reduce(function (n, id) {
+          return n + weakWrong[id];
+        }, 0);
+        var roll = rng() * totalWrong, chosenId = catIds[catIds.length - 1];
+        for (var i = 0; i < catIds.length; i++) {
+          roll -= weakWrong[catIds[i]];
+          if (roll < 0) { chosenId = catIds[i]; break; }
+        }
+        it = dailyShuffle(byCat[chosenId], rng)[0] || null;
+        if (it) weakPicked += 1;
+      }
+    }
+    weakSlotsLeft -= 1;
+    if (!it) {
+      /* 配額滿咗就避開弱項分類（有其他候選嗰陣），保證
+         弱項題總數唔過 4，唔會成組都係弱項嚇親新手；
+         隨機抽中弱項分類嗰題都計入配額。 */
+      var normalCands = cands;
+      if (Object.keys(weakWrong).length && weakPicked >= weakQuota) {
+        var nonWeak = cands.filter(function (c) { return !weakCatIdOf(c); });
+        if (nonWeak.length) normalCands = nonWeak;
+      }
+      it = dailyShuffle(normalCands, rng)[0] || null;
+      if (it && Object.keys(weakWrong).length && weakCatIdOf(it)) weakPicked += 1;
+    }
     if (it) used[it.key] = 1;
     return it;
   }
@@ -188,7 +279,7 @@ function renderDailyPage() {
     dailyState = {
       date: status.date, phase: "loading", questions: [], pos: 0,
       practice: false, result: null, picked: null, redoAttempt: false,
-      confirmReset: false, tilePicked: []
+      confirmReset: false, tilePicked: [], weakCats: []
     };
   }
   var st = dailyState;
@@ -199,7 +290,21 @@ function renderDailyPage() {
     '<div id="dailyBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊今日題目…</p></div>';
   Promise.all([loadGamePool(), loadScenPool(), loadFillPool()]).then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== "daily") return;
-    if (!st.questions.length) st.questions = dailyBuildQuestions(st.date);
+    if (!st.questions.length) {
+      /* 弱項快照：今日第一次開先計同鎖定，之後成日用返
+         同一份出題（答錯入錯題本都唔會令 reload 變題）。
+         今日已經答咗幾題但未有快照（升級當日／還原舊
+         備份），鎖空快照保持舊題組，唔好中途變題令
+         已答題號對唔返；聽日先開始偏重。 */
+      var s0 = Store.dailyStatus();
+      if (!s0.weak) {
+        var cats = Object.keys(s0.answered).length ? [] : dailyWeakSnapshot();
+        Store.lockDailyWeak(cats);
+        s0 = Store.dailyStatus();
+      }
+      st.weakCats = (s0.weak && s0.weak.cats) || [];
+      st.questions = dailyBuildQuestions(st.date, st.weakCats);
+    }
     if (st.phase === "loading") {
       var s2 = Store.dailyStatus();
       if (s2.completed && !st.practice) {
@@ -244,7 +349,12 @@ function dailyProgressHtml(st) {
     doneN + '"><span style="width:' + pct + '%"></span></div>' +
     '<div class="exprogress-total">連續完成 ' + s.streak + " 日" +
     (s.best ? "・最長連續 " + s.best + " 日" : "") +
-    "・累計已做 " + g.done + " 題・答啱 " + g.correct + " 題</div></div></div>";
+    "・累計已做 " + g.done + " 題・答啱 " + g.correct + " 題" +
+    (st.weakCats && st.weakCats.length
+      ? "・今日題目偏重你錯得較多嘅分類：" +
+        st.weakCats.slice(0, 3).map(function (c) { return esc(c[0]); }).join("、")
+      : "") +
+    "</div></div></div>";
 }
 function dailyTeachHtml(st, q) {
   if (q.type === "match" || q.type === "listen") return gameTeachCardHtml(q.item);
@@ -490,6 +600,10 @@ function dailyClick(ev) {
     }
     st.confirmReset = false;
     var savedReset = Store.resetGame("daily");
+    /* 重置清走今日進度連弱項快照；即刻用返同一份快照
+       重新鎖定，唔係 reload 之後會用新錯題本計過出第二組題，
+       同重置前畫面嗰組對唔返 */
+    Store.lockDailyWeak(st.weakCats || []);
     st.practice = false;
     st.phase = "quiz";
     st.pos = 0;
