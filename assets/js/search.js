@@ -99,7 +99,13 @@ var SEARCH_SYNONYMS = [
   ["做緊", "正在"], ["上晝", "上午"], ["下晝", "下午"],
   ["晏晝", "下午"], ["炒河粉", "炒金邊粉"], ["天鐵", "空鐵"],
   ["登機門", "登機閘口"], ["肩頸", "肩膀"], ["白開水", "清水"],
-  ["身分證", "身份證"], ["唔該", "請"], ["唔該", "謝謝"]
+  ["身分證", "身份證"], ["唔該", "請"], ["唔該", "謝謝"],
+  /* 第五批逐對 check 掃清後補搜尋入口。 */
+  ["怕醜", "害羞"], ["試身室", "試衣間"], ["睡房", "臥室"],
+  ["風筒", "吹風機"], ["車厘子", "櫻桃"], ["找續", "找零"],
+  ["今朝", "今天早上"], ["雲吞", "餛飩"], ["電郵", "電子郵件"],
+  ["出糧", "發工資"], ["唞氣", "呼吸"], ["面珠", "臉頰"],
+  ["傳相", "傳照片"], ["厚面皮", "厚臉皮"], ["豬肉碎", "豬肉末"]
 ];
 function makeSearchQuery(qRaw) {
   var q = normQ(qRaw);
@@ -542,7 +548,7 @@ function renderHome(meta) {
   var st = meta.stats, vs = meta.vocabStats;
   viewEl().innerHTML =
     '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
-    '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋句子、詞語、情景" placeholder="搜尋：中文／泰文／拼音" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
+    '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋詞語" placeholder="搜尋詞語：中文／泰文／拼音" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
     '<div id="searchResults"></div>' +
     '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span></div>" +
     '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
@@ -634,11 +640,12 @@ function runSearch(qRaw, meta) {
     }
   };
   box.innerHTML = '<p class="dim small">搜尋緊…</p>';
-  /* 搜尋要搵得到全站內容：俚語／歌曲／附錄／測驗喺 extras，
-     唔載埋就會有成個專區搜尋唔到（2026-12-21 最強 audit）。 */
-  Promise.all([loadData(), loadVocab(), loadScenarios(), loadGrammar(), loadExtras(), ensureProgressReady()]).then(function (arr) {
+  /* 搜尋只搜詞語（2026-12-29 用戶要求）：淨係詞庫同分類
+     詞彙詞條，句子／情景／文法／俚語／歌曲等唔出結果，
+     所以只載 data（分類詞彙）同 vocab（詞庫）。 */
+  Promise.all([loadData(), loadVocab(), ensureProgressReady()]).then(function (arr) {
     if (seq !== searchSeq) return; /* 用戶已經清走或者搜咗第二樣，唔好寫返舊結果 */
-    var data = arr[0], bank = arr[1], scen = arr[2], gram = arr[3], extras = arr[4];
+    var data = arr[0], bank = arr[1];
     var query = makeSearchQuery(qRaw);
     /* 每區連同佢最好嗰個分一齊收集，最後按相關性排區：
        詞義完全中嘅區（例如搜「上面」嘅詞語บน）排喺淨係
@@ -681,21 +688,6 @@ function runSearch(qRaw, meta) {
       return h;
     }
 
-    var phraseHits = [];
-    data.categories.forEach(function (c) {
-      c.phrases.forEach(function (p) {
-        var buildFields = function () { var fields = primarySearchFields(p)
-          .concat(wordsSearchFields(p.words))
-          .concat(exampleSearchFields(p.example))
-          .concat([[p.note_zh, "note", "備註", true]]);
-        return fields; };
-        phraseHits.push(hitOf(scoreSearchCached(p, buildFields, query), (p.zh || "").length, { c: c, p: p }));
-      });
-    });
-    phraseHits = collectSearchHits(phraseHits);
-    addSection(0, phraseHits,
-      "<h3 class='sec'>句子（" + phraseHits.length + "）</h3>",
-      function (h) { return withSearchSnippet(phraseCard(h.p, h.c.title_zh, phraseKey(h.p)), h, query); });
 
     var wordHits = [];
     bank.groups.forEach(function (g) {
@@ -727,244 +719,6 @@ function runSearch(qRaw, meta) {
       "<h3 class='sec'>分類詞彙（" + catVocabHits.length + "）</h3>",
       function (h) { return withSearchSnippet(catVocabCard(h.c, h.v), h, query); });
 
-    var dialogueHits = [];
-    data.categories.forEach(function (c) {
-      ((c.dialogue && c.dialogue.lines) || []).forEach(function (l) {
-        var buildFields = function () { var fields = primarySearchFields(l).concat(wordsSearchFields(l.words));
-        return fields; };
-        dialogueHits.push(hitOf(scoreSearchCached(l, buildFields, query),
-          (l.zh || "").length, { c: c, l: l }));
-      });
-    });
-    dialogueHits = collectSearchHits(dialogueHits);
-    addSection(3, dialogueHits,
-      "<h3 class='sec'>對話（" + dialogueHits.length + "）</h3>",
-      function (h) { return withSearchSnippet(favDialogueCard(h.c.title_zh, h.l), h, query); });
-
-    var scenHits = collectSearchHits(scen.scenarios.map(function (s) {
-      var buildFields = function () { var fields = [[s.title_zh, "visible"], [s.setting_zh, "visible"]];
-      s.exchanges.forEach(function (e) {
-        fields.push([e.ask.zh, "example", "情景對話", true], [e.ask.th, "example", "情景對話", true],
-          [e.ask.rom, "example", "情景對話", true], [e.note_zh, "note", "備註", true]);
-        fields = fields.concat(wordsSearchFields(e.ask.words));
-        e.answers.forEach(function (a) {
-          fields.push([a.zh, "example", "情景對話", true], [a.th, "example", "情景對話", true],
-            [a.th_m, "example", "情景對話", true], [a.rom, "example", "情景對話", true],
-            /* when_zh（幾時用）喺搜尋結果卡面冇顯示，唔可以標
-               visible——標咗命中嗰陣唔出摘要，張卡睇落唔關事
-               （2026-12-21 搜「上面」出酒店／的士／BTS 情景卡，
-               命中嘅係 when_zh「俾職員睇手機上面…」）。標 hidden
-               先會出「幾時用：…」摘要講明點解出呢張卡。 */
-            [a.rom_m, "example", "情景對話", true], [a.when_zh, "example", "幾時用", true]);
-          fields = fields.concat(wordsSearchFields(a.words));
-        });
-      });
-      (s.full_dialogue || []).forEach(function (l) {
-        fields.push([l.zh, "example", "情景對話", true], [l.th, "example", "情景對話", true],
-          [l.rom, "example", "情景對話", true]);
-        fields = fields.concat(wordsSearchFields(l.words));
-      });
-      return fields; };
-      return hitOf(scoreSearchCached(s, buildFields, query), (s.title_zh || "").length, { s: s });
-    }));
-    addSection(4, scenHits,
-      "<h3 class='sec'>情景（" + scenHits.length + "）</h3>",
-      function (h) {
-        return '<a class="rowlink" href="#/scenario/' + esc(h.s.id) + '"><span class="grow"><span class="t">' +
-          esc(h.s.title_zh) + '</span><br><span class="d">' + esc(h.s.setting_zh) + "</span>" +
-          searchSnippetInline(h, query) + "</span>" + ICON_CHEV + "</a>";
-      });
-
-    var gramHits = collectSearchHits(gram.sections.map(function (s) {
-      var buildFields = function () { var fields = [[s.title_zh, "visible"], [s.pattern_zh, "visible"],
-        [s.rule_zh, "note", "講解", true], [s.vs_chinese_zh, "note", "講解", true],
-        [s.note_zh, "note", "備註", true]];
-      s.examples.forEach(function (e) { fields = fields.concat(exampleSearchFields(e)); });
-      return fields; };
-      return hitOf(scoreSearchCached(s, buildFields, query), (s.title_zh || "").length, { s: s });
-    }));
-    addSection(5, gramHits,
-      "<h3 class='sec'>文法（" + gramHits.length + "）</h3>",
-      function (h) {
-        return '<a class="rowlink" href="#/grammar"><span class="grow"><span class="t">' +
-          esc(h.s.title_zh) + '</span><br><span class="d">' + esc(h.s.pattern_zh) + "</span>" +
-          searchSnippetInline(h, query) + "</span>" + ICON_CHEV + "</a>";
-      });
-
-    var patternHits = collectSearchHits((gram.sentence_patterns || []).map(function (sp) {
-      var buildFields = function () { var fields = [[sp.pattern_zh, "visible"]]
-        .concat(primarySearchFields(sp))
-        .concat(wordsSearchFields(sp.words))
-        .concat([[sp.note_zh, "note", "備註", false]]);
-      return fields; };
-      return hitOf(scoreSearchCached(sp, buildFields, query), (sp.zh || "").length, { sp: sp });
-    }));
-    if (q.indexOf("句型") >= 0 || patternHits.length) {
-      addSection(6, patternHits,
-        "<h3 class='sec'>基本句型（" + (gram.sentence_patterns || []).length + "）</h3>",
-        function (h) { return withSearchSnippet(sentencePatternCard(h.sp), h, query); },
-        '<a class="rowlink" href="#/grammar/patterns"><span class="grow"><span class="t">基本句型</span><br><span class="d">喺文法頁第一個區塊，' + (gram.sentence_patterns || []).length + ' 個句型公式連例句同逐詞拆解</span></span>' + ICON_CHEV + "</a>", null, true);
-    }
-
-    var fwHits = [];
-    ((gram.function_words && gram.function_words.groups) || []).forEach(function (gr) {
-      gr.items.forEach(function (fw) {
-        var buildFields = function () { var fields = [[gr.title_zh, "visible"]]
-          .concat(primarySearchFields(fw))
-          .concat([[fw.pos_zh, "visible"], [fw.usage_zh, "note", "用法", false]]);
-        fw.examples.forEach(function (e) { fields = fields.concat(exampleSearchFields(e)); });
-        return fields; };
-        fwHits.push(hitOf(scoreSearchCached(fw, buildFields, query),
-          (fw.zh || "").length, { gr: gr, fw: fw }));
-      });
-    });
-    fwHits = collectSearchHits(fwHits);
-    addSection(7, fwHits,
-      "<h3 class='sec'>實用功能詞（砌句零件）（" + fwHits.length + "）</h3>",
-      function (h) { return withSearchSnippet(functionWordCard(h.fw, h.gr.title_zh), h, query); },
-      '<a class="rowlink" href="#/grammar/function-words"><span class="grow"><span class="t">實用功能詞（砌句零件）</span><br><span class="d">喺文法頁第二個區塊，' + meta.grammarFunctionWordCount + ' 個功能詞逐個教用法位置同例句</span></span>' + ICON_CHEV + "</a>");
-
-    var exHits = collectSearchHits((gram.exercises || []).map(function (ex) {
-      var buildFields = function () { var fields = [[ex.answer_zh, "zh"],
-        [ex.answer_th, "example", "答案", true], [ex.answer_th_m, "example", "答案", true],
-        [ex.answer_rom, "example", "答案", true], [ex.answer_rom_m, "example", "答案", true],
-        [ex.explain_zh, "note", "講解", true]]
-        .concat(wordsSearchFields(ex.words));
-      return fields; };
-      return hitOf(scoreSearchCached(ex, buildFields, query),
-        (ex.answer_zh || "").length, { ex: ex });
-    }));
-    /* 造句練習搜尋：精選題逐張出卡即場砌；動態題抽全站例句，
-       搜句子本身已經搵到，呢度俾入口去造句練習頁就夠，
-       唔好將幾千題塞入搜尋結果。題目用原句中文，唔用
-       prompt_zh 情境包裝（2026-12-28 用戶投訴）。 */
-    addSection(8, exHits,
-      "<h3 class='sec'>造句練習（精選題 " + exHits.length + "）</h3>",
-      function (h) { return withSearchSnippet(exerciseHtml(seedExerciseItem(h.ex), exerciseKey(h.ex)), h, query); },
-      '<a class="rowlink" href="#/practice/exercises"><span class="grow"><span class="t">造句練習</span><br><span class="d">抽全站句子同例句出題，由短到長，撳「換一題」即抽新句</span></span>' + ICON_CHEV + "</a>");
-
-    var slangHits = collectSearchHits((extras.slang.entries || []).map(function (e) {
-      var buildFields = function () { var fields = primarySearchFields(e)
-        .concat([[e.literal_zh, "note", "字面／由來", false],
-          [e.usage_zh, "note", "幾時用", false],
-          [e.warning_zh, "note", "注意", false],
-          [e.note_zh, "note", "備註", true]])
-        .concat(wordsSearchFields(e.words))
-        .concat(exampleSearchFields(e.example));
-      return fields; };
-      return hitOf(scoreSearchCached(e, buildFields, query), (e.zh || "").length, { e: e });
-    }));
-    addSection(9, slangHits,
-      "<h3 class='sec'>俚語（" + slangHits.length + "）</h3>",
-      function (h) { return withSearchSnippet(slangCard(h.e), h, query); });
-
-    var songVocabHits = [], songLineHits = [];
-    (extras.songs.songs || []).forEach(function (song) {
-      (song.vocab || []).forEach(function (v) {
-        var buildFields = function () { var fields = [[song.title, "visible"]]
-          .concat(primarySearchFields(v))
-          .concat(exampleSearchFields(v.example));
-        return fields; };
-        songVocabHits.push(hitOf(scoreSearchCached(v, buildFields, query),
-          (v.zh || "").length, { song: song, v: v }));
-      });
-      (song.chorus_lines || []).concat(song.lines || []).forEach(function (l) {
-        var buildFields = function () { var fields = [[song.title, "visible"]]
-          .concat(primarySearchFields(l))
-          .concat(wordsSearchFields(l.words));
-        return fields; };
-        songLineHits.push(hitOf(scoreSearchCached(l, buildFields, query),
-          (l.zh || "").length, { song: song, l: l }));
-      });
-    });
-    songVocabHits = collectSearchHits(songVocabHits);
-    songLineHits = collectSearchHits(songLineHits);
-    if (songVocabHits.length || songLineHits.length) {
-      songVocabHits.forEach(function (h) { h.songKind = "vocab"; });
-      songLineHits.forEach(function (h) { h.songKind = "line"; });
-      addSection(10, songVocabHits.concat(songLineHits),
-        "<h3 class='sec'>歌曲學泰文（" + (songVocabHits.length + songLineHits.length) + "）</h3>",
-        function (h) {
-          return h.songKind === "vocab"
-            ? withSearchSnippet(favSongVocabCard(h.song, h.v), h, query)
-            : withSearchSnippet(favSongLineCard(h.song, h.l), h, query);
-        }, "",
-        Math.min(songVocabHits.length ? songVocabHits[0].score : Infinity,
-          songLineHits.length ? songLineHits[0].score : Infinity));
-    }
-
-    var appHits = collectSearchHits(((extras.appendix && extras.appendix.sections) || []).map(function (sec) {
-      var buildFields = function () { var fields = [[sec.title_zh, "visible"], [sec.pattern_zh, "visible"],
-        [sec.rule_zh, "note", "講解", true], [sec.vs_chinese_zh, "note", "講解", true],
-        [sec.note_zh, "note", "備註", true]];
-      (sec.examples || []).forEach(function (e) { fields = fields.concat(exampleSearchFields(e)); });
-      (sec.tables || []).forEach(function (t) {
-        /* 速查表標題喺搜尋結果卡面冇顯示，同 when_zh 一樣要標
-           hidden 出摘要，唔好標 visible 令張卡睇落唔關事。 */
-        fields.push([t.title_zh, "note", "速查表", true]);
-        (t.rows || []).forEach(function (r) {
-          r.forEach(function (cell) { fields.push([cell, "note", "速查表", true]); });
-        });
-      });
-      return fields; };
-      return hitOf(scoreSearchCached(sec, buildFields, query),
-        (sec.title_zh || "").length, { sec: sec });
-    }));
-    addSection(11, appHits,
-      "<h3 class='sec'>發音同附錄（" + appHits.length + "）</h3>",
-      function (h) {
-        return '<a class="rowlink" href="#/appendix"><span class="grow"><span class="t">' +
-          esc(h.sec.title_zh) + '</span><br><span class="d">' + esc(h.sec.pattern_zh) + "</span>" +
-          searchSnippetInline(h, query) + "</span>" + ICON_CHEV + "</a>";
-      });
-
-    var quizHits = collectSearchHits((extras.quiz.questions || []).map(function (qq) {
-      var buildFields = function () { var fields = [[qq.question_zh, "example", "測驗題", true],
-        [qq.explain_zh, "note", "講解", true]];
-      qq.options.forEach(function (o) {
-        fields.push([o.zh, "example", "選項", true], [o.th, "example", "選項", true],
-          [o.rom, "example", "選項", true]);
-      });
-      return fields; };
-      return hitOf(scoreSearchCached(qq, buildFields, query),
-        (qq.question_zh || "").length, { qq: qq });
-    }));
-    if (quizHits.length) {
-      addSection(12, [], "<h3 class='sec'>詞彙測驗（" + quizHits.length + "）</h3>", null,
-        '<a class="rowlink" href="#/practice/quiz"><span class="grow"><span class="t">去做測驗</span><br><span class="d">有 ' +
-        quizHits.length + " 題同你搜尋嘅嘢有關</span>" +
-        searchSnippetInline(quizHits[0], query) +
-        "</span>" + ICON_CHEV + "</a>", quizHits[0].score, true);
-    }
-
-    /* 練習入口：搜「遊戲／配對／聽音／聽寫／練習」要搵得到
-       十四項各自一頁（由易到難同練習列表同一次序），
-       唔好有功能但搜尋唔到（同測驗入口同一做法）。 */
-    if (/遊戲|配對|聽音|聽寫|練習|錯題|溫習|SRS|srs|間隔|到期|詞彙溫習|情景對話|填空|價錢|數字|點餐|落單|每日|挑戰|跟讀|錄音|聲調|辨音|讀音練習|弱項|學習進度/.test(qRaw)) {
-      var practiceRows = [
-        ["#/practice/review", "今日溫習", "先溫到期錯題同詞彙（學咗嘅詞隔 1、3、7、14 日再溫，每日上限 20 題），再每日抽 10 句未學／未熟嘅句子出嚟練"],
-        ["#/", "弱項分析＋學習進度", "主頁面板：邊個分類錯得最多、邊項練習最弱、學習路線去到第幾步，撳入去直接練"],
-        ["#/practice/mistakes", "錯題本", "全部練習答錯嘅詞同句，隔 1、3、7、14 日再溫"],
-        ["#/practice/daily", "每日小挑戰", "今日 10 題混合練習，由易到難，連續日數"],
-        ["#/practice/match", "認詞配對", "將中文同拼音配返一對，作答前唔顯示答案"],
-        ["#/practice/listen", "聽音揀意思", "聽泰文讀音，揀返啱嘅中文意思"],
-        ["#/practice/tone", "聲調辨音", "同一個音聲調唔同意思就唔同，先聽熟一對再分辨"],
-        ["#/practice/price", "數字價錢", "聽價錢揀金額，睇金額揀拼音"],
-        ["#/practice/quiz", "詞彙測驗", "睇中文揀泰文，即時批改"],
-        ["#/practice/fill", "填空功能詞", "睇中文，將功能詞填返入句"],
-        ["#/practice/exercises", "造句練習", "睇中文，撳詞牌按泰文語序砌句"],
-        ["#/practice/scenario", "情景對話", "對方問，你揀啱嘅回覆"],
-        ["#/practice/order", "點餐模擬", "一步步砌成個 order，最後成句讀出嚟"],
-        ["#/practice/shadow", "跟讀錄音", "聽原句，錄低自己讀，A/B 對比"],
-        ["#/practice/dict", "聽寫拼音", "聽泰文讀音，揀或者打返羅馬拼音"]
-      ].map(function (r) {
-        return '<a class="rowlink" href="' + r[0] + '"' + (r[0] === "#/" ? " data-search-home" : "") +
-          '><span class="grow"><span class="t">' + r[1] +
-          '</span><br><span class="d">' + r[2] + "</span></span>" + ICON_CHEV + "</a>";
-      }).join("");
-      addSection(13, [], "<h3 class='sec'>練習</h3>", null, practiceRows, 1, true);
-    }
-
     sections.sort(function (a, b) {
       return (Math.floor(a.best) - Math.floor(b.best)) || (a.order - b.order);
     });
@@ -975,7 +729,7 @@ function runSearch(qRaw, meta) {
       budget -= sec.shown;
       return html;
     }).join("");
-    box.innerHTML = out || '<p class="search-empty" role="status"><span class="search-empty-icon" aria-hidden="true">!</span><span>搵唔到「' + esc(qRaw) + "」，試下用中文意思、泰文或者拼音（唔使打聲調符號）。</span></p>";
+    box.innerHTML = out || '<p class="search-empty" role="status"><span class="search-empty-icon" aria-hidden="true">!</span><span>搵唔到詞語「' + esc(qRaw) + "」（搜尋只搜詞語），試下用中文意思、泰文或者拼音（唔使打聲調符號）。</span></p>";
     box.scrollIntoView({ block: "start", behavior: smoothBehavior() });
   }).catch(function (e) { if (seq === searchSeq) loadError(e); });
 }
