@@ -217,7 +217,10 @@ function audit() {
   DATA_FILES.forEach((file) => {
     walk(readJSON(file), (o) => {
       Object.keys(o).forEach((field) => {
-        if (/_zh$/.test(field) && typeof o[field] === "string") {
+        /* 2026-12-29：zh／zh_m／cn 都係搜尋索引欄，唔查埋
+           會將拖把／晾衣架呢啲淨係喺 zh 出現嘅譯法誤報死同義。 */
+        if ((/_zh$/.test(field) || field === "zh" || field === "zh_m" || field === "cn") &&
+            typeof o[field] === "string") {
           zhText += o[field] + "\n";
         }
       });
