@@ -286,6 +286,17 @@ function audit() {
   } catch (e) {
     problems.push("manifest 讀唔到：" + e.message);
   }
+  /* index.html 同 sw.js 引嘅本地檔案要真係存在（2026-12-29 CI
+     第一次跑先發現 manifest 引三個 repo 冇嘅 PNG icon，本地
+     有舊檔所以一直冇爆）。 */
+  const localRefs = new Set();
+  Array.from((indexHtml + swSrc).matchAll(/assets\/[\w./-]+\.(?:png|svg|css|json|webmanifest|js)(?![\w])/g))
+    .forEach((m) => localRefs.add(m[0]));
+  localRefs.forEach((ref) => {
+    if (!fs.existsSync(path.join(ROOT, ref))) {
+      problems.push("引用嘅本地檔案唔存在：" + ref);
+    }
+  });
   const allSrc = indexHtml + swSrc + jsFiles.map((f) =>
     fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8")).join("\n");
   ["gtag", "google-analytics", "pushManager", "Notification.requestPermission"]

@@ -9,6 +9,7 @@
 
 ### Changed（更改）
 
+- Icon 統一用 `icon.svg`：移除 manifest、index 同 service worker 入面指向唔存在 PNG 檔嘅引用；audit 加查引用嘅本地檔案存在。
 - 錯誤邊界：render 出錯、資料載入失敗出友善畫面（重新載入／返回主頁）唔白屏；localStorage 空間滿第一次失敗即出提示，進度今次開住仲喺記憶體。
 - JSDoc 型別註解加喺核心函數（搜尋、備份、SRS、出題、朗讀按鈕）；CSS 間距同圓角集中做變數（--space-*、--radius-*），顏色本來已經係變數。行為同外觀不變。
 - 效能預算同無障礙自動掃入 audit：首屏 gzip、資料檔同單檔大小上限超標警告；lang、img alt、focus、reduced-motion、淺/深色對比度自動查。INP/CLS 同 screen reader 要真機，唔喺自動掃範圍。
