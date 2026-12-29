@@ -7,6 +7,10 @@
 
 ### Changed（更改）
 
+- Release 打包改自動：每次 push main 自動生成純淨 zip
+  更新固定 latest release，舊 zip 直接覆寫唔累積；
+  大版本先手動開新 release 保留。
+
 - 清理無用檔案同文件，網站以 learnthai2.ccwu.cc 為準。
 
 - 搜尋收窄做只搜詞語：主頁搜尋淨係出詞庫

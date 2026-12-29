@@ -990,10 +990,14 @@ favourites → app），二十份都係
   「分類」標籤字，下拉全闊同難度格仔
   左右邊對齊，用途靠 `aria-label` 同選項文字講明，
   唔好加返標籤搞到唔對齊。
-- **Release workflow**（`.github/workflows/release.yml`，
-  2026-12-28 ）：唔好次次 push 就出新 tag。只喺
-  手動 `workflow_dispatch`（輸入版本號、只限 main）或者推
-  `v*` 大更新 tag 先觸發。zip 淨運行檔（`index.html`、
+- **Release workflow**（`.github/workflows/release.yml`）：
+  每次 push `main` 自動打包 zip，更新固定 `latest`
+  release（同名 asset `--clobber` 覆寫、其他舊 asset
+  刪走、tag 移到最新 commit、標 prerelease 唔搶正式
+  版本 Latest 位），唔累積舊檔，唔出新 tag。大版本
+  先開新 release 保留唔刪：手動 `workflow_dispatch`
+  輸入版本號（只限 main；留空＝更新 latest）或者推
+  `v*` tag。zip 淨運行檔（`index.html`、
   `assets/`、`sw.js`），排除所有 `.md`、`audits/`、`tools/`、
   `.github/`、`.harness`、sync record、機密／`.env`；
   workflow 入面有清單驗證，唔乾淨就停低唔出 release。
