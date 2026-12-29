@@ -105,7 +105,13 @@ var SEARCH_SYNONYMS = [
   ["風筒", "吹風機"], ["車厘子", "櫻桃"], ["找續", "找零"],
   ["今朝", "今天早上"], ["雲吞", "餛飩"], ["電郵", "電子郵件"],
   ["出糧", "發工資"], ["唞氣", "呼吸"], ["面珠", "臉頰"],
-  ["傳相", "傳照片"], ["厚面皮", "厚臉皮"], ["豬肉碎", "豬肉末"]
+  ["傳相", "傳照片"], ["厚面皮", "厚臉皮"], ["豬肉碎", "豬肉末"],
+  /* 第六批逐對 check 掃清後補搜尋入口。 */
+  ["沙冰", "冰沙"], ["梳打水", "蘇打水"], ["烚蛋", "水煮蛋"],
+  ["恤衫", "襯衫"], ["熱情果", "百香果"], ["青瓜", "黃瓜"],
+  ["紅蘿蔔", "胡蘿蔔"], ["蠔餅", "牡蠣煎餅"], ["椰青水", "椰子水"],
+  ["打錶", "開計價器"], ["收工", "下班"], ["曱甴", "蟑螂"],
+  ["手提電腦", "筆記型電腦"], ["醫生紙", "醫生證明"], ["散銀", "零錢"]
 ];
 function makeSearchQuery(qRaw) {
   var q = normQ(qRaw);
@@ -255,23 +261,6 @@ function primarySearchFields(item) {
     [item.zh, "zh"], [item.th, "throm"], [item.th_m, "throm"],
     [item.rom, "throm"], [item.rom_m, "throm"]
   ];
-}
-function wordsSearchFields(words) {
-  var out = [];
-  (words || []).forEach(function (w) {
-      out.push([w.zh, "breakdown", "拆詞", true], [w.zh_m, "breakdown", "拆詞", true],
-        [w.th, "breakdown", "拆詞", true], [w.th_m, "breakdown", "拆詞", true],
-        [w.rom, "breakdown", "拆詞", true], [w.rom_m, "breakdown", "拆詞", true]);
-    });
-  return out;
-}
-function exampleSearchFields(ex) {
-  if (!ex) return [];
-  return [
-    [ex.zh, "example", "例句", true], [ex.zh_m, "example", "例句", true],
-    [ex.th, "example", "例句", true], [ex.th_m, "example", "例句", true],
-    [ex.rom, "example", "例句", true], [ex.rom_m, "example", "例句", true]
-  ].concat(wordsSearchFields(ex.words || ex.breakdown));
 }
 /* hits：[{score, snipLabel, snipText, len, idx, …}]。
    有真結果（主翻譯／泰文拼音／例句／可見欄）嗰陣，淨係
@@ -712,11 +701,10 @@ function runSearch(qRaw, meta) {
     var wordHits = [];
     bank.groups.forEach(function (g) {
       g.words.forEach(function (w) {
-        var buildFields = function () { var fields = primarySearchFields(w)
-          .concat([[w.pos_zh, "visible"]])
-          .concat(exampleSearchFields(w.example))
-          .concat([[w.note_zh, "note", "備註", true]]);
-        return fields; };
+        /* 搜尋只用詞條本身（泰文／拼音／中文意思＋同義詞）：
+           例句、拆解卡、備註唔做索引（2026-12-29 用戶要求，
+           唔好因為例句有嗰個字就出嗰張卡）。 */
+        var buildFields = function () { return primarySearchFields(w); };
         wordHits.push(hitOf(scoreSearchCached(w, buildFields, query), (w.zh || "").length, { g: g, w: w }));
       });
     });
@@ -728,9 +716,7 @@ function runSearch(qRaw, meta) {
     var catVocabHits = [];
     data.categories.forEach(function (c) {
       (c.vocab || []).forEach(function (v) {
-        var buildFields = function () { var fields = primarySearchFields(v)
-          .concat([[v.example_zh, "example", "例句", false], [v.note_zh, "note", "備註", true]]);
-        return fields; };
+        var buildFields = function () { return primarySearchFields(v); };
         catVocabHits.push(hitOf(scoreSearchCached(v, buildFields, query), (v.zh || "").length, { c: c, v: v }));
       });
     });

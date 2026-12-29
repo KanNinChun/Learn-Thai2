@@ -741,15 +741,17 @@ document.addEventListener("click", function (ev) {
      收藏咗嘅嘢去咗邊；取消收藏／取消學咗係移除動作，用紅色
      警示 toast（2026-12-28 用戶要求，相似動作同理）；存唔到
      （私密模式／封鎖網站資料）要即刻警告，唔好等佢閂咗再開
-     先發現唔見晒。標記學咗唔出 toast，掣本身變「✓ 學咗」
-     已經夠清楚，唔好每次都彈。 */
+     先發現唔見晒。標記學咗出青綠成功 toast（2026-12-29
+     用戶報 bug：取消有、標記冇，唔對稱；之前刻意唔彈嘅
+     決定作廢）。 */
   if (Store.saveFailed()) {
     toast({ type: "error", title: "儲存唔到", detail: "瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）。今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。" });
   } else if (kind === "fp" || kind === "fw" || kind === "fx") {
     if (on) toast({ type: "success", title: "已收藏 ★", detail: "喺選單「我嘅收藏」睇返", ms: 2200 });
     else toast({ type: "error", title: "已取消收藏", detail: "呢項已經喺「我嘅收藏」移除", ms: 2200 });
-  } else if (!on && (kind === "lp" || kind === "lw")) {
-    toast({ type: "error", title: "已取消學咗", detail: "呢項唔再計入學咗進度", ms: 2200 });
+  } else if (kind === "lp" || kind === "lw") {
+    if (on) toast({ type: "success", title: "已標記學咗 ✓", detail: kind === "lw" ? "呢個詞入咗詞彙溫習池，聽日到期溫" : "呢句計入學咗進度", ms: 2200 });
+    else toast({ type: "error", title: "已取消學咗", detail: "呢項唔再計入學咗進度", ms: 2200 });
   }
 });
 function dialogueHtml(dlg, withSpeak) {
