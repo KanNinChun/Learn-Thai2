@@ -346,6 +346,17 @@ favourites → app），二十份都係
   `example_zh` 例句對照保留「泰文 = 中文」格式。
   中文語序跟中文，唔跟泰文直譯（正在放動詞前面）。
   `tools/validate-data.js` 把關。
+- **中文說明欄位同 meta 同步**（2026-12-29 全站中文欄位
+  逐個手讀第二批）：說明欄位（`note_zh`／`explain_zh`／
+  `usage_zh`／`rule_zh`／`when_zh` 等）係俾用戶睇，唔准
+  寫維護實作指示；拼音相鄰唔重複（`mǎa mǎa` 嗰類，
+  連字號疊詞 `bao-bao` 合法）；泰文唔黐住拼音寫半截
+  （完整泰文或者完整拼音）；已知錯法「唔有空」唔准
+  再入（冇空先啱）。`meta.json` 分類 `title_zh`／`desc_zh`
+  同情景 `title_zh`／`setting_zh` 要同 `data.json`／
+  `scenarios.json` 原文一致，改 source 要同步 meta。
+  全部 `tools/validate-data.js` 把關。手讀進度同下一批
+  起點見 `audits/CONTENT-CHECK-LEDGER.md`。
 - **「一起」統一教法**：
   ด้วยกัน `dûai-gan` 係「一齊、一起」完整講法，口語常淨講
   กัน `gan`；邊個做主詞，另一個要括號俾埋

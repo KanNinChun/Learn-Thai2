@@ -1415,6 +1415,60 @@ const ROM_EXCEPTIONS = {
   }
 }
 
+/* ---------- meta 標題／描述同步（2026-12-29 全站中文欄位 audit） ----------
+   meta.json 係首屏鏡像，分類 title_zh／desc_zh 同情景
+   title_zh／setting_zh 要同 data.json／scenarios.json 原文一致，
+   唔可以一邊改咗普通中文、另一邊仲係舊講法（曾經漂移 14 處：
+   甜品檔／甜點檔、搭的士／搭出租車、一日遊／一天遊等）。 */
+{
+  M.categories.forEach((mc, i) => {
+    const dc = D.categories[i];
+    if (!dc) return;
+    for (const k of ["title_zh", "desc_zh"]) {
+      if (mc[k] !== dc[k]) bad("meta：分類 " + mc.id + " " + k + "「" + mc[k] + "」同 data.json「" + dc[k] + "」唔一致，要同步");
+    }
+  });
+  M.scenarios.forEach((ms, i) => {
+    const ss = S.scenarios[i];
+    if (!ss) return;
+    for (const k of ["title_zh", "setting_zh"]) {
+      if (ms[k] !== ss[k]) bad("meta：情景 " + ms.id + " " + k + "「" + ms[k] + "」同 scenarios.json「" + ss[k] + "」唔一致，要同步");
+    }
+  });
+}
+
+/* ---------- 中文說明欄位守衛（2026-12-29 全站中文欄位 audit） ----------
+   說明欄位（note_zh／explain_zh／usage_zh／rule_zh／when_zh 等）
+   逐個手讀捉到嘅成類問題，機械守衛防再犯：
+   1. 拼音相鄰重複（mǎa mǎa、mâi-bpen-rai mâi bpen rai 嗰類，
+      括號重複已有上面嗰節把關，呢度捉括號外相鄰重複；
+      連字號疊詞 bao-bao／yen-yen 係合法，唔捉）
+   2. 泰文黐住拼音（มีความsùk 嗰類半泰半拼音）
+   3. 實作說明外露（usage_zh 寫俾維護者嘅實作指示，唔係俾用戶睇）
+   4. 「唔有空」錯法（冇空先啱，曾經全站 18 處） */
+{
+  const EXPLAIN_FIELDS = new Set(["note_zh", "explain_zh", "usage_zh", "rule_zh",
+    "vs_chinese_zh", "when_zh", "desc_zh", "setting_zh", "body_zh", "pattern_zh",
+    "intro_zh", "literal_zh", "warning_zh", "example_zh"]);
+  const DUP_ROM = /\b([a-z][a-z\-]*[àáâèéêìíòóôùúûýǎǐǒǔ][a-z\-]*)\s+\1\b/;
+  const THAI_ROM_MIX = /[ก-๙][a-z]+[àáâèéêìíòóôùúûýǎǐǒǔ]/;
+  const IMPL_LEAK = /網站實作|templates|th_male|th_female|rom_male|rom_female|fillTemplate/;
+  const scanExplain = (x, where) => {
+    if (Array.isArray(x)) return x.forEach((v, i) => scanExplain(v, where + "[" + i + "]"));
+    if (!x || typeof x !== "object") return;
+    for (const [k, v] of Object.entries(x)) {
+      if (typeof v === "string" && EXPLAIN_FIELDS.has(k)) {
+        const dup = v.match(DUP_ROM);
+        if (dup) bad(where + "." + k + "：說明拼音相鄰重複「" + dup[0] + "」，拼音出現一次就得：" + v.slice(0, 60));
+        if (THAI_ROM_MIX.test(v)) bad(where + "." + k + "：泰文黐住拼音，要寫完整泰文或者完整拼音：" + v.slice(0, 60));
+        if (IMPL_LEAK.test(v)) bad(where + "." + k + "：實作說明外露，說明欄位係俾用戶睇，唔好寫維護指示：" + v.slice(0, 60));
+        if (v.includes("唔有空")) bad(where + "." + k + "：「唔有空」係錯法，冇空先啱：" + v.slice(0, 60));
+      } else scanExplain(v, where + "." + k);
+    }
+  };
+  scanExplain([D, V, S, G, E], "data");
+}
+
 /* ---------- 總結 ---------- */
 console.log("驗證範圍：句子 " + phraseCount + "、詞庫詞 " + vocabCount + "、分類詞 " + catVocabCount + "、情景答案 " + answerCount + "、id 共 " + ids.size + " 個");
 if (problems.length) {
