@@ -40,6 +40,7 @@
    冇通知、冇 push（用戶唔要 unsolicited 訊息）。
    ================================================================ */
 var dailyState = null;
+/** @param {string} seedStr 種子（日期） @returns {function(): number} 0–1 確定性隨機 */
 function dailyRng(seedStr) {
   var h = 2166136261;
   for (var i = 0; i < seedStr.length; i++) {
@@ -106,6 +107,8 @@ function dailyWeakSnapshot() {
     })
     .slice(0, 5);
 }
+/** @param {string} dateStr 本地日期 YYYY-MM-DD @param {Array=} weakCats 弱項快照
+ *  @returns {Array<Object>} 今日固定 10 題 */
 function dailyBuildQuestions(dateStr, weakCats) {
   var rng = dailyRng("daily:" + dateStr);
   var used = {};

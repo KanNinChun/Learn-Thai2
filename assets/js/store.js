@@ -28,6 +28,7 @@ window.addEventListener("error", function () {
 });
 
 /* ---------- 小工具 ---------- */
+/** @param {*} s @returns {string} HTML escape 後嘅文字 */
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -36,6 +37,7 @@ function esc(s) {
 /* 全站 HTML 寫入統一經呢度：所有動態文字入 HTML 前必須 esc()，
    資料係同源 assets/data/*.json，備份匯入經 validate/sane 清洗，
    用戶輸入（搜尋字、產生器名字）顯示前 esc() 或 textContent。 */
+/** 全站 HTML 寫入入口。@param {Element} el @param {string} html 已 esc() 動態文字嘅 HTML */
 function setHtml(el, html) {
   /* 誤報抑制：動態文字入 HTML 前已 esc()，資料係同源 JSON，
      備份匯入經清洗；抑制指令要獨立一行、正確 query id。 */
@@ -650,6 +652,8 @@ var Store = (function () {
        聽日到期——遊戲答啱過嘅詞全部要溫返，唔係淨係錯嗰啲。
        句子／情景等非詞彙答啱唔入池，冇事發生。
      返 save() 結果，存唔到呼叫方要提示。 */
+  /** @param {string} key 穩定進度 key @param {string} source 出處遊戲 id
+   *  @param {boolean} right 答啱定錯/顯示答案 @returns {boolean} 儲存成功與否 */
   function recordMistake(key, source, right) {
     if (!key) return true;
     if (!data.mb) data.mb = freshMistakes();
@@ -824,6 +828,7 @@ var Store = (function () {
   }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
   /* 備份用：攞一份同現時狀態完全分開嘅副本，唔好俾外面改到 Store 本體 */
+  /** @returns {{progress:Object, prefs:Object}} 備份副本（同本體分開） */
   function snapshot() { return { progress: clone(data), prefs: clone(Prefs) }; }
   function quizDateValue(s) {
     var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || ""));
@@ -850,6 +855,8 @@ var Store = (function () {
      兩份 localStorage 一齊寫，寫唔到就還原返原本內容兼報錯，
      唔可以寫一半先 reload。舊版 v1/v2 key 原封不動合併入嚟，
      data.v 取較舊嗰個，reload 後 migrateProgress 會照舊轉做 v3。 */
+  /** @param {{progress:Object, prefs:Object}} backup 已驗證正規化嘅備份
+   *  @returns {{progress:Object, prefs:Object}} 合併後狀態；寫入失敗 throw，現時進度不變 */
   function importBackup(backup) {
     var incoming = backup.progress;
     var next = clone(data);

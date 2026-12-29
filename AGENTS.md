@@ -1019,6 +1019,7 @@ favourites → app），二十份都係
   唔好加返標籤搞到唔對齊。
 ### 發布同檢查
 
+- **JSDoc 同 CSS 變數**：核心函數（esc/setHtml、搜尋計分、備份/SRS、每日出題、朗讀按鈕）有 JSDoc 型別註解，新核心函數跟住加，唔使 TypeScript。CSS 顏色、間距（--space-xs/sm/md/lg/xl）、圓角（--radius/-sm/-lg/-pill）集中喺 :root 變數，重複值用變數唔散寫；一次性版面數字就地寫。
 - **效能預算同無障礙掃**：`tools/audit.js` 量首屏 gzip（index+css+JS）、meta/data/vocab/scenarios 同單個 JS/CSS 大細，超預算出警告（唔即刻 fail，人手判斷）；無障礙自動掃 lang/viewport、img alt、:focus-visible、prefers-reduced-motion、CSS 變數對比度（淺/深色 >= 4.5:1）。INP/CLS、screen reader 要真機，報告寫明未實測，唔准扮量咗。
 - **自動測試同 CI**：`node --test tools/tests.test.js`（Node 內建，唔加依賴）覆蓋搜尋配對/同義、備份合併、SRS/錯題本排程、每日挑戰種子同干擾項；改呢啲邏輯要跑測試，修 bug 要加回歸測試。CI workflow 暫存 `workflows/ci.yml`（connector 冇 `.github/workflows` 權限，要人手搬），內容係 node --check＋validate-data＋audit.js＋測試，權限淨 contents: read。
 - **Release workflow**（`.github/workflows/release.yml`）：
