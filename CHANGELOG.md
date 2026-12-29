@@ -9,6 +9,7 @@
 
 ### Changed（更改）
 
+- 錯誤邊界：render 出錯、資料載入失敗出友善畫面（重新載入／返回主頁）唔白屏；localStorage 空間滿第一次失敗即出提示，進度今次開住仲喺記憶體。
 - JSDoc 型別註解加喺核心函數（搜尋、備份、SRS、出題、朗讀按鈕）；CSS 間距同圓角集中做變數（--space-*、--radius-*），顏色本來已經係變數。行為同外觀不變。
 - 效能預算同無障礙自動掃入 audit：首屏 gzip、資料檔同單檔大小上限超標警告；lang、img alt、focus、reduced-motion、淺/深色對比度自動查。INP/CLS 同 screen reader 要真機，唔喺自動掃範圍。
 - 自動測試同 CI：搜尋、備份還原、SRS 排程、每日挑戰出題有自動測試（Node 內建，唔加依賴）；CI workflow 暫存 `workflows/ci.yml`，搬去 `.github/workflows/` 後每次 push 自動跑語法、驗證、audit 同測試。
