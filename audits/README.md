@@ -1,5 +1,7 @@
 # Audit 報告索引
 
+文件：[README](../README.md) · [AGENTS](../AGENTS.md) · [CHANGELOG](../CHANGELOG.md) · [Audit 索引](README.md)
+
 保留政策：
 
 - `audits/` 淨留最近 5 份 `AUDIT-*.md`，加本索引同進度表。

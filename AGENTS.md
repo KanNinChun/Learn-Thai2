@@ -1,5 +1,7 @@
 # Building this web artifact
 
+文件：[README](README.md) · [AGENTS](AGENTS.md) · [CHANGELOG](CHANGELOG.md) · [Audit 索引](audits/README.md)
+
 This directory is a web artifact — a lite static page: an `index.html`
 skeleton plus `assets/style.css`, `assets/js/*.js` and data/binary assets
 under `./assets/`, with no server, database,

@@ -1,5 +1,7 @@
 # Audit 2026-12-29 優化三項（audit 減負＋內容逐對 check 第一批＋每日弱項加重）
 
+文件：[README](../README.md) · [AGENTS](../AGENTS.md) · [CHANGELOG](../CHANGELOG.md) · [Audit 索引](README.md)
+
 ## Verdict：部分完整（partial）
 方法：`tools/audit.js` 自動檢查（assign-ids --check＋validate-data＋
 配對/拼音/TTS 模擬/搜尋同義/靜態 UI-PWA/檔案大細掃描）＋

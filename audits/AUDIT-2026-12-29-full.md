@@ -1,5 +1,7 @@
 # Full Audit 2026-12-29
 
+文件：[README](../README.md) · [AGENTS](../AGENTS.md) · [CHANGELOG](../CHANGELOG.md) · [Audit 索引](README.md)
+
 ## Verdict：部分完整（partial）——自動檢查＋靜態 probe 全過，冇真機真撳、冇真出聲
 
 方法：`tools/audit.js`（assign-ids --check＋validate-data＋配對／拼音／TTS 模擬／搜尋同義／靜態 UI-PWA）＋逐項靜態 probe（grep 入口同呼叫點）。翻譯逐對人手讀進度見 `CONTENT-CHECK-LEDGER.md`（13,160／14,248，未讀 1,114，唔聲稱全查）。

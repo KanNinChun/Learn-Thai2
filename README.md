@@ -1,5 +1,7 @@
 # 泰文學習網站
 
+文件：[README](README.md) · [AGENTS](AGENTS.md) · [CHANGELOG](CHANGELOG.md) · [Audit 索引](audits/README.md)
+
 網站：https://learnthai2.ccwu.cc/
 
 零基礎學日常泰文：唔使識讀泰文字，靠拼音＋中文＋朗讀。
