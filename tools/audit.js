@@ -27,6 +27,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const zlib = require("zlib");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
@@ -329,12 +330,89 @@ function audit() {
   if (scatteredMs) problems.push("散寫 toast 秒數 " + scatteredMs +
     " 處，應該用 TOAST_MS 常數");
 
-  /* 7. 檔案大細（效能，量度唔估） */
+  /* 7. 檔案大細＋效能預算（量度唔估；超標出警告唔即刻 fail，
+        俾人手決定係內容增長定係失控。INP/CLS 要真機量，
+        呢度量唔到，報告未實測會寫明。） */
+  const warnings = [];
   const sizes = ["data", "vocab", "scenarios", "grammar", "extras", "meta",
     "registry", "bd-alias"].map((name) => {
     const kb = Math.round(fs.statSync(path.join(DATA_DIR, name + ".json")).size / 1024);
     return name + " " + kb + "KB";
   }).join("、");
+  const PERF_BUDGET = {
+    firstScreenGzipKB: 260,   /* index+css+全部 JS，gzip 後 */
+    metaKB: 40,               /* 首屏唯一資料檔，要保持細 */
+    dataMB: 4.2, vocabMB: 3.2, scenariosMB: 2.6,
+    singleJsKB: 80, cssKB: 60
+  };
+  const firstScreen = ["index.html", "assets/style.css"]
+    .concat(jsFiles.map((f) => "assets/js/" + f))
+    .map((p) => fs.readFileSync(path.join(ROOT, p))).reduce((a, b) => Buffer.concat([a, b]));
+  const firstGzipKB = Math.round(zlib.gzipSync(firstScreen).length / 1024);
+  if (firstGzipKB > PERF_BUDGET.firstScreenGzipKB) {
+    warnings.push("首屏 gzip " + firstGzipKB + "KB 超預算 " + PERF_BUDGET.firstScreenGzipKB + "KB");
+  }
+  const sizeOf = (p) => fs.statSync(path.join(ROOT, p)).size;
+  if (sizeOf("assets/data/meta.json") / 1024 > PERF_BUDGET.metaKB) {
+    warnings.push("meta.json 超預算 " + PERF_BUDGET.metaKB + "KB，首屏會慢");
+  }
+  [["data", PERF_BUDGET.dataMB], ["vocab", PERF_BUDGET.vocabMB],
+   ["scenarios", PERF_BUDGET.scenariosMB]].forEach(([name, mb]) => {
+    const actual = sizeOf("assets/data/" + name + ".json") / 1048576;
+    if (actual > mb) warnings.push(name + ".json " + actual.toFixed(2) + "MB 超預算 " + mb + "MB");
+  });
+  jsFiles.forEach((f) => {
+    const kb = sizeOf("assets/js/" + f) / 1024;
+    if (kb > PERF_BUDGET.singleJsKB) warnings.push(f + " " + Math.round(kb) + "KB 超單檔預算 " + PERF_BUDGET.singleJsKB + "KB，考慮拆檔");
+  });
+  if (sizeOf("assets/style.css") / 1024 > PERF_BUDGET.cssKB) {
+    warnings.push("style.css 超預算 " + PERF_BUDGET.cssKB + "KB");
+  }
+
+  /* 8. 無障礙自動掃（唔加依賴）：lang/viewport、img alt、
+        focus-visible、reduced-motion、CSS 變數對比度（WCAG AA）。
+        Screen reader 真人操作量唔到，未實測寫明。 */
+  if (indexHtml.indexOf('lang="zh-Hant"') < 0) problems.push("index.html 冇 lang=zh-Hant");
+  if (indexHtml.indexOf("viewport") < 0) problems.push("index.html 冇 viewport");
+  const imgNoAlt = (allSrc.match(/<img(?![^>]*\balt=)[^>]*>/g) || []).length;
+  if (imgNoAlt) problems.push("有 " + imgNoAlt + " 個 <img> 冇 alt");
+  if (cssSrc.indexOf(":focus-visible") < 0) problems.push("style.css 冇 :focus-visible 樣式");
+  if (cssSrc.indexOf("prefers-reduced-motion") < 0) problems.push("style.css 冇 prefers-reduced-motion");
+  function cssVars(block) {
+    const vars = {};
+    (block.match(/--[\w-]+:\s*#[0-9a-fA-F]{3,6}/g) || []).forEach((decl) => {
+      const m = /(--[\w-]+):\s*(#[0-9a-fA-F]{3,6})/.exec(decl);
+      vars[m[1]] = m[2];
+    });
+    return vars;
+  }
+  function luminance(hex) {
+    let h = hex.slice(1);
+    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  }
+  function contrast(a, b) {
+    const la = luminance(a), lb = luminance(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  const lightVars = cssVars((cssSrc.match(/:root \{[^}]*\}/) || [""])[0]);
+  const darkBlock = (cssSrc.match(/prefers-color-scheme: dark\) \{[\s\S]*?:root \{([^}]*)\}/) || [])[1] || "";
+  const darkVars = Object.assign({}, lightVars, cssVars(darkBlock));
+  const contrastPairs = [["--text", "--bg"], ["--dim", "--bg"],
+    ["--accent", "--bg"], ["--gold", "--gold-soft"], ["--on-accent", "--accent"]];
+  let contrastChecked = 0;
+  [["淺色", lightVars], ["深色", darkVars]].forEach(([label, vars]) => {
+    contrastPairs.forEach(([fg, bg]) => {
+      if (!vars[fg] || !vars[bg]) return;
+      contrastChecked += 1;
+      const ratio = contrast(vars[fg], vars[bg]);
+      if (ratio < 4.5) {
+        problems.push(label + "對比不足：" + fg + " 對 " + bg + " 得 " + ratio.toFixed(2) + ":1（要 >= 4.5）");
+      }
+    });
+  });
 
   /* ---------- 精簡報告 ---------- */
   lines.push("# Audit " + today + "（tools/audit.js 自動檢查）");
@@ -363,7 +441,9 @@ function audit() {
     "冇 analytics/push、tap highlight 熄、scrollbar 單色、" +
     "確認取消掣標記 " + cancelCount + " 處、分類 bar scrollLeft 保存邏輯存在。");
   lines.push("- Code quality：函數 " + fnNames.length + " 個、死函數 " + deadFns.length + " 個、散寫 toast 秒數 " + scatteredMs + " 處。");
-  lines.push("- 檔案大細：" + sizes + "。");
+  lines.push("- 檔案大細：" + sizes + "；首屏 gzip " + firstGzipKB + "KB（預算 " + PERF_BUDGET.firstScreenGzipKB + "KB）。");
+  lines.push("- 無障礙自動掃：lang/viewport、img alt、focus-visible、reduced-motion、對比度 " + contrastChecked + " 對（淺/深色，WCAG AA >= 4.5:1）。");
+  if (warnings.length) lines.push("- 效能預算警告：" + warnings.join("；") + "。");
   lines.push("");
   lines.push("## 搵到嘅問題（" + problems.length + "）");
   if (problems.length) problems.forEach((p) => lines.push("- " + p));

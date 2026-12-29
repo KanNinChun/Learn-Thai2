@@ -9,6 +9,7 @@
 
 ### Changed（更改）
 
+- 效能預算同無障礙自動掃入 audit：首屏 gzip、資料檔同單檔大小上限超標警告；lang、img alt、focus、reduced-motion、淺/深色對比度自動查。INP/CLS 同 screen reader 要真機，唔喺自動掃範圍。
 - 自動測試同 CI：搜尋、備份還原、SRS 排程、每日挑戰出題有自動測試（Node 內建，唔加依賴）；CI workflow 暫存 `workflows/ci.yml`，搬去 `.github/workflows/` 後每次 push 自動跑語法、驗證、audit 同測試。
 
 - 安全整理：HTML 寫入統一經 setHtml，動態文字入 HTML 前 escape；
