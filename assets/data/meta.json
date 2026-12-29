@@ -12,35 +12,35 @@
   {
    "id": "greetings",
    "title_zh": "打招呼同寒暄",
-   "desc_zh": "曼谷人日常見面、問候同道別最常用嘅友善口語",
+   "desc_zh": "曼谷人日常見面、問候同道別最常用嘅友善口語。",
    "phraseCount": 15,
    "vocabCount": 15
   },
   {
    "id": "self-intro",
    "title_zh": "自我介紹同認識新朋友",
-   "desc_zh": "講自己個名、嚟自邊度同做咩，自然咁識新朋友",
+   "desc_zh": "講自己個名、嚟自邊度同做咩，自然咁識新朋友。",
    "phraseCount": 13,
    "vocabCount": 15
   },
   {
    "id": "daily-chat",
    "title_zh": "日常閒聊",
-   "desc_zh": "同朋友打招呼、傾天氣同今日做了咩嘅自然講法",
+   "desc_zh": "同朋友打招呼、傾天氣同今日做了咩嘅自然講法。",
    "phraseCount": 25,
    "vocabCount": 12
   },
   {
    "id": "feelings",
    "title_zh": "情緒同身體感受",
-   "desc_zh": "講開心、攰、唔舒服同安慰人嘅貼地講法",
+   "desc_zh": "講開心、攰、唔舒服同安慰人嘅貼地講法。",
    "phraseCount": 13,
    "vocabCount": 13
   },
   {
    "id": "time",
    "title_zh": "時間同日期",
-   "desc_zh": "問幾點、約時間、講星期幾嘅本地講法",
+   "desc_zh": "問幾點、約時間、講星期幾嘅本地講法。",
    "phraseCount": 14,
    "vocabCount": 15
   },
@@ -75,7 +75,7 @@
   {
    "id": "transport",
    "title_zh": "交通問路",
-   "desc_zh": "搭的士、問路、講方向，喺曼谷出入最常用嘅句子。",
+   "desc_zh": "搭出租車、問路、講方向，喺曼谷出入最常用嘅句子。",
    "phraseCount": 20,
    "vocabCount": 16
   },
@@ -187,7 +187,7 @@
   {
    "id": "travel-transport",
    "title_zh": "旅行交通",
-   "desc_zh": "搭的士、買飛、問路必備句，全部禮貌本地講法。",
+   "desc_zh": "搭出租車、買飛、問路必備句，全部禮貌本地講法。",
    "phraseCount": 18,
    "vocabCount": 15
   },
@@ -476,7 +476,7 @@
   {
    "id": "noodle-shop",
    "title_zh": "麵檔點麵",
-   "setting_zh": "喺泰式麵檔點粉麵，店員會逐樣問：要咩粉麵、湯定撈、加唔加芽菜、辣不辣、普通定大份、加唔加肉丸、堂食定打包。",
+   "setting_zh": "喺泰式麵檔點麵條，店員會逐樣問：要咩麵條、湯定撈、加唔加芽菜、辣不辣、普通定大份、加唔加肉丸、堂食定打包。",
    "exchangeCount": 7,
    "answerCount": 20
   },
@@ -490,7 +490,7 @@
   {
    "id": "restaurant",
    "title_zh": "餐廳食飯",
-   "setting_zh": "入餐廳食飯，由入座到埋單：店員會問幾位、有冇訂位、飲咩、有冇食物敏感、好唔好味、要唔要甜品、點俾錢。",
+   "setting_zh": "入餐廳食飯，由入座到埋單：店員會問幾位、有冇訂位、飲咩、有冇食物敏感、好唔好味、要唔要甜點、點俾錢。",
    "exchangeCount": 7,
    "answerCount": 24
   },
@@ -517,15 +517,15 @@
   },
   {
    "id": "dessert-shop",
-   "title_zh": "甜品檔",
-   "setting_zh": "喺泰式甜品檔點甜品，店員會問要邊款、加唔加椰奶、甜度、要幾多碗、堂食定裝袋、加唔加冰。",
+   "title_zh": "甜點檔",
+   "setting_zh": "喺泰式甜點檔點甜點，店員會問要邊款、加唔加椰奶、甜度、要幾多碗、堂食定裝袋、加唔加冰。",
    "exchangeCount": 6,
    "answerCount": 18
   },
   {
    "id": "taxi",
-   "title_zh": "搭的士／Grab",
-   "setting_zh": "喺街截的士或者用 Grab，司機問你去邊、開唔開錶、行唔行高速公路。",
+   "title_zh": "搭出租車／Grab",
+   "setting_zh": "喺街截出租車或者用 Grab，司機問你去邊、開唔開計價器、行唔行高速公路。",
    "exchangeCount": 6,
    "answerCount": 19
   },
@@ -566,8 +566,8 @@
   },
   {
    "id": "tour-ticket",
-   "title_zh": "觀光門票／一日遊",
-   "setting_zh": "買景點門票或者報一日遊，職員問人數、包唔包餐、幾點出發。",
+   "title_zh": "觀光門票／一天遊",
+   "setting_zh": "買景點門票或者報一天遊，職員問人數、包唔包餐、幾點出發。",
    "exchangeCount": 6,
    "answerCount": 18
   },
@@ -609,7 +609,7 @@
   {
    "id": "directions-asking",
    "title_zh": "問路",
-   "setting_zh": "喺街度問本地人點去，重點係聽得明佢點指路：轉左轉右、直行、過橋呢啲指示。",
+   "setting_zh": "喺街度問本地人點去，重點係聽得明佢點指路：向左轉向右轉、直行、過橋呢啲指示。",
    "exchangeCount": 6,
    "answerCount": 18
   },
@@ -665,7 +665,7 @@
   {
    "id": "dinner-invite",
    "title_zh": "約食飯",
-   "setting_zh": "點樣開口約食飯、佢應承點跟進、佢話唔有空點大方回應、埋單同跟進訊息點講先得體。",
+   "setting_zh": "點樣開口約食飯、佢應承點跟進、佢話冇空點大方回應、埋單同跟進訊息點講先得體。",
    "exchangeCount": 7,
    "answerCount": 21
   },
@@ -685,8 +685,8 @@
   },
   {
    "id": "day-trip-together",
-   "title_zh": "一齊去玩一日",
-   "setting_zh": "週末約佢去一日遊，安排交通、休息同影相。",
+   "title_zh": "一齊去玩一天",
+   "setting_zh": "週末約佢去一天遊，安排交通、休息同影相。",
    "exchangeCount": 6,
    "answerCount": 12
   },
@@ -735,7 +735,7 @@
   {
    "id": "bank-account",
    "title_zh": "銀行開戶同辦卡",
-   "setting_zh": "你去銀行開戶口，職員會問你要護照同工作證、想開咩戶口、第一次存幾多錢、要唔要順便辦卡，仲會問你有冇泰國電話號碼。提提你：泰國銀行對外國人開戶要求好嚴，淨係旅遊簽證多數開唔到，職員拒絕都唔使驚，禮貌多謝就得。",
+   "setting_zh": "你去銀行開銀行帳戶，職員會問你要護照同工作證、想開咩戶口、第一次存幾多錢、要唔要順便辦卡，仲會問你有冇泰國電話號碼。提提你：泰國銀行對外國人開戶要求好嚴，淨係旅遊簽證多數開唔到，職員拒絕都唔使驚，禮貌多謝就得。",
    "exchangeCount": 5,
    "answerCount": 15
   },

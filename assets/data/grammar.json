@@ -1071,7 +1071,7 @@
       "rom": "rǒe",
       "zh": "真的？",
       "pos_zh": "句尾",
-      "usage_zh": "句尾加rǒo＝真㗎？表示驚訝或者想確認，傾偈成日聽到。",
+      "usage_zh": "句尾加rǒe＝真㗎？表示驚訝或者想確認，傾偈成日聽到。",
       "examples": [
        {
         "th": "จริงเหรอ",
@@ -3973,7 +3973,7 @@
   },
   {
    "id": "listening-numbers",
-   "title_zh": "聽數字同價錢：點聽得明人地報價",
+   "title_zh": "聽數字同價錢：點聽得明人哋報價",
    "rule_zh": "泰文數字：róoi（一百）、phan（一千）、mùuen（一萬）、sǎaen（十萬）。聽價錢要分清 sìi-sìp hâa（45）同 sìi-róoi-hâa-sìp（450）：有 róoi 先係百位。電話號碼逐個數字讀，0 讀 sǔun。時間：gìi moong（幾點），半點 khrûeng。問價用 thâo-rài，聽答案捉住數字加單位 bàat。",
    "pattern_zh": "數字：sìp（十）róoi（百）phan（千）mùuen（萬）sǎaen（十萬）",
    "examples": [
