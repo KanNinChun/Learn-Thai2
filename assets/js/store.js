@@ -37,7 +37,9 @@ function esc(s) {
    資料係同源 assets/data/*.json，備份匯入經 validate/sane 清洗，
    用戶輸入（搜尋字、產生器名字）顯示前 esc() 或 textContent。 */
 function setHtml(el, html) {
-  // codeql[js/xss-through-dom] dynamic text is esc()-escaped before interpolation; data is same-origin
+  /* 誤報抑制：動態文字入 HTML 前已 esc()，資料係同源 JSON，
+     備份匯入經清洗；抑制指令要獨立一行、正確 query id。 */
+  // codeql[js/xss]
   el.innerHTML = html;
 }
 function $(sel, el) { return (el || document).querySelector(sel); }
@@ -976,16 +978,27 @@ var Store = (function () {
     try {
       oldProgress = window.localStorage.getItem(PKEY); hadProgress = oldProgress !== null;
       oldPrefs = window.localStorage.getItem(SKEY); hadPrefs = oldPrefs !== null;
-      // codeql[js/clear-text-storage-of-sensitive-data] learning progress only (learned/favourites/scores), no credentials or personal data
+      /* 誤報抑制：只存學習進度（學咗／收藏／成績），
+         冇密碼、憑證或個人資料。 */
+      // codeql[js/clear-text-storage-of-sensitive-data]
       window.localStorage.setItem(PKEY, JSON.stringify(next));
-      // codeql[js/clear-text-storage-of-sensitive-data] UI preferences only (gender/Thai toggle/speed)
+      /* 誤報抑制：只存介面設定（男女聲／顯示泰文／速度）。 */
+      // codeql[js/clear-text-storage-of-sensitive-data]
       window.localStorage.setItem(SKEY, JSON.stringify(nextPrefs));
     } catch (e) {
       try {
-        if (hadProgress) window.localStorage.setItem(PKEY, oldProgress); else window.localStorage.removeItem(PKEY);
+        if (hadProgress) {
+          /* 誤報抑制：還原原本嘅學習進度，內容同上。 */
+          // codeql[js/clear-text-storage-of-sensitive-data]
+          window.localStorage.setItem(PKEY, oldProgress);
+        } else window.localStorage.removeItem(PKEY);
       } catch (ignore1) {}
       try {
-        if (hadPrefs) window.localStorage.setItem(SKEY, oldPrefs); else window.localStorage.removeItem(SKEY);
+        if (hadPrefs) {
+          /* 誤報抑制：還原原本嘅介面設定，內容同上。 */
+          // codeql[js/clear-text-storage-of-sensitive-data]
+          window.localStorage.setItem(SKEY, oldPrefs);
+        } else window.localStorage.removeItem(SKEY);
       } catch (ignore2) {}
       throw new Error("瀏覽器唔俾寫入進度（可能係私密模式或者儲存空間已滿），現時進度冇被改動。");
     }
