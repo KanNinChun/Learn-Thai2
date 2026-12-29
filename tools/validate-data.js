@@ -680,6 +680,42 @@ const ROM_EXCEPTIONS = {
   scanRom([D, V, S, G, E], "data");
 }
 
+/* ---------- 說明拼音重複 ----------
+   拼音出現一次，括號淨放中文意思，唔重複拼音：
+   rom（rom，中文）同（rom rom 中文）都係錯（2026-12-29）。 */
+{
+  const TOK = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF][A-Za-z\u00C0-\u024F\u1E00-\u1EFF\-']*/g;
+  const norm = (x) => x.toLowerCase().replace(/[\s\-]+/g, "");
+  const scanDup = (x, where) => {
+    if (typeof x === "string") {
+      for (const m of x.matchAll(/[（(]([^）)]*)[）)]/g)) {
+        const inside = m[1];
+        const toks = [...inside.matchAll(TOK)].map((t) => t[0]);
+        if (!toks.length || !inside.startsWith(toks[0])) continue;
+        const before = [...x.slice(0, m.index).matchAll(TOK)].map((t) => t[0]);
+        for (let n = 1; n <= Math.min(before.length, toks.length); n++) {
+          const rest = inside.slice(toks.slice(0, n).join(" ").length).trim();
+          if (rest && !/^[，、；;\u4e00-\u9fff]/.test(rest)) continue;
+          if (norm(before.slice(-n).join(" ")) === norm(toks.slice(0, n).join(" "))) {
+            bad(where + "：括號重複拼音，拼音出現一次、括號淨放中文：" + x.slice(Math.max(0, m.index - 30), m.index + 40));
+            break;
+          }
+        }
+        for (let n = 1; n * 2 <= toks.length; n++) {
+          if (norm(toks.slice(0, n).join(" ")) === norm(toks.slice(n, 2 * n).join(" "))) {
+            bad(where + "：括號入面拼音重複兩次：" + x.slice(Math.max(0, m.index - 30), m.index + 40));
+            break;
+          }
+        }
+      }
+      return;
+    }
+    if (Array.isArray(x)) return x.forEach((v, i) => scanDup(v, where + "[" + i + "]"));
+    if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) scanDup(v, where + "." + k);
+  };
+  scanDup([D, V, S, G, E], "data");
+}
+
 /* ---------- IPA 符號／錯拼音殘留 ----------
    拼音一律用網站慣例（bp/dt/g/oo/ue/oe），唔可以用 IPA
    （ʉ/ɛ/ɔ/ə）；附錄表格入面嘅拼音一樣要跟（2026-12-21
