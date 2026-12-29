@@ -121,7 +121,7 @@ function renderPractice(meta, focus) {
       navCard("#/practice/fill", "填空功能詞", QG_DEFS.fill.desc + gameProgressText("fill")) +
       navCard("#/practice/exercises", "造句練習", "睇中文，撳詞牌按泰文語序砌句；檢查後先出正解同講解" + exerciseProgressText()) +
       navCard("#/practice/scenario", "情景對話", GAME_DEFS[3].desc + gameProgressText("scenario")) +
-      navCard("#/practice/order", "點餐模擬", "一步步砌成個 order，最後成句讀出嚟" + gameProgressText("order")) +
+      navCard("#/practice/order", "點餐模擬", "一步步砌成個訂單，最後成句讀出嚟" + gameProgressText("order")) +
       navCard("#/practice/shadow", "跟讀錄音", "聽原句，錄低自己讀，A/B 對比" + shadowProgressText()) +
       navCard("#/practice/dict", "聽寫拼音", GAME_DEFS[2].desc + gameProgressText("dict")) +
     "</div>");

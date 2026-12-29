@@ -269,7 +269,7 @@ function renderFavorites() {
       notices += '<div class="errbox">瀏覽器唔俾呢個網站存進度（可能係私密模式，或者封鎖咗網站資料）：收藏今次開住先有效，閂咗會唔見。唔好用私密模式開，或者去瀏覽器設定容許呢個網站儲存資料。</div>';
     }
     if (unverified) {
-      notices += '<div class="errbox">有 ' + unverified + ' 項舊拆詞收藏記錄對唔返而家嘅內容，暫時顯示唔到。記錄冇刪走，refresh 一次再睇；仲係顯示唔到嘅話，可以清除呢啲舊記錄，其他收藏唔受影響。<br><br>' +
+      notices += '<div class="errbox">有 ' + unverified + ' 項舊拆詞收藏記錄對唔返而家嘅內容，暫時顯示唔到。記錄冇刪走，重新載入一次再睇；仲係顯示唔到嘅話，可以清除呢啲舊記錄，其他收藏唔受影響。<br><br>' +
         '<span id="clearUnverifiedActions"><button class="btn" id="clearUnverifiedBtn">清除顯示唔到嘅舊記錄</button></span></div>';
     }
     setHtml(viewEl(), '<h2 class="page">我嘅收藏</h2>' + notices +
@@ -349,7 +349,7 @@ function renderReview() {
     if (arr[2]) mbStartReview();
     else {
       var mbBox = document.getElementById("mbReviewBox");
-      if (mbBox) setHtml(mbBox, '<div class="errbox">到期錯題載入唔到，可能係網絡問題。下面句子照常溫，refresh 一次再試錯題。</div>');
+      if (mbBox) setHtml(mbBox, '<div class="errbox">到期錯題載入唔到，可能係網絡問題。下面句子照常溫，重新載入一次再試錯題。</div>');
     }
   }).catch(loadError);
 }

@@ -348,3 +348,7 @@ INP／CLS、screen reader、站內搜尋排序。
 - 新守衛（tools/validate-data.js，negative test 注入三類問題全部捉到、回復通過）：聲調對比拼音重複、修訂史／編排說明外露、問句尾只講女聲。
 - 剩餘（下一批起點）：note_zh 第 2,119–3,238 條共 1,120 條（按中文排序，起點條目 dtoo-moo 簡寫嗰條；開工重跑 inventory 對數）＋ UI 文字未讀約 1,479 條。未讀完，verdict partial，唔係全站完成。
 - 修正後：validate-data 通過、tools/audit.js 自動檢查、node --test 同 node --check 見該批報告。未實測：真機出聲、手機手感、PWA 安裝更新、INP／CLS、screen reader、站內搜尋排序。
+- 第四批（2026-12-29 晚）：開工重跑 inventory 對數，note_zh 剩餘第 2,119–3,238 條共 1,120 條（起點 dtoo-moo 簡寫嗰條對數一致，出現 4,420 處）全部手讀完（分六段逐條連泰文／中文上下文讀，唔抽樣）；UI 文字全集唯一 1,519 條（出現 2,038 處），今批讀晒餘下 1,489 條（含 search.js 同義詞，港式同義詞係搜尋入口保留），UI 全集手讀完成。中文說明欄位同 UI 文字兩個全集至此逐個手讀完成，剩餘 0 條（新加內容照逐個手讀）。
+- 第四批修：128 項 exact replacement 同步 583 處，加守衛捉到嘅同類問題約 15 處；第二輪逐行再讀改動行，捉到並修返機械替換誤傷 1 處（khâang-khâang-nâa）。類別包括同音詞誤稱聲調唔同 8 組（mâi 燶／唔、mûan 東北話／卷、nîi 債／呢個、phûuea 以防／為咗、rót 味道／車、sân 震／短、sôm 叉／橙、yâa 草／奶奶，改寫同音睇語境）、「拼音 讀 拼音」同拼音相鄰重複廢話句、示範句只俾單一性別版補返男聲／女聲、請求句漏 khǒo、教學錯誤（lòp 拼音、六月四個音節、麵條五個名、yóe 次數多、Wi-Fi 句補拼音）、翻譯欄中文亂句（的時候時、泰國人人、真是什麼、包起來來、去清邁的飛請、店的以、聊到偈、對不合身、嗎呀、重複詞義 洗潔精（洗潔精）等、脫低改脫下）、UI 英文殘留（refresh／check／order 改中文）。存疑項目核實後保留：東北話 bòo bpen rai（บ่ 解唔、長音，講法啱）、dâi rúu-jàk（yin-dii thîi dâi rúu-jàk 係標準講法）、歌曲版權說明（內容屬實、俾用戶睇，保留）。
+- 新守衛（tools/validate-data.js，negative test 注入四類問題全部捉到、回復通過）：同音詞誤稱聲調唔同、「拼音 讀 拼音」重複、已知中文亂句擴充、UI 英文殘留。
+- 修正後：validate-data 通過、tools/audit.js 自動檢查 0 問題、node --test 12／12、node --check 全部 JS 通過。未實測：真機出聲、手機手感、PWA 安裝更新、INP／CLS、screen reader、站內搜尋排序、CodeQL open alert 數（工具攞唔到，唔估）。
