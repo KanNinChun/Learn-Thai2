@@ -891,7 +891,10 @@ const ROM_EXCEPTIONS = {
       "游水", "單車", "波鞋", "功課", "課室", "梳化", "鎖匙",
       "頸鏈", "廁紙", "背囊", "糖水", "餸", "即刻", "細聲",
       "呢個", "呢度", "呢啲", "呢條", "呢張", "呢件", "呢間",
-      "呢樣", "呢邊", "呢次", "嗰個", "嗰度", "嗰啲", "嗰條",
+      "呢樣", "呢邊", "呢次", "餐牌", "包不包", "電自行車",
+      "訊號不要", "可以聽不清楚", "聽明", "睡不穿", "你這？",
+      "沙律", "番梘", "朱古力", "士多啤梨", "維他命", "視像",
+      "開戶口", "櫃員機", "長期病", "空肚", "閂門", "閂窗", "嗰個", "嗰度", "嗰啲", "嗰條",
       "嗰張", "嗰件", "嗰間", "嗰樣", "嗰邊", "嗰次", "咩",
       "乜", "晒", "咁", "搵", "拎", "攞", "掟"];
     /* 港式口語字（單字）：唔／嘅／喺／咗／喇／俾／冇／啲／
@@ -905,7 +908,7 @@ const ROM_EXCEPTIONS = {
       for (const b of HK_SLANG) {
         if (v.includes(b)) bad(where + "." + k + "：翻譯用香港口語「" + b + "」，改普通正常中文（搜尋入口靠同義詞保留）：" + v.slice(0, 60));
       }
-      const hkChar = v.match(HK_CHARS);
+      const hkChar = v.replace(/喇叭/g, "").match(HK_CHARS);
       if (hkChar) {
         bad(where + "." + k + "：翻譯用香港口語字「" + hkChar[0] + "」，改普通正常中文：" + v.slice(0, 60));
       }
@@ -1151,7 +1154,7 @@ const ROM_EXCEPTIONS = {
   const stripGender = (s) => String(s || "").replace(/ดิฉัน|ฉัน|ผม|ค่ะ|ครับ|คะ|\s/g, "");
   const checkGenderContent = (o, ctx) => {
     if (!o || !isStr(o.th) || !isStr(o.th_m)) return;
-    if (stripGender(o.th) !== stripGender(o.th_m) && !/男聲版/.test(o.zh || "")) {
+    if (stripGender(o.th) !== stripGender(o.th_m) && !/男聲版/.test(o.zh || "") && !isStr(o.zh_m)) {
       bad(ctx + "：男女版實詞唔同（「" + o.th + "」／「" + o.th_m + "」），中文要寫明男聲版講咩，唔可以淨譯女版");
     }
   };
