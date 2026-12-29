@@ -20,7 +20,7 @@ var TITLES = {
   generator: "產生器", appendix: "發音同附錄", practice: "練習",
   guide: "發音同附錄", roadmap: "學習路線", dialogues: "全部對話", path: "學習路線",
   favorites: "我嘅收藏", review: "今日溫習", backup: "進度備份／還原",
-  category: "句子分類", scenario: "情景問答"
+  category: "句子分類", scenario: "情景問答", search: "搜尋詞語"
 };
 var NAVMAP = { "": "home", sentences: "sentences", category: "sentences", dialogues: "sentences", vocab: "vocab", scenarios: "scenarios", scenario: "scenarios", grammar: "grammar", generator: "grammar", practice: "practice", quiz: "practice", review: "practice" };
 var BACKMAP = { category: "#/sentences", scenario: "#/scenarios" };

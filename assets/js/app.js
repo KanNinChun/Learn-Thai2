@@ -65,6 +65,7 @@ function render() {
   var routeHash = location.hash;
   var stillHere = function () { return location.hash === routeHash; };
   if (head === "" ) { renderHome(META); return; }
+  if (head === "search") { renderSearchPage(META, route.tail); return; }
   if (head === "sentences") { renderSentences(META); return; }
   if (head === "category") { loading(); Promise.all([loadData(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderCategory(META, a[0], route.tail); } }).catch(loadError); return; }
   if (head === "dialogues") { loading(); loadData().then(function (d) { if (stillHere()) { SPK = []; renderDialogues(d); } }).catch(loadError); return; }
