@@ -1019,6 +1019,7 @@ favourites → app），二十份都係
   唔好加返標籤搞到唔對齊。
 ### 發布同檢查
 
+- **自動測試同 CI**：`node --test tools/tests.test.js`（Node 內建，唔加依賴）覆蓋搜尋配對/同義、備份合併、SRS/錯題本排程、每日挑戰種子同干擾項；改呢啲邏輯要跑測試，修 bug 要加回歸測試。CI workflow 暫存 `workflows/ci.yml`（connector 冇 `.github/workflows` 權限，要人手搬），內容係 node --check＋validate-data＋audit.js＋測試，權限淨 contents: read。
 - **Release workflow**（`.github/workflows/release.yml`）：
   每次 push `main` 自動打包 zip，更新固定 `latest`
   release（同名 asset `--clobber` 覆寫、其他舊 asset

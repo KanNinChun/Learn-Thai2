@@ -1,0 +1,164 @@
+/* tools/tests.test.js — 自動測試（Node 內建 test runner，唔加依賴）
+   跑法（網站根目錄）：node --test tools/tests.test.js
+   覆蓋：搜尋配對/同義、備份合併還原、SRS/錯題本排程、
+   每日挑戰出題種子同干擾項。載入真嘅網站 JS 入 vm 沙箱，
+   用假 localStorage/document，唔改網站行為。 */
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.join(__dirname, "..");
+
+function loadSite(extraStorage) {
+  const store = Object.assign({}, extraStorage || {});
+  const sandbox = {
+    console: console,
+    setTimeout: setTimeout,
+    clearTimeout: clearTimeout,
+    location: { hash: "", protocol: "https:", hostname: "example.test", reload: function () {} },
+    navigator: {},
+    document: {
+      addEventListener: function () {},
+      getElementById: function () { return null; },
+      querySelector: function () { return null; },
+      querySelectorAll: function () { return []; },
+      createElement: function () { return { style: {}, classList: { add: function () {}, remove: function () {} }, setAttribute: function () {} }; },
+      body: { appendChild: function () {} }
+    }
+  };
+  sandbox.window = sandbox;
+  sandbox.localStorage = {
+    getItem: function (k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+    setItem: function (k, v) { store[k] = String(v); },
+    removeItem: function (k) { delete store[k]; }
+  };
+  sandbox.window.localStorage = sandbox.localStorage;
+  sandbox.window.addEventListener = function () {};
+  sandbox.normalizeRom = function (s) { return String(s || "").toLowerCase().replace(/[\s-]+/g, ""); };
+  sandbox.viewEl = function () { return { addEventListener: function () {} }; };
+  vm.createContext(sandbox);
+  ["store.js", "search.js", "practice-daily.js"].forEach(function (f) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8"), sandbox, { filename: f });
+  });
+  return { sandbox: sandbox, store: store };
+}
+
+function scoreOf(sb, item, q) {
+  const query = sb.makeSearchQuery(q);
+  const scored = sb.scoreSearchCached(item, function () { return sb.primarySearchFields(item); }, query);
+  return scored ? scored.score : Infinity;
+}
+
+/* ---------- 搜尋 ---------- */
+test("搜尋：詞義完全中排最前，例句唔入索引", function () {
+  const sb = loadSite().sandbox;
+  const exact = { th: "บน", rom: "bon", zh: "上面" };
+  const contains = { th: "ข้างบน", rom: "khâang-bon", zh: "上面一點" };
+  assert.ok(scoreOf(sb, exact, "上面") < scoreOf(sb, contains, "上面"));
+  /* 例句有嗰個字、詞條本身冇：唔出卡 */
+  const exampleOnly = { th: "ผ้า", rom: "phâa", zh: "布", example: "วางบนโต๊ะ", example_zh: "放在桌上面" };
+  assert.equal(scoreOf(sb, exampleOnly, "上面"), Infinity);
+});
+
+test("搜尋：同義雙向（一起/一齊、地拖/拖把）", function () {
+  const sb = loadSite().sandbox;
+  const together = { th: "ด้วยกัน", rom: "dûai-gan", zh: "一齊、一起（口語 กัน gan）" };
+  assert.ok(isFinite(scoreOf(sb, together, "一起")));
+  assert.ok(isFinite(scoreOf(sb, together, "一齊")));
+  const mop = { th: "ไม้ถูพื้น", rom: "mái-thǔu-phúuen", zh: "拖把" };
+  assert.ok(isFinite(scoreOf(sb, mop, "地拖")));
+  assert.ok(isFinite(scoreOf(sb, mop, "拖把")));
+});
+
+test("搜尋：拼音唔使聲調符號都中", function () {
+  const sb = loadSite().sandbox;
+  const item = { th: "ขอบคุณ", rom: "khòop-khun", zh: "謝謝" };
+  assert.ok(isFinite(scoreOf(sb, item, "khoopkhun")));
+  assert.ok(isFinite(scoreOf(sb, item, "ขอบคุณ")));
+});
+
+/* ---------- 備份還原 ---------- */
+test("備份：合併唔覆蓋，舊備份唔刪新進度", function () {
+  const sb = loadSite().sandbox;
+  sb.Store.set("lw", "wd:w-0001", true);
+  sb.Store.set("fw", "wd:w-0002", true);
+  const backup = sb.Store.snapshot();
+  backup.progress.lw = { "wd:w-0003": 1 };
+  backup.progress.fw = {};
+  sb.Store.importBackup(backup);
+  assert.equal(sb.Store.has("lw", "wd:w-0001"), true);
+  assert.equal(sb.Store.has("lw", "wd:w-0003"), true);
+  assert.equal(sb.Store.has("fw", "wd:w-0002"), true);
+});
+
+test("備份：snapshot 係副本，改佢唔郁本體", function () {
+  const sb = loadSite().sandbox;
+  sb.Store.set("lw", "wd:w-0001", true);
+  const snap = sb.Store.snapshot();
+  snap.progress.lw["wd:w-9999"] = 1;
+  assert.equal(sb.Store.has("lw", "wd:w-9999"), false);
+});
+
+/* ---------- SRS / 錯題本 ---------- */
+test("SRS：答錯入錯題本聽日到期，答啱入詞彙溫習池", function () {
+  const sb = loadSite().sandbox;
+  sb.Store.recordMistake("wd:w-0001", "match", false);
+  assert.equal(sb.Store.mistakeCounts().total, 1);
+  assert.equal(sb.Store.mistakeCounts().due, 0); /* 聽日先到期 */
+  sb.Store.recordMistake("wd:w-0002", "match", true);
+  assert.equal(sb.Store.srsCounts().total, 1);
+  assert.equal(sb.Store.mistakeCounts().total, 1);
+});
+
+test("SRS：錯題搬池唔重複排程", function () {
+  const sb = loadSite().sandbox;
+  sb.Store.recordMistake("wd:w-0001", "match", true);
+  assert.equal(sb.Store.srsCounts().total, 1);
+  sb.Store.recordMistake("wd:w-0001", "match", false);
+  assert.equal(sb.Store.srsCounts().total, 0);
+  assert.equal(sb.Store.mistakeCounts().total, 1);
+});
+
+test("SRS：今日溫習上限狀態", function () {
+  const sb = loadSite().sandbox;
+  const before = sb.Store.reviewCapStatus();
+  sb.Store.markReviewDone();
+  const after = sb.Store.reviewCapStatus();
+  assert.equal(after.doneToday, before.doneToday + 1);
+  assert.equal(after.remaining, Math.max(0, before.remaining - 1));
+});
+
+/* ---------- 遊戲出題 ---------- */
+test("每日挑戰：同日種子出同一組隨機數，唔同日唔同", function () {
+  const sb = loadSite().sandbox;
+  const a = sb.dailyRng("daily:2026-12-29");
+  const b = sb.dailyRng("daily:2026-12-29");
+  const c = sb.dailyRng("daily:2026-12-30");
+  const seqA = [a(), a(), a()];
+  assert.deepEqual(seqA, [b(), b(), b()]);
+  assert.notDeepEqual(seqA, [c(), c(), c()]);
+});
+
+test("每日挑戰：洗牌係排列，唔改原陣列", function () {
+  const sb = loadSite().sandbox;
+  const input = [1, 2, 3, 4, 5, 6, 7, 8];
+  const out = sb.dailyShuffle(input, sb.dailyRng("x"));
+  assert.deepEqual(out.slice().sort(function (x, y) { return x - y; }), input);
+  assert.deepEqual(input, [1, 2, 3, 4, 5, 6, 7, 8]);
+});
+
+test("每日挑戰：干擾項唔撞答案同彼此", function () {
+  const sb = loadSite().sandbox;
+  const pool = [];
+  for (let i = 0; i < 20; i++) {
+    pool.push({ key: "wd:w-" + i, th: "th" + i, core: "core" + i, rom: "rom" + i });
+  }
+  const picked = sb.dailyWordDistractors(pool[0], pool, 3, sb.dailyRng("y"));
+  assert.equal(picked.length, 3);
+  const keys = picked.map(function (p) { return p.key; });
+  assert.equal(new Set(keys).size, 3);
+  assert.ok(keys.indexOf(pool[0].key) < 0);
+});

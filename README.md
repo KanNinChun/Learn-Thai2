@@ -109,6 +109,8 @@
 | `tools/assign-ids.js` | 派編號＋重新產生登記表 |
 | `tools/validate-data.js` | 檢查資料完整性 |
 | `tools/audit.js` | 全站檢查一條指令（`node tools/audit.js`） |
+| `tools/tests.test.js` | 自動測試（`node --test tools/tests.test.js`） |
+| `workflows/ci.yml` | CI 檢查，搬去 `.github/workflows/` 先生效 |
 | `tools/id-counters.json` | 編號記錄，唔好刪、唔好手改 |
 | `audits/` | 檢查報告同進度表（唔好放根目錄） |
 | `.github/workflows/release.yml` | 自動打包 zip |
@@ -122,7 +124,8 @@
 1. 喺對應 JSON 加條目：泰文 `th`、拼音 `rom`、中文 `zh`，
    句子同例句要埋逐詞拆解 `words`。唔使填 `id`。
 2. 根目錄跑 `node tools/assign-ids.js` 再 `node tools/validate-data.js`，
-   冇報錯先上站。全站檢查跑 `node tools/audit.js`。
+   冇報錯先上站。全站檢查跑 `node tools/audit.js`，
+   自動測試跑 `node --test tools/tests.test.js`。
 3. 分類／句子／詞語數量有變，同步更新 `meta.json` 數字。
 4. 上站成個資料夾一齊上，包括 `assets/`。
 
