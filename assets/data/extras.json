@@ -1678,7 +1678,7 @@
     "th": "555",
     "rom": "hâa-hâa-hâa",
     "zh": "哈哈哈（打字笑聲）",
-    "literal_zh": "泰文數字 5 讀 hâa（hâa），同笑聲「哈」同音",
+    "literal_zh": "泰文數字 5 讀 hâa，同笑聲「哈」同音",
     "usage_zh": "打字聊天、留言嗰陣表示大笑，唔係講出口嘅。",
     "severity": "俚語",
     "cat": "daily",
@@ -2226,7 +2226,7 @@
       "zh": "我（極粗魯自稱）"
      }
     ],
-    "note_zh": "正常自稱：男聲 phǒm phǒm，女仔 chǎn chǎn／dì-chǎn dì-chǎn。guu 唔好學嚟用。"
+    "note_zh": "正常自稱：男聲 phǒm，女仔 chǎn／dì-chǎn。guu 唔好學嚟用。"
    },
    {
     "id": "slang-31",
@@ -7558,7 +7558,7 @@
     "rule_zh": "泰文元音有長短之分，長短唔同，意思可以完全唔同（例如 กะ gà 同 กา gaa）。拼音入面長元音會寫做雙字母（aa、ii、uu、ee、oo），讀嗰陣記得拖長少少，本地人先聽得明。",
     "pattern_zh": "短／長對照：a／aa、i／ii、ue／uee、u／uu、e／ee、ae／aae、o／oo。ออ 讀 oo（例如 gòon），oe 讀 oe（例如 joe）。見到雙字母就拖長，見到單字母就讀短促。",
     "vs_chinese_zh": "中文冇元音長短之分，所以華語母語者最易將長元音讀短。記住：拼音見到雙字母就拖長，呢個習慣要刻意練。",
-    "note_zh": "另外有啲複合元音：iia（เอีย，例如 riian）、uuea（เอือ，例如 phûuean）、ua（อัว，例如 dtua）、ai（ai／ใอ）、ao（ao）、am（อำ）。唔使背，跟錄音模仿就得。",
+    "note_zh": "另外有啲複合元音：iia（เอีย，例如 riian）、uuea（เอือ，例如 phûuean）、ua（อัว，例如 dtua）、ai（ai／ใอ）、ao、am（อำ）。唔使背，跟錄音模仿就得。",
     "examples": [],
     "tables": [
      {
@@ -7628,7 +7628,7 @@
     "rule_zh": "呢 10 個係新手最易犯嘅錯誤。逐個避開，講泰文即刻自然好多。",
     "pattern_zh": "睇法：左邊係常見錯誤，右邊係正確做法。",
     "vs_chinese_zh": "好多錯誤都係用中文思維直譯造成：泰文鍾意省略主詞、形容詞放名詞後面、否定要分 mâi 同 mâi dâi，呢啲同中文唔同，要刻意練習。",
-    "note_zh": "最緊要記住兩樣：唔熟嘅人一律加 khráp／khâ；唔好每句都直譯「你」，對店員用 phîi（phîi）、對後輩用 nóong（nóong）更自然。",
+    "note_zh": "最緊要記住兩樣：唔熟嘅人一律加 khráp／khâ；唔好每句都直譯「你」，對店員用 phîi、對後輩用 nóong更自然。",
     "examples": [],
     "tables": [
      {
@@ -7686,7 +7686,7 @@
     "id": "core-classifiers-particles",
     "title_zh": "常用分類詞與核心語氣詞",
     "rule_zh": "泰文數嘢要加量詞（分類詞）：khon（人）、dtua（動物／衫）、an（一般物件）、bai（袋／葉狀物）、khan（車）、chín（件）、gâaew（杯）、jaan（碟／盤）、khùat（樽）、lêm（書）、khráng（次）。講「一本書」要講 nǎng-sǔue nùeng lêm，唔可以淨係講 nǎng-sǔue nùeng。",
-    "pattern_zh": "次序：名詞＋數字＋量詞。例如 náam nùeng gâaew náam nùeng gâaew（一杯水）、nǎng-sǔue sǒong lêm nǎng-sǔue sǒong lêm（兩本書）",
+    "pattern_zh": "次序：名詞＋數字＋量詞。例如 náam nùeng gâaew（一杯水）、nǎng-sǔue sǒong lêm nǎng-sǔue sǒong lêm（兩本書）",
     "vs_chinese_zh": "同中文量詞好似（一杯水、一本書），但泰文次序掉轉：中文係「數字＋量詞＋名詞」，泰文係「名詞＋數字＋量詞」。呢點記住就唔會錯。量詞嘅完整教學見文法頁「量詞語序」嗰節，呢度唔重複。",
     "note_zh": "句尾語氣詞（khráp／khâ、ná、sì、bpà、nóe、mǎi 等）係本地人講法嘅靈魂。為免重複，呢度唔再逐個教——請睇文法頁「語氣詞深入」同口語實戰資源第 4 章，嗰度有齊用法同例子。",
     "examples": [],
@@ -7744,7 +7744,7 @@
     ],
     "answer_index": 2,
     "source": "old-course-unit12",
-    "explain_zh": "sà-baai-dii mǎi sà-baai-dii mǎi 係禮貌問候「你好嗎」。朋友之間仲可以講 bpen ngai bâang bpen ngai bâang（最近怎麼樣呀）。"
+    "explain_zh": "sà-baai-dii mǎi 係禮貌問候「你好嗎」。朋友之間仲可以講 bpen ngai bâang（最近怎麼樣呀）。"
    },
    {
     "id": "quiz-old-3",
@@ -7792,7 +7792,7 @@
     ],
     "answer_index": 2,
     "source": "old-course-unit12",
-    "explain_zh": "mâi sài mâi sài＝唔好落；phàk-chii＝芫荽。唔食咩都可以照呢個句式講。"
+    "explain_zh": "mâi sài＝唔好落；phàk-chii＝芫荽。唔食咩都可以照呢個句式講。"
    },
    {
     "id": "quiz-old-5",
@@ -7816,7 +7816,7 @@
     ],
     "answer_index": 0,
     "source": "old-course-unit12",
-    "explain_zh": "bpòet mí-dtôe bpòet mí-dtôe＝開計價器；加 dûai 同 khráp／khâ 會禮貌啲。女聲講 bpòet mí-dtôe dûai khâ。"
+    "explain_zh": "bpòet mí-dtôe＝開計價器；加 dûai 同 khráp／khâ 會禮貌啲。女聲講 bpòet mí-dtôe dûai khâ。"
    },
    {
     "id": "quiz-old-6",
@@ -7840,11 +7840,11 @@
     ],
     "answer_index": 1,
     "source": "old-course-unit12",
-    "explain_zh": "yùu＝喺／住；去係 bpai，嚟自係 maa jàak maa jàak，三個唔好撈亂。"
+    "explain_zh": "yùu＝喺／住；去係 bpai，嚟自係 maa jàak，三個唔好撈亂。"
    },
    {
     "id": "quiz-old-7",
-    "question_zh": "「聽日得唔有空？」泰文點講？",
+    "question_zh": "「聽日有沒有空？」泰文點講？",
     "options": [
      {
       "th": "เมื่อวานว่างไหม",
@@ -7912,7 +7912,7 @@
     ],
     "answer_index": 1,
     "source": "old-course-unit12",
-    "explain_zh": "phûut cháa-cháa phûut cháa-cháa＝講慢啲；加 nòi dâi mǎi nòi dâi mǎi 變成禮貌請求。"
+    "explain_zh": "phûut cháa-cháa＝講慢啲；加 nòi dâi mǎi 變成禮貌請求。"
    },
    {
     "id": "quiz-old-10",
@@ -7960,7 +7960,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:colloquial-particles",
-    "explain_zh": "láew-dtàae（láew-dtàae）即係「是但、睇情況」。"
+    "explain_zh": "láew-dtàae即係「是但、睇情況」。"
    },
    {
     "id": "quiz-gen-2",
@@ -7984,7 +7984,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:colloquial-particles",
-    "explain_zh": "bpà 係朋友間超口語句尾，等於「……唔……？／要唔要？」，例如 bpai bpà bpai bpà（去唔去？）。一般場合用 mǎi mǎi 或 rǔue-bplàao rǔue-bplàao。"
+    "explain_zh": "bpà 係朋友間超口語句尾，等於「……唔……？／要唔要？」，例如 bpai bpà（去唔去？）。一般場合用 mǎi 或 rǔue-bplàao。"
    },
    {
     "id": "quiz-gen-3",
@@ -8032,7 +8032,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:negation-words",
-    "explain_zh": "mâi luuem mâi luuem＝唔忘記。luuem＝忘記。"
+    "explain_zh": "mâi luuem＝唔忘記。luuem＝忘記。"
    },
    {
     "id": "quiz-gen-5",
@@ -8080,7 +8080,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:classifiers",
-    "explain_zh": "phàen（phàen）即係「片、張」。"
+    "explain_zh": "phàen即係「片、張」。"
    },
    {
     "id": "quiz-gen-7",
@@ -8248,7 +8248,7 @@
     ],
     "answer_index": 0,
     "source": "vocab-new:digital-life",
-    "explain_zh": "àp-dèet（àp-dèet）即係「更新」。"
+    "explain_zh": "àp-dèet即係「更新」。"
    },
    {
     "id": "quiz-gen-14",
@@ -8272,7 +8272,7 @@
     ],
     "answer_index": 2,
     "source": "vocab-new:digital-life",
-    "explain_zh": "daao-lôot（daao-lôot）即係「下載」。"
+    "explain_zh": "daao-lôot即係「下載」。"
    },
    {
     "id": "quiz-gen-15",
@@ -8296,7 +8296,7 @@
     ],
     "answer_index": 2,
     "source": "vocab-new:colloquial-slang-words",
-    "explain_zh": "yàang-nóoi（yàang-nóoi）即係「至少」。"
+    "explain_zh": "yàang-nóoi即係「至少」。"
    },
    {
     "id": "quiz-gen-16",
@@ -8320,7 +8320,7 @@
     ],
     "answer_index": 0,
     "source": "vocab-new:colloquial-slang-words",
-    "explain_zh": "fǎn-ráai（fǎn-ráai）即係「惡夢」。"
+    "explain_zh": "fǎn-ráai即係「惡夢」。"
    },
    {
     "id": "quiz-gen-17",
@@ -8368,7 +8368,7 @@
     ],
     "answer_index": 2,
     "source": "vocab-new:colloquial-daily",
-    "explain_zh": "ngong＝搞唔清、困惑。注意：聽唔明人哋講咩要用 mâi khâo-jai mâi khâo-jai，唔好用 ngong 代替。"
+    "explain_zh": "ngong＝搞唔清、困惑。注意：聽唔明人哋講咩要用 mâi khâo-jai，唔好用 ngong 代替。"
    },
    {
     "id": "quiz-gen-19",
@@ -8392,7 +8392,7 @@
     ],
     "answer_index": 1,
     "source": "vocab-new:time-nouns",
-    "explain_zh": "dtoon-cháao＝朝早時段。講鐘點就用 moong cháao，例如 gâao moong cháao gâao moong cháao（朝早九點）。"
+    "explain_zh": "dtoon-cháao＝朝早時段。講鐘點就用 moong cháao，例如 gâao moong cháao（朝早九點）。"
    },
    {
     "id": "quiz-gen-20",
@@ -8416,7 +8416,7 @@
     ],
     "answer_index": 2,
     "source": "vocab-new:time-nouns",
-    "explain_zh": "bàai moong bàai moong＝下晝一點。bàai 係下晝時段（約一點至四點）。"
+    "explain_zh": "bàai moong＝下晝一點。bàai 係下晝時段（約一點至四點）。"
    },
    {
     "id": "quiz-gen-21",

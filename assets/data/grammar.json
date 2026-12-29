@@ -101,7 +101,7 @@
   },
   {
    "id": "t-0003",
-   "pattern_zh": "yàak ＋ 動詞（想做）",
+   "pattern_zh": "yàak（想）＋ 動詞",
    "th": "อยากไปเที่ยวค่ะ",
    "rom": "yàak bpai thîiao khâ",
    "th_m": "อยากไปเที่ยวครับ",
@@ -142,7 +142,7 @@
   },
   {
    "id": "t-0004",
-   "pattern_zh": "gam-lang ＋ 動詞（正在做）",
+   "pattern_zh": "gam-lang（正在）＋ 動詞",
    "th": "กำลังกินข้าวค่ะ",
    "rom": "gam-lang gin khâao khâ",
    "th_m": "กำลังกินข้าวครับ",
@@ -190,7 +190,7 @@
   },
   {
    "id": "t-0005",
-   "pattern_zh": "動詞 ＋ yùu（正在做，口語版）",
+   "pattern_zh": "動詞 ＋ yùu（正在，口語）",
    "th": "กินข้าวอยู่ค่ะ",
    "rom": "gin khâao yùu khâ",
    "th_m": "กินข้าวอยู่ครับ",
@@ -238,7 +238,7 @@
   },
   {
    "id": "t-0006",
-   "pattern_zh": "動詞 ＋ láew（做了）",
+   "pattern_zh": "動詞 ＋ láew（了）",
    "th": "กินแล้วค่ะ",
    "rom": "gin láew khâ",
    "th_m": "กินแล้วครับ",
@@ -274,7 +274,7 @@
   },
   {
    "id": "t-0007",
-   "pattern_zh": "mâi ＋ 動詞／形容詞（唔）",
+   "pattern_zh": "mâi（唔）＋ 動詞／形容詞",
    "th": "ไม่เข้าใจค่ะ",
    "rom": "mâi khâo-jai khâ",
    "th_m": "ไม่เข้าใจครับ",
@@ -494,7 +494,7 @@
   },
   {
    "id": "t-0012",
-   "pattern_zh": "yàak dâi ＋ 名詞（我想要…）",
+   "pattern_zh": "yàak dâi（想要）＋ 名詞",
    "th": "อยากได้น้ำเปล่าค่ะ",
    "th_m": "อยากได้น้ำเปล่าครับ",
    "rom": "yàak dâi náam-bplàao khâ",
@@ -521,7 +521,7 @@
   },
   {
    "id": "t-0013",
-   "pattern_zh": "mâi ao ＋ 名詞（我唔要…）",
+   "pattern_zh": "mâi ao（唔要）＋ 名詞",
    "th": "ไม่เอาน้ำแข็งค่ะ",
    "th_m": "ไม่เอาน้ำแข็งครับ",
    "rom": "mâi ao náam-khǎeng khâ",
@@ -548,7 +548,7 @@
   },
   {
    "id": "t-0014",
-   "pattern_zh": "khǒo ＋ 名詞 ＋ nòi dâi mǎi（可唔可以俾…我）",
+   "pattern_zh": "khǒo（請俾）＋ 名詞 ＋ nòi dâi mǎi（可唔可以）",
    "th": "ขอเมนูหน่อยได้ไหมคะ",
    "th_m": "ขอเมนูหน่อยได้ไหมครับ",
    "rom": "khǒo mee-nuu nòi dâi mǎi khá",
@@ -585,7 +585,7 @@
   },
   {
    "id": "t-0015",
-   "pattern_zh": "名詞 ＋ yùu dtrong nǎi（…喺哪裡）",
+   "pattern_zh": "名詞 ＋ yùu dtrong nǎi（喺哪裡）",
    "th": "ห้องน้ำอยู่ตรงไหนคะ",
    "th_m": "ห้องน้ำอยู่ตรงไหนครับ",
    "rom": "hôong-náam yùu dtrong-nǎi khá",
@@ -612,7 +612,7 @@
   },
   {
    "id": "t-0016",
-   "pattern_zh": "chôop ＋ 名詞／動詞（鍾意…；唔鍾意加 mâi）",
+   "pattern_zh": "chôop（鍾意）＋ 名詞／動詞；唔鍾意加 mâi（唔）",
    "th": "ชอบอาหารไทยมากค่ะ",
    "th_m": "ชอบอาหารไทยมากครับ",
    "rom": "chôop aa-hǎan thai mâak khâ",
@@ -644,7 +644,7 @@
   },
   {
    "id": "t-0017",
-   "pattern_zh": "jà bpai ＋ 地方（我要去…）",
+   "pattern_zh": "jà bpai（要去）＋ 地方",
    "th": "จะไปสนามบินค่ะ",
    "th_m": "จะไปสนามบินครับ",
    "rom": "jà bpai sà-nǎam-bin khâ",
@@ -671,7 +671,7 @@
   },
   {
    "id": "t-0018",
-   "pattern_zh": "mii ＋ 名詞 ＋ mǎi（有冇…）",
+   "pattern_zh": "mii（有）＋ 名詞 ＋ mǎi（嗎）",
    "th": "มีไวไฟไหมคะ",
    "th_m": "มีไวไฟไหมครับ",
    "rom": "mii wai-fai mǎi khá",
@@ -698,7 +698,7 @@
   },
   {
    "id": "t-0019",
-   "pattern_zh": "chûai ＋ 動詞 ＋ hâi nòi dâi mǎi（可唔可以幫我…）",
+   "pattern_zh": "chûai（幫）＋ 動詞 ＋ hâi nòi dâi mǎi（可唔可以）",
    "th": "ช่วยเปิดประตูให้หน่อยได้ไหมคะ",
    "th_m": "ช่วยเปิดประตูให้หน่อยได้ไหมครับ",
    "rom": "chûai bpòet bprà-dtuu hâi nòi dâi mǎi khá",
@@ -745,7 +745,7 @@
   },
   {
    "id": "t-0020",
-   "pattern_zh": "roo ＋ sák-khrûu（等一陣）",
+   "pattern_zh": "roo（等）＋ sák-khrûu（一陣）",
    "th": "รอสักครู่หน่อยค่ะ",
    "th_m": "รอสักครู่หน่อยครับ",
    "rom": "roo sák-khrûu nòi khâ",
@@ -772,7 +772,7 @@
   },
   {
    "id": "t-0021",
-   "pattern_zh": "mâi dtông rîip ＋ khôi-khôi ná（唔使急，慢慢嚟）",
+   "pattern_zh": "mâi dtông rîip（唔使急）＋ khôi-khôi ná（慢慢嚟）",
    "th": "ไม่ต้องรีบค่ะ ค่อยๆ นะคะ",
    "th_m": "ไม่ต้องรีบครับ ค่อยๆ นะครับ",
    "rom": "mâi dtông rîip khâ, khôi-khôi ná khá",
@@ -4370,7 +4370,7 @@
    "answer_rom": "an-níi thâo-rài khá",
    "answer_th": "อันนี้เท่าไหร่คะ",
    "answer_zh": "這個多少錢？",
-   "explain_zh": "疑問詞thâo-rài放句尾，同中文「呢個幾錢」一樣唔使調位；女聲問句尾音用khá（khá），唔係khâ；男聲用khráp。",
+   "explain_zh": "疑問詞thâo-rài放句尾，同中文「呢個幾錢」一樣唔使調位；女聲問句尾音用khá，唔係khâ；男聲用khráp。",
    "prompt_zh": "這個多少錢？",
    "words": [
     {
