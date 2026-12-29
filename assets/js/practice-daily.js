@@ -117,7 +117,7 @@ function dailyBuildQuestions(dateStr, weakCats) {
   (weakCats || []).forEach(function (c) {
     weakWrong[c[0] + "\u0001" + c[1]] = c[2];
   });
-  var weakQuota = 4, weakPicked = 0, weakSlotsLeft = 8;
+  var weakQuota = DAILY_WEAK_QUOTA, weakPicked = 0, weakSlotsLeft = GAME_ROUND_SIZE - 2;
   function weakCatIdOf(it) {
     var cat = (typeof weakCatOf === "function") ? weakCatOf(it.key) : null;
     if (!cat) return null;
@@ -323,9 +323,9 @@ function renderDailyPage() {
   }).catch(function (e) {
     var box = document.getElementById("dailyBox");
     if (box && parseHash().tail === "daily") {
-      box.innerHTML = '<div class="errbox">每日小挑戰載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      box.innerHTML = loadFailHtml("每日小挑戰載入唔到，可能係網絡問題。");
     }
-    if (window.console && console.error) console.error(e);
+    logError(e);
   });
 }
 function dailyProgressHtml(st) {
@@ -555,7 +555,7 @@ function dailyRecord(st, right) {
   var saved = Store.recordGame("daily", q.key, right);
   var marked = Store.markDailyAnswered(st.pos, right);
   if (!saved || !marked.saved) {
-    toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+    toastSaveFail();
   }
   if (marked.completedNow) {
     var s2 = Store.dailyStatus();

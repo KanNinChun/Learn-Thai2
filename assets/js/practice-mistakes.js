@@ -409,7 +409,7 @@ function mbAnswer(right, revealed) {
   cur.result = revealed ? "revealed" : right ? "right" : "wrong";
   Store.markReviewDone(); /* 今日上限計數：第一次作答先計，重做唔重複 */
   if (!Store.recordMistake(cur.key, "review", right && !revealed)) {
-    toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+    toastSaveFail();
   }
   mbRenderReview();
 }
@@ -427,9 +427,9 @@ function renderMistakesPage() {
   }).catch(function (e) {
     var box = document.getElementById("mbListBox");
     if (box && parseHash().tail === "mistakes") {
-      box.innerHTML = '<div class="errbox">錯題本載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      box.innerHTML = loadFailHtml("錯題本載入唔到，可能係網絡問題。");
     }
-    if (window.console && console.error) console.error(e);
+    logError(e);
   });
 }
 function mbListCardHtml(key, entry) {

@@ -641,7 +641,7 @@ function practiceClick(ev) {
         savedReveal = Store.recordMistake(item.progressKey, "exercises", false) && savedReveal;
       }
       st.countedCorrect = true;
-      if (!savedReveal) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+      if (!savedReveal) toastSaveFail();
     } else if (clear) {
       st.picked = []; st.result = null;
     } else if (check) {
@@ -675,7 +675,7 @@ function practiceClick(ev) {
         st.countedCorrect = true;
         saved = Store.recordExerciseCorrect() && saved;
       }
-      if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+      if (!saved) toastSaveFail();
     }
     /* 造句頁動態題：重繪成個造句區，進度條即刻更新；
        搜尋卡淨係重繪嗰一題，唔成頁重繪、唔跳位。 */

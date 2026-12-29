@@ -299,11 +299,6 @@ function withSearchSnippet(html, hit, query) {
   var i = html.lastIndexOf("</article>");
   return i >= 0? html.slice(0, i) + snip + html.slice(i): html + snip;
 }
-function searchSnippetInline(hit, query) {
-  if (!hit.snipText) return "";
-  return '<br><span class="d">' + esc(hit.snipLabel) + "：" +
-  esc(searchSnippetText(hit, query)) + "</span>";
-}
 
 /* 搜尋序號：每撳一次搜尋或者清除就加一，未返嘅舊搜尋返到嚟嗰陣
    對唔上序號就唔好再寫結果，唔係清完又會彈返出嚟。 */

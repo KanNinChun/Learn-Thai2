@@ -250,7 +250,7 @@ var Speak = (function () {
     var now = Date.now();
     /* 同一張卡 300ms 內連撳當同一下：瀏覽器萬一將一次點按
        報兩次 click，都唔會變成讀兩次。 */
-    if (id === lastTapId && now - lastTapAt < 300) return;
+    if (id === lastTapId && now - lastTapAt < TAP_DEBOUNCE_MS) return;
     lastTapId = id; lastTapAt = now;
     /* 撳緊讀緊嗰張卡 = 停；估計播完時間已過就當重讀。 */
     if (speakingId === id && now < speakingUntil) { stop(); return; }
@@ -291,7 +291,7 @@ var Speak = (function () {
     });
     if (!lines.length) return;
     var now = Date.now();
-    if (id === lastTapId && now - lastTapAt < 300) return;
+    if (id === lastTapId && now - lastTapAt < TAP_DEBOUNCE_MS) return;
     lastTapId = id; lastTapAt = now;
     if (seqId === id && now < speakingUntil) { stop(); return; }
     var wasSpeaking = speakingId !== null || seqId !== null;

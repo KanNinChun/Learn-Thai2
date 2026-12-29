@@ -213,9 +213,9 @@ function renderTonePage() {
   }).catch(function (e) {
     var box = document.getElementById("toneBox");
     if (box && parseHash().tail === "tone") {
-      box.innerHTML = '<div class="errbox">聲調辨音載入唔到，可能係網絡問題。<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+      box.innerHTML = loadFailHtml("聲調辨音載入唔到，可能係網絡問題。");
     }
-    if (window.console && console.error) console.error(e);
+    logError(e);
   });
 }
 function toneMakeQuestion(st, group) {
@@ -303,7 +303,7 @@ function renderToneSection(st) {
   if (st.phase === "done") {
     var g = (Store.data().gm || {}).tone || { wrong: {} };
     var wrongN = Object.keys(g.wrong || {}).length;
-    html += '<div class="card flat game-done"><div class="zh">完成一輪 10 題！</div>' +
+    html += '<div class="card flat game-done"><div class="zh">完成一輪 " + GAME_ROUND_SIZE + " 題！</div>' +
       '<p class="note">' + (wrongN
         ? "仲有 " + wrongN + " 個錯詞未溫返，下一輪會優先再出俾你練。"
         : "錯詞清晒，好勁。再嚟一輪抽新嘅聲調對啦。") + "</p>" +
@@ -395,10 +395,10 @@ function toneAnswer(st, right) {
   st.result = right ? "right" : "wrong";
   st.completed += 1;
   var saved = Store.recordGame("tone", st.current.target.key, right);
-  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  if (!saved) toastSaveFail();
   if (!right) toneRequeueWrong(st);
   if (st.completed >= GAME_ROUND_SIZE) {
-    toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+    toastRoundDone();
   }
   renderToneSection(st);
 }
@@ -410,10 +410,10 @@ function toneReveal(st) {
   st.picked = null;
   st.completed += 1;
   var saved = Store.recordGame("tone", st.current.target.key, false);
-  if (!saved) toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
+  if (!saved) toastSaveFail();
   toneRequeueWrong(st);
   if (st.completed >= GAME_ROUND_SIZE) {
-    toast({ type: "success", title: "完成一輪 10 題！", detail: "撳「睇成績」睇下今輪點。" });
+    toastRoundDone();
   }
   renderToneSection(st);
 }

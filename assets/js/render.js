@@ -10,7 +10,7 @@
 var viewEl = function () { return $("#view"); };
 function loading() { viewEl().innerHTML = '<div class="skel"></div><div class="skel"></div><p class="dim small" style="text-align:center">載入緊…</p>'; }
 function loadError(e) {
-  if (window.console && console.error) console.error(e);
+  logError(e);
   viewEl().innerHTML = '<div class="errbox">內容載入失敗，可能係網絡問題。<br><span class="small">' + esc(e && e.message ? e.message : "") + '</span><br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
 }
 function thHtml(th) { return Prefs.showThai ? '<div class="thline th">' + esc(th) + "</div>" : ""; }
