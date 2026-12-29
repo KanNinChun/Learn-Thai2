@@ -18,14 +18,20 @@
 
 /* ---------- boot guard：起唔到嗰陣顯示重載掣，唔好成版黑 ---------- */
 var __booted = false;
-window.addEventListener("error", function () {
-  if (__booted) return;
+function showBootError() {
   setTimeout(function () {
-    if (__booted) return;
     var v = document.getElementById("view");
-    if (v) setHtml(v, loadFailHtml("網站載入唔到，可能係網絡問題。"));
+    if (!v) return;
+    /* 開站後淨係畫面空白或者仲停喺載入骨架先換友善畫面；
+       正常用緊嗰陣嘅小錯誤唔好成頁冚走。 */
+    var stuck = !v.innerHTML || v.querySelector(".skel");
+    if (!__booted || stuck) {
+      setHtml(v, loadFailHtml("網站載入唔到，可能係網絡問題。"));
+    }
   }, 300);
-});
+}
+window.addEventListener("error", showBootError);
+window.addEventListener("unhandledrejection", showBootError);
 
 /* ---------- 小工具 ---------- */
 /** @param {*} s @returns {string} HTML escape 後嘅文字 */
@@ -66,7 +72,9 @@ var TOAST_LEN = { short: 24, mid: 60 }; /* toast 按文字長度揀顯示時間�
 /* 共用小工具：錯誤記錄、載入失敗畫面、常用 toast（全站一份，唔複製貼上） */
 function logError(e) { if (window.console && console.error) console.error(e); }
 function loadFailHtml(msg) {
-  return '<div class="errbox">' + msg + '<br><br><button class="btn" onclick="location.reload()">重新載入</button></div>';
+  return '<div class="errbox" role="alert">' + esc(msg) +
+    '<br><br><button class="btn" onclick="location.reload()">重新載入</button> ' +
+    '<a class="btn ghost" href="#/">返回主頁</a></div>';
 }
 function toastSaveFail() {
   toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
@@ -434,10 +442,19 @@ var Store = (function () {
      內容同逐次寫完全一樣，saveFailed 都係反映最後一次寫。
      淨係包同步 loop，唔好包跨 await 嘅嘢。 */
   var saveDepth = 0, saveDirty = false;
+  var saveFailToasted = false;
   function save() {
     if (saveDepth > 0) { saveDirty = true; return true; }
-    try { window.localStorage.setItem(PKEY, JSON.stringify(data)); saveFailed = false; return true; }
-    catch (e) { saveFailed = true; return false; }
+    try {
+      window.localStorage.setItem(PKEY, JSON.stringify(data));
+      saveFailed = false; saveFailToasted = false; return true;
+    } catch (e) {
+      /* 空間滿／瀏覽器封鎖：第一次失敗即刻出聲，之後唔重複轟炸；
+         進度今次開住仲喺記憶體，唔會白屏。 */
+      saveFailed = true;
+      if (!saveFailToasted) { saveFailToasted = true; toastSaveFail(); }
+      return false;
+    }
   }
   function batchSave(fn) {
     saveDepth += 1;

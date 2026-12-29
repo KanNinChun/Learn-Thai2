@@ -25,7 +25,7 @@ function routeFamily(hash) {
   if (h === "sentences" || h === "category") return "sentences";
   return h;
 }
-function render() {
+function renderRoute() {
   var route = parseHash();
   var leavingHash = prevHash;
   var samePageSwitch = leavingHash !== (location.hash || "#/") &&
@@ -101,6 +101,11 @@ function render() {
   if (head === "songs") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderSongs(x); } }).catch(loadError); return; }
   if (head === "generator") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderGenerator(x); } }).catch(loadError); return; }
   renderHome(META);
+}
+/* 錯誤邊界：render 出錯出友善畫面（重載／返回主頁），唔白屏 */
+function render() {
+  try { renderRoute(); }
+  catch (e) { logError(e); setHtml(viewEl(), loadFailHtml("呢頁載入唔到，試下重新載入。")); }
 }
 window.addEventListener("hashchange", render);
 

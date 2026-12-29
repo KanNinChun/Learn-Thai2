@@ -12,7 +12,7 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 
-function loadSite(extraStorage) {
+function loadSite(extraStorage, opts) {
   const store = Object.assign({}, extraStorage || {});
   const sandbox = {
     console: console,
@@ -32,7 +32,10 @@ function loadSite(extraStorage) {
   sandbox.window = sandbox;
   sandbox.localStorage = {
     getItem: function (k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
-    setItem: function (k, v) { store[k] = String(v); },
+    setItem: function (k, v) {
+      if (opts && opts.quota) throw new Error("QuotaExceededError");
+      store[k] = String(v);
+    },
     removeItem: function (k) { delete store[k]; }
   };
   sandbox.window.localStorage = sandbox.localStorage;
@@ -161,4 +164,11 @@ test("每日挑戰：干擾項唔撞答案同彼此", function () {
   const keys = picked.map(function (p) { return p.key; });
   assert.equal(new Set(keys).size, 3);
   assert.ok(keys.indexOf(pool[0].key) < 0);
+});
+
+test("錯誤邊界：localStorage 爆滿唔 throw，saveFailed 標記", function () {
+  const sb = loadSite(null, { quota: true }).sandbox;
+  sb.Store.set("lw", "wd:w-0001", true);
+  assert.equal(sb.Store.saveFailed(), true);
+  assert.equal(sb.Store.has("lw", "wd:w-0001"), true); /* 記憶體仲有，唔白屏 */
 });

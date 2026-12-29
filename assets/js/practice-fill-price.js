@@ -391,7 +391,7 @@ function renderQgPage(gameId) {
   }).catch(function (e) {
     var box = document.getElementById("qgBox");
     if (box && parseHash().tail === gameId) {
-      setHtml(box, loadFailHtml(esc(def.title) + "載入唔到，可能係網絡問題。"));
+      setHtml(box, loadFailHtml(def.title + "載入唔到，可能係網絡問題。"));
     }
     logError(e);
   });
