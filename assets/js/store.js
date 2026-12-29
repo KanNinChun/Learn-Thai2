@@ -1202,6 +1202,6 @@ function toast(opts) {
     flipToastSlots(tops);
   }
   var len = (opts.title || "").length + (opts.detail || "").length;
-  var wait = opts.ms || (len <= 24 ? 2200 : len <= 60 ? 3200 : 4500);
+  var wait = opts.ms || (len <= 24 ? 1500 : len <= 60 ? 2100 : 3000);
   el._toastTimer = setTimeout(function () { dismissToast(el); }, wait);
 }
