@@ -7,6 +7,8 @@
 
 ### Changed（更改）
 
+- README 精簡：練習十四項改表格一項一行，其他段落刪重複細節。
+
 - Release 打包改自動：每次 push main 自動生成純淨 zip
   更新固定 latest release，舊 zip 直接覆寫唔累積；
   大版本先手動開新 release 保留。
