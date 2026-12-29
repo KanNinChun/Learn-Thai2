@@ -1445,14 +1445,19 @@ const ROM_EXCEPTIONS = {
       連字號疊詞 bao-bao／yen-yen 係合法，唔捉）
    2. 泰文黐住拼音（มีความsùk 嗰類半泰半拼音）
    3. 實作說明外露（usage_zh 寫俾維護者嘅實作指示，唔係俾用戶睇）
-   4. 「唔有空」錯法（冇空先啱，曾經全站 18 處） */
+   4. 「唔有空」錯法（冇空先啱，曾經全站 18 處）
+   5. 聲調對比拼音前後重複（bpàa 低調 bpàa（森林）嗰類，
+      拼音出現一次，聲調名入括號）
+   6. 修訂史／編排說明外露（舊講法、詞庫入面都有嗰類）
+   7. 問句尾只講女聲（問句尾要用khá，男聲照跟會錯） */
 {
   const EXPLAIN_FIELDS = new Set(["note_zh", "explain_zh", "usage_zh", "rule_zh",
     "vs_chinese_zh", "when_zh", "desc_zh", "setting_zh", "body_zh", "pattern_zh",
     "intro_zh", "literal_zh", "warning_zh", "example_zh"]);
   const DUP_ROM = /\b([a-z][a-z\-]*[àáâèéêìíòóôùúûýǎǐǒǔ][a-z\-]*)\s+\1\b/;
   const THAI_ROM_MIX = /[ก-๙][a-z]+[àáâèéêìíòóôùúûýǎǐǒǔ]/;
-  const IMPL_LEAK = /網站實作|templates|th_male|th_female|rom_male|rom_female|fillTemplate/;
+  const IMPL_LEAK = /網站實作|templates|th_male|th_female|rom_male|rom_female|fillTemplate|詞庫入面都有|舊講法|舊檔|健康分類已經有/;
+  const TONE_DUP = /([a-z][a-z\-àáâèéêìíòóôùúûýǎǐǒǔ]*) (?:低調|跌調|高調|升調|中平|送氣|唔送氣|長音|短音) \1（/;
   const scanExplain = (x, where) => {
     if (Array.isArray(x)) return x.forEach((v, i) => scanExplain(v, where + "[" + i + "]"));
     if (!x || typeof x !== "object") return;
@@ -1462,6 +1467,9 @@ const ROM_EXCEPTIONS = {
         if (dup) bad(where + "." + k + "：說明拼音相鄰重複「" + dup[0] + "」，拼音出現一次就得：" + v.slice(0, 60));
         if (THAI_ROM_MIX.test(v)) bad(where + "." + k + "：泰文黐住拼音，要寫完整泰文或者完整拼音：" + v.slice(0, 60));
         if (IMPL_LEAK.test(v)) bad(where + "." + k + "：實作說明外露，說明欄位係俾用戶睇，唔好寫維護指示：" + v.slice(0, 60));
+        const toneDup = v.match(TONE_DUP);
+        if (toneDup) bad(where + "." + k + "：聲調對比拼音重複「" + toneDup[0] + "」，拼音出現一次、聲調名入括號：" + v.slice(0, 60));
+        if (v.includes("問句尾要用khá")) bad(where + "." + k + "：問句尾只講女聲，要分清男聲 khráp、女聲 khá：" + v.slice(0, 60));
         if (v.includes("唔有空")) bad(where + "." + k + "：「唔有空」係錯法，冇空先啱：" + v.slice(0, 60));
       } else scanExplain(v, where + "." + k);
     }
