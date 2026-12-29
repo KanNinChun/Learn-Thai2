@@ -66,6 +66,12 @@
         嘅結果一模一樣；唔一致即係改咗內容未跑 assign-ids，
         開頁去重計數會唔準（網站會自動行返載大份資料嘅舊路，
         但唔好靠佢，跑返 assign-ids 重新產生就得）。
+    18. 逐對人手 check 防再犯（2026-12-29 起，進度喺
+        audits/CONTENT-CHECK-LEDGER.md）：ขอบคุณ 唔准淨譯
+        「唔該」（要多謝；同時有請求先可以多謝＋唔該），
+        請求句唔准普通話語序「請給我…」（用唔該俾…我）。
+        之後每批人手 check 搵到嘅可機械捉錯誤類，照加喺
+        翻譯防再犯嗰節，唔好淨係修數據唔加規則。
 
    用法：
      node tools/validate-data.js
@@ -837,6 +843,15 @@ const ROM_EXCEPTIONS = {
       if (x.th.includes("อุ่น") && x.zh.includes("叮")) {
         bad(where + "：อุ่น 要譯「加熱」，唔好用「叮」：" + x.th + " = " + x.zh);
       }
+      /* 逐對人手 check 第一批（2026-12-29，配對 1–1200）：
+         ขอบคุณ 係「多謝」，唔係「唔該」（唔該係ขอ…หน่อย
+         請求講法）。曾經 example_zh「ขอบคุณนะ = 唔該你呀」
+         複製咗 55 處、情景答案 8 對譯漏多謝。句入面同時
+         有請求（ขอ…หน่อย）嗰陣 zh 可以有多謝＋唔該兩樣，
+         淨係唔准得唔該冇多謝。 */
+      if (x.th.includes("ขอบคุณ") && x.zh.includes("唔該") && !x.zh.includes("多謝")) {
+        bad(where + "：ขอบคุณ 要譯「多謝」，唔好淨譯「唔該」：" + x.th + " = " + x.zh);
+      }
       if (x.th.includes("รักกันนานๆ") && x.zh.includes("白頭到老")) {
         bad(where + "：รักกันนานๆ係「一直相愛」，唔好加「白頭到老」：" + x.th + " = " + x.zh);
       }
@@ -860,7 +875,7 @@ const ROM_EXCEPTIONS = {
       const v = x[k];
       if (!isStr(v)) continue;
       for (const b of HK_SLANG) {
-        if (v.includes(b)) bad(where + "." + k + "：翻譯硬用香港俚語「" + b + "」，改普通正常講法（見 audits/AUDIT-2026-12-23.md）：" + v.slice(0, 60));
+        if (v.includes(b)) bad(where + "." + k + "：翻譯硬用香港俚語「" + b + "」，改普通正常講法（見 audits/README.md）：" + v.slice(0, 60));
       }
       if (/\bsend\b/.test(v) || /\bhea\b/.test(v)) {
         bad(where + "." + k + "：翻譯夾英文俚語 send／hea，改傳／輕鬆：" + v.slice(0, 60));
@@ -873,6 +888,15 @@ const ROM_EXCEPTIONS = {
       }
       if (v.includes("推介") && !v.includes("推介菜式")) {
         bad(where + "." + k + "：翻譯用「推介」，改「介紹」（推介菜式例外）：" + v.slice(0, 60));
+      }
+      /* 逐對人手 check 第一批（2026-12-29）：請求句唔好用
+         普通話語序「請給我…」，全站統一「唔該俾…我／請俾我」，
+         新手對返ขอ…หน่อย拆解先對得上。 */
+      if (v.includes("請給我")) {
+        bad(where + "." + k + "：翻譯用「請給我」，改「唔該俾…我／請俾我」：" + v.slice(0, 60));
+      }
+      if (k === "example_zh" && v.includes("ขอบคุณ") && v.includes("唔該") && !v.includes("多謝")) {
+        bad(where + ".example_zh：ขอบคุณ 要譯「多謝」，唔好淨譯「唔該」：" + v.slice(0, 60));
       }
       if (k === "zh" && v.includes("成日") && isStr(x.th) && /(บ่อย|เสมอ)/.test(x.th) && !/ทั้งวัน/.test(x.th)) {
         bad(where + "：บ่อย／เสมอ係「經常」，唔好譯「成日」（成日係ทั้งวัน全日）：" + x.th + " = " + v.slice(0, 60));
