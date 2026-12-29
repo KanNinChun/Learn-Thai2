@@ -381,7 +381,7 @@
    "rom": "phûut cháa-cháa dâi mǎi khá",
    "th_m": "พูดช้าๆ ได้ไหมครับ",
    "rom_m": "phûut cháa-cháa dâi mǎi khráp",
-   "zh": "說慢一點點可以嗎？",
+   "zh": "說慢一點可以嗎？",
    "note_zh": "ไหม 放句尾變是非問句。",
    "words": [
     {
@@ -962,7 +962,7 @@
        {
         "th": "ไปก่อนนะ",
         "rom": "bpai gòon ná",
-        "zh": "我走先啦。",
+        "zh": "我先走啦。",
         "words": [
          {
           "th": "ไป",
@@ -1163,7 +1163,7 @@
        {
         "th": "ไปด้วย",
         "rom": "bpai dûai",
-        "zh": "都去。",
+        "zh": "也去。",
         "words": [
          {
           "th": "ไป",
@@ -1880,7 +1880,7 @@
      "th_m": "ไม่ค่อยเข้าใจครับ",
      "rom_m": "mâi khôi khâo-jai khráp",
      "th": "ไม่ค่อยเข้าใจค่ะ",
-     "zh": "不太明。"
+     "zh": "不太明白白。"
     }
    ],
    "id": "negation",
@@ -2626,7 +2626,7 @@
      "th_m": "ไม่เหมือนกันครับ",
      "rom_m": "mâi mǔuean-gan khráp",
      "th": "ไม่เหมือนกันค่ะ",
-     "zh": "不和。"
+     "zh": "不一樣。"
     }
    ],
    "id": "comparison",
@@ -4184,7 +4184,7 @@
      "rom": "mâi bpen-rai khâ, khâo-jai khâ, wái oo-gàat nâa ná khá",
      "th_m": "ไม่เป็นไรครับ เข้าใจครับ ไว้โอกาสหน้านะครับ",
      "rom_m": "mâi bpen-rai khráp, khâo-jai khráp, wái oo-gàat nâa ná khráp",
-     "zh": "不要緊，我明，下次啦。",
+     "zh": "不要緊，我明白白，下次吧。",
      "breakdown": [
       {
        "th": "ไม่เป็นไร",
