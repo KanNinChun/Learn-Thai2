@@ -1093,7 +1093,7 @@ function answerTh(a) { return Prefs.gender === "m" && a.th_m ? a.th_m : a.th; }
    時間睇完。系統開咗「減少動態」就即出即收，唔做動畫。 */
 var TOAST_MAX = 4;        /* 同時最多疊幾多個 */
 /* 顯示時間集中一處定義：改時間只改呢度，全站呼叫用常數名，唔散寫數字 */
-var TOAST_MS = { short: 1000, mid: 1500, long: 2200 };
+var TOAST_MS = { short: 1200, mid: 1500, long: 2200 };
 var TOAST_FADE_MS = 320;  /* 退場滑出時間，要同 style.css .leaving 一致 */
 var TOAST_FLIP_MS = 360;  /* 堆疊位移（推上／滑埋）時間，同入場滑入一致 */
 var TOAST_ICONS = {
