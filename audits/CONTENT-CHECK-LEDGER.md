@@ -343,3 +343,8 @@ INP／CLS、screen reader、站內搜尋排序。
 - 新守衛（tools/validate-data.js，逐條 negative test 注入捉到、回復通過）：meta 分類 title_zh／desc_zh 同情景 title_zh／setting_zh 必須同 source 一致；說明欄位拼音相鄰重複、泰文黐拼音、實作說明外露、「唔有空」錯法。
 - 剩餘（下一批起點）：note_zh 第 2,201–5,320 條共 3,120 條（note_zh 按中文排序第 119 條起；開工重跑 inventory 對數，今批修正令唯一數微變）＋ UI 文字未讀約 1,479 條。未讀完，verdict partial，唔係全站完成。
 - 修正後：assign-ids 新派 0 個 id（bd-alias 一條 alias 因 zh 核心意思改動自然消失、registry 一個標籤同步）、validate-data 通過、tools/audit.js 自動檢查 0 問題、node --test 12 通過。未實測：真機出聲、手機手感、PWA 安裝更新、INP／CLS、screen reader、站內搜尋排序。
+- 第三批（2026-12-29 晚，partial）：開工重跑 inventory，全集唯一字串 5,274 條（第二批修正合併後）、note_zh 3,238 條不變，起點第 119 條對數一致。今批手讀 note_zh 第 119–2,118 條共 2,000 條（分四段逐條連上下文讀，唔抽樣），累計 note_zh 已讀 2,118／3,238 條。
+- 第三批修：約 170 項 exact replacement 同步所有出現處（改動行 864 行，含同一說明喺拆解卡重複出現；第二輪逐行再讀改動行，捉到並修返機械替換誤傷 6 處）。類別包括示範句／問句尾只俾單一性別版（成類補返男聲／女聲，含「問句尾要用khá」16 處）、聲調對比拼音前後重複（全站同類掃 158 處，拼音出現一次、聲調名入括號）、修訂史／編排說明外露（舊講法、詞庫入面都有、健康分類已經有）、拼音重複廢話句（讀音注意、ng 開頭／尾音等）、教學錯誤（匙叉用法寫反、星期完整講法、hâa moong cháao 係朝早 11 點、MRT 講法、sǔai 用法、baang-thii 唔係或者、bin 同音唔係聲調唔同）、note 同所屬詞條對唔上 6 條改返對應說明、完整／口語講法不一致。存疑未改：東北話 bòo bpen rai、dâi rúu-jàk 譯法、版權說明保留與否等，留待核實。
+- 新守衛（tools/validate-data.js，negative test 注入三類問題全部捉到、回復通過）：聲調對比拼音重複、修訂史／編排說明外露、問句尾只講女聲。
+- 剩餘（下一批起點）：note_zh 第 2,119–3,238 條共 1,120 條（按中文排序，起點條目 dtoo-moo 簡寫嗰條；開工重跑 inventory 對數）＋ UI 文字未讀約 1,479 條。未讀完，verdict partial，唔係全站完成。
+- 修正後：validate-data 通過、tools/audit.js 自動檢查、node --test 同 node --check 見該批報告。未實測：真機出聲、手機手感、PWA 安裝更新、INP／CLS、screen reader、站內搜尋排序。

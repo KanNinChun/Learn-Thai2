@@ -355,7 +355,10 @@ favourites → app），二十份都係
   再入（冇空先啱）。`meta.json` 分類 `title_zh`／`desc_zh`
   同情景 `title_zh`／`setting_zh` 要同 `data.json`／
   `scenarios.json` 原文一致，改 source 要同步 meta。
-  全部 `tools/validate-data.js` 把關。手讀進度同下一批
+  全部 `tools/validate-data.js` 把關。說明入面示範句要分清
+  男聲／女聲句尾（唔好淨俾一邊，問句尾唔好寫成所有人
+  用 khá）；聲調對比拼音出現一次、聲調名入括號；修訂史
+  同編排說明唔好寫入說明欄位。手讀進度同下一批
   起點見 `audits/CONTENT-CHECK-LEDGER.md`。
 - **「一起」統一教法**：
   ด้วยกัน `dûai-gan` 係「一齊、一起」完整講法，口語常淨講
