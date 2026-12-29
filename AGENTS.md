@@ -1025,6 +1025,10 @@ favourites → app），二十份都係
     索引同 `CONTENT-CHECK-LEDGER.md`；超出嘅舊報告先喺索引
     加日期＋一句摘要，再喺 GitHub 真刪（原文喺 git history）。
     文件引用舊報告一律指去 `audits/README.md`，唔好留死連結。
+  - **Commit 規矩（2026-12-29 用戶要求）**：一個邏輯改動
+    一個 commit；批量刪檔／改檔一次過 commit，唔准逐檔
+    commit（刪 25 份 audit 搞咗 25 個 commit 污染 history）；
+    PR 用 squash merge 入 main，main history 保持乾淨。
   - 拆解卡泰文喺句入面出現唔代表拆啱：อย่างเดียว曾經拆做
     ย่าง（燒烤）＋เดียว、หลงทาง拆做ลง＋ทาง、สักครู่拆做
     ครู（老師）、หลิง（玲）拆做ลิง（馬騮）。`validate-data.js`
