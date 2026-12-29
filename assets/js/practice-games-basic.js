@@ -35,7 +35,7 @@
    - 進度存 Store.gm（見 store.js），key 係詞語穩定 id，
      舊進度／舊備份冇 gm 當零，唔使遷移。
    ================================================================ */
-var GAME_ROUND_SIZE = 10;
+/* GAME_ROUND_SIZE 集中定義喺 store.js 全域設定常數區 */
 var GAME_LEVELS = [
   { id: "easy", title: "入門", desc: "簡單詞" },
   { id: "hard", title: "挑戰", desc: "全部詞" }

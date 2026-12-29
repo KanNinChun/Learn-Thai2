@@ -312,8 +312,8 @@ function renderDailyPage() {
       } else {
         st.phase = "quiz";
         st.pos = 0;
-        while (st.pos < 10 && s2.answered[st.pos] !== undefined) st.pos += 1;
-        if (st.pos >= 10) st.phase = "done";
+        while (st.pos < GAME_ROUND_SIZE && s2.answered[st.pos] !== undefined) st.pos += 1;
+        if (st.pos >= GAME_ROUND_SIZE) st.phase = "done";
       }
       st.result = null;
       st.picked = null;
@@ -331,21 +331,21 @@ function renderDailyPage() {
 function dailyProgressHtml(st) {
   var s = Store.dailyStatus();
   var doneN = st.practice ? st.pos : s.doneN;
-  if (st.phase === "done") doneN = 10;
-  var pct = Math.round(doneN / 10 * 100);
+  if (st.phase === "done") doneN = GAME_ROUND_SIZE;
+  var pct = Math.round(doneN / GAME_ROUND_SIZE * 100);
   var g = (Store.data().gm || {}).daily || { done: 0, correct: 0 };
   return '<div class="ex-panel"><div class="exprogress"><div class="exprogress-row">' +
     '<div class="exprogress-text" role="status">' +
-    '<span class="exround">今日 <b>' + doneN + " / 10</b> 題</span>" +
+    '<span class="exround">今日 <b>' + doneN + " / " + GAME_ROUND_SIZE + "</b> 題</span>" +
     '<span class="exround-sub">' +
     (st.phase === "done" ? "★ 今日完成！"
       : st.practice ? "練習模式，唔計分"
-      : doneN ? "仲差 " + (10 - doneN) + " 題完成今日挑戰" : "做一題升一格") +
+      : doneN ? "仲差 " + (GAME_ROUND_SIZE - doneN) + " 題完成今日挑戰" : "做一題升一格") +
     "</span></div>" +
     resetButtonsHtml(!!st.confirmReset, "data-daily-reset", "data-daily-reset-cancel", "每日小挑戰") +
     "</div>" +
     '<div class="exbar' + (st.phase === "done" ? " full" : "") +
-    '" role="progressbar" aria-label="今日挑戰進度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="' +
+    '" role="progressbar" aria-label="今日挑戰進度" aria-valuemin="0" aria-valuemax="' + GAME_ROUND_SIZE + '" aria-valuenow="' +
     doneN + '"><span style="width:' + pct + '%"></span></div>' +
     '<div class="exprogress-total">連續完成 ' + s.streak + " 日" +
     (s.best ? "・最長連續 " + s.best + " 日" : "") +
@@ -533,7 +533,7 @@ function dailyRender(st) {
   var html = dailyProgressHtml(st);
   if (st.phase === "done") {
     var s = Store.dailyStatus();
-    var wrongN = 10 - s.correctN;
+    var wrongN = GAME_ROUND_SIZE - s.correctN;
     html += '<div class="card flat game-done"><div class="zh">今日挑戰完成！</div>' +
       '<p class="note">今日答啱 ' + s.correctN + " / 10 題，連續完成 " + s.streak + " 日" +
       (s.best > s.streak ? "（最長連續 " + s.best + " 日）" : "") + "。" +

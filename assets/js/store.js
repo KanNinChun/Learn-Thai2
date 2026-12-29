@@ -40,8 +40,17 @@ var ICON_SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 var ICON_SLOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><circle cx="17" cy="17" r="3.2"/><path d="M17 15.4V17l1.2 1"/></svg>';
 var ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 
+/* ---------- 全域設定常數（集中一處，改值只改呢度） ----------
+   重複出現／會調整／跨檔案共用嘅設定先入呢度；一次性、
+   就地易明嘅數字唔抽。呼叫處用常數名，唔散寫數字。 */
+var DEFAULT_SPEED = 0.75;              /* 朗讀速度預設（用戶可改） */
+var SPEAK_RATE = { slow: 0.6, sentence: 0.85, shortWord: 1.0,
+                   sequence: 0.95, min: 0.5, max: 1.1 }; /* 朗讀基速同上下限 */
+var SEQ_PAUSE_MS = { slow: 900, normal: 450 }; /* 成段朗讀行與行之間停頓 */
+var GAME_ROUND_SIZE = 10;              /* 練習每輪題數（全站共用） */
+
 /* ---------- 全域設定（存 localStorage，見下面 Store） ---------- */
-var Prefs = { gender: "f", showThai: true, speed: 0.75 };
+var Prefs = { gender: "f", showThai: true, speed: DEFAULT_SPEED };
 
 /* ================================================================
    學習進度 Store（全部存瀏覽器 localStorage，唔經任何伺服器）：
@@ -1083,6 +1092,8 @@ function answerTh(a) { return Prefs.gender === "m" && a.th_m ? a.th_m : a.th; }
    霸屏。顯示時間按文字長度：短訊息唔使等咁耐，長警告要夠
    時間睇完。系統開咗「減少動態」就即出即收，唔做動畫。 */
 var TOAST_MAX = 4;        /* 同時最多疊幾多個 */
+/* 顯示時間集中一處定義：改時間只改呢度，全站呼叫用常數名，唔散寫數字 */
+var TOAST_MS = { short: 1000, mid: 1500, long: 2200 };
 var TOAST_FADE_MS = 320;  /* 退場滑出時間，要同 style.css .leaving 一致 */
 var TOAST_FLIP_MS = 360;  /* 堆疊位移（推上／滑埋）時間，同入場滑入一致 */
 var TOAST_ICONS = {
@@ -1202,6 +1213,6 @@ function toast(opts) {
     flipToastSlots(tops);
   }
   var len = (opts.title || "").length + (opts.detail || "").length;
-  var wait = opts.ms || (len <= 24 ? 1000 : len <= 60 ? 1500 : 2200);
+  var wait = opts.ms || (len <= 24 ? TOAST_MS.short : len <= 60 ? TOAST_MS.mid : TOAST_MS.long);
   el._toastTimer = setTimeout(function () { dismissToast(el); }, wait);
 }

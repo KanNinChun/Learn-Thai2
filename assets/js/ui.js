@@ -99,7 +99,7 @@ function buildDrawer(meta) {
     var b = ev.target.closest("[data-t]"); if (!b) return;
     Prefs.showThai = b.getAttribute("data-t") === "1"; Store.savePrefs(); syncDrawerSettings(); var _y = window.scrollY; render(); window.scrollTo(0, _y);
   });
-  $("#selSpeed").addEventListener("change", function (ev) { Prefs.speed = parseFloat(ev.target.value) || 0.75; Store.savePrefs(); });
+  $("#selSpeed").addEventListener("change", function (ev) { Prefs.speed = parseFloat(ev.target.value) || DEFAULT_SPEED; Store.savePrefs(); });
   $all("#drawer a").forEach(function (a) { a.addEventListener("click", closeDrawer); });
   /* 清除全部進度：兩步確認＋取消出口（同重置進度同一規矩，
      2026-12-28 用戶要求每個確認都要有「否」掣）。
