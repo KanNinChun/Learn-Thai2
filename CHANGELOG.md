@@ -7,7 +7,7 @@
 
 ### Changed（更改）
 
-- README 精簡：練習十四項改表格一項一行，其他段落刪重複細節。
+- 文件整理：README 精簡（練習十四項改表格），全部 .md 加標題層次、列表、表格同留白，刪重複長段。
 
 - Release 打包改自動：每次 push main 自動生成純淨 zip
   更新固定 latest release，舊 zip 直接覆寫唔累積；
