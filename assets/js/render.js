@@ -13,7 +13,7 @@ function loadError(e) {
   logError(e);
   setHtml(viewEl(), '<div class="errbox">內容載入失敗，可能係網絡問題。<br><span class="small">' + esc(e && e.message ? e.message : "") + '</span><br><br><button class="btn" onclick="location.reload()">重新載入</button></div>');
 }
-function thHtml(th) { return Prefs.showThai ? '<div class="thline th">' + esc(th) + "</div>" : ""; }
+function thHtml(th) { return Prefs.showThai ? '<div class="thline th" lang="th">' + esc(th) + "</div>" : ""; }
 /* 例句（句子／詞庫／俚語共用）：有 th_m／rom_m 就跟男女聲切換
    泰文、拼音、朗讀文本同逐詞卡；冇男版嘅例句（中性句、俚語例句、
    詞庫入面教緊男女詞本身嗰幾條）兩種模式顯示同一版。
@@ -680,9 +680,6 @@ var detailObserver = ("IntersectionObserver" in window) ? new IntersectionObserv
   });
 }, { threshold: 0 }) : null;
 function watchAutoCollapse(el) {
-  /* 即刻量一次：展開區有任何部分喺畫面入面就當入過畫面，
-     唔好等 observer 回調——用戶展開完即刻快速滑走嗰陣，
-     回調嚟到嗰區已經離開畫面，冇呢步就會漏收。 */
   var rect = el.getBoundingClientRect();
   if (rect.bottom > 0 && rect.top < window.innerHeight) markDetailSeen(el);
   else clearDetailSeen(el);
@@ -693,8 +690,8 @@ function unwatchAutoCollapse(el) {
   clearDetailSeen(el);
 }
 /* 靜靜收埋容器入面所有自動收合區（.detail 同 details.gsec）：
-   大區塊收合或者跳轉之前叫，唔好等 observer 見到佢哋突然
-   消失誤判捲離畫面而補償捲動搞到彈位。 */
+   大區塊收合之前叫，唔好等 observer 見到佢哋突然消失誤判
+   捲離畫面而補償捲動搞到彈位。 */
 function closeAutoCollapseInside(root) {
   root.querySelectorAll(".detail").forEach(function (el) {
     if (el.style.display === "none") return;
@@ -709,28 +706,17 @@ function closeAutoCollapseInside(root) {
   });
 }
 function collapseDetail(el, aboveViewport) {
-  /* 淨係 .gsec-body 本身捲離先收成節；節入面巢狀 .detail
-     捲離只收自己，唔好成節陪葬。 */
-  var det = (el.classList && el.classList.contains("gsec-body") && el.closest)
-    ? el.closest("details.gsec") : null;
+  var det = el.closest ? el.closest("details.gsec") : null;
   var h;
-  /* focus 喺收合區入面（例如 drill 答完 focus 喺 feedback）：
-     收合前搬去 summary／展開掣，唔好跌返 body 由頁頂 Tab。 */
-  if (det && !det.open) { unwatchAutoCollapse(el); return; }
-  if (!det && el.style.display === "none") return;
-  var active = document.activeElement;
-  if (active && el.contains && el.contains(active)) {
-    var anchor = det ? det.querySelector("summary")
-      : document.querySelector('[data-toggle="' + el.id + '"]');
-    if (anchor && anchor.focus) anchor.focus({ preventScroll: true });
-  }
   if (det) {
+    if (!det.open) return;
     var before = det.getBoundingClientRect().height;
     unwatchAutoCollapse(el);
     closeAutoCollapseInside(det);
     det.open = false;
     h = before - det.getBoundingClientRect().height;
   } else {
+    if (el.style.display === "none") return;
     h = el.getBoundingClientRect().height + 8; /* +8 係 .detail 嘅 margin-top */
     el.style.display = "none";
     setToggleBtn(el, false);
@@ -749,17 +735,11 @@ function collapseDetail(el, aboveViewport) {
    （.gblock 大區塊、收藏分組、全部對話分段）唔 auto 收。 */
 document.addEventListener("toggle", function (ev) {
   var det = ev.target;
-  if (!det.classList) return;
-  if (!det.classList.contains("gsec")) {
-    /* 容器層（收藏分組、全部對話）手動收合：靜靜收埋入面
-       自動收合區，唔好俾 observer 誤判捲離而補償彈位。 */
-    if (!det.open) closeAutoCollapseInside(det);
-    return;
-  }
+  if (!det.classList || !det.classList.contains("gsec")) return;
   var body = det.querySelector(".gsec-body");
   if (!body) return;
   if (det.open) watchAutoCollapse(body);
-  else { unwatchAutoCollapse(body); closeAutoCollapseInside(det); }
+  else unwatchAutoCollapse(body);
 }, true);
 document.addEventListener("click", function (ev) {
   var t = ev.target.closest ? ev.target.closest("[data-toggle]") : null;
@@ -774,6 +754,8 @@ document.addEventListener("click", function (ev) {
   } else {
     el.style.display = "";
     setToggleBtn(el, true);
+    /* 即刻量一次（watchAutoCollapse 入面做）：唔好等 observer
+       回調，用戶展開完即刻快速滑走嗰陣唔會漏收。 */
     watchAutoCollapse(el);
   }
 });

@@ -453,7 +453,7 @@ function qgRender(st) {
   if (st.phase === "done") {
     var g = (Store.data().gm || {})[st.gameId] || { wrong: {} };
     var wrongN = Object.keys(g.wrong || {}).length;
-    html += '<div class="card flat game-done"><div class="zh">完成一輪 " + GAME_ROUND_SIZE + " 題！</div>' +
+    html += '<div class="card flat game-done"><div class="zh">完成一輪 ' + GAME_ROUND_SIZE + ' 題！</div>' +
       '<p class="note">' + (wrongN
         ? "仲有 " + wrongN + " 題錯題未溫返，下一輪會優先再出俾你練。"
         : "錯題清晒，好勁。再嚟一輪啦。") + "</p>" +

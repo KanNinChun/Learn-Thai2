@@ -588,7 +588,7 @@ function practiceClick(ev) {
        唔係而家嗰題檢查咗都唔會再計分、抽題又避開練過嘅。 */
     exerciseUi.sessionTh = {};
     Object.keys(exerciseCards).forEach(function (k) {
-      if (exerciseCards[k]) { exerciseCards[k].countedDone = false; exerciseCards[k].countedCorrect = false; }
+      if (exerciseCards[k]) { exerciseCards[k].countedDone = false; exerciseCards[k].countedCorrect = false; exerciseCards[k].firstRight = undefined; }
     });
     toast(savedReset
       ? { type: "error", title: "造句練習進度已清零", detail: "收藏同其他學習進度冇郁。" }
@@ -670,10 +670,13 @@ function practiceClick(ev) {
            之後拎走詞再砌啱唔會補升級（排程已經係聽日）。 */
         saved = Store.recordMistake(item.progressKey, "exercises", right) && saved;
       }
-      if (right && !st.countedCorrect) {
+      /* 答啱分只計第一次檢查：第一次答錯之後照正解重砌啱，
+         只顯示啱，唔補分（同錯題本第一次作答規矩一致）。 */
+      if (right && !st.countedCorrect && st.firstRight !== false) {
         st.countedCorrect = true;
         saved = Store.recordExerciseCorrect() && saved;
       }
+      if (st.firstRight === undefined) st.firstRight = right;
       if (!saved) toastSaveFail();
     }
     /* 造句頁動態題：重繪成個造句區，進度條即刻更新；

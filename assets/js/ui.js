@@ -114,7 +114,7 @@ function buildDrawer(meta) {
     '<p class="small dim" style="margin:12px 0 6px">顯示泰文字</p>' +
     '<div class="seg" id="segThai"><button data-t="1">顯示</button><button data-t="0">隱藏（淨睇拼音）</button></div>' +
     '<p class="small dim" style="margin:12px 0 6px">朗讀語速</p>' +
-    '<select class="sel" id="selSpeed">' +
+    '<select class="sel" id="selSpeed" aria-label="朗讀語速">' +
       '<option value="0.5">0.5× 好慢</option><option value="0.6">0.6×</option><option value="0.7">0.7×</option>' +
       '<option value="0.75">0.75×（預設）</option><option value="0.8">0.8×</option><option value="1">1× 正常</option>' +
     "</select>" +
@@ -345,7 +345,7 @@ syncFullscreenUI();
    soft 重繪（唔跳頂、保留輸入焦點）。 */
 function gThHtml(o) {
   if (!Prefs.showThai) return "";
-  return '<div class="thline th" data-gth-f="' + esc(o.th) + '" data-gth-m="' + esc(o.th_m || o.th) + '">' + esc(phraseTh(o)) + "</div>";
+  return '<div class="thline th" lang="th" data-gth-f="' + esc(o.th) + '" data-gth-m="' + esc(o.th_m || o.th) + '">' + esc(phraseTh(o)) + "</div>";
 }
 function gRomHtml(o) {
   return '<div class="romline rom" data-grom-f="' + esc(o.rom) + '" data-grom-m="' + esc(o.rom_m || o.rom) + '">' + esc(phraseRom(o)) + "</div>";

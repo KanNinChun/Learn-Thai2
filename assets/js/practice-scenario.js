@@ -125,7 +125,7 @@ function renderScenarioGamePage() {
   var st = scenState;
   st.confirmReset = false;
   setHtml(viewEl(), '<h2 class="page">情景對話</h2>' +
-    '<p class="lead">對方問，你揀啱嘅回覆。每輪 " + GAME_ROUND_SIZE + " 題，冇計時、唔扣分；' +
+    '<p class="lead">對方問，你揀啱嘅回覆。每輪 ' + GAME_ROUND_SIZE + ' 題，冇計時、唔扣分；' +
     "入題唔會自動出聲，撳朗讀掣先播。唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
     '<div id="scenBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   loadScenPool().then(function () {
@@ -199,7 +199,7 @@ function renderScenSection(st) {
   if (st.phase === "done") {
     var g = (Store.data().gm || {}).scenario || { wrong: {} };
     var wrongN = Object.keys(g.wrong || {}).length;
-    html += '<div class="card flat game-done"><div class="zh">完成一輪 " + GAME_ROUND_SIZE + " 題！</div>' +
+    html += '<div class="card flat game-done"><div class="zh">完成一輪 ' + GAME_ROUND_SIZE + ' 題！</div>' +
       '<p class="note">' + (wrongN
         ? "仲有 " + wrongN + " 題錯題未溫返，下一輪會優先再出俾你練。"
         : "錯題清晒，好勁。再嚟一輪抽新情景啦。") + "</p>" +

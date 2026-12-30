@@ -12,6 +12,8 @@
 
 | 報告 | 內容 |
 |---|---|
+| [AUDIT-2026-12-30.md](AUDIT-2026-12-30.md) | 平日全站 audit（內容／功能／code／UI） |
+| [AUDIT-2026-12-29-code-quality.md](AUDIT-2026-12-29-code-quality.md) | Code quality 檢查 |
 | [AUDIT-2026-12-29-full.md](AUDIT-2026-12-29-full.md) | 全站檢查 |
 | [AUDIT-2026-12-29-optimize.md](AUDIT-2026-12-29-optimize.md) | 優化三項＋內容 check 第一批 |
 | [AUDIT-2026-12-29.md](AUDIT-2026-12-29.md) | 平日加詞＋全面檢查 |
