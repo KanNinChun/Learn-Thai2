@@ -93,8 +93,11 @@ UI 設計原則（跟主流網站做法，唔好自創奇怪設計）：
   （細則見下面「捲動手感同 scrollbar」）。
 - **版面緊湊、唔重複**：header／導覽唔好佔半版，分類收做一行 chip＋漢堡選單；
   同一功能唔好喺兩頁重複出現（例如主頁唔再放「句子分類」區塊，
-  分類清單喺句子頁已經有；主頁淨係搜尋、統計、進度、繼續學習、
-  四張捷徑卡同「探索」俚語／歌曲，唔好加返「專區同練習」雜物區）。
+  分類清單喺句子頁已經有；主頁次序固定行動優先：副題、搜尋、
+  今日溫習 hero、繼續學習（有先出）、學習路線／練習、收藏、
+  弱項分析、統計進度 strip、「探索」俚語／歌曲；統計同弱項係
+  回顧資訊唔壓住主 CTA，唔按狀態搬位，DOM 次序＝視覺次序，
+  唔好加返「專區同練習」雜物區）。
   長頁用收合分區（例如文法頁四個大區塊預設收合（逐課路徑行先）），入頁一眼睇晒有咩；唔加「全部展開」掣，一次過展開晒會令頁面超長兼同自動收合打交，逐區展開。情景頁入頁先出搜尋＋最近睇過＋分類格仔，揀分類先出緊湊清單，唔好平鋪全部情景；分類入資料：scenarios.json／meta.json 每個情景有 category 欄（八組：social 社交傾計、food 飲食點餐、life 生活服務、transport 交通出行、travel 機場住宿、health 健康求助、money 金錢通訊、sightseeing 觀光居住），組定義唯一來源係 scenarios.json 頂層 scenario_groups（次序即顯示次序，社交第一），assign-ids 鏡像入 meta.scenarioGroups，scenarios.js 同 validator 都讀同一份，唔准再抄清單；validator 驗 category 屬已知組、組 id 唯一、每組至少一個情景；「其他情景」只係舊 cache 缺欄 fallback。Route：#/scenarios 入口、#/scenarios/<group> 分類、#/scenarios/all 全部、#/scenario/<slug> 詳情，未知 group／slug 有返回出路。頁內搜尋跨全部情景，索引標題／setting／問答中文泰文拼音／when_zh，排序標題＞setting＞問答，搜尋字只留記憶體唔入 hash、唔記錄查詢。最近睇過存 thai-scen-recent-v1（上限 6、去重、唔入備份、清除全部進度一齊清；讀寫經 Store.scenRecentIds／Store.scenRemember，情景導航 state 集中 ScenNav：searchQ 只留記憶體、lastList 俾返回掣、restoreOnReturn 由 ui.js header 返回掣寫入目標 hash、路由讀一次即清（冇 writer 就係死路，改返回邏輯要連 writer 一齊驗）；情景搜尋只共用 search.js 嘅 normLooseLatin／sortByRank 原語，索引範圍同詞語搜尋分開，IME composition 期間唔 paint）。加新情景要填 category，meta 由 assign-ids 自動同步；返回要保留分類、搜尋字、捲動同分類 bar 位置，app 返回掣同瀏覽器 back 一致。
 - **三種操作都要 work**：觸控滑動、滑鼠拖拉、滾輪捲動，手機同桌面都試過。
   chip 行橫捲要可以拖、可以滾輪推；展開區捲離畫面自動收合，上下捲都生效、
@@ -735,10 +738,11 @@ practice-mistakes → extras → backup-page → favourites → app），二十�
   2026-12-28 各自一頁，唔好將任何遊戲／造句嵌返入
   列表頁。舊連結 `#/review`／`#/quiz`／`#/grammar/exercises`
   路由跳去對應新頁，進度／收藏唔郁。次序唔好亂調，
-  亦唔好放未做好嘅佔位卡）。主頁（`renderHome`）淨係搜尋、統計數字、進度／
-  繼續學習、弱項分析＋學習進度面板（見下面嗰節）、
-  今日溫習全闊深綠 hero（弱項面板之後，金字標題；金色語意係成就／今日，深綠 accent 係互動，hero 底色 `--hero-bg` 雙模式唔重用 accent）→ 學習路線／練習兩卡 → 收藏全闊卡
-  同最底「探索」（俚語 → 歌曲），**唔好加返「句子分類」清單
+  亦唔好放未做好嘅佔位卡）。主頁（`renderHome`）次序行動優先：
+  副題、搜尋、今日溫習全闊深綠 hero（金字標題；金色語意係成就／今日，深綠 accent 係互動，hero 底色 `--hero-bg` 雙模式唔重用 accent）、
+  繼續學習（有先出）→ 學習路線／練習兩卡 → 收藏全闊卡 →
+  弱項分析＋學習進度面板（見下面嗰節）→ 統計進度 strip →
+  最底「探索」（俚語 → 歌曲），**唔好加返「句子分類」清單
   或者「專區同練習」雜物區**（2026-12-18、2026-12-28 指出）。
   每樣嘢只有一個屋企：基本句型／實用功能詞淨係文法頁區塊
   （文法頁次序：逐課路徑 → 基本句型 → 實用功能詞 → 文法講解
@@ -832,7 +836,7 @@ practice-mistakes → extras → backup-page → favourites → app），二十�
   「SRS／間隔／到期／詞彙溫習」要搵到今日溫習入口。
 - **主頁弱項分析＋學習進度面板**（2026-12-28 加，
   `weakAnalysis`／`weakPanelHtml` 喺 `assets/js/search.js`，
-  主頁繼續學習下面、捷徑卡上面，緊湊三行唔推走搜尋／進度）：
+  主頁收藏卡下面、統計進度 strip 上面，屬回顧區，緊湊三行）：
   數字全部嚟自現有進度（`mb`／`gm`／已學），唔作數、
   唔加新追蹤欄位，備份格式唔郁。錯得最多分類＝錯題本
   未畢業嗰啲按分類加埋 `wrong` 次數（同次數再比項數，

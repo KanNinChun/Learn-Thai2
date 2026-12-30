@@ -550,24 +550,30 @@ function weakPanelHtml(meta) {
     "學習路線第 " + a.step + " 步：" + a.stepTitle + "，撳入去做呢一步");
   return head + catRow + gameRow + stepRow;
 }
+/* 主頁次序（行動優先，唔按狀態搬位）：副題→搜尋→今日溫習
+   hero→繼續學習（有先出）→學習路線／練習→收藏→弱項分析→
+   統計進度 strip→探索。統計同弱項係回顧資訊，唔壓住主 CTA；
+   DOM 次序＝視覺次序，唔用 CSS order，鍵盤同讀屏跟得上。 */
 function renderHome(meta) {
   var st = meta.stats, vs = meta.vocabStats;
-  setHtml(viewEl(), '<p class="lead" style="margin-top:2px">' + esc(meta.subtitle_zh) + "</p>" +
+  setHtml(viewEl(), '<p class="lead home-lead">' + esc(meta.subtitle_zh) + "</p>" +
     '<form class="searchbox" id="searchForm"><span class="search-field"><input class="txt" id="searchInput" type="search" aria-label="搜尋詞語" placeholder="搜尋詞語：中文／泰文／拼音" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span><button class="btn" type="submit">搜尋</button></form>' +
-    '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span></div>" +
-    '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
-    continueHtml() +
-    '<section class="card flat weakpanel" id="weakPanel" data-weak-panel aria-label="弱項分析同學習進度">' + weakPanelHtml(meta) + "</section>" +
     '<a class="hero-review" href="#/practice/review"><span class="t">今日溫習</span>' +
       '<span class="d">到期錯題同詞彙先溫，再學今日新句</span></a>' +
-    '<div class="grid2">' +
+    continueHtml() +
+    '<div class="grid2 home-grid">' +
       navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
-      navCard("#/practice", "練習", "每日小挑戰" + (typeof dailyProgressText === "function" ? dailyProgressText() : "") + "；認詞配對、聽音揀意思、測驗、造句同聽寫拼音，由易到難") +
+      navCard("#/practice", "練習", "每日小挑戰" + (typeof dailyProgressText === "function" ? dailyProgressText() : "") + "，由易到難") +
     "</div>" +
-    '<div style="margin-top:10px">' +
-      navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、拆詞、情景、文法同俚語，按分類自動分組") +
+    '<div class="home-fav">' +
+      navCard("#/favorites", "我嘅收藏", "句子、詞語、拆詞、情景、文法同俚語，按分類分組") +
     "</div>" +
-    "<h3 class='sec'>探索</h3>" +
+    '<section class="card flat weakpanel" id="weakPanel" data-weak-panel aria-label="弱項分析同學習進度">' + weakPanelHtml(meta) + "</section>" +
+    '<div class="home-strip">' +
+      '<div class="stats"><span><b>' + st.categories + "</b> 分類</span><span><b>" + st.phrases + "</b> 句</span><span><b>" + vs.words + "</b> 詞</span><span><b>" + meta.scenarios.length + "</b> 情景</span><span><b>" + meta.teachingSectionCount + "</b> 節教學</span><span><b>" + meta.quizCount + "</b> 題測驗</span></div>" +
+      '<p class="small home-prog" data-prog-home>' + homeProgressHtml() + "</p>" +
+    "</div>" +
+    "<h3 class='sec home-sec'>探索</h3>" +
     '<div class="grid2">' +
       navCard("#/slang", "俚語聽得明", meta.slangCount + " 則本地俚語同粗口，聽明唔亂講") +
       navCard("#/songs", "歌曲學泰文", meta.songCount + " 首歌・" + meta.songVocabCount + " 個重點詞") +
