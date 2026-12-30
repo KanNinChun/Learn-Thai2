@@ -558,11 +558,14 @@ function renderHome(meta) {
     '<p class="small" data-prog-home style="margin:0 0 10px">' + homeProgressHtml() + "</p>" +
     continueHtml() +
     '<section class="card flat weakpanel" id="weakPanel" data-weak-panel aria-label="弱項分析同學習進度">' + weakPanelHtml(meta) + "</section>" +
+    '<a class="hero-review" href="#/practice/review"><span class="t">今日溫習</span>' +
+      '<span class="d">到期錯題同詞彙先溫，再學今日新句</span></a>' +
     '<div class="grid2">' +
-      navCard("#/practice/review", "今日溫習", "到期錯題同詞彙先溫（每日上限 " + Store.SRS_CAP + " 題），再每日抽 " + TODAY_SENTENCE_COUNT + " 句未學／未熟嘅句子出嚟練") +
       navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
-      navCard("#/practice", "練習", "每日小挑戰" + (typeof dailyProgressText === "function" ? dailyProgressText() : "") + "；今日溫習、認詞配對、聽音揀意思、測驗、造句同聽寫拼音，由易到難") +
-      navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、拆詞、情景、文法同俚語，按分類自動分組，集中練最想講嗰啲") +
+      navCard("#/practice", "練習", "每日小挑戰" + (typeof dailyProgressText === "function" ? dailyProgressText() : "") + "；認詞配對、聽音揀意思、測驗、造句同聽寫拼音，由易到難") +
+    "</div>" +
+    '<div style="margin-top:10px">' +
+      navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、拆詞、情景、文法同俚語，按分類自動分組") +
     "</div>" +
     "<h3 class='sec'>探索</h3>" +
     '<div class="grid2">' +

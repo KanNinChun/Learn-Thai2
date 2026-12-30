@@ -140,9 +140,18 @@ function buildDrawer(meta) {
     }
   });
 }
+function syncSegThumb(seg, buttons) {
+  if (!seg) return;
+  var idx = 0;
+  buttons.forEach(function (b, i) { if (b.classList.contains("on")) idx = i; });
+  seg.style.setProperty("--seg-i", idx);
+  seg.style.setProperty("--seg-n", buttons.length || 2);
+}
 function syncDrawerSettings() {
   $all("#segGender button").forEach(function (b) { var on = b.getAttribute("data-g") === Prefs.gender; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   $all("#segThai button").forEach(function (b) { var on = (b.getAttribute("data-t") === "1") === Prefs.showThai; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  syncSegThumb($("#segGender"), $all("#segGender button"));
+  syncSegThumb($("#segThai"), $all("#segThai button"));
   var sel = $("#selSpeed"); if (sel) sel.value = String(Prefs.speed);
 }
 function syncGenderBtn() { var b = $("#genderBtn"); b.textContent = Prefs.gender === "m" ? "男聲 ครับ" : "女聲 ค่ะ"; b.setAttribute("aria-pressed", Prefs.gender === "m" ? "true" : "false"); }
