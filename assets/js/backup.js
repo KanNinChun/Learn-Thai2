@@ -150,7 +150,9 @@ function validateBackupGames(value, counter) {
   if (value === undefined) return out;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：學習遊戲成績應該係一個記錄。冇寫入任何進度。");
   Object.keys(value).forEach(function (id) {
-    if (!out[id]) backupFail("備份格式唔啱：學習遊戲成績入面有唔識認嘅遊戲。冇寫入任何進度。");
+    /* 查自有 key：__proto__/constructor/toString 呢啲 prototype
+       key 唔可以扮已知遊戲，唔係寫入嗰陣會污染 Object.prototype。 */
+    if (!Object.prototype.hasOwnProperty.call(out, id)) backupFail("備份格式唔啱：學習遊戲成績入面有唔識認嘅遊戲。冇寫入任何進度。");
     var g = value[id];
     if (!isPlainObject(g)) backupFail("備份格式唔啱：學習遊戲成績應該係一個記錄。冇寫入任何進度。");
     ["done", "correct"].forEach(function (field) {

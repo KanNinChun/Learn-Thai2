@@ -192,7 +192,7 @@ function gameTeachCardHtml(item, compact) {
   if (compact) {
     return '<article class="card gcard game-teach game-teach-compact">' +
       '<div class="game-teach-main"><div class="zh">' + esc(item.zh) + "</div>" +
-      (Prefs.showThai ? '<span class="th">' + esc(item.th) + "</span> " : "") +
+      (Prefs.showThai ? '<span class="th" lang="th">' + esc(item.th) + "</span> " : "") +
       '<span class="romline rom">' + esc(item.rom) + "</span></div>" +
       '<div class="spkrow"><button class="spk speak" data-game-speak="' + esc(item.key) + '">' + ICON_SPK + "聽讀音</button>" +
       favBtn(item.kind, item.key) + "</div></article>";
@@ -322,7 +322,7 @@ function renderGameSection(st) {
   if (st.phase === "done") {
     var g = (Store.data().gm || {})[st.gameId] || { wrong: {} };
     var wrongN = Object.keys(g.wrong || {}).length;
-    html += '<div class="card flat game-done"><div class="zh">完成一輪 " + GAME_ROUND_SIZE + " 題！</div>' +
+    html += '<div class="card flat game-done"><div class="zh">完成一輪 ' + GAME_ROUND_SIZE + ' 題！</div>' +
       '<p class="note">' + (wrongN
         ? "仲有 " + wrongN + " 個錯詞未溫返，下一輪會優先再出俾你練。"
         : "錯詞清晒，好勁。再嚟一輪抽新詞啦。") + "</p>" +

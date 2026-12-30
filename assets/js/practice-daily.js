@@ -288,7 +288,7 @@ function renderDailyPage() {
   var st = dailyState;
   st.confirmReset = false;
   setHtml(viewEl(), '<h2 class="page">每日小挑戰</h2>' +
-    '<p class="lead">今日 " + GAME_ROUND_SIZE + " 題混合練習，由易到難，同一日入幾多次都係同一組題。' +
+    '<p class="lead">今日 ' + GAME_ROUND_SIZE + ' 題混合練習，由易到難，同一日入幾多次都係同一組題。' +
     "冇計時、唔扣分；入題唔會自動出聲，撳播放掣先播。唔識可以撳「顯示答案」（當未識，入錯題本）。</p>" +
     '<div id="dailyBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊今日題目…</p></div>');
   Promise.all([loadGamePool(), loadScenPool(), loadFillPool()]).then(function () {
@@ -517,7 +517,7 @@ function dailyQuestionHtml(st) {
   var actions = "";
   if (st.result) {
     actions = '<button class="spk speak" data-daily-next>' +
-      (st.pos >= 9 ? "睇成績" : "下一題") + "</button>" +
+      (st.pos >= GAME_ROUND_SIZE - 1 ? "睇成績" : "下一題") + "</button>" +
       '<button class="spk plain" data-daily-redo>↻ 重做本題</button>';
   } else if (q.type === "sentence") {
     actions = '<button class="spk speak" data-daily-check>檢查答案</button>' +
@@ -683,7 +683,7 @@ function dailyClick(ev) {
     return;
   }
   if (ev.target.closest("[data-daily-next]")) {
-    if (st.pos >= 9) {
+    if (st.pos >= GAME_ROUND_SIZE - 1) {
       st.phase = "done";
       st.practice = false;
       dailyRender(st);

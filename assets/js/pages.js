@@ -266,7 +266,7 @@ function grammarMistakesHtml(s) {
   return (s.mistakes || []).map(function (m) {
     var r = m.right || {};
     return '<div class="exbox"><div class="small dim">✕ 中文腦咁講（唔好跟讀）</div>' +
-      (Prefs.showThai ? '<div class="th">' + esc(m.wrong_th) + "</div>" : "") +
+      (Prefs.showThai ? '<div class="th" lang="th">' + esc(m.wrong_th) + "</div>" : "") +
       '<div class="romline rom">' + esc(m.wrong_rom) + "</div>" +
       '<div class="small dim" style="margin-top:6px">✓ 泰文咁講</div>' + gThHtml(r) + gRomHtml(r) +
       '<div class="small">' + esc(r.zh) + "</div>" + bdChipsHtml(r.breakdown, true) +

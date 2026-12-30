@@ -69,11 +69,11 @@ function favBreakdownCard(id) {
   var src = id.src || {};
   return '<article class="card"><div class="xs dim" style="font-weight:700">拆詞收藏・' + esc(id.srcGroup) + "</div>" +
     '<div class="zh">' + gText("", id.zh, id.zh_m) + "</div>" +
-    (Prefs.showThai ? '<div class="thline th">' + gText("", id.th, id.th_m) + "</div>" : "") +
+    (Prefs.showThai ? '<div class="thline th" lang="th">' + gText("", id.th, id.th_m) + "</div>" : "") +
     '<div class="romline rom">' + gText("", id.rom, id.rom_m) + "</div>" +
     '<div class="spkrow">' + spkBtn(phraseTh(id), false, null, gPair(id)) + spkBtn(phraseTh(id), true, null, gPair(id)) + favBtnFx(id.key) + "</div>" +
     (src.th ? '<div class="exbox"><div class="xs dim" style="font-weight:700">出處句子</div>' +
-      (Prefs.showThai ? '<div class="thline th">' + gText("", src.th, src.th_m) + "</div>" : "") +
+      (Prefs.showThai ? '<div class="thline th" lang="th">' + gText("", src.th, src.th_m) + "</div>" : "") +
       '<div class="romline rom">' + gText("", src.rom, src.rom_m) + "</div>" +
       '<div class="small">' + esc(src.zh || "") + "</div>" +
       '<div class="spkrow">' + spkBtn(phraseTh(src), false, null, gPair(src)) + spkBtn(phraseTh(src), true, null, gPair(src)) + "</div></div>" : "") +

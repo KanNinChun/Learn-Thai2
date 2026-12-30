@@ -113,7 +113,12 @@
 | `assets/data/extras.json` | 測驗、俚語、歌曲、附錄、產生器選項 |
 | `assets/manifest.webmanifest`、`assets/icon.svg` | 安裝做 App 用 |
 | `tools/assign-ids.js` | 派編號＋重新產生登記表 |
-| `tools/validate-data.js` | 檢查資料完整性 |
+| `tools/validate-data.js` | 檢查資料完整性（入口，拆做下面四份） |
+| `tools/validate-lib.js` | 驗證共用原語 |
+| `tools/validate-content.js` | 內容／拆解／男女版檢查 |
+| `tools/validate-meta.js` | meta 對數檢查 |
+| `tools/validate-text.js` | 文字守衛（拼音／翻譯／對比） |
+| `tools/registry-lib.js` | 登記表／拆詞對照表產生器純函數 |
 | `tools/audit.js` | 全站檢查一條指令（`node tools/audit.js`），含 index／sw 預載／磁碟三邊對數 |
 | `tools/audit-lib.js` | audit 三邊對數純函數（有 unit test） |
 | `tools/tests.test.js` | 自動測試（`node --test tools/tests.test.js`） |
