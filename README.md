@@ -108,7 +108,8 @@
 | `assets/manifest.webmanifest`、`assets/icon-*` | 安裝做 App 用 |
 | `tools/assign-ids.js` | 派編號＋重新產生登記表 |
 | `tools/validate-data.js` | 檢查資料完整性 |
-| `tools/audit.js` | 全站檢查一條指令（`node tools/audit.js`） |
+| `tools/audit.js` | 全站檢查一條指令（`node tools/audit.js`），含 index／sw 預載／磁碟三邊對數 |
+| `tools/audit-lib.js` | audit 三邊對數純函數（有 unit test） |
 | `tools/tests.test.js` | 自動測試（`node --test tools/tests.test.js`） |
 | `workflows/ci.yml` | CI 檢查，搬去 `.github/workflows/` 先生效 |
 | `tools/id-counters.json` | 編號記錄，唔好刪、唔好手改 |

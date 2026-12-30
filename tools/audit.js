@@ -29,6 +29,7 @@ const path = require("path");
 const vm = require("vm");
 const zlib = require("zlib");
 const { execFileSync } = require("child_process");
+const { parseIndexScripts, parsePrecache, reconcileAssets } = require("./audit-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -265,16 +266,24 @@ function audit() {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   const cssSrc = fs.readFileSync(path.join(ROOT, "assets/style.css"), "utf8");
-  const jsFiles = Array.from(indexHtml.matchAll(/assets\/js\/([\w-]+\.js)/g))
-    .map((m) => m[1]);
-  jsFiles.forEach((f) => {
-    if (swSrc.indexOf(f) < 0) problems.push("sw.js 預載清單漏咗 " + f);
-    if (!fs.existsSync(path.join(ROOT, "assets/js", f))) {
-      problems.push("index.html 載入嘅 " + f + " 唔存在");
+  /* 三邊對數：index script（有序）＝ sw PRECACHE 嘅 JS ＝ 磁碟 JS，
+     資料檔 sw 預載 ＝ 磁碟 data；孤兒／漏載／多餘／重複／次序唔啱
+     全部報。解析同對數喺 audit-lib.js，有 unit test（含 negative）。 */
+  const indexScripts = parseIndexScripts(indexHtml);
+  const jsFiles = indexScripts.map((p) => path.basename(p));
+  const diskJs = fs.readdirSync(path.join(ROOT, "assets/js"))
+    .filter((f) => f.endsWith(".js")).map((f) => "assets/js/" + f);
+  const diskData = fs.readdirSync(DATA_DIR)
+    .filter((f) => f.endsWith(".json")).map((f) => "assets/data/" + f);
+  let precache = [];
+  try { precache = parsePrecache(swSrc); }
+  catch (e) { problems.push(e.message); }
+  reconcileAssets(indexScripts, precache, diskJs, diskData)
+    .forEach((p) => problems.push(p));
+  precache.forEach((p) => {
+    if (p !== "./" && !fs.existsSync(path.join(ROOT, p))) {
+      problems.push("sw.js 預載嘅檔案唔存在：" + p);
     }
-  });
-  ["style.css", "meta.json", "registry.json", "bd-alias.json"].forEach((f) => {
-    if (swSrc.indexOf(f) < 0) problems.push("sw.js 預載清單漏咗 " + f);
   });
   try {
     const manifest = JSON.parse(fs.readFileSync(
@@ -452,7 +461,9 @@ function audit() {
     (speakCalls.join("、") || "冇") + "。");
   lines.push("- 搜尋同義 " + synPairs.length + " 對，死同義 " + deadSyn.length +
     " 對；基準詞上面/但係/一起/一齊存在（靜態檢查，排序未實測）。");
-  lines.push("- 靜態 UI/PWA：JS " + jsFiles.length + " 份預載齊、manifest icon 齊、" +
+  lines.push("- 靜態 UI/PWA：三邊對數 index/sw/磁碟 JS " + indexScripts.length + "/" +
+    precache.filter((p) => p.startsWith("assets/js/")).length + "/" + diskJs.length +
+    "、資料檔 " + diskData.length + " 份預載齊、manifest icon 齊、" +
     "冇 analytics/push、tap highlight 熄、scrollbar 單色、" +
     "確認取消掣標記 " + cancelCount + " 處、分類 bar scrollLeft 保存邏輯存在。");
   lines.push("- Code quality：函數 " + fnNames.length + " 個、死函數 " + deadFns.length + " 個、散寫 toast 秒數 " + scatteredMs + " 處。");
