@@ -674,7 +674,7 @@ p.lead.ex-lead { margin-bottom: 8px; font-size: 13.5px; }
   background: color-mix(in srgb, var(--accent) 16%, var(--surface));
   border: 1px solid var(--chip-border);
 }
-.exbar span { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-pill); transition: width .35s ease; }
+.exbar span { display: block; width: 100%; height: 100%; background: var(--accent); border-radius: var(--radius-pill); transform-origin: left center; transition: transform .35s ease; }
 .exbar::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(90deg,

@@ -91,6 +91,15 @@ function loadFailHtml(msg) {
 function toastSaveFail() {
   toast({ type: "error", title: "成績儲存唔到", detail: "瀏覽器唔俾存進度，今次成績閂咗會唔見。" });
 }
+/* 進度條填色 style：用 transform scaleX 唔用 width，
+   郁嗰陣唔觸發 reflow（audit 版面動畫零容忍守衛）。
+   pct 夾返 0–100，壞值當 0，唔好條 bar 爆出軌道。 */
+function exbarStyle(pct) {
+  var n = Number(pct);
+  if (!isFinite(n)) n = 0;
+  n = Math.max(0, Math.min(100, n));
+  return "transform:scaleX(" + (n / 100) + ")";
+}
 function toastRoundDone() {
   toast({ type: "success", title: "完成一輪 " + GAME_ROUND_SIZE + " 題！", detail: "撳「睇成績」睇下今輪點。" });
 }

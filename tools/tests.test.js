@@ -377,3 +377,70 @@ test("顯示清單集合同 schema 清單等價（WEAK_GAMES／MB_SOURCE_ZH）",
     Array.from(sb.GAME_IDS).sort());
   assert.deepEqual(Object.keys(sb.MB_SOURCE_ZH).sort(), Array.from(sb.MB_SOURCES).sort());
 });
+
+/* ---------- 效能預算＋版面動畫守衛（negative test 證明捉得到） ---------- */
+test("效能預算：超標逐項出警告，啱啱好唔出", function () {
+  const { checkPerfBudget, PERF_BUDGET } = require("./audit-lib.js");
+  assert.equal(PERF_BUDGET.firstScreenGzipKB, 250);
+  assert.equal(PERF_BUDGET.singleJsGzipKB, 25);
+  assert.equal(PERF_BUDGET.cssGzipKB, 20);
+  assert.equal(PERF_BUDGET.packGzipKB, 300);
+  assert.ok(PERF_BUDGET.precacheGzipKB <= 1638);
+  const atBudget = { firstScreenGzipKB: 250, cssGzipKB: 20, precacheGzipKB: 1638,
+    singleJs: [{ file: "a.js", kb: 25 }], packs: [{ file: "data.json", kb: 300 }] };
+  assert.deepEqual(checkPerfBudget(atBudget), []);
+  const over = checkPerfBudget({ firstScreenGzipKB: 251, cssGzipKB: 21,
+    precacheGzipKB: 1639, singleJs: [{ file: "big.js", kb: 26 }],
+    packs: [{ file: "vocab.json", kb: 301 }] });
+  assert.equal(over.length, 5);
+  assert.ok(over.some((w) => w.includes("首屏")));
+  assert.ok(over.some((w) => w.includes("big.js")));
+  assert.ok(over.some((w) => w.includes("vocab.json")));
+  assert.ok(over.some((w) => w.includes("SW 預載")));
+});
+
+test("版面動畫零容忍：width/height transition 同 keyframes 全部捉", function () {
+  const { findLayoutAnimations } = require("./audit-lib.js");
+  assert.deepEqual(findLayoutAnimations(
+    ".a{transition:transform .2s ease,opacity .2s ease}" +
+    "@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}"), []);
+  assert.ok(findLayoutAnimations(".bar span{transition:width .35s ease}").length >= 1);
+  assert.ok(findLayoutAnimations(".a{transition-property:height}").length >= 1);
+  assert.ok(findLayoutAnimations(".a{transition:all .2s}").length >= 1);
+  assert.ok(findLayoutAnimations(
+    "@keyframes grow{from{width:0}to{width:100%}}").length >= 1);
+  assert.ok(findLayoutAnimations(
+    "@keyframes slide{from{margin-top:0}to{margin-top:8px}}").length >= 1);
+  /* 註解入面提 width transition 唔算違例；靜態 width 宣告唔算動畫 */
+  assert.deepEqual(findLayoutAnimations(
+    "/* 舊版 transition:width 已改 scaleX */ .a{width:100%;transition:transform .2s}"), []);
+  /* 真 style.css 必須零違例 */
+  const css = fs.readFileSync(path.join(ROOT, "assets/style.css"), "utf8");
+  assert.deepEqual(findLayoutAnimations(css), []);
+});
+
+test("全域函數重名守衛：兩份檔同名捉到，唔同名放行", function () {
+  const { findDuplicateGlobals } = require("./audit-lib.js");
+  assert.deepEqual(findDuplicateGlobals([
+    { file: "a.js", src: "function foo() {}\nfunction bar() {}" },
+    { file: "b.js", src: "function baz() {}" }]), []);
+  const dups = findDuplicateGlobals([
+    { file: "a.js", src: "function foo() {}" },
+    { file: "b.js", src: "function foo() {}" }]);
+  assert.equal(dups.length, 1);
+  assert.ok(dups[0].includes("foo") && dups[0].includes("a.js"));
+  /* 縮排入面嘅內層 function 唔係全域，唔好誤報 */
+  assert.deepEqual(findDuplicateGlobals([
+    { file: "a.js", src: "function outer() {\n  function inner() {}\n}" },
+    { file: "b.js", src: "function inner() {}" }]), []);
+});
+
+test("進度條 exbarStyle：scaleX 唔用 width，夾 0–100", function () {
+  const sb = loadSite().sandbox;
+  assert.equal(sb.exbarStyle(0), "transform:scaleX(0)");
+  assert.equal(sb.exbarStyle(50), "transform:scaleX(0.5)");
+  assert.equal(sb.exbarStyle(100), "transform:scaleX(1)");
+  assert.equal(sb.exbarStyle(150), "transform:scaleX(1)");
+  assert.equal(sb.exbarStyle(-20), "transform:scaleX(0)");
+  assert.equal(sb.exbarStyle("壞"), "transform:scaleX(0)");
+});

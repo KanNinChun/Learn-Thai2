@@ -438,7 +438,7 @@ function qgProgressHtml(st) {
     "</span></div>" +
     resetButtonsHtml(!!st.confirmReset, "data-qg-reset", "data-qg-reset-cancel", def.title) + "</div>" +
     '<div class="exbar' + (roundDone ? " full" : "") + '" role="progressbar" aria-label="本輪練習進度" aria-valuemin="0" aria-valuemax="' +
-    GAME_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="width:' + pct + '%"></span></div>' +
+    GAME_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="' + exbarStyle(pct) + '"></span></div>' +
     '<div class="exprogress-total">累計已做 ' + g.done + " 題・答啱 " + g.correct + " 題" +
     (g.done ? "（" + Math.round(g.correct / g.done * 100) + "%）" : "") +
     (wrongN ? "・有 " + wrongN + " 題錯題等溫" : "") + "</div></div>" +
