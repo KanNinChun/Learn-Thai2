@@ -627,9 +627,7 @@ function catVocabCard(cat, v) {
 }
 
 var detailSeq = 0;
-/* extraBtnHtml：額外操作掣（例如今日溫習「唔識，入錯題本」），
-   入卡內操作行，唔好喺卡外另起一行做孤兒掣。 */
-function phraseCard(p, catTitle, key, extraBtnHtml) {
+function phraseCard(p, catTitle, key) {
   detailSeq += 1;
   var did = "pd" + detailSeq;
   var th = phraseTh(p), rom = phraseRom(p);
@@ -640,8 +638,7 @@ function phraseCard(p, catTitle, key, extraBtnHtml) {
     gRomHtml(p) +
     '<div class="spkrow">' + spkBtn(th, false, null, gPair(p)) + spkBtn(th, true, null, gPair(p)) +
       '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">拆詞＋例句 ▾</button>' +
-      (key ? learnBtn("lp", key) + favBtn("fp", key) : "") +
-      (extraBtnHtml || "") + "</div>" +
+      (key ? learnBtn("lp", key) + favBtn("fp", key) : "") + "</div>" +
     '<div class="detail" id="' + did + '" style="display:none">' +
       wordsHtml(p.words, "逐詞拆解（撳卡朗讀，撳星收藏）", true) + exampleHtml(p.example, p.th) +
       (p.note_zh ? '<p class="note">' + esc(p.note_zh) + "</p>" : "") +
@@ -719,6 +716,8 @@ function collapseDetail(el, aboveViewport) {
   var h;
   /* focus 喺收合區入面（例如 drill 答完 focus 喺 feedback）：
      收合前搬去 summary／展開掣，唔好跌返 body 由頁頂 Tab。 */
+  if (det && !det.open) { unwatchAutoCollapse(el); return; }
+  if (!det && el.style.display === "none") return;
   var active = document.activeElement;
   if (active && el.contains && el.contains(active)) {
     var anchor = det ? det.querySelector("summary")
@@ -726,14 +725,12 @@ function collapseDetail(el, aboveViewport) {
     if (anchor && anchor.focus) anchor.focus({ preventScroll: true });
   }
   if (det) {
-    if (!det.open) return;
     var before = det.getBoundingClientRect().height;
     unwatchAutoCollapse(el);
     closeAutoCollapseInside(det);
     det.open = false;
     h = before - det.getBoundingClientRect().height;
   } else {
-    if (el.style.display === "none") return;
     h = el.getBoundingClientRect().height + 8; /* +8 係 .detail 嘅 margin-top */
     el.style.display = "none";
     setToggleBtn(el, false);
@@ -752,11 +749,17 @@ function collapseDetail(el, aboveViewport) {
    （.gblock 大區塊、收藏分組、全部對話分段）唔 auto 收。 */
 document.addEventListener("toggle", function (ev) {
   var det = ev.target;
-  if (!det.classList || !det.classList.contains("gsec")) return;
+  if (!det.classList) return;
+  if (!det.classList.contains("gsec")) {
+    /* 容器層（收藏分組、全部對話）手動收合：靜靜收埋入面
+       自動收合區，唔好俾 observer 誤判捲離而補償彈位。 */
+    if (!det.open) closeAutoCollapseInside(det);
+    return;
+  }
   var body = det.querySelector(".gsec-body");
   if (!body) return;
   if (det.open) watchAutoCollapse(body);
-  else unwatchAutoCollapse(body);
+  else { unwatchAutoCollapse(body); closeAutoCollapseInside(det); }
 }, true);
 document.addEventListener("click", function (ev) {
   var t = ev.target.closest ? ev.target.closest("[data-toggle]") : null;

@@ -901,4 +901,20 @@ test("自動收合：文法節展開捲離收合，未入畫面唔收，靜靜�
   sb.collapseDetail(nested, false);
   assert.equal(nested.style.display, "none", "巢狀 detail 收自己");
   assert.equal(c.det.open, true, "唔可以收成節");
+
+  /* 收藏分組手動收合：入面 gsec 靜靜收埋，唔補償捲動 */
+  const d = makeSection({ top: 100, bottom: 400 });
+  d.det.open = true;
+  listeners.toggle({ target: d.det });
+  assert.ok(observed.has(d.body));
+  scrolls.length = 0;
+  const fav = {
+    open: false,
+    classList: { contains: function () { return false; } },
+    querySelectorAll: function (sel) { return sel.includes("gsec") ? [d.det] : []; }
+  };
+  listeners.toggle({ target: fav });
+  assert.equal(d.det.open, false, "分組收合要靜靜收埋入面節");
+  assert.ok(!observed.has(d.body));
+  assert.deepEqual(scrolls, [], "唔可以補償彈位");
 });

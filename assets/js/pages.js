@@ -529,13 +529,17 @@ function grammarClick(ev) {
   }
   var gb = ev.target.closest("[data-gsec]");
   if (gb) {
-    /* 跳轉前靜靜收埋來源課節，唔好 smooth scroll 途中俾
-       自動收合補償打斷落點。 */
-    var lessonsWrap = viewEl().querySelector('[data-gblock-wrap="lessons"]');
-    if (lessonsWrap) closeAutoCollapseInside(lessonsWrap);
+    /* 跳轉前靜靜收埋全頁自動收合區，唔好 smooth scroll 途中
+       經過展開區俾自動收合補償打斷落點；目標節之後先開。 */
+    closeAutoCollapseInside(viewEl());
     setGblock("sections", true);
     var target = document.getElementById("gsec-" + gb.getAttribute("data-gsec"));
-    if (target) { target.open = true; target.scrollIntoView({ block: "start", behavior: smoothBehavior() }); }
+    if (target) {
+      target.open = true;
+      target.scrollIntoView({ block: "start", behavior: smoothBehavior() });
+      var sum = target.querySelector("summary");
+      if (sum && sum.focus) sum.focus({ preventScroll: true });
+    }
     return;
   }
   var ghead = ev.target.closest("[data-gblock]");
