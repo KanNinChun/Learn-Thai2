@@ -292,7 +292,7 @@ function grammarSectionHtml(s) {
     '</span> <span class="badge">' + s.examples.length + ' 例句</span><br><span class="dim small">' + esc(s.pattern_zh) +
     '</span></span>' + favBtnFx(grammarSectionKey(s), true) +
     '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
-    '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
+    '<div class="gsec-body"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
     (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
     (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs +
     grammarMistakesHtml(s) + grammarScenarioChipsHtml(s) + "</div></details>";
@@ -359,7 +359,7 @@ function lessonsHtml(pack) {
     return '<details class="card catd gsec"><summary><span class="grow"><span class="zh">' + esc(ls.title_zh) +
       '</span> <span class="badge" id="lesson-badge-' + (li + 1) + '">drill ' + pr.done + "/" + pr.total + '</span><br><span class="dim small">' +
       esc(ls.desc_zh) + '</span></span><span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
-       '<div style="margin-top:8px"><div class="wrapchips">' + chips + "</div>" + drills + "</div></details>";
+       '<div class="gsec-body"><div class="wrapchips">' + chips + "</div>" + drills + "</div></details>";
   }).join("");
   var contrasts = (pack.contrasts || []).map(function (c) {
     return '<div class="exbox"><div class="small"><b>' + esc(c.title_zh) + '</b></div>' +
@@ -417,13 +417,7 @@ function setGblock(key, open) {
     /* 收合大區塊之前，先靜靜收埋入面已展開嘅卡片詳情：
        唔好等 IntersectionObserver 見到佢哋突然消失，
        誤判做捲離畫面而補償捲動位置搞到彈位。 */
-    wrap.querySelectorAll(".detail").forEach(function (el) {
-      if (el.style.display === "none") return;
-      el.style.display = "none";
-      setToggleBtn(el, false);
-      if (detailObserver) detailObserver.unobserve(el);
-      clearDetailSeen(el);
-    });
+    closeAutoCollapseInside(wrap);
   }
   wrap.classList.toggle("open", open);
   wrap.querySelector("[data-gblock]").setAttribute("aria-expanded", open ? "true" : "false");
@@ -493,6 +487,10 @@ function grammarClick(ev) {
   }
   var gb = ev.target.closest("[data-gsec]");
   if (gb) {
+    /* 跳轉前靜靜收埋來源課節，唔好 smooth scroll 途中俾
+       自動收合補償打斷落點。 */
+    var lessonsWrap = viewEl().querySelector('[data-gblock-wrap="lessons"]');
+    if (lessonsWrap) closeAutoCollapseInside(lessonsWrap);
     setGblock("sections", true);
     var target = document.getElementById("gsec-" + gb.getAttribute("data-gsec"));
     if (target) { target.open = true; target.scrollIntoView({ block: "start", behavior: smoothBehavior() }); }

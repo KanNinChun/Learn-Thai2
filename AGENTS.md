@@ -331,7 +331,10 @@ practice-mistakes → extras → backup-page → favourites → app），二十�
   全站審核修咗呢類抄法（ก็ได้、ไม่ค่อย、ดีขึ้น、เป็นห่วง 等複合詞
   意思抄俾每個部分）；`tools/validate-data.js` 會捉同一句唔同詞
   相同核心解釋。
-- **展開區自動收合**：拆詞＋例句／例句＋備註／例句＋拆詞展開之後，
+- **展開區自動收合**：拆詞＋例句／例句＋備註／例句＋拆詞，同
+  details.gsec（逐課路徑、文法講解、附錄節，body 用 .gsec-body
+  俾 observer 觀察）展開之後，容器層（文法大區塊、收藏分組、
+  全部對話分段）唔 auto 收；
   用戶無論向下滑定向上滑，只要成區完全離開畫面就會自動收合
   （`detailObserver`，IntersectionObserver 只觀察展開緊嘅區；
   展開後未入過畫面嘅唔收，`detailSeen`）。補償捲動位置要分方向：

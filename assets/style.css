@@ -866,6 +866,7 @@ details.catd > summary::-webkit-details-marker { display: none; }
 .gcard .detail .exbox:first-child { margin-top: 0; }
 details.gsec > summary { display: flex; align-items: flex-start; gap: 10px; }
 details.gsec > summary .grow { flex: 1; min-width: 0; }
+.gsec-body { margin-top: var(--space-md); }
 @media (prefers-reduced-motion: reduce) { .gchev { transition: none; } }
 /* ---------- 收藏頁分組 ----------
    按內容原本分類自動分組，每組一個可收合 details：
