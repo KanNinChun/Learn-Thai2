@@ -637,3 +637,61 @@ test("chipRowHtml：esc、aria-current/pressed、count、rowId", function () {
   const bare = sb.chipRowHtml([{ label: "最近", href: "#/scenario/cafe" }], { bare: true });
   assert.equal(bare, '<a class="chip" href="#/scenario/cafe">最近</a>');
 });
+
+/* ---------- 備份核心：negative + 舊備份還原 drill ---------- */
+test("備份驗證 negative：錯 app/版本/JSON/key/設定全部拒收唔寫入", function () {
+  const sb = loadSite(null, { files: ["backup.js"] }).sandbox;
+  const api = sb.ThaiProgressBackup;
+  assert.ok(api && api.create && api.fileName && api.validateText && api.validateObject);
+  const before = JSON.stringify(sb.Store.snapshot());
+  const good = { app: "thai-learning", type: "progress-backup", version: 1,
+    progress: { v: 3, lp: {}, lw: {}, fp: {}, fw: {} }, prefs: {} };
+  const bads = [
+    "", "唔係 JSON", "{}", JSON.stringify({ app: "other" }),
+    JSON.stringify(Object.assign({}, good, { version: 99 })),
+    JSON.stringify(Object.assign({}, good, { version: 0 })),
+    JSON.stringify(Object.assign({}, good, { progress: null })),
+    JSON.stringify(Object.assign({}, good, { prefs: { gender: "x" } })),
+    JSON.stringify(Object.assign({}, good, { prefs: { speed: 5 } })),
+    JSON.stringify(Object.assign({}, good,
+      { progress: { v: 3, lp: { "唔合法key": 1 }, lw: {}, fp: {}, fw: {} } })),
+    JSON.stringify(Object.assign({}, good,
+      { progress: { v: 99, lp: {}, lw: {}, fp: {}, fw: {} } })),
+    "x".repeat(2 * 1024 * 1024 + 1)
+  ];
+  bads.forEach(function (text) {
+    assert.throws(function () { api.validateText(text); },
+      function (e) { return e.isBackupError === true; });
+  });
+  assert.equal(JSON.stringify(sb.Store.snapshot()), before, "驗證失敗唔准寫入");
+});
+
+test("舊備份還原 drill：v1 序號 key 備份合併，現有進度唔刪", function () {
+  const sb = loadSite(null, { files: ["backup.js"] }).sandbox;
+  sb.Store.set("lp", "ph:p-0001", true);
+  /* 真舊格式：progress 冇 v（v1）、序號 key、冇 fx/mb/srs 欄位 */
+  const oldText = JSON.stringify({
+    app: "thai-learning", type: "progress-backup", version: 1,
+    exportedAt: "2026-12-11T00:00:00.000Z",
+    progress: {
+      lp: { "p:greet:0": 1, "p:greet:1": 1 },
+      lw: { "w:basic:0": 1 },
+      fp: { "p:greet:2": 1 }, fw: {},
+      quiz: { best: 8, total: 10, runs: 1 }
+    },
+    prefs: { gender: "m", showThai: true, speed: 0.9 }
+  });
+  const backup = sb.ThaiProgressBackup.validateText(oldText);
+  assert.equal(backup.summary.learnedPhrases, 2);
+  sb.Store.importBackup(backup);
+  const snap = sb.Store.snapshot();
+  assert.equal(snap.progress.lp["ph:p-0001"], 1, "現有進度要保留");
+  assert.equal(snap.progress.lp["p:greet:0"], 1, "舊備份記錄要入嚟");
+  assert.equal(snap.progress.fp["p:greet:2"], 1);
+  assert.equal(snap.progress.quiz.best, 8);
+  /* 建立備份 roundtrip：create 出嚟嘅再 validate 過 */
+  const created = sb.ThaiProgressBackup.create(new Date("2026-12-30T00:00:00Z"));
+  const again = sb.ThaiProgressBackup.validateText(JSON.stringify(created));
+  assert.equal(again.version, 1);
+  assert.ok(sb.ThaiProgressBackup.fileName(new Date()).endsWith(".json"));
+});

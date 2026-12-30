@@ -90,14 +90,16 @@
 | `assets/js/toast.js` | 全站提示訊息（toast） |
 | `assets/js/routes.js` | 路由表（純數據：標題、載邊份資料、舊連結跳轉） |
 | `assets/js/speak.js` | 朗讀引擎 |
-| `assets/js/data.js` | 載入資料、舊進度遷移、備份驗證 |
+| `assets/js/data.js` | 載入資料、舊進度遷移 |
+| `assets/js/backup.js` | 進度備份格式同驗證 |
 | `assets/js/ui.js` | 選單、全屏、男女聲切換、捲動手感 |
 | `assets/js/render.js` | 通用卡片、收藏去重 |
 | `assets/js/search.js` | 主頁（連弱項面板）同詞語搜尋 |
 | `assets/js/pages.js` | 句子、詞語、文法頁 |
 | `assets/js/scenarios.js` | 情景問答（分類、搜尋、最近睇過、詳情） |
 | `assets/js/practice-*.js` | 練習十份檔案，按項分工（列表／遊戲／造句／錯題本等） |
-| `assets/js/extras.js` | 測驗、俚語、歌曲、產生器、備份頁 |
+| `assets/js/extras.js` | 測驗、俚語、歌曲、產生器 |
+| `assets/js/backup-page.js` | 進度備份／還原頁 |
 | `assets/js/favourites.js` | 收藏頁同今日溫習 |
 | `assets/js/app.js` | 主路由、啟動、service worker 登記（最後載入） |
 | `sw.js` | 離線用，手寫 |
