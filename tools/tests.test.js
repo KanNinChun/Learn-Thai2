@@ -323,3 +323,57 @@ test("meta 產生器：細 fixture 人手數期望值，唔用真資料自證", 
   const bad4 = JSON.parse(JSON.stringify(m)); bad4.categories[0].title_zh = "改咗";
   assert.ok(diffPaths(m, bad4).some(function (d) { return d.includes("title_zh"); }));
 });
+
+/* ---------- 遊戲 id 單一來源＋favContentKey 交叉 ---------- */
+test("遊戲 id 清單 snapshot 鎖死，只准加唔准刪改名", function () {
+  const sb = loadSite().sandbox;
+  assert.deepEqual(Array.from(sb.GAME_IDS),
+    ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"]);
+  assert.deepEqual(Array.from(sb.MB_SOURCES),
+    ["review", "match", "listen", "tone", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily", "shadow"]);
+  ["data.js", "extras.js"].forEach(function (f) {
+    const src = fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8");
+    assert.ok(!src.includes('"match", "listen", "tone"'), f + " 唔准再抄遊戲 id 清單");
+  });
+});
+
+test("favContentKey 兩份實現等價兼有語意錨點，全語料對跑", function () {
+  const sb = loadSite().sandbox;
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/render.js"), "utf8"), sb, { filename: "render.js" });
+  const reg = require("./registry-lib.js");
+  const cases = [
+    ["fp", "ขอบคุณ ครับ", "謝謝", "ขอบคุณครับ"],
+    ["fp", "ขอบคุณ", "唔同中文都同 key", "ขอบคุณ"],
+    ["fw", "น้ำ", "水", "น้ำ\u0001水"],
+    ["fw", "วันนี้", "今天", "วันนี้\u0001今日"],
+    ["fw", "เมื่อวาน", "噚日", "เมื่อวาน\u0001尋日"],
+    ["fw", "เมื่อวาน", "琴日", "เมื่อวาน\u0001尋日"],
+    ["fx", null, undefined, "\u0001"],
+  ];
+  cases.forEach(function (c) {
+    assert.equal(sb.favContentKey(c[0], c[1], c[2]), c[3]);
+    assert.equal(reg.favContentKey(c[0], c[1], c[2]), c[3]);
+  });
+  assert.notEqual(sb.favContentKey("fw", "น้ำ", "水"), sb.favContentKey("fw", "น้ำ", "湯"));
+  /* 全語料：五份資料全部 th/zh 對，兩邊輸出逐對相等 */
+  let n = 0;
+  ["data", "vocab", "scenarios", "grammar", "extras"].forEach(function (name) {
+    const raw = fs.readFileSync(path.join(ROOT, "assets/data", name + ".json"), "utf8");
+    JSON.parse(raw, function (k, v) {
+      if (v && typeof v === "object" && typeof v.th === "string" && typeof v.zh === "string") {
+        assert.equal(sb.favContentKey("fx", v.th, v.zh), reg.favContentKey("fx", v.th, v.zh));
+        n++;
+      }
+      return v;
+    });
+  });
+  assert.ok(n > 3000, "全語料對跑數量 " + n);
+});
+
+test("顯示清單集合同 schema 清單等價（WEAK_GAMES／MB_SOURCE_ZH）", function () {
+  const sb = loadSite().sandbox;
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/practice-mistakes.js"), "utf8"), sb, { filename: "practice-mistakes.js" });
+  assert.deepEqual(Array.from(sb.WEAK_GAMES, function (g) { return g[0]; }).sort(),
+    Array.from(sb.GAME_IDS).sort());
+  assert.deepEqual(Object.keys(sb.MB_SOURCE_ZH).sort(), Array.from(sb.MB_SOURCES).sort());
+});

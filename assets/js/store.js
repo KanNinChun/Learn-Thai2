@@ -70,6 +70,11 @@ var SCEN_RECENT_KEY = "thai-scen-recent-v1"; /* 情景頁「最近睇過」id �
 var SCEN_RECENT_MAX = 6;               /* 最近睇過最多記幾多個情景 */
 var TAP_DEBOUNCE_MS = 300;             /* 同一張卡連撳防重複朗讀間隔 */
 var TOAST_LEN = { short: 24, mid: 60 }; /* toast 按文字長度揀顯示時間嘅界線 */
+/* 遊戲 id 係進度 schema（gm 欄位名、備份白名單）：只准加、唔准改名唔准刪，
+   改名等於用戶嗰個遊戲成績變無主。唯一來源喺呢度，唔好再抄清單。 */
+var GAME_IDS = ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
+/* 錯題本出處：review/quiz/exercises 加全部遊戲，次序係顯示次序唔好調 */
+var MB_SOURCES = ["review", "match", "listen", "tone", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
 
 /* 共用小工具：錯誤記錄、載入失敗畫面、常用 toast（全站一份，唔複製貼上） */
 function logError(e) { if (window.console && console.error) console.error(e); }
@@ -128,7 +133,6 @@ var Store = (function () {
      功能詞 gf:f-####）／wrong（答錯未溫返嘅詞，答啱就清走，
      下次開遊戲優先再出）。同 ex 一樣係後加欄位 gm：舊記錄
      冇就當零，唔使遷移、唔升版本；備份驗證同合併跟住行。 */
-  var GAME_IDS = ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
   var freshGame = function () { return { done: 0, correct: 0, seen: {}, wrong: {} }; };
   /* 每日小挑戰（2026-12-28 加）：gm.daily 除咗同其他遊戲一樣
      嘅 done／correct／seen／wrong，仲有 days（完成過邊啲日子，
@@ -177,7 +181,6 @@ var Store = (function () {
      任何時候再答錯，stage 歸零、聽日再到期。後加欄位 mb：
      舊記錄冇就由 gm 各遊戲 wrong 清單種子入嚟（今日到期），
      唔使遷移、唔升版本；備份驗證同合併跟住行。 */
-  var MB_SOURCES = ["review", "match", "listen", "tone", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
   var MB_INTERVALS = [1, 3, 7, 14];
   var freshMistakes = function () { return {}; };
   /* 詞彙全量 SRS（2026-12-28 加）：學咗嘅詞全部入間隔重複，

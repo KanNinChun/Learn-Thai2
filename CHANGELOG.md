@@ -9,6 +9,7 @@
 
 ### Changed（更改）
 
+- 維護流程：遊戲 id 同錯題出處清單收做單一來源（store.js 常數區，只准加唔准改名刪除），收藏內容身份兩份實現加交叉測試鎖一致。
 - 維護流程：情景分類定義收做單一來源（scenarios.json scenario_groups，鏡像入 meta），網站同 validator 讀同一份，唔再各抄一份清單；舊 cache 照常分組。
 - 維護流程：meta.json 改由 assign-ids 自動產生（連 data／vocab 內嵌統計一齊刷新），唔再人手同步數字；validator 保留獨立重算兼加全形狀深比對，改壞 meta 會報錯。網站行為、進度同收藏不變。
 - 維護守衛：audit 新增三邊對數（index.html 載入清單、sw.js 預載清單、磁碟檔案逐項對，孤兒檔、漏預載、重複、次序唔啱全部報錯），連負向測試；網站行為、進度同收藏不變。
