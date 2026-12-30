@@ -124,17 +124,51 @@
 
 ## 維護
 
-### 點加內容
+### 點加內容（新手路徑）
 
-1. 喺對應 JSON 加條目：泰文 `th`、拼音 `rom`、中文 `zh`，
-   句子同例句要埋逐詞拆解 `words`。唔使填 `id`。
-2. 根目錄跑 `node tools/assign-ids.js` 再 `node tools/validate-data.js`，
-   冇報錯先上站。全站檢查跑 `node tools/audit.js`，
-   自動測試跑 `node --test tools/tests.test.js`。
-3. `meta.json` 唔使人手同步：assign-ids 會自動重新產生，連同改好嘅 JSON 一齊保存。
-4. 上站成個資料夾一齊上，包括 `assets/`。
+加一個詞或者一句，跟住做就得，唔使識寫程式：
+
+1. 開對應 JSON 檔，喺啱嘅分類／組別入面加一條：
+   - 詞語加喺 `assets/data/vocab.json` 嘅組別 `words` 入面。
+   - 句子加喺 `assets/data/data.json` 嘅分類 `phrases` 入面。
+   - 情景、文法、俚語等分別喺 `scenarios.json`、`grammar.json`、
+     `extras.json`，跟返檔案入面現有條目嘅形狀抄。
+2. 一條最少要有泰文 `th`、拼音 `rom`、中文 `zh`；
+   句子同例句要埋逐詞拆解 `words`（每個詞一張卡，
+   禮貌尾音 ครับ／ค่ะ 唔使拆）。**唔使填 `id`**，更加唔好自己作。
+   有男聲版就加 `th_m`／`rom_m`（女版寫 `th`／`rom`）。
+3. 喺網站根目錄順序跑三句，全部冇報錯先算完成：
+
+   ```sh
+   node tools/assign-ids.js        # 自動派 id、重生 meta/登記表
+   node tools/validate-data.js     # 驗內容格式同拆解覆蓋
+   node tools/audit.js             # 全站檢查
+   node --test tools/tests.test.js # 自動測試
+   ```
+
+4. `meta.json`、`registry.json`、`bd-alias.json` 係自動產生，
+   唔好人手改；assign-ids 跑完連同改好嘅 JSON 一齊保存。
+5. 上站成個資料夾一齊上，包括 `assets/`。
+
+最細範例（一句，拆解卡齊全）：
+
+```json
+{
+  "th": "ขอบคุณค่ะ",
+  "rom": "khòop-khun khâ",
+  "th_m": "ขอบคุณครับ",
+  "rom_m": "khòop-khun khráp",
+  "zh": "謝謝",
+  "words": [
+    { "th": "ขอบคุณ", "rom": "khòop-khun", "zh": "謝謝" },
+    { "th": "ค่ะ", "rom": "khâ", "th_m": "ครับ", "rom_m": "khráp",
+      "zh": "女聲禮貌尾音", "zh_m": "男聲禮貌尾音" }
+  ]
+}
+```
 
 改內容唔會整唔見學習進度同收藏，唔使清瀏覽器資料。
+內容寫法守則（翻譯、例句邏輯、男女版）喺 [AGENTS](AGENTS.md)。
 
 ### 點維護程式碼
 
