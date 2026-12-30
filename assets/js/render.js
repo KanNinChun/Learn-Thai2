@@ -579,11 +579,24 @@ function homeProgressHtml() {
     " ・ 收藏 <b>" + favTotalCount() + "</b> 項" +
     ' ・ <a href="#/backup">備份／還原進度</a>';
 }
+function unlearnedPhraseCount() {
+  var ck = PROGRESS_INDEX.catKeys;
+  if (!ck) return null;
+  var n = 0;
+  Object.keys(ck).forEach(function (cid) {
+    ck[cid].forEach(function (k) { if (!Store.has("lp", k)) n++; });
+  });
+  return n;
+}
 function refreshProgressBits() {
   $all("[data-prog-cat]").forEach(function (el) {
     el.textContent = "已學 " + catLearned(el.getAttribute("data-prog-cat")) + " / " + el.getAttribute("data-prog-total") + " 句";
   });
   $all("[data-prog-home]").forEach(function (el) { setHtml(el, homeProgressHtml()); });
+  $all("[data-prog-unlearned]").forEach(function (el) {
+    var n = unlearnedPhraseCount();
+    if (n !== null) el.textContent = n;
+  });
   /* 弱項分析面板：登記表（分類索引）載好或者進度有變嗰陣
      原地更新，唔好停喺「分類計緊…」或者舊數字。 */
   if (typeof META !== "undefined" && META && typeof weakPanelHtml === "function") {

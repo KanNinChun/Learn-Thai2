@@ -695,3 +695,53 @@ test("舊備份還原 drill：v1 序號 key 備份合併，現有進度唔刪", 
   assert.equal(again.version, 1);
   assert.ok(sb.ThaiProgressBackup.fileName(new Date()).endsWith(".json"));
 });
+
+/* ---------- 文法 drill 旅程 ---------- */
+test("drill：答啱即時更新 badge+總進度，答後有拆解，reload 還原", function () {
+  const sb = loadSite().sandbox;
+  const pack = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/data/grammar.json"), "utf8"));
+  const els = {
+    "lesson-badge-1": { textContent: "" },
+    "lessons-progress": { textContent: "" }
+  };
+  sb.document.getElementById = function (id) { return els[id] || null; };
+  sb.Prefs = { showThai: true, gender: "f" };
+  sb.esc = function (s) { return String(s == null ? "" : s); };
+  sb.gText = function (cls, f, m) { return sb.Prefs.gender === "m" && m ? m : f; };
+  sb.gThHtml = function (d) { return sb.Prefs.gender === "m" ? d.th_m : d.th; };
+  sb.gRomHtml = function (d) { return sb.Prefs.gender === "m" ? d.rom_m : d.rom; };
+  sb.phraseTh = function (d) { return sb.Prefs.gender === "m" ? d.th_m : d.th; };
+  sb.gPair = function () { return null; };
+  sb.spkBtn = function () { return "<button>朗讀</button>"; };
+  sb.bdChipsHtml = function (bd) {
+    return (bd || []).map(function (b) {
+      return (sb.Prefs.gender === "m" && b.th_m ? b.th_m : b.th) + ":" +
+        (sb.Prefs.gender === "m" && b.zh_m ? b.zh_m : b.zh);
+    }).join("|");
+  };
+  const src = fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8");
+  const fnSrc = src.slice(src.indexOf("var drillState"), src.indexOf("function lessonsHtml"));
+  vm.runInContext(fnSrc, sb);
+  assert.equal(sb.lessonsProgress(pack).done, 0);
+  assert.equal(sb.lessonsProgress(pack).total, 21);
+  /* 答錯唔計進度，答後出拆解 */
+  sb.drillState[0] = { picked: 1, right: false };
+  let html = sb.drillHtml(pack, pack.drills[0], 0);
+  assert.ok(html.includes("✕ 唔啱") && html.includes("ฉัน:我（女說）") && html.includes("นักเรียน:學生"));
+  assert.equal(sb.lessonsProgress(pack).done, 0);
+  /* 答啱寫 seen 後 badge 同總進度一齊更新 */
+  sb.drillState[0] = { picked: 0, right: true };
+  sb.Store.data().ex.seen["gd:1-0"] = 1;
+  sb.updateDrillProgress(pack, 1);
+  assert.equal(els["lesson-badge-1"].textContent, "drill 1/3");
+  assert.ok(els["lessons-progress"].textContent.includes("進度 1/21"));
+  /* 切男聲拆解跟住換；reload（drillState 清空）由 seen 還原已完成 */
+  sb.Prefs.gender = "m";
+  sb.drillState = {};
+  html = sb.drillHtml(pack, pack.drills[0], 0);
+  assert.ok(html.includes("✓ 已完成") && html.includes("ผม:我（男說）"));
+  assert.equal(sb.lessonProgress(pack, 1).done, 1);
+  pack.drills.forEach(function (d, i) {
+    assert.ok(Array.isArray(d.breakdown) && d.breakdown.length, "drill " + i + " 要有拆解");
+  });
+});

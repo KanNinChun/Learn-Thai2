@@ -188,6 +188,13 @@ for (const gr of (G.function_words && G.function_words.groups) || []) {
     if (!d.prompt_zh || !d.stem_rom || !d.stem_rom_m || !d.explain_zh || !d.th || !d.rom || !d.zh || !d.th_m || !d.rom_m) bad("drill 欄位唔齊：" + i);
     if (d.options && d.options[d.answer_index] && d.th.indexOf(d.options[d.answer_index].th) < 0) bad("drill 答案選項唔喺答案句入面：" + i);
     if (d.stem_rom && d.stem_rom.indexOf("___") < 0) bad("drill stem 冇空格：" + i);
+    /* 答後逐詞拆解：每題必須有 breakdown，覆蓋完整句
+       （禮貌尾除外），角色標籤齊，男女版一齊切換。 */
+    if (!Array.isArray(d.breakdown) || !d.breakdown.length) bad("drill 冇逐詞拆解 breakdown：" + i);
+    else {
+      for (const b of d.breakdown) if (!b.role_zh) bad("drill 拆解卡缺 role_zh：" + i + " " + (b.th || "?"));
+      checkCards(d.breakdown, d.th, d.th_m, "drill[" + i + "]");
+    }
   });
   (G.contrasts || []).forEach((c, i) => {
     if (!c.title_zh || !c.a_th || !c.b_th || !c.note_zh) bad("contrast 欄位唔齊：" + i);

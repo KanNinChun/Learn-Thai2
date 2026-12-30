@@ -325,6 +325,10 @@ function buildBdAlias(data, bank, scen, gram, extras) {
     sec.examples.forEach(function (e) { scan(e.breakdown); });
   });
   (gram.exercises || []).forEach(function (ex) { scan(ex.words); });
+  (gram.drills || []).forEach(function (d) { scan(d.breakdown); });
+  (gram.sections || []).forEach(function (sec) {
+    (sec.mistakes || []).forEach(function (m) { if (m.right) scan(m.right.breakdown); });
+  });
   (extras.slang.entries || []).forEach(function (e) {
     scan(e.words);
     if (e.example) scan(e.example.words);

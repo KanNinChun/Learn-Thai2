@@ -10207,8 +10207,8 @@
   {
    "lesson": 1,
    "prompt_zh": "我是學生。",
-   "stem_rom": "chǎn ___ nák-rian",
-   "stem_rom_m": "phǒm ___ nák-rian",
+   "stem_rom": "chǎn ___ nák-riian",
+   "stem_rom_m": "phǒm ___ nák-riian",
    "options": [
     {
      "th": "เป็น",
@@ -10227,10 +10227,33 @@
    "pattern_id": "t-0022",
    "explain_zh": "講身份職業用 เป็น。",
    "th": "ฉันเป็นนักเรียนค่ะ",
-   "rom": "chǎn bpen nák-rian khâ",
+   "rom": "chǎn bpen nák-riian khâ",
    "zh": "我是學生。",
    "th_m": "ผมเป็นนักเรียนครับ",
-   "rom_m": "phǒm bpen nák-rian khráp"
+   "rom_m": "phǒm bpen nák-riian khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "เป็น",
+     "rom": "bpen",
+     "zh": "是（身份職業）"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "นักเรียน",
+     "rom": "nák-riian",
+     "zh": "學生"
+    }
+   ]
   },
   {
    "lesson": 1,
@@ -10258,7 +10281,30 @@
    "rom": "chǎn yùu roong-raaem khâ",
    "zh": "我在酒店。",
    "th_m": "ผมอยู่โรงแรมครับ",
-   "rom_m": "phǒm yùu roong-raaem khráp"
+   "rom_m": "phǒm yùu roong-raaem khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "อยู่",
+     "rom": "yùu",
+     "zh": "在（位置）"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "โรงแรม",
+     "rom": "roong-raaem",
+     "zh": "酒店"
+    }
+   ]
   },
   {
    "lesson": 1,
@@ -10286,7 +10332,27 @@
    "rom": "thîi-nîi mii hôong-náam khâ",
    "zh": "這裡有洗手間。",
    "th_m": "ที่นี่มีห้องน้ำครับ",
-   "rom_m": "thîi-nîi mii hôong-náam khráp"
+   "rom_m": "thîi-nîi mii hôong-náam khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "ที่นี่",
+     "rom": "thîi-nîi",
+     "zh": "這裡"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "มี",
+     "rom": "mii",
+     "zh": "有"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "ห้องน้ำ",
+     "rom": "hôong-náam",
+     "zh": "洗手間"
+    }
+   ]
   },
   {
    "lesson": 2,
@@ -10314,7 +10380,27 @@
    "rom": "yàa sài náam-dtaan khâ",
    "zh": "請不要放糖。",
    "th_m": "อย่าใส่น้ำตาลครับ",
-   "rom_m": "yàa sài náam-dtaan khráp"
+   "rom_m": "yàa sài náam-dtaan khráp",
+   "breakdown": [
+    {
+     "role_zh": "否定",
+     "th": "อย่า",
+     "rom": "yàa",
+     "zh": "不要（叫人不要做）"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "ใส่",
+     "rom": "sài",
+     "zh": "放、加"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "น้ำตาล",
+     "rom": "náam-dtaan",
+     "zh": "糖"
+    }
+   ]
   },
   {
    "lesson": 2,
@@ -10342,7 +10428,36 @@
    "rom": "chǎn mâi khoei gin thú-riian khâ",
    "zh": "我沒有吃過榴槤。",
    "th_m": "ผมไม่เคยกินทุเรียนครับ",
-   "rom_m": "phǒm mâi khoei gin thú-riian khráp"
+   "rom_m": "phǒm mâi khoei gin thú-riian khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
+    },
+    {
+     "role_zh": "否定",
+     "th": "ไม่เคย",
+     "rom": "mâi khoei",
+     "zh": "沒有……過"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "ทุเรียน",
+     "rom": "thú-riian",
+     "zh": "榴槤"
+    }
+   ]
   },
   {
    "lesson": 2,
@@ -10370,7 +10485,36 @@
    "rom": "an-níi mâi-châi khǒong chǎn khâ",
    "zh": "這個不是我的。",
    "th_m": "อันนี้ไม่ใช่ของผมครับ",
-   "rom_m": "an-níi mâi-châi khǒong phǒm khráp"
+   "rom_m": "an-níi mâi-châi khǒong phǒm khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "อันนี้",
+     "rom": "an-níi",
+     "zh": "這個"
+    },
+    {
+     "role_zh": "否定",
+     "th": "ไม่ใช่",
+     "rom": "mâi-châi",
+     "zh": "不是"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "ของ",
+     "rom": "khǒong",
+     "zh": "的（所屬）"
+    },
+    {
+     "role_zh": "代詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
+    }
+   ]
   },
   {
    "lesson": 3,
@@ -10398,7 +10542,27 @@
    "rom": "hôong-náam yùu thîi-nǎi khá",
    "zh": "洗手間在哪裡？",
    "th_m": "ห้องน้ำอยู่ที่ไหนครับ",
-   "rom_m": "hôong-náam yùu thîi-nǎi khráp"
+   "rom_m": "hôong-náam yùu thîi-nǎi khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "ห้องน้ำ",
+     "rom": "hôong-náam",
+     "zh": "洗手間"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "อยู่",
+     "rom": "yùu",
+     "zh": "在"
+    },
+    {
+     "role_zh": "疑問詞",
+     "th": "ที่ไหน",
+     "rom": "thîi-nǎi",
+     "zh": "在哪裡"
+    }
+   ]
   },
   {
    "lesson": 3,
@@ -10426,7 +10590,33 @@
    "rom": "khun yàak gin à-rai khá",
    "zh": "你想吃什麼？",
    "th_m": "คุณอยากกินอะไรครับ",
-   "rom_m": "khun yàak gin à-rai khráp"
+   "rom_m": "khun yàak gin à-rai khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "คุณ",
+     "rom": "khun",
+     "zh": "你"
+    },
+    {
+     "role_zh": "助動詞",
+     "th": "อยาก",
+     "rom": "yàak",
+     "zh": "想"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "role_zh": "疑問詞",
+     "th": "อะไร",
+     "rom": "à-rai",
+     "zh": "什麼"
+    }
+   ]
   },
   {
    "lesson": 3,
@@ -10454,7 +10644,33 @@
    "rom": "tham-mai wan-níi róon jang khá",
    "zh": "為什麼今天這麼熱？",
    "th_m": "ทำไมวันนี้ร้อนจังครับ",
-   "rom_m": "tham-mai wan-níi róon jang khráp"
+   "rom_m": "tham-mai wan-níi róon jang khráp",
+   "breakdown": [
+    {
+     "role_zh": "疑問詞",
+     "th": "ทำไม",
+     "rom": "tham-mai",
+     "zh": "為什麼"
+    },
+    {
+     "role_zh": "時間",
+     "th": "วันนี้",
+     "rom": "wan-níi",
+     "zh": "今天"
+    },
+    {
+     "role_zh": "形容詞",
+     "th": "ร้อน",
+     "rom": "róon",
+     "zh": "熱"
+    },
+    {
+     "role_zh": "語氣",
+     "th": "จัง",
+     "rom": "jang",
+     "zh": "真、很（感嘆）"
+    }
+   ]
   },
   {
    "lesson": 4,
@@ -10482,7 +10698,27 @@
    "rom": "gaa-faae sǒong gâaew khâ",
    "zh": "兩杯咖啡。",
    "th_m": "กาแฟสองแก้วครับ",
-   "rom_m": "gaa-faae sǒong gâaew khráp"
+   "rom_m": "gaa-faae sǒong gâaew khráp",
+   "breakdown": [
+    {
+     "role_zh": "受詞",
+     "th": "กาแฟ",
+     "rom": "gaa-faae",
+     "zh": "咖啡"
+    },
+    {
+     "role_zh": "數量",
+     "th": "สอง",
+     "rom": "sǒong",
+     "zh": "兩"
+    },
+    {
+     "role_zh": "量詞",
+     "th": "แก้ว",
+     "rom": "gâaew",
+     "zh": "杯"
+    }
+   ]
   },
   {
    "lesson": 4,
@@ -10510,7 +10746,21 @@
    "rom": "wǎan gooen-bpai khâ",
    "zh": "太甜了。",
    "th_m": "หวานเกินไปครับ",
-   "rom_m": "wǎan gooen-bpai khráp"
+   "rom_m": "wǎan gooen-bpai khráp",
+   "breakdown": [
+    {
+     "role_zh": "形容詞",
+     "th": "หวาน",
+     "rom": "wǎan",
+     "zh": "甜"
+    },
+    {
+     "role_zh": "程度",
+     "th": "เกินไป",
+     "rom": "gooen-bpai",
+     "zh": "太過"
+    }
+   ]
   },
   {
    "lesson": 4,
@@ -10538,7 +10788,27 @@
    "rom": "thúk wan dùuem gaa-faae khâ",
    "zh": "每天喝咖啡。",
    "th_m": "ทุกวันดื่มกาแฟครับ",
-   "rom_m": "thúk wan dùuem gaa-faae khráp"
+   "rom_m": "thúk wan dùuem gaa-faae khráp",
+   "breakdown": [
+    {
+     "role_zh": "時間",
+     "th": "ทุกวัน",
+     "rom": "thúk wan",
+     "zh": "每天"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "ดื่ม",
+     "rom": "dùuem",
+     "zh": "喝"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "กาแฟ",
+     "rom": "gaa-faae",
+     "zh": "咖啡"
+    }
+   ]
   },
   {
    "lesson": 5,
@@ -10566,7 +10836,36 @@
    "rom": "chǎn gam-lang gin khâao khâ",
    "zh": "我正在吃飯。",
    "th_m": "ผมกำลังกินข้าวครับ",
-   "rom_m": "phǒm gam-lang gin khâao khráp"
+   "rom_m": "phǒm gam-lang gin khâao khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
+    },
+    {
+     "role_zh": "時態",
+     "th": "กำลัง",
+     "rom": "gam-lang",
+     "zh": "正在"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "ข้าว",
+     "rom": "khâao",
+     "zh": "飯"
+    }
+   ]
   },
   {
    "lesson": 5,
@@ -10594,7 +10893,21 @@
    "rom": "gin láew khâ",
    "zh": "吃完了。",
    "th_m": "กินแล้วครับ",
-   "rom_m": "gin láew khráp"
+   "rom_m": "gin láew khráp",
+   "breakdown": [
+    {
+     "role_zh": "動詞",
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "role_zh": "時態",
+     "th": "แล้ว",
+     "rom": "láew",
+     "zh": "已經、完了"
+    }
+   ]
   },
   {
    "lesson": 5,
@@ -10622,7 +10935,33 @@
    "rom": "gòon noon dùuem náam khâ",
    "zh": "睡覺之前喝水。",
    "th_m": "ก่อนนอนดื่มน้ำครับ",
-   "rom_m": "gòon noon dùuem náam khráp"
+   "rom_m": "gòon noon dùuem náam khráp",
+   "breakdown": [
+    {
+     "role_zh": "時間",
+     "th": "ก่อน",
+     "rom": "gòon",
+     "zh": "之前"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "นอน",
+     "rom": "noon",
+     "zh": "睡覺"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "ดื่ม",
+     "rom": "dùuem",
+     "zh": "喝"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "น้ำ",
+     "rom": "náam",
+     "zh": "水"
+    }
+   ]
   },
   {
    "lesson": 6,
@@ -10650,7 +10989,27 @@
    "rom": "òok-gam-lang-gaai phûuea sùk-khà-phâap khâ",
    "zh": "做運動為了健康。",
    "th_m": "ออกกำลังกายเพื่อสุขภาพครับ",
-   "rom_m": "òok-gam-lang-gaai phûuea sùk-khà-phâap khráp"
+   "rom_m": "òok-gam-lang-gaai phûuea sùk-khà-phâap khráp",
+   "breakdown": [
+    {
+     "role_zh": "動詞",
+     "th": "ออกกำลังกาย",
+     "rom": "òok-gam-lang-gaai",
+     "zh": "做運動"
+    },
+    {
+     "role_zh": "目的",
+     "th": "เพื่อ",
+     "rom": "phûuea",
+     "zh": "為了"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "สุขภาพ",
+     "rom": "sùk-khà-phâap",
+     "zh": "健康"
+    }
+   ]
   },
   {
    "lesson": 6,
@@ -10678,7 +11037,27 @@
    "rom": "ao thoo-rá-sàp òok maa khâ",
    "zh": "把電話拿出來。",
    "th_m": "เอาโทรศัพท์ออกมาครับ",
-   "rom_m": "ao thoo-rá-sàp òok maa khráp"
+   "rom_m": "ao thoo-rá-sàp òok maa khráp",
+   "breakdown": [
+    {
+     "role_zh": "動詞",
+     "th": "เอา",
+     "rom": "ao",
+     "zh": "拿、把"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "โทรศัพท์",
+     "rom": "thoo-rá-sàp",
+     "zh": "電話"
+    },
+    {
+     "role_zh": "方向",
+     "th": "ออกมา",
+     "rom": "òok maa",
+     "zh": "出來"
+    }
+   ]
   },
   {
    "lesson": 6,
@@ -10706,7 +11085,33 @@
    "rom": "khǒong-khwǎn níi sǎm-ràp khun khâ",
    "zh": "這份禮物是給你的。",
    "th_m": "ของขวัญนี้สำหรับคุณครับ",
-   "rom_m": "khǒong-khwǎn níi sǎm-ràp khun khráp"
+   "rom_m": "khǒong-khwǎn níi sǎm-ràp khun khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "ของขวัญ",
+     "rom": "khǒong-khwǎn",
+     "zh": "禮物"
+    },
+    {
+     "role_zh": "指示",
+     "th": "นี้",
+     "rom": "níi",
+     "zh": "這"
+    },
+    {
+     "role_zh": "介詞",
+     "th": "สำหรับ",
+     "rom": "sǎm-ràp",
+     "zh": "給、為了"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "คุณ",
+     "rom": "khun",
+     "zh": "你"
+    }
+   ]
   },
   {
    "lesson": 7,
@@ -10734,7 +11139,27 @@
    "rom": "loong gin duu khâ",
    "zh": "試一下吃。",
    "th_m": "ลองกินดูครับ",
-   "rom_m": "loong gin duu khráp"
+   "rom_m": "loong gin duu khráp",
+   "breakdown": [
+    {
+     "role_zh": "動詞",
+     "th": "ลอง",
+     "rom": "loong",
+     "zh": "試"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "role_zh": "補語",
+     "th": "ดู",
+     "rom": "duu",
+     "zh": "看（試一下）"
+    }
+   ]
   },
   {
    "lesson": 7,
@@ -10762,7 +11187,27 @@
    "rom": "khun khuuan phák-phòon khâ",
    "zh": "你應該休息。",
    "th_m": "คุณควรพักผ่อนครับ",
-   "rom_m": "khun khuuan phák-phòon khráp"
+   "rom_m": "khun khuuan phák-phòon khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "คุณ",
+     "rom": "khun",
+     "zh": "你"
+    },
+    {
+     "role_zh": "助動詞",
+     "th": "ควร",
+     "rom": "khuuan",
+     "zh": "應該"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "พักผ่อน",
+     "rom": "phák-phòon",
+     "zh": "休息"
+    }
+   ]
   },
   {
    "lesson": 7,
@@ -10790,7 +11235,36 @@
    "rom": "chǎn phûut phaa-sǎa-thai dâi khâ",
    "zh": "我會說泰語。",
    "th_m": "ผมพูดภาษาไทยได้ครับ",
-   "rom_m": "phǒm phûut phaa-sǎa-thai dâi khráp"
+   "rom_m": "phǒm phûut phaa-sǎa-thai dâi khráp",
+   "breakdown": [
+    {
+     "role_zh": "主詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
+    },
+    {
+     "role_zh": "動詞",
+     "th": "พูด",
+     "rom": "phûut",
+     "zh": "說"
+    },
+    {
+     "role_zh": "受詞",
+     "th": "ภาษาไทย",
+     "rom": "phaa-sǎa-thai",
+     "zh": "泰語"
+    },
+    {
+     "role_zh": "助動詞",
+     "th": "ได้",
+     "rom": "dâi",
+     "zh": "會、可以"
+    }
+   ]
   }
  ],
  "contrasts": [
