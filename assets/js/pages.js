@@ -311,12 +311,6 @@ function gblockHtml(key, id, step, title, count, desc) {
       '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></button>" +
     '<div class="gblock-body" id="gbody-' + key + '"' + (open ? "" : " hidden") + ">" + bodyHtml + "</div></section>";
 }
-function syncGallBtn() {
-  var btn = viewEl().querySelector("[data-gall]");
-  if (!btn) return;
-  var anyClosed = Object.keys(grammarOpen).some(function (k) { return !grammarOpen[k]; });
-  btn.textContent = anyClosed ? "全部展開" : "全部收合";
-}
 function setGblock(key, open) {
   grammarOpen[key] = open;
   var wrap = viewEl().querySelector('[data-gblock-wrap="' + key + '"]');
@@ -341,7 +335,6 @@ function setGblock(key, open) {
     grammarRendered[key] = true;
   }
   if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", "");
-  syncGallBtn();
 }
 /* focus：由「基本句型」（#/grammar/patterns）或者「實用功能詞」
    （#/grammar/function-words）入口入嚟嗰陣，自動展開嗰個區塊
@@ -354,8 +347,7 @@ function renderGrammar(pack, focus) {
   grammarRendered = { fw: false, patterns: false, sections: false };
   grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false };
   setHtml(viewEl(), '<h2 class="page">文法教室</h2>' +
-    '<div class="gleadrow"><p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。</p>' +
-    '<button class="toggle" data-gall>全部展開</button></div>' +
+    '<p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。</p>' +
     gblockHtml("patterns", "basic-patterns", 1, "基本句型", patterns.length + " 個",
       "新手最常用嘅句型公式，換個詞就砌到新句，逐個有例句、朗讀同逐詞拆解") +
     gblockHtml("fw", "function-words", 2,
@@ -366,7 +358,6 @@ function renderGrammar(pack, focus) {
     '<div style="margin-top:12px">' +
       navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
     "</div>");
-  syncGallBtn();
   if (!grammarBound) { grammarBound = true; viewEl().addEventListener("click", grammarClick); }
   if (focus) {
     var el = document.getElementById(focus === "function-words" ? "function-words" : "basic-patterns");
@@ -378,12 +369,6 @@ function renderGrammar(pack, focus) {
    嘅 practiceClick，兩邊 selector 唔重疊，行為不變。 */
 function grammarClick(ev) {
   if (!ev.target.closest) return;
-  var gall = ev.target.closest("[data-gall]");
-  if (gall) {
-    var anyClosed = Object.keys(grammarOpen).some(function (k) { return !grammarOpen[k]; });
-    Object.keys(grammarOpen).forEach(function (k) { setGblock(k, anyClosed); });
-    return;
-  }
   var ghead = ev.target.closest("[data-gblock]");
   if (ghead) {
     var gkey = ghead.getAttribute("data-gblock");
