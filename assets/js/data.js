@@ -527,7 +527,7 @@ function validateBackupGames(value, counter) {
         out.daily.today.date = g.today.date;
         Object.keys(g.today.answered || {}).forEach(function (k) {
           var idx = Math.floor(+k);
-          if (idx < 0 || idx >= 10 || String(idx) !== k ||
+          if (idx < 0 || idx >= GAME_ROUND_SIZE || String(idx) !== k ||
               (g.today.answered[k] !== 0 && g.today.answered[k] !== 1 &&
                g.today.answered[k] !== true && g.today.answered[k] !== false)) {
             backupFail("備份格式唔啱：每日小挑戰今日進度有唔合法題號。冇寫入任何進度。");

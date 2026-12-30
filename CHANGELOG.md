@@ -9,6 +9,7 @@
 
 ### Changed（更改）
 
+- 維護流程：散寫數字收做命名常數（每輪題數、配對板、今日句數、標籤長度、等待/捲動/朗讀估時、CSS z-index token 同斷點登記），行為不變。
 - 維護流程：遊戲 id 同錯題出處清單收做單一來源（store.js 常數區，只准加唔准改名刪除），收藏內容身份兩份實現加交叉測試鎖一致。
 - 維護流程：情景分類定義收做單一來源（scenarios.json scenario_groups，鏡像入 meta），網站同 validator 讀同一份，唔再各抄一份清單；舊 cache 照常分組。
 - 維護流程：meta.json 改由 assign-ids 自動產生（連 data／vocab 內嵌統計一齊刷新），唔再人手同步數字；validator 保留獨立重算兼加全形狀深比對，改壞 meta 會報錯。網站行為、進度同收藏不變。

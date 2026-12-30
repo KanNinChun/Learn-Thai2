@@ -1,5 +1,7 @@
 /* ================================================================
    泰文學習網站全部樣式（2026-12-28 由 index.html 拆出嚟，內容冇改）。
+   斷點登記：460px（手機窄版）、640px（情景格仔四欄），新斷點入呢度登記。
+   間距刻度 --space-xs/sm/md/lg/xl = 4/6/8/12/16；字級跟現有刻度，新 code 跟舊唔大改。
    改版面／顏色改呢度；淺色版 --gold 對 --gold-soft 嘅對比由
    tools/validate-data.js 把關（WCAG AA >= 4.5:1），改色唔好跌穿。
    ================================================================ */
@@ -7,6 +9,13 @@
 :root {
   --header-h: 52px;
   --z-sticky: 30;
+  --z-header: 40;
+  --z-bottomnav: 40;
+  --z-backtop: 45;
+  --z-overlay: 50;
+  --z-drawer: 51;
+  --z-toast: 60;
+  --z-toast-top: 61;
   color-scheme: light dark;
   --bg: #fbfbf9;
   --surface: #ffffff;
@@ -130,7 +139,7 @@ a:active, details > summary:active { opacity: .75; }
 
 /* ---------- header (compact ~52px) ---------- */
 header {
-  position: sticky; top: 0; z-index: 40;
+  position: sticky; top: 0; z-index: var(--z-header);
   /* 全屏／app 模式冇狀態列墊底，header 自己留返瀏海安全區（普通瀏覽器入面係 0，唔變樣） */
   height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
   display: flex; align-items: center; gap: var(--space-xs);
@@ -363,7 +372,7 @@ details > summary .spk { flex: none; }
 
 /* ---------- bottom nav ---------- */
 nav.bottom {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-bottomnav);
   display: flex; background: var(--surface); border-top: 1px solid var(--border);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
 }
@@ -377,7 +386,7 @@ nav.bottom a.on { color: var(--accent); }
 
 /* ---------- floating back-to-top ---------- */
 #toTop {
-  position: fixed; right: 14px; z-index: 45;
+  position: fixed; right: 14px; z-index: var(--z-backtop);
   bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   width: 42px; height: 42px; border-radius: var(--radius-pill); border: 1px solid var(--border);
   background: var(--surface); color: var(--accent);
@@ -395,7 +404,7 @@ nav.bottom a.on { color: var(--accent); }
    pointer-events none，唔擋撳、唔入鍵盤 Tab 次序；JS 另外
    加 inert＋aria-hidden，退場途中都撳唔到入面啲掣。 */
 #scrim {
-  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50;
+  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: var(--z-overlay);
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .3s ease, visibility 0s linear .3s;
 }
@@ -404,7 +413,7 @@ nav.bottom a.on { color: var(--accent); }
   transition: opacity .3s ease, visibility 0s;
 }
 #drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 51;
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: var(--z-drawer);
   background: var(--surface); box-shadow: -8px 0 24px rgba(0,0,0,.18);
   overflow-y: auto; overscroll-behavior: contain; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   opacity: 0; transform: translateX(56px);
@@ -459,7 +468,7 @@ select.sel, input.txt {
    visibility 切換；退場完即刻由 JS 移除，唔擋操作、
    唔留喺無障礙樹。 */
 #toastStack {
-  position: fixed; right: 14px; z-index: 60;
+  position: fixed; right: 14px; z-index: var(--z-toast);
   width: min(320px, calc(100vw - 28px));
   bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   display: flex; flex-direction: column; align-items: flex-end;
@@ -525,7 +534,7 @@ select.sel, input.txt {
 /* service worker 更新提示：有新版等緊先出，用戶撳更新先 reload，
    唔好學學吓突然換版。同 toast 一樣右下角，唔遮底部導覽。 */
 #swUpdate {
-  position: fixed; right: 14px; z-index: 61;
+  position: fixed; right: 14px; z-index: var(--z-toast-top);
   width: min(320px, calc(100vw - 28px));
   bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   /* 同 toast 一款深底＋左藍條（提示類），淺色模式都唔好白底 */

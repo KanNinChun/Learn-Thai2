@@ -5,6 +5,7 @@
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
    ================================================================ */
 "use strict";
+var UPDATE_BAR_REMOVE_MS = 350; /* 更新提示條退場後移除（同 chip 封鎖 350 唔同意，唔合併） */
 
 /* ================================================================
    主路由
@@ -176,7 +177,7 @@ loadMeta().then(function (meta) {
     document.getElementById("swLaterBtn").addEventListener("click", function () {
       /* 同 toast 一樣向右滑出淡出先移除，唔好突然消失 */
       bar.classList.remove("show");
-      setTimeout(function () { bar.remove(); }, 350);
+      setTimeout(function () { bar.remove(); }, UPDATE_BAR_REMOVE_MS);
     });
   }
   window.addEventListener("load", function () {

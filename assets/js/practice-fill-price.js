@@ -236,7 +236,7 @@ var QG_DEFS = {
     lead: "睇中文句，拼音入面有個空，揀返啱嘅功能詞拼音填入去。選項淨係拼音，唔俾中文解釋；答完先出正解同講解。",
     levels: [
       { id: "easy", title: "入門", desc: "短句・3 選項" },
-      { id: "hard", title: "挑戰", desc: "全部・4 選項" }
+      { id: "hard", title: "挑戰", desc: "全部・" + GAME_OPTION_COUNT + " 選項" }
     ],
     load: loadFillPool,
     poolCount: function (level) { return fillLevelPool(level).length; },
@@ -288,7 +288,7 @@ var QG_DEFS = {
     lead: "兩種題交替：撳「聽讀音」聽價錢揀金額，或者睇金額揀拼音。入題唔會自動出聲；拼音選項唔帶中文解釋，答完先出正解。",
     levels: [
       { id: "easy", title: "入門", desc: "100 銖內・3 選項" },
-      { id: "hard", title: "挑戰", desc: "大金額・4 選項" }
+      { id: "hard", title: "挑戰", desc: "大金額・" + GAME_OPTION_COUNT + " 選項" }
     ],
     load: function () { return Promise.resolve(null); },
     poolCount: function (level) { return priceValues(level).length; },
@@ -382,7 +382,7 @@ function renderQgPage(gameId) {
   st.confirmReset = false;
   setHtml(viewEl(), '<h2 class="page">' + esc(def.title) + "</h2>" +
     '<p class="lead">' + esc(def.lead) +
-    "每輪 10 題，冇計時、唔扣分；唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
+    "每輪 " + GAME_ROUND_SIZE + " 題，冇計時、唔扣分；唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
     '<div id="qgBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   def.load().then(function () {
     if (parseHash().head !== "practice" || parseHash().tail !== gameId) return;

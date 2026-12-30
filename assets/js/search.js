@@ -420,10 +420,10 @@ function weakAnalysis(meta) {
   });
   var gmDoneOf = function (id) { return Math.max(0, Math.floor(+((gm[id] || {}).done)) || 0); };
   var step = 1;
-  if (quiz.runs > 0 || ex.done >= 10) step = 7;
-  else if (gmDoneOf("scenario") >= 10) step = 6;
-  else if (foodLearned >= 5 || gmDoneOf("order") >= 10) step = 5;
-  else if (ex.done > 0 || gmDoneOf("fill") >= 10) step = 4;
+  if (quiz.runs > 0 || ex.done >= GAME_ROUND_SIZE) step = 7;
+  else if (gmDoneOf("scenario") >= GAME_ROUND_SIZE) step = 6;
+  else if (foodLearned >= 5 || gmDoneOf("order") >= GAME_ROUND_SIZE) step = 5;
+  else if (ex.done > 0 || gmDoneOf("fill") >= GAME_ROUND_SIZE) step = 4;
   else if (learnedWords >= 20) step = 3;
   else if (learnedPhrases >= 5) step = 2;
   var hasCat = function (id) {
@@ -543,7 +543,7 @@ function renderHome(meta) {
     continueHtml() +
     '<section class="card flat weakpanel" id="weakPanel" data-weak-panel aria-label="弱項分析同學習進度">' + weakPanelHtml(meta) + "</section>" +
     '<div class="grid2">' +
-      navCard("#/practice/review", "今日溫習", "到期錯題同詞彙先溫（每日上限 " + Store.SRS_CAP + " 題），再每日抽 10 句未學／未熟嘅句子出嚟練") +
+      navCard("#/practice/review", "今日溫習", "到期錯題同詞彙先溫（每日上限 " + Store.SRS_CAP + " 題），再每日抽 " + TODAY_SENTENCE_COUNT + " 句未學／未熟嘅句子出嚟練") +
       navCard("#/path", "學習路線", "零基礎跟住次序學，唔使諗先後") +
       navCard("#/practice", "練習", "每日小挑戰" + (typeof dailyProgressText === "function" ? dailyProgressText() : "") + "；今日溫習、認詞配對、聽音揀意思、測驗、造句同聽寫拼音，由易到難") +
       navCard("#/favorites", "我嘅收藏", "收藏咗嘅句子、詞語、拆詞、情景、文法同俚語，按分類自動分組，集中練最想講嗰啲") +

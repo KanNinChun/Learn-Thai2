@@ -214,7 +214,7 @@ function srsFormOf(key) {
 function srsMeaningOptions(item) {
   var opts = [{
     id: item.key, right: true,
-    labelHtml: item.zh && item.zh.length <= 10
+    labelHtml: item.zh && item.zh.length <= LABEL_ZH_MAX
       ? gText("", item.zh, item.zh_m) : esc(item.core)
   }];
   var usedCore = {};
@@ -325,7 +325,7 @@ function mbRenderReview() {
       '<p class="note">答啱嘅已經排咗下次到期日，答錯嘅入咗錯題本聽日再出。' +
       (mbReview.overflow
         ? "今日到期仲有 " + mbReview.overflow + " 項超出上限，聽日會再出；想而家溫埋可以撳下面再溫多一輪。"
-        : "下面係今日嘅 10 句新句。") +
+        : "下面係今日嘅 " + TODAY_SENTENCE_COUNT + " 句新句。") +
       '</p>' + (mbReview.overflow
         ? '<div class="spkrow"><button class="spk speak" data-mb-extra>再溫多一輪（超出今日上限）</button></div>'
         : "") + "</div>";
@@ -349,7 +349,7 @@ function mbRenderReview() {
   } else {
     var prompt = item.kind === "quiz" ? item.questionZh
       : item.kind === "price" ? "「" + item.zh + "」嘅拼音係邊個？"
-      : "「" + (item.zh && item.zh.length <= 10 ? item.zh : item.core) + "」嘅拼音係邊個？";
+      : "「" + (item.zh && item.zh.length <= LABEL_ZH_MAX ? item.zh : item.core) + "」嘅拼音係邊個？";
     promptHtml = '<div class="zh" style="margin:4px 0 8px">' + esc(prompt) + "</div>";
   }
   var optsHtml = cur.options.map(function (o) {

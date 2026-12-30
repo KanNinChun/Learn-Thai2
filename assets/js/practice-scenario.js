@@ -125,7 +125,7 @@ function renderScenarioGamePage() {
   var st = scenState;
   st.confirmReset = false;
   setHtml(viewEl(), '<h2 class="page">情景對話</h2>' +
-    '<p class="lead">對方問，你揀啱嘅回覆。每輪 10 題，冇計時、唔扣分；' +
+    '<p class="lead">對方問，你揀啱嘅回覆。每輪 " + GAME_ROUND_SIZE + " 題，冇計時、唔扣分；' +
     "入題唔會自動出聲，撳朗讀掣先播。唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
     '<div id="scenBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   loadScenPool().then(function () {
@@ -168,7 +168,7 @@ function scenProgressHtml(st) {
   var wrongN = Object.keys(g.wrong || {}).length;
   var levels = [
     { id: "easy", title: "入門", desc: "短答・3 選項" },
-    { id: "hard", title: "挑戰", desc: "全部・4 選項" }
+    { id: "hard", title: "挑戰", desc: "全部・" + GAME_OPTION_COUNT + " 選項" }
   ].map(function (lv) {
     var n = scenPool ? scenLevelPool(lv.id).length : 0;
     return '<button class="chip ex-chip' + (st.level === lv.id ? " on" : "") +
