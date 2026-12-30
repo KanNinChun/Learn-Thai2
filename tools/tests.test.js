@@ -220,12 +220,26 @@ test("情景最近睇過：cap 6、去重、壞資料唔死", function () {
   assert.equal(sb.scenRecentIds().join(","), "a,b");
 });
 
-test("validator negative：未知情景 category 要俾守衛捉到", function () {
-  const src = fs.readFileSync(path.join(ROOT, "tools/validate-data.js"), "utf8");
-  assert.ok(src.includes("SCEN_CATEGORIES.has(sc.category)"), "validator 要驗 category");
-  const known = ["social","food","life","transport","travel","health","money","sightseeing"];
-  known.forEach(function (c) { assert.ok(src.includes('"' + c + '"'), c); });
-  assert.ok(!known.includes("unknown-group"));
+test("情景分類單一來源：組定義喺 scenarios.json，meta 鏡像一致，未知組唔入", function () {
+  const pack = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/data/scenarios.json"), "utf8"));
+  const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/data/meta.json"), "utf8"));
+  assert.deepEqual(meta.scenarioGroups, pack.scenario_groups);
+  assert.equal(pack.scenario_groups[0].id, "social", "社交第一");
+  const ids = pack.scenario_groups.map(function (g) { return g.id; });
+  assert.equal(new Set(ids).size, ids.length);
+  pack.scenarios.forEach(function (sc) { assert.ok(ids.includes(sc.category), sc.id); });
+  assert.ok(!ids.includes("unknown-group"));
+  const sb = loadSite().sandbox;
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8"), sb, { filename: "pages.js" });
+  /* 舊 cache：pack 冇 scenario_groups，用 META 鏡像照分組 */
+  sb.META = meta;
+  const oldPack = { scenarios: pack.scenarios };
+  assert.equal(sb.scenGroupsOf(oldPack).length, pack.scenario_groups.length);
+  /* 兩邊都冇：落其他情景桶，唔白屏唔唔見 */
+  sb.META = null;
+  const bare = sb.scenGroupsOf(oldPack);
+  assert.equal(bare.length, 1); assert.equal(bare[0].id, "other");
+  assert.equal(bare[0].items.length, pack.scenarios.length);
 });
 
 /* ---------- audit 三邊對數（index／sw 預載／磁碟） ---------- */
@@ -273,7 +287,8 @@ test("meta 產生器：細 fixture 人手數期望值，唔用真資料自證", 
   const vocab = { groups: [
     { stage: 1, words: [{}, {}] }, { stage: 2, words: [{}] },
     { stage: 3, words: [{}, {}, {}] } ] };
-  const scen = { scenarios: [{ id: "s1", category: "social", title_zh: "情",
+  const scen = { scenario_groups: [{ id: "social", title: "社交傾計", desc: "閒聊" }],
+    scenarios: [{ id: "s1", category: "social", title_zh: "情",
     setting_zh: "設", exchanges: [{ answers: [{}, {}] }, { answers: [{}] }] }] };
   const gram = { sections: [{}, {}], sentence_patterns: [{}],
     function_words: { groups: [{ items: [{}, {}] }] }, exercises: [{}, {}, {}] };
@@ -286,6 +301,7 @@ test("meta 產生器：細 fixture 人手數期望值，唔用真資料自證", 
   assert.equal(m.scenarios[0].exchangeCount, 2);
   assert.equal(m.scenarios[0].answerCount, 3);
   assert.equal(m.teachingSectionCount, 3);
+  assert.deepEqual(m.scenarioGroups, [{ id: "social", title: "社交傾計", desc: "閒聊" }]);
   assert.equal(m.grammarFunctionWordCount, 2);
   /* negative：改壞任何一處 diffPaths 都要捉 */
   assert.deepEqual(diffPaths(m, JSON.parse(JSON.stringify(m))), []);

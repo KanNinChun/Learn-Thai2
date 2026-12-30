@@ -374,7 +374,22 @@ for (const g of V.groups) {
 
 /* ---------- scenarios.json ---------- */
 let answerCount = 0;
-const SCEN_CATEGORIES = new Set(["social","food","life","transport","travel","health","money","sightseeing"]);
+/* 情景組定義唯一來源：scenarios.json scenario_groups，唔好再抄清單 */
+const SCEN_GROUPS_SRC = Array.isArray(S.scenario_groups) ? S.scenario_groups : [];
+const SCEN_CATEGORIES = new Set(SCEN_GROUPS_SRC.map((g) => g.id));
+if (!SCEN_GROUPS_SRC.length) bad("scenarios.json 缺 scenario_groups 分類定義");
+{
+  const seenG = new Set();
+  for (const g of SCEN_GROUPS_SRC) {
+    if (!g || !g.id || !/^[a-z][a-z-]*$/.test(g.id)) { bad("情景組 id 格式異常：「" + (g && g.id) + "」"); continue; }
+    if (g.id === "all" || g.id === "other") bad("情景組 id「" + g.id + "」係保留字（route／fallback 桶用緊）");
+    if (seenG.has(g.id)) bad("情景組 id 重複：" + g.id);
+    seenG.add(g.id);
+    if (!isStr(g.title) || !isStr(g.desc)) bad("情景組 " + g.id + "：缺 title/desc");
+    if (!S.scenarios.some((sc) => sc.category === g.id))
+      bad("情景組 " + g.id + "：冇情景（空組會令 route 變死路）");
+  }
+}
 for (const sc of S.scenarios) {
   if (!SCEN_CATEGORIES.has(sc.category)) bad("情景 " + sc.id + "：category「" + sc.category + "」唔係已知分類");
   if (!Array.isArray(sc.exchanges) || !sc.exchanges.length) bad("情景 " + sc.id + "：冇 exchanges");
