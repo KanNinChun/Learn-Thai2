@@ -274,6 +274,7 @@ p.lead { margin: 0 0 10px; color: var(--dim); font-size: 14px; }
   display: inline-flex; align-items: center; text-decoration: none;
 }
 .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip.wrong { border-color: var(--danger); color: var(--danger); }
 .chiprowwrap { position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); z-index: var(--z-sticky); background: var(--bg); }
 
 /* ---------- phrase / word rows ---------- */
