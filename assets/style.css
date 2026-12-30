@@ -28,6 +28,14 @@
   --on-accent: #ffffff;
   --gold: #8a5e13; /* 對 --gold-soft 對比 4.77:1，過 WCAG AA（舊 #8f6214 得 4.49） */
   --gold-soft: #f6ead2; /* 收藏掣未收藏狀態嘅淡金底 */
+  /* 金色語意：成就／今日（收藏星、滿輪進度、主頁今日溫習 hero）；
+     深綠 accent 係互動（掣、連結、選中）。hero 深綠色塊唔重用
+     accent（深色模式 accent 係亮青綠，做底會刺眼），雙模式各一隻；
+     hero 金字 #f2d492 對兩隻底對比 8.45:1／10.62:1，過 AA。 */
+  --hero-bg: #0b3d33;
+  --hero-gold: #f2d492;
+  --hero-text: #ffffff;
+  --hero-dim: #d8e6df;
   --rom-c: #0b5d50;
   --thai-c: #8a5a13;
   --chip-bg: #edf3ef;
@@ -77,6 +85,7 @@
     --on-accent: #05231b;
     --gold: #d9a84e;
     --gold-soft: #2c2310;
+    --hero-bg: #0f2a23;
     --rom-c: #3ec2a4;
     --thai-c: #dfa94f;
     --chip-bg: #15211c;
@@ -343,7 +352,8 @@ details > summary .spk { flex: none; }
 .wcard:has(> .wc-speak.speaking) .wc-fav { color: var(--on-accent); }
 /* 拆詞卡收藏星：卡右上角一粒細星，絕對定位，唔佔版面、
    冇色塊底（之前全高淡金色帶搞到成張卡變形，唔好再咁）。
-   未收藏金色空心星 ☆，已收藏金色實心星 ★ 稍為大粒少少，
+   未收藏金色空心星 ☆，已收藏金色實心星 ★（字級固定，唔跳版面；
+   加入嗰下彈一下用 transform scale，見 .act-fav.pop），
    一眼分到又唔搶眼。掣本身 32px 觸控範圍大過視覺粒星，
    撳卡朗讀、撳星收藏，星喺朗讀掣上面唔打交。 */
 .wc-fav {
@@ -356,8 +366,7 @@ details > summary .spk { flex: none; }
 }
 /* 角色詞片得一行高，粒星貼右邊置中，唔好凸出卡外 */
 .bdchip .wc-fav { top: 50%; margin-top: -15px; width: 30px; height: 30px; min-height: 30px; font-size: 14px; }
-.wc-fav.on { font-size: 16px; }
-.bdchip .wc-fav.on { font-size: var(--fs-md); }
+
 @media (hover: hover) {
   .wc-fav:hover { transform: scale(1.18); }
 }
@@ -409,10 +418,25 @@ nav.bottom a.on { color: var(--accent); }
   bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   width: 42px; height: 42px; border-radius: var(--radius-pill); border: 1px solid var(--border);
   background: var(--surface); color: var(--accent);
-  display: none; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 10px rgba(0,0,0,.18);
+  /* 常駐 DOM 淡入淡出，唔用 display 硬切；收埋嗰陣
+     visibility hidden＋pointer-events none，唔擋撳唔入 Tab */
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity var(--dur-state) ease, transform var(--dur-state) ease,
+    visibility 0s linear var(--dur-state);
 }
-#toTop.show { display: inline-flex; }
+#toTop.show {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity var(--dur-state) ease, transform var(--dur-state) ease,
+    visibility 0s;
+}
+#toTop.show:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  #toTop, #toTop.show { transition: none; transform: none; }
+}
 #toTop svg { width: 20px; height: 20px; }
 
 /* ---------- drawer ---------- */
@@ -458,9 +482,19 @@ nav.bottom a.on { color: var(--accent); }
   border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600;
 }
 #drawer a.ditem .n { color: var(--dim); font-weight: 400; font-size: 12px; }
-.seg { display: flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
-.seg button { flex: 1; border: 0; background: var(--surface); color: var(--text); font-size: var(--fs-sm); font-weight: 600; height: 36px; }
-.seg button.on { background: var(--accent); color: var(--on-accent); }
+.seg { position: relative; display: flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); }
+/* 選中滑塊：::before 做 thumb，--seg-i／--seg-n 由
+   syncDrawerSettings 寫入，零額外 DOM；淨 transform 移動 */
+.seg::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0;
+  width: calc(100% / var(--seg-n, 2));
+  background: var(--accent); border-radius: var(--radius-sm);
+  transform: translateX(calc(var(--seg-i, 0) * 100%));
+  transition: transform var(--dur-state) var(--ease-out);
+}
+.seg button { position: relative; z-index: 1; flex: 1; border: 0; background: transparent; color: var(--text); font-size: var(--fs-sm); font-weight: 600; height: 36px; transition: color var(--dur-state) ease; }
+.seg button.on { color: var(--on-accent); }
+@media (prefers-reduced-motion: reduce) { .seg::before, .seg button { transition: none; } }
 select.sel, input.txt {
   width: 100%; height: 38px; border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--surface); color: var(--text); font-size: 14px; padding: 0 10px; font-family: inherit;
@@ -742,6 +776,32 @@ p.lead.ex-lead { margin-bottom: 8px; font-size: 13.5px; }
   padding: 12px; font-size: 14px; background: var(--surface);
 }
 .skel { height: 110px; border-radius: var(--radius); background: var(--surface-alt); margin-bottom: 10px; }
+/* 載入骨架呼吸：淨 opacity，唔做 shimmer 掃光（費電又花） */
+@media (prefers-reduced-motion: no-preference) {
+  .skel { animation: skel-breathe 1.6s ease-in-out infinite; }
+  @keyframes skel-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  /* 分類頭 6 張淡入：--i 逐張延遲 30ms，translateY 4px；
+     delay 只喺 no-preference 包入面，reduced 完全冇動畫冇延遲 */
+  .enter { animation: enter-up var(--dur-enter) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 30ms); }
+  @keyframes enter-up { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  /* 收藏星加入嗰下彈一下：淨撳嗰粒（JS 加 .pop），
+     同步去重嗰啲唔彈，唔好成版星一齊跳 */
+  .act-fav.pop { animation: star-pop var(--dur-state) var(--ease-out); }
+  @keyframes star-pop { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel, .enter, .act-fav.pop { animation: none; }
+}
+/* 主頁今日溫習 hero：全闊深綠色塊，金字標題（成就／今日語意），
+   喺弱項面板之後、捷徑卡之前；唔加 DOM 掃資料，文案固定短句 */
+.hero-review {
+  display: block; text-decoration: none; margin: 0 0 10px;
+  background: var(--hero-bg); border-radius: var(--radius-lg);
+  padding: 14px 16px; color: var(--hero-text);
+}
+.hero-review .t { display: block; font-size: var(--fs-lg); font-weight: 800; color: var(--hero-gold); margin-bottom: 2px; }
+.hero-review .d { display: block; font-size: var(--fs-sm); color: var(--hero-dim); line-height: 1.45; }
+.hero-review:active { filter: brightness(1.12); }
 details.catd > summary { list-style: none; cursor: pointer; }
 details.catd > summary::-webkit-details-marker { display: none; }
 /* ---------- 文法頁收合區塊 ----------

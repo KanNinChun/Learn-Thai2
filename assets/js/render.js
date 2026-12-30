@@ -724,6 +724,14 @@ document.addEventListener("click", function (ev) {
     if (on) { if (Store.enrollSrs(key, 1)) Store.save(); }
     else Store.dropSrs(key);
   }
+  /* 星彈淨俾撳嗰粒、淨加入收藏嗰下；syncFavBtn 同步去重
+     嗰啲唔彈，取消收藏唔彈。reduced-motion CSS 會熄 animation。 */
+  if (on && (kind === "fp" || kind === "fw" || kind === "fx")) {
+    b.classList.remove("pop");
+    void b.offsetWidth; /* 重新觸發 animation */
+    b.classList.add("pop");
+    b.addEventListener("animationend", function () { b.classList.remove("pop"); }, { once: true });
+  }
   keys.forEach(function (k) {
     $all('[data-' + kind + '="' + k + '"]').forEach(function (x) {
       if (kind === "lp" || kind === "lw") {

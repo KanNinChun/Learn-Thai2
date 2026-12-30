@@ -644,7 +644,7 @@ favourites → app），二十一份都係
   清除全部學習進度、收藏頁清除顯示唔到嘅舊記錄；備份還原
   確認框本來已有取消。新增同類確認跟返，唔好得一粒
   「再撳一次確認」冇出口。
-- **Motion／字級 token**：動畫時間三級 `--dur-press` 120ms／`--dur-state` 200ms／`--dur-enter` 320ms＋`--ease-out`，定義喺 `assets/style.css` :root，新動畫用 token 唔散寫秒數；`prefers-reduced-motion` 喺 token 層歸零，逐元件 `transition: none` 保留做第二重。例外：toast 同 `#swUpdate` 已定版規格，秒數原封唔入 token、唔好改。字級 `--fs-xs/sm/md/lg/xl` = 11/13/15/17/23，第一步淨遷移等值嘅現有字級（零視覺變化）；12/12.5/13.5/14/16/19 係例外，逐個 probe（360px 唔爆版）先決定入唔入刻度，唔一刀切。動畫淨 transform/opacity，audit 版面動畫守衛把關。
+- **Motion／字級 token**：動畫時間三級 `--dur-press` 120ms／`--dur-state` 200ms／`--dur-enter` 320ms＋`--ease-out`，定義喺 `assets/style.css` :root，新動畫用 token 唔散寫秒數；`prefers-reduced-motion` 喺 token 層歸零，逐元件 `transition: none` 保留做第二重。例外：toast 同 `#swUpdate` 已定版規格，秒數原封唔入 token、唔好改。字級 `--fs-xs/sm/md/lg/xl` = 11/13/15/17/23，第一步淨遷移等值嘅現有字級（零視覺變化）；12/12.5/13.5/14/16/19 係例外，逐個 probe（360px 唔爆版）先決定入唔入刻度，唔一刀切。動畫淨 transform/opacity，audit 版面動畫守衛把關。返頂掣常駐淡入（opacity/visibility/translate，收埋 pointer-events none）；skeleton 淨 opacity 呼吸 1.6s 唔 shimmer；收藏星彈淨撳嗰粒加入嗰下（唔喺 syncFavBtn，同步去重唔彈），星字級固定用 scale；分類頭 6 張淡入（--i 30ms 逐張、translateY 4px，delay 只喺 no-preference 包）；seg 選中滑塊 ::before thumb（--seg-i/--seg-n，零額外 DOM）。
 - **漢堡選單開合動畫**：選單同遮罩開閂都要平滑 fade＋slide，
   唔好用 display 硬切；收埋時 visibility 延遲到動畫完、
   pointer-events none，JS 同步 inert＋aria-hidden，focus
@@ -687,7 +687,7 @@ favourites → app），二十一份都係
   路由跳去對應新頁，進度／收藏唔郁。次序唔好亂調，
   亦唔好放未做好嘅佔位卡）。主頁（`renderHome`）淨係搜尋、統計數字、進度／
   繼續學習、弱項分析＋學習進度面板（見下面嗰節）、
-  四張捷徑卡（今日溫習 → 學習路線 → 練習 → 收藏）
+  今日溫習全闊深綠 hero（弱項面板之後，金字標題；金色語意係成就／今日，深綠 accent 係互動，hero 底色 `--hero-bg` 雙模式唔重用 accent）→ 學習路線／練習兩卡 → 收藏全闊卡
   同最底「探索」（俚語 → 歌曲），**唔好加返「句子分類」清單
   或者「專區同練習」雜物區**（2026-12-18、2026-12-28 指出）。
   每樣嘢只有一個屋企：基本句型／實用功能詞淨係文法頁區塊

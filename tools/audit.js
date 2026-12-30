@@ -425,7 +425,9 @@ function audit() {
   const darkBlock = (cssSrc.match(/prefers-color-scheme: dark\) \{[\s\S]*?:root \{([^}]*)\}/) || [])[1] || "";
   const darkVars = Object.assign({}, lightVars, cssVars(darkBlock));
   const contrastPairs = [["--text", "--bg"], ["--dim", "--bg"],
-    ["--accent", "--bg"], ["--gold", "--gold-soft"], ["--on-accent", "--accent"]];
+    ["--accent", "--bg"], ["--gold", "--gold-soft"], ["--on-accent", "--accent"],
+    ["--hero-gold", "--hero-bg"], ["--hero-text", "--hero-bg"],
+    ["--hero-dim", "--hero-bg"]];
   let contrastChecked = 0;
   [["淺色", lightVars], ["深色", darkVars]].forEach(([label, vars]) => {
     contrastPairs.forEach(([fg, bg]) => {
