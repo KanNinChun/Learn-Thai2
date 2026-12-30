@@ -165,15 +165,16 @@ function renderSlang(extras) {
     var cur = groups.filter(function (g) { return g.id === slangState.cat; })[0];
     return cur ? groupHtml(cur) : "";
   }
-  var chips = '<button class="chip' + (slangState.cat === "all" ? " on" : "") +
-    '" data-slang-cat="all" aria-pressed="' + (slangState.cat === "all") + '">全部（' + s.entries.length + "）</button>" +
-    groups.map(function (g) {
-      var on = g.id === slangState.cat;
-      return '<button class="chip' + (on ? " on" : "") + '" data-slang-cat="' + esc(g.id) +
-        '" aria-pressed="' + on + '">' + esc(g.title_zh) + "（" + g.entries.length + "）</button>";
-    }).join("");
+  var chips = chipRowHtml([{ label: "全部", count: s.entries.length,
+      dataName: "slang-cat", dataValue: "all",
+      on: slangState.cat === "all", aria: "pressed" }]
+    .concat(groups.map(function (g) {
+      return { label: g.title_zh, count: g.entries.length,
+        dataName: "slang-cat", dataValue: g.id,
+        on: g.id === slangState.cat, aria: "pressed" };
+    })), { rowId: "slangRow" });
   setHtml(viewEl(), '<h2 class="page">' + esc(s.title_zh) + '</h2><p class="lead">' + esc(s.desc_zh) + "</p>" +
-    '<div class="chiprowwrap"><div class="chiprow" id="slangRow">' + chips + "</div></div>" +
+    chips +
     '<div id="slangList">' + listHtml() + "</div>");
   /* 之前揀嘅組喺 chip 行右邊嗰陣，入頁捲到俾人見到粒 chip */
   ensureActiveChipsVisible(); /* 可見就唔郁，唔好 center 亂跳 */

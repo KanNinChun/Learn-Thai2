@@ -11,11 +11,11 @@
    句子：分類列表 + 分類頁（句子／分類詞彙／對話／分類朗讀）
    ================================================================ */
 function chipRow(meta, activeId) {
-  return '<div class="chiprowwrap"><div class="chiprow">' +
-    '<a class="chip' + (!activeId ? " on" : "") + '" href="#/sentences"' + (!activeId ? ' aria-current="page"' : "") + '>全部</a>' +
-    meta.categories.map(function (c) {
-      return '<a class="chip' + (c.id === activeId ? " on" : "") + '" href="#/category/' + esc(c.id) + '"' + (c.id === activeId ? ' aria-current="page"' : "") + '>' + esc(c.title_zh) + "</a>";
-    }).join("") + "</div></div>";
+  return chipRowHtml([{ label: "全部", href: "#/sentences", on: !activeId, aria: "current" }]
+    .concat(meta.categories.map(function (c) {
+      return { label: c.title_zh, href: "#/category/" + c.id,
+        on: c.id === activeId, aria: "current" };
+    })));
 }
 function renderSentences(meta) {
   setHtml(viewEl(), chipRow(meta, null) +
@@ -141,21 +141,23 @@ function renderVocab(bank, focusGroupId) {
     var first = bank.groups.filter(function (g) { return g.stage === vocabState.stage; })[0];
     if (first) vocabState.groupId = first.id;
   }
-  var stageChips = bank.stages.map(function (s) {
-    return '<button class="chip' + (s.stage === vocabState.stage ? " on" : "") + '" data-stage="' + s.stage + '" aria-pressed="' + (s.stage === vocabState.stage) + '">' + esc(s.title_zh) + "</button>";
-  }).join("");
+  var stageChips = chipRowHtml(bank.stages.map(function (s) {
+    return { label: s.title_zh, dataName: "stage", dataValue: s.stage,
+      on: s.stage === vocabState.stage, aria: "pressed" };
+  }), { rowId: "stageRow" });
   var groups = bank.groups.filter(function (g) { return g.stage === vocabState.stage; });
-  var groupChips = groups.map(function (g) {
-    return '<button class="chip' + (g.id === vocabState.groupId ? " on" : "") + '" data-group="' + esc(g.id) + '" aria-pressed="' + (g.id === vocabState.groupId) + '">' + esc(g.title_zh) + "（" + g.words.length + "）</button>";
-  }).join("");
+  var groupChips = chipRowHtml(groups.map(function (g) {
+    return { label: g.title_zh, count: g.words.length, dataName: "group",
+      dataValue: g.id, on: g.id === vocabState.groupId, aria: "pressed" };
+  }), { rowId: "groupRow" });
   var cur = null;
   groups.forEach(function (g) { if (g.id === vocabState.groupId) cur = g; });
   var stageInfo = bank.stages.filter(function (s) { return s.stage === vocabState.stage; })[0];
   setHtml(viewEl(), '<h2 class="page">' + esc(bank.title_zh) + "</h2>" +
     '<p class="lead">' + bank.groups.reduce(function (n, g) { return n + g.words.length; }, 0) + ' 個詞，分三個階段學：先骨架詞，再動詞形容詞，最後主題名詞。</p>' +
-    '<div class="chiprowwrap"><div class="chiprow" id="stageRow">' + stageChips + "</div></div>" +
+    stageChips +
     (stageInfo ? '<p class="note" style="margin:2px 0 8px">' + esc(stageInfo.desc_zh) + " 目標：" + esc(stageInfo.goal_zh) + "</p>" : "") +
-    '<div class="chiprowwrap"><div class="chiprow" id="groupRow">' + groupChips + "</div></div>" +
+    groupChips +
     (cur ? '<h3 class="sec">' + esc(cur.title_zh) + '</h3><p class="lead">' + esc(cur.desc_zh) + "</p>" + cur.words.map(function (w) { return bankWordCard(w, null, wordKey(w)); }).join("") : ""));
   $("#stageRow").addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-stage]"); if (!b) return;

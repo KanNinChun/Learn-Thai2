@@ -247,7 +247,9 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   加一條＋DISPATCH 登記 render 名。
 - `assets/js/speak.js`：朗讀引擎 `Speak`＋朗讀掣登記表 SPK／SEQ。
 - `assets/js/data.js`：資料載入、進度遷移、備份／還原驗證邏輯。
-- `assets/js/ui.js`：parseHash／setChrome、選單、全屏／安裝、男女聲、捲動手感。
+- `assets/js/ui.js`：parseHash／setChrome、`chipRowHtml`（分類 chip
+  行共用產生器：esc／aria-current／aria-pressed／count／rowId，
+  新 chip 行用佢唔好手砌字串）、選單、全屏／安裝、男女聲、捲動手感。
 - `assets/js/render.js`：通用 render、卡片、收藏去重、拆詞索引、
   展開收合、學咗／收藏掣處理。`favContentKey` 喺呢度，要同
   `tools/registry-lib.js` 嗰個保持一致。
