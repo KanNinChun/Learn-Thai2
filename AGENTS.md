@@ -643,6 +643,7 @@ favourites → app），二十份都係
   清除全部學習進度、收藏頁清除顯示唔到嘅舊記錄；備份還原
   確認框本來已有取消。新增同類確認跟返，唔好得一粒
   「再撳一次確認」冇出口。
+- **Motion／字級 token**：動畫時間三級 `--dur-press` 120ms／`--dur-state` 200ms／`--dur-enter` 320ms＋`--ease-out`，定義喺 `assets/style.css` :root，新動畫用 token 唔散寫秒數；`prefers-reduced-motion` 喺 token 層歸零，逐元件 `transition: none` 保留做第二重。例外：toast 同 `#swUpdate` 已定版規格，秒數原封唔入 token、唔好改。字級 `--fs-xs/sm/md/lg/xl` = 11/13/15/17/23，第一步淨遷移等值嘅現有字級（零視覺變化）；12/12.5/13.5/14/16/19 係例外，逐個 probe（360px 唔爆版）先決定入唔入刻度，唔一刀切。動畫淨 transform/opacity，audit 版面動畫守衛把關。
 - **漢堡選單開合動畫**：選單同遮罩開閂都要平滑 fade＋slide，
   唔好用 display 硬切；收埋時 visibility 延遲到動畫完、
   pointer-events none，JS 同步 inert＋aria-hidden，focus
