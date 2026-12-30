@@ -452,7 +452,7 @@ function restoreChipStateSoon(state) {
     restoreChipState(state);
     frames += 1;
     var tallEnough = document.documentElement.scrollHeight >= state.y + window.innerHeight * 0.5;
-    if ((tallEnough && Math.abs(window.scrollY - state.y) < 2) || frames > 40) { cancel(); return; }
+    if ((tallEnough && Math.abs(window.scrollY - state.y) < 2) || frames > 240) { cancel(); return; }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

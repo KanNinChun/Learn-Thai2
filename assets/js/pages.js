@@ -219,7 +219,7 @@ function scenRow(s, snippet) {
     return fx[askKey(e.ask)] || e.answers.some(function (a) { return fx[answerKey(a)]; });
   });
   return '<a class="rowlink scenrow" href="#/scenario/' + esc(s.id) + '"><span class="grow"><span class="t">' + esc(s.title_zh) +
-    (hasFav ? ' <span class="scenfav" aria-label="有收藏">★</span>' : "") + '</span>' +
+    (hasFav ? ' <span class="scenfav" role="img" aria-label="有收藏">★</span>' : "") + '</span>' +
     '<span class="d scen-d">' + esc(snippet || s.setting_zh) + '</span></span>' +
     '<span class="badge">' + s.exchanges.length + " 問・" + scenAnswers(s) + " 答</span>" + ICON_CHEV + "</a>";
 }

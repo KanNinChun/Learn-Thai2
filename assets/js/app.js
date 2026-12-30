@@ -42,6 +42,10 @@ function renderRoute() {
   if (prevHash && prevHash !== location.hash && prevHash !== "#/" && prevHash !== "#") {
     Store.setLast(prevHash, $("#hdrTitle").textContent);
   }
+  if (routeFamily(leavingHash) === "scenarios" || routeFamily(leavingHash) === "scenario") {
+    if (routeFamily(location.hash) !== "scenarios" && routeFamily(location.hash) !== "scenario" &&
+        typeof scenSearchQ !== "undefined") scenSearchQ = "";
+  }
   prevHash = location.hash || "#/";
   setChrome(route);
   Speak.stop();
@@ -78,7 +82,7 @@ function renderRoute() {
   if (head === "roadmap") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META, route.tail); }).catch(loadError); return; }
   if (head === "path") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META, route.tail); }).catch(loadError); return; }
   if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderVocab(a[0], route.tail); } }).catch(loadError); return; }
-  if (head === "scenarios") { loading(); loadScenarios().then(function (p) { if (stillHere()) renderScenarios(p, route.tail); }).catch(loadError); return; }
+  if (head === "scenarios") { loading(); Promise.all([loadScenarios(), ensureProgressReady()]).then(function (a) { if (stillHere()) renderScenarios(a[0], route.tail); }).catch(loadError); return; }
   if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (stillHere()) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
   /* 練習各項各自一頁（2026-12-28 用戶要求）：#/practice
      淨係列表，撳邊項先入邊頁載邊樣。舊連結跳去對應新頁，
