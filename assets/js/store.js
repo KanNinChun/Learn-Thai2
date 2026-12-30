@@ -102,6 +102,18 @@ function exbarStyle(pct) {
   n = Math.max(0, Math.min(100, n));
   return "transform:scaleX(" + (n / 100) + ")";
 }
+/* 語序色塊角色族：主詞/動詞/受詞/修飾/介詞時間/疑問否定/助詞。
+   純函數方便 unit test；色只係輔助，角色標籤文字照出。 */
+function roleFamily(roleZh) {
+  var r = String(roleZh || "");
+  if (/疑問|否定/.test(r)) return 5;
+  if (/形容|程度|修飾|副詞/.test(r)) return 3;
+  if (/介詞|時間|方向|地點/.test(r)) return 4;
+  if (/主詞|代詞/.test(r)) return 0;
+  if (/動詞|助動詞/.test(r)) return 1;
+  if (/受詞|名詞|量詞/.test(r)) return 2;
+  return 6;
+}
 function toastRoundDone() {
   if (typeof toast === "function")
     toast({ type: "success", title: "完成一輪 " + GAME_ROUND_SIZE + " 題！", detail: "撳「睇成績」睇下今輪點。" });
@@ -222,7 +234,7 @@ var Store = (function () {
      一次過將現有已學詞分散種子（見 seedSrs），唔升版本。 */
   var SRS_CAP = 20; /* 今日溫習每日上限（錯題＋詞彙合計） */
   var SRS_SEED_SPREAD_DAYS = 14; /* 舊已學詞種子分散幾多日 */
-  var SRS_KEY_RE = /^(wd:w-\d+|gf:f-\d+)$/;
+  var SRS_KEY_RE = /^(wd:w-\d+|gf:f-\d+|gp:t-\d+)$/; /* 句型 gp 入 SRS：換詞 drill 答啱入池 */
   var freshSrs = function () { return {}; };
   var freshSrsDay = function () { return { date: "", done: 0 }; };
   function mbToday(offsetDays) {

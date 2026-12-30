@@ -415,7 +415,7 @@ function validateBackupQuiz(value) {
 /* 造句練習成績（後加欄位）：舊備份冇就當零，照還原。
    seen key 係出處穩定 id（例句加 :example，文法講解例句
    加 :example<序號>），格式唔啱就成份備份唔收，唔寫入。 */
-var EXERCISE_SEEN_RE = /^((ph:p-\d+|wd:w-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+|gf:f-\d+)(:example)?|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+)$/;
+var EXERCISE_SEEN_RE = /^((ph:p-\d+|wd:w-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+|gf:f-\d+)(:example)?|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+|gd:\d+-\d+)$/; /* gd 係文法 drill 完成記錄 */
 function validateBackupExercise(value, counter) {
   var out = { done: 0, correct: 0, seen: {} };
   if (value === undefined) return out;
@@ -625,7 +625,7 @@ function validateBackupMistakes(value, counter) {
 /* 詞彙溫習（後加欄位 srs）：舊備份冇就係 undefined，還原
    嗰陣保留現時嗰份，唔刪。key 淨係詞 wd:／功能詞 gf:，
    排程欄位同錯題本同一標準嚴查，格式唔啱成份備份唔收。 */
-var SRS_KEY_RE = /^(wd:w-\d+|gf:f-\d+)$/;
+var SRS_KEY_RE = /^(wd:w-\d+|gf:f-\d+|gp:t-\d+)$/;
 function validateBackupSrs(value, counter) {
   if (value === undefined) return undefined;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：詞彙溫習應該係一個清單。冇寫入任何進度。");

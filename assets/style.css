@@ -318,6 +318,13 @@ details > summary .spk { flex: none; }
    兩個掣分開，唔好互相干擾（唔可以掣入面再包掣）。
    星星絕對定位唔佔版面，朗讀掣右邊留返少少位俾粒星，
    啲字唔會走去星底。 */
+/* 語序色塊：角色族頂邊色（主詞金/動詞綠/受詞藍/修飾紫/介詞時間橙/疑問否定紅/助詞灰），
+   色只係輔助，角色標籤文字照出，唔淨靠顏色分。 */
+.bdchip.rf0 { border-top: 3px solid #b8860b; } .bdchip.rf1 { border-top: 3px solid #0b7a5c; }
+.bdchip.rf2 { border-top: 3px solid #2563eb; } .bdchip.rf3 { border-top: 3px solid #7c3aed; }
+.bdchip.rf4 { border-top: 3px solid #c2410c; } .bdchip.rf5 { border-top: 3px solid #b3352b; }
+.bdchip.rf6 { border-top: 3px solid #6b7280; }
+.wrapchips { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: 6px; }
 .bdchip { position: relative; display: inline-flex; align-items: stretch; padding: 0; overflow: hidden; min-height: 32px; }
 .wchip-speak {
   border: 0; background: transparent; color: inherit; font: inherit; text-align: left;

@@ -172,6 +172,27 @@ for (const gr of (G.function_words && G.function_words.groups) || []) {
   };
   walkQ(G);
 })();
+/* 逐課路徑／drill／對比卡：參照必須存在，drill 答案唔可以出界 */
+(function () {
+  const secIds = new Set((G.sections || []).map((x) => x.id));
+  const patIds = new Set((G.sentence_patterns || []).map((x) => x.id));
+  if (!Array.isArray(G.lessons) || G.lessons.length !== 7) bad("文法 lessons 應該係 7 課");
+  (G.lessons || []).forEach((ls) => {
+    if (!ls.id || !ls.title_zh || !Array.isArray(ls.sections) || !ls.sections.length) bad("文法 lesson 欄位唔齊：" + (ls.id || "?"));
+    (ls.sections || []).forEach((id) => { if (!secIds.has(id)) bad("文法 lesson 參照唔存在嘅節：" + id); });
+  });
+  (G.drills || []).forEach((d, i) => {
+    if (!(d.lesson >= 1 && d.lesson <= 7)) bad("drill lesson 出界：" + i);
+    if (!patIds.has(d.pattern_id)) bad("drill pattern_id 唔存在：" + d.pattern_id);
+    if (!Array.isArray(d.options) || d.options.length < 2 || !(d.answer_index >= 0 && d.answer_index < d.options.length)) bad("drill 選項／答案出界：" + i);
+    if (!d.prompt_zh || !d.stem_rom || !d.stem_rom_m || !d.explain_zh || !d.th || !d.rom || !d.zh || !d.th_m || !d.rom_m) bad("drill 欄位唔齊：" + i);
+    if (d.options && d.options[d.answer_index] && d.th.indexOf(d.options[d.answer_index].th) < 0) bad("drill 答案選項唔喺答案句入面：" + i);
+    if (d.stem_rom && d.stem_rom.indexOf("___") < 0) bad("drill stem 冇空格：" + i);
+  });
+  (G.contrasts || []).forEach((c, i) => {
+    if (!c.title_zh || !c.a_th || !c.b_th || !c.note_zh) bad("contrast 欄位唔齊：" + i);
+  });
+})();
 const GRAMMAR_TAGS = new Set(Array.isArray(G.grammar_tags) ? G.grammar_tags : []);
 if (!GRAMMAR_TAGS.size) bad("grammar.json：冇 grammar_tags 受控標籤表");
 const SCEN_IDS = new Set((S.scenarios || []).map((sc) => sc.id));
