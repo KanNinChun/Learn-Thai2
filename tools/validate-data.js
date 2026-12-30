@@ -373,7 +373,9 @@ for (const g of V.groups) {
 
 /* ---------- scenarios.json ---------- */
 let answerCount = 0;
+const SCEN_CATEGORIES = new Set(["social","food","life","transport","travel","health","money","sightseeing"]);
 for (const sc of S.scenarios) {
+  if (!SCEN_CATEGORIES.has(sc.category)) bad("情景 " + sc.id + "：category「" + sc.category + "」唔係已知分類");
   if (!Array.isArray(sc.exchanges) || !sc.exchanges.length) bad("情景 " + sc.id + "：冇 exchanges");
   if (!Array.isArray(sc.full_dialogue) || !sc.full_dialogue.length) bad("情景 " + sc.id + "：冇 full_dialogue");
   (sc.full_dialogue || []).forEach((l, i) => {
@@ -1431,7 +1433,7 @@ const ROM_EXCEPTIONS = {
   M.scenarios.forEach((ms, i) => {
     const ss = S.scenarios[i];
     if (!ss) return;
-    for (const k of ["title_zh", "setting_zh"]) {
+    for (const k of ["title_zh", "setting_zh", "category"]) {
       if (ms[k] !== ss[k]) bad("meta：情景 " + ms.id + " " + k + "「" + ms[k] + "」同 scenarios.json「" + ss[k] + "」唔一致，要同步");
     }
   });

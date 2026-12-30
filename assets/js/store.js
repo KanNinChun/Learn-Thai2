@@ -66,6 +66,8 @@ var SPEAK_RATE = { slow: 0.6, sentence: 0.85, shortWord: 1.0,
 var SEQ_PAUSE_MS = { slow: 900, normal: 450 }; /* 成段朗讀行與行之間停頓 */
 var GAME_ROUND_SIZE = 10;              /* 練習每輪題數（全站共用） */
 var DAILY_WEAK_QUOTA = 4;              /* 每日挑戰弱項題最多佔幾題 */
+var SCEN_RECENT_KEY = "thai-scen-recent-v1"; /* 情景頁「最近睇過」id 清單 */
+var SCEN_RECENT_MAX = 6;               /* 最近睇過最多記幾多個情景 */
 var TAP_DEBOUNCE_MS = 300;             /* 同一張卡連撳防重複朗讀間隔 */
 var TOAST_LEN = { short: 24, mid: 60 }; /* toast 按文字長度揀顯示時間嘅界線 */
 
@@ -842,6 +844,7 @@ var Store = (function () {
   function clearAll() {
     data = freshData();
     save();
+    try { localStorage.removeItem(SCEN_RECENT_KEY); } catch (e) { /* 清唔到唔阻 */ }
   }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
   /* 備份用：攞一份同現時狀態完全分開嘅副本，唔好俾外面改到 Store 本體 */
