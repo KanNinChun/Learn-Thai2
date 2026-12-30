@@ -45,6 +45,9 @@ function buildMeta(data, vocab, scen, gram, extras) {
       exchangeCount: s.exchanges.length,
       answerCount: s.exchanges.reduce((n, e) => n + e.answers.length, 0),
     })),
+    scenarioGroups: (scen.scenario_groups || []).map((g) => ({
+      id: g.id, title: g.title, desc: g.desc,
+    })),
     grammarSectionCount: gram.sections.length,
     grammarPatternCount: (gram.sentence_patterns || []).length,
     grammarFunctionWordCount: ((gram.function_words && gram.function_words.groups) || [])

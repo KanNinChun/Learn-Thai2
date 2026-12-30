@@ -787,6 +787,48 @@
    "answerCount": 15
   }
  ],
+ "scenarioGroups": [
+  {
+   "id": "social",
+   "title": "社交傾計",
+   "desc": "閒聊、約人、關心"
+  },
+  {
+   "id": "food",
+   "title": "飲食點餐",
+   "desc": "點餐、飲品、外賣"
+  },
+  {
+   "id": "life",
+   "title": "生活服務",
+   "desc": "便利店、按摩、洗衣、剪髮"
+  },
+  {
+   "id": "transport",
+   "title": "交通出行",
+   "desc": "搭車、買飛、問路"
+  },
+  {
+   "id": "travel",
+   "title": "機場住宿",
+   "desc": "入境、酒店、登機"
+  },
+  {
+   "id": "health",
+   "title": "健康求助",
+   "desc": "藥房、睇醫生、唔見嘢"
+  },
+  {
+   "id": "money",
+   "title": "金錢通訊",
+   "desc": "換錢、銀行、SIM"
+  },
+  {
+   "id": "sightseeing",
+   "title": "觀光居住",
+   "desc": "門票、寺廟、租屋"
+  }
+ ],
  "grammarSectionCount": 21,
  "grammarPatternCount": 21,
  "grammarFunctionWordCount": 12,

@@ -182,32 +182,31 @@ function renderVocab(bank, focusGroupId) {
 /* ================================================================
    情景問答
    ================================================================ */
-/* 情景分類（UI 分組，唔改資料）：40 個情景平鋪一條長清單好難搵，
-   入頁先俾分類格仔＋搜尋，揀咗分類先出嗰類緊湊清單。
-   新情景未入分組會自動落「其他情景」，唔會唔見咗。 */
-var SCEN_GROUPS = [
-  { id: "social", title: "社交傾計", desc: "閒聊、約人、關心" },
-  { id: "food", title: "飲食點餐", desc: "點餐、飲品、外賣" },
-  { id: "life", title: "生活服務", desc: "便利店、按摩、洗衣、剪髮" },
-  { id: "transport", title: "交通出行", desc: "搭車、買飛、問路" },
-  { id: "travel", title: "機場住宿", desc: "入境、酒店、登機" },
-  { id: "health", title: "健康求助", desc: "藥房、睇醫生、唔見嘢" },
-  { id: "money", title: "金錢通訊", desc: "換錢、銀行、SIM" },
-  { id: "sightseeing", title: "觀光居住", desc: "門票、寺廟、租屋" }
-];
+/* 情景分類定義唯一來源係 scenarios.json 頂層 scenario_groups
+   （次序即顯示次序，社交第一），assign-ids 鏡像入 meta.scenarioGroups。
+   唔好喺 code 再抄一份清單。舊 cache pack 冇 scenario_groups 嗰陣
+   用 META 鏡像，再冇就落「其他情景」桶，唔白屏。 */
+function scenGroupDefs(pack) {
+  if (pack && Array.isArray(pack.scenario_groups) && pack.scenario_groups.length)
+    return pack.scenario_groups;
+  if (typeof META !== "undefined" && META && Array.isArray(META.scenarioGroups))
+    return META.scenarioGroups;
+  return [];
+}
 var scenSearchQ = "";
 /* 情景 state 地圖：scenLastList 由清單 render 寫、ui.js 返回掣讀；
    scenRestoreOnReturn 由 ui.js 寫、app.js 路由讀一次即清；
    scenSearchQ 只留記憶體（唔入 hash、唔記錄查詢），清單 render 讀寫。 */
 var scenLastList = "#/scenarios";
 var scenRestoreOnReturn = null;
-function scenGroupsOf(pack) {
-  var groups = SCEN_GROUPS.map(function (g) {
+function scenGroupsOf(pack, groupDefs) {
+  var defs = groupDefs || scenGroupDefs(pack);
+  var groups = defs.map(function (g) {
     return { id: g.id, title: g.title, desc: g.desc,
       items: pack.scenarios.filter(function (s) { return s.category === g.id; }) };
   }).filter(function (g) { return g.items.length; });
   var known = {};
-  SCEN_GROUPS.forEach(function (g) { known[g.id] = 1; });
+  defs.forEach(function (g) { known[g.id] = true; });
   var rest = pack.scenarios.filter(function (s) { return !known[s.category]; });
   if (rest.length) groups.push({ id: "other", title: "其他情景", desc: "未分類嘅情景", items: rest });
   return groups;
