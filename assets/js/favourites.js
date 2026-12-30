@@ -341,10 +341,10 @@ function renderReview() {
       (picks.length ? picks.map(function (it) {
         var mbEntry = (Store.data().mb || {})[it.key];
         var inBook = !!(mbEntry && !mbEntry.grad); /* 畢業咗再唔識可以再入本 */
-        return phraseCard(it.p, it.c.title_zh, it.key) +
-          '<div class="spkrow mb-unknown-row"><button class="spk plain" data-mb-unknown="' + esc(it.key) + '"' +
+        return phraseCard(it.p, it.c.title_zh, it.key,
+          '<button class="spk plain" data-mb-unknown="' + esc(it.key) + '"' +
           (inBook ? " disabled" : "") + ">" +
-          (inBook ? "已喺錯題本" : "唔識，入錯題本") + "</button></div>";
+          (inBook ? "已喺錯題本" : "唔識，入錯題本") + "</button>");
       }).join("") : '<p class="dim">冇句子可抽。</p>'));
     if (arr[2]) mbStartReview();
     else {

@@ -953,9 +953,8 @@ details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
 .game-teach-compact .spkrow { margin-top: 0; flex: none; }
 
 /* 錯題本＋到期溫習（2026-12-28）：跟遊戲／造句同款卡同
-   進度面板，唔另起一套色；今日溫習句子卡下面「唔識，入
-   錯題本」貼返張卡，唔好同下一張卡黐埋。 */
-.mb-unknown-row { margin: -4px 0 14px; }
+   進度面板，唔另起一套色；今日溫習「唔識，入錯題本」掣
+   喺句子卡內操作行，唔好放卡外做孤兒掣。 */
 #mbReviewBox { margin-bottom: 14px; }
 #mbReviewBox .ex-panel { margin-bottom: 10px; }
 

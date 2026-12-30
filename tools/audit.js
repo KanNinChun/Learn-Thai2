@@ -365,6 +365,13 @@ function audit() {
     file: f, src: fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8") })));
   if (dupGlobals.length) problems.push("全域函數重名：" + dupGlobals.join("、"));
   findLayoutAnimations(cssSrc).forEach((x) => problems.push("版面動畫：" + x));
+  /* 卡外孤兒掣：屬於張卡嘅操作掣唔准喺卡外另起一行
+     （今日溫習「唔識，入錯題本」曾經咁放，版面錯）。
+     額外掣經 phraseCard extraBtnHtml 入卡內操作行。 */
+  if (/phraseCard\([\s\S]{0,200}?\)\s*\+\s*'<div[^']*<button/.test(allJs))
+    problems.push("卡外孤兒掣：phraseCard 之後駁 button 行，應該入卡內操作行");
+  if (allJs.indexOf("mb-unknown-row") >= 0 || cssSrc.indexOf("mb-unknown-row") >= 0)
+    problems.push("mb-unknown-row 殘留（唔識掣已入卡內，唔好加返卡外行）");
 
   /* 7. 檔案大細＋效能預算（量度唔估；超標出警告唔即刻 fail，
         俾人手決定係內容增長定係失控。INP/CLS 要真機量，
