@@ -256,7 +256,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 之後改 code 跟呢個邊界，唔好將嘢塞返入 `index.html`：
 
 - `index.html`（約 95 行）：head、header、底部六分頁骨架，同埋
-  載入 `assets/style.css` 同二十三份 JS。淨係加新檔案嗰陣先改佢。
+  載入 `assets/style.css` 同二十五份 JS。淨係加新檔案嗰陣先改佢。
 - `assets/style.css`：全部樣式。淺色版 `--gold` 對比由
   `tools/validate-data.js` 讀呢份檔把關，改色唔好跌穿 AA。
 - `assets/js/store.js`：boot guard、小工具（`$`／`esc`）、`Prefs`、
@@ -273,7 +273,10 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   TITLES／NAVMAP／BACKMAP），parseHash 留 ui.js。加新頁：routes.js
   加一條＋DISPATCH 登記 render 名。
 - `assets/js/speak.js`：朗讀引擎 `Speak`＋朗讀掣登記表 SPK／SEQ。
-- `assets/js/data.js`：資料載入、進度遷移、備份／還原驗證邏輯。
+- `assets/js/data.js`：資料載入、進度遷移。
+- `assets/js/backup.js`：備份核心（data 之後載入）：格式 version 1、
+  驗證、建立備份，`window.ThaiProgressBackup` 介面名唔改。
+- `assets/js/backup-page.js`：備份／還原頁畫面（extras 之後載入）。
 - `assets/js/ui.js`：parseHash／setChrome、`chipRowHtml`（分類 chip
   行共用產生器：esc／aria-current／aria-pressed／count／rowId，
   新 chip 行用佢唔好手砌字串）、選單、全屏／安裝、男女聲、捲動手感。
@@ -296,7 +299,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   `practice-daily.js` 每日小挑戰；`practice-mistakes.js` 錯題本＋詞彙全量 SRS 間隔重複。
   今日溫習畫面喺 favourites.js、詞彙測驗畫面喺 extras.js，路由統一經
   app.js 入 `#/practice/review`／`#/practice/quiz`。
-- `assets/js/extras.js`：測驗、俚語、歌曲、產生器、備份頁畫面。
+- `assets/js/extras.js`：測驗、俚語、歌曲、產生器。
 - `assets/js/favourites.js`：收藏頁＋今日溫習。
 - `assets/js/app.js`：主路由 `render()`、啟動、SW 登記。最後載入。
 
@@ -304,7 +307,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 render → search → pages → scenarios → practice-list → practice-games-basic →
 practice-tone → practice-scenario → practice-order → practice-shadow → practice-sentence →
 practice-fill-price → practice-daily → practice-mistakes → extras →
-favourites → app），二十三份都係
+favourites → app），二十五份都係
 普通 classic script、共用全域變數、每份開頭 `"use strict";`，
 唔用 module／import／build 工具。後面嘅
 檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚
