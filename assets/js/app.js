@@ -27,6 +27,24 @@ function routeFamily(hash) {
   if (h === "scenarios") return "scenarios";
   return h;
 }
+/* routes.js 字串名對返真函數：app.js 最後載入，
+   全部 render／loader 已經定義好。加新頁喺呢度登記。 */
+var LOADERS = {
+  data: loadData, vocab: loadVocab, scenarios: loadScenarios,
+  grammar: loadGrammar, extras: loadExtras, progress: ensureProgressReady
+};
+var DISPATCH = {
+  renderHome: renderHome, renderSearchPage: renderSearchPage,
+  renderSentences: renderSentences, renderCategory: renderCategory,
+  renderDialogues: renderDialogues, renderGuideAppendix: renderGuideAppendix,
+  renderPath: renderPath, renderVocab: renderVocab,
+  renderScenarios: renderScenarios, renderScenario: renderScenario,
+  renderGrammar: renderGrammar, renderReview: renderReview,
+  renderQuiz: renderQuiz, renderPractice: renderPractice,
+  renderFavorites: renderFavorites, renderBackup: renderBackup,
+  renderSlang: renderSlang, renderSongs: renderSongs,
+  renderGenerator: renderGenerator
+};
 function renderRoute() {
   var route = parseHash();
   var leavingHash = prevHash;
@@ -74,43 +92,41 @@ function renderRoute() {
      同一頁，唔好俾遲到嘅舊頁 render 蓋過而家嗰頁。 */
   var routeHash = location.hash;
   var stillHere = function () { return location.hash === routeHash; };
-  if (head === "" ) { renderHome(META); return; }
-  if (head === "search") { renderSearchPage(META, route.tail); return; }
-  if (head === "sentences") { renderSentences(META); return; }
-  if (head === "category") { loading(); Promise.all([loadData(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderCategory(META, a[0], route.tail); } }).catch(loadError); return; }
-  if (head === "dialogues") { loading(); loadData().then(function (d) { if (stillHere()) { SPK = []; renderDialogues(d); } }).catch(loadError); return; }
-  if (head === "guide" || head === "appendix") { loading(); Promise.all([loadData(), loadExtras()]).then(function (a) { EXTRAS = a[1]; if (stillHere()) { SPK = []; renderGuideAppendix(a[0], a[1], head === "appendix"); } }).catch(loadError); return; }
-  if (head === "roadmap") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META, route.tail); }).catch(loadError); return; }
-  if (head === "path") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META, route.tail); }).catch(loadError); return; }
-  if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderVocab(a[0], route.tail); } }).catch(loadError); return; }
-  if (head === "scenarios") { loading(); Promise.all([loadScenarios(), ensureProgressReady()]).then(function (a) { if (stillHere()) renderScenarios(a[0], route.tail); }).catch(loadError); return; }
-  if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (stillHere()) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
-  /* 練習各項各自一頁（2026-12-28 用戶要求）：#/practice
-     淨係列表，撳邊項先入邊頁載邊樣。舊連結跳去對應新頁，
-     收藏同進度 id／欄位全部唔受影響：
-     #/grammar/exercises → #/practice/exercises（造句）
-     #/review → #/practice/review（今日溫習）
-     #/quiz → #/practice/quiz（詞彙測驗） */
-  if (head === "grammar" && route.tail === "exercises") { location.hash = "#/practice/exercises"; return; }
-  if (head === "review") { location.hash = "#/practice/review"; return; }
-  if (head === "quiz") { location.hash = "#/practice/quiz"; return; }
-  if (head === "grammar") { loading(); loadGrammar().then(function (p) { if (stillHere()) { SPK = []; renderGrammar(p, route.tail === "patterns" || route.tail === "function-words" ? route.tail : null); } }).catch(loadError); return; }
-  if (head === "practice" && route.tail === "review") { loading(); renderReview(); return; }
-  if (head === "practice" && route.tail === "quiz") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderQuiz(x); } }).catch(loadError); return; }
-  if (head === "practice" && !route.tail) {
-    /* 列表卡進度摘要要準：等進度登記／遷移好先 render，
-       唔好先出錯數字再跳。淨係 registry，唔載題池。 */
-    loading();
-    ensureProgressReady().then(function () { if (stillHere()) renderPractice(META, ""); }).catch(function () { if (stillHere()) renderPractice(META, ""); });
-    return;
+  /* 路由表宣告式 dispatch（routes.js 純數據）：邊頁載邊份
+     資料、出唔出骨架、重唔重設朗讀登記、舊連結跳去邊，
+     全部喺表入面逐條編碼，呢度淨係照表執行。
+     舊連結：#/grammar/exercises、#/review、#/quiz 跳新頁，
+     收藏同進度 id／欄位全部唔受影響。未知 head 落主頁。 */
+  var def = routeFor(head, route.tail);
+  if (!def) { renderHome(META); return; }
+  if (def.redirect) { location.hash = def.redirect; return; }
+  if (def.loading) loading();
+  var renderIt = function (loaded) {
+    if (def.extrasAt !== undefined && loaded) EXTRAS = loaded[def.extrasAt];
+    if (!stillHere()) return;
+    if (def.resetSpk) SPK = [];
+    var args = (def.args || []).map(function (a) {
+      if (a === "META") return META;
+      if (a === "tail") return route.tail;
+      if (a === "head") return head;
+      if (a === "empty") return "";
+      if (a === "appendixFlag") return head === "appendix";
+      if (a === "grammarFocus")
+        return route.tail === "patterns" || route.tail === "function-words" ? route.tail : null;
+      if (a.indexOf("load") === 0) return loaded[Number(a.slice(4))];
+      return null;
+    });
+    DISPATCH[def.render].apply(null, args);
+  };
+  if (!def.load) { renderIt(null); return; }
+  var pending = Promise.all(def.load.map(function (name) { return LOADERS[name](); }));
+  if (def.progressCatch) {
+    /* 練習列表卡進度摘要要準：等進度登記／遷移好先 render，
+       失敗都照 render，唔好白屏。淨係 registry，唔載題池。 */
+    pending.then(renderIt).catch(function () { renderIt([]); });
+  } else {
+    pending.then(renderIt).catch(loadError);
   }
-  if (head === "practice") { renderPractice(META, route.tail); return; }
-  if (head === "favorites") { loading(); renderFavorites(); return; }
-  if (head === "backup") { renderBackup(); return; }
-  if (head === "slang") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderSlang(x); } }).catch(loadError); return; }
-  if (head === "songs") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderSongs(x); } }).catch(loadError); return; }
-  if (head === "generator") { loading(); loadExtras().then(function (x) { EXTRAS = x; if (stillHere()) { SPK = []; renderGenerator(x); } }).catch(loadError); return; }
-  renderHome(META);
 }
 /* 錯誤邊界：render 出錯出友善畫面（重載／返回主頁），唔白屏 */
 function render() {

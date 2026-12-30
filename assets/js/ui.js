@@ -1,5 +1,5 @@
 /* ================================================================
-   assets/js/ui.js — 路由表、漢堡選單、全屏／安裝（PWA）、男女聲切換同捲動手感
+   assets/js/ui.js — parseHash／setChrome（讀 routes.js 路由表）、漢堡選單、全屏／安裝（PWA）、男女聲切換同捲動手感
      （chip 行拖拉／滾輪、頁面滾輪緩動、返頂掣）。
    載入次序固定（見 index.html 底部 script 標籤次序），全站共用
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
@@ -19,24 +19,14 @@ function parseHash() {
   if (parts[1]) { try { tail = decodeURIComponent(parts[1]); } catch (e) { tail = parts[1]; } }
   return { head: parts[0] || "", tail: tail };
 }
-var TITLES = {
-  "": "泰文學習", sentences: "句子分類", vocab: "詞語", scenarios: "情景問答",
-  grammar: "文法教室", quiz: "詞彙測驗", slang: "俚語聽得明", songs: "歌曲學泰文",
-  generator: "產生器", appendix: "發音同附錄", practice: "練習",
-  guide: "發音同附錄", roadmap: "學習路線", dialogues: "全部對話", path: "學習路線",
-  favorites: "我嘅收藏", review: "今日溫習", backup: "進度備份／還原",
-  category: "句子分類", scenario: "情景問答", search: "搜尋詞語"
-};
-var NAVMAP = { "": "home", sentences: "sentences", category: "sentences", dialogues: "sentences", vocab: "vocab", scenarios: "scenarios", scenario: "scenarios", grammar: "grammar", generator: "grammar", practice: "practice", quiz: "practice", review: "practice" };
-var BACKMAP = { category: "#/sentences", scenario: "#/scenarios" };
-
 function setChrome(route) {
-  var title = TITLES[route.head] || "泰文學習";
+  var def = routeFor(route.head, route.tail) || ROUTES[route.head] || null;
+  var title = (def && def.title) || "泰文學習";
   if (route.head === "grammar" && route.tail === "patterns") title = "基本句型";
   if (route.head === "grammar" && route.tail === "function-words") title = "實用功能詞";
-  /* 練習十四項各自一頁：標題跟嗰項，返回掣一律返練習列表。
-     未知 tail 落返列表（標題「練習」），返回就返主頁。 */
-  var PRACTICE_TITLES = { review: "今日溫習", mistakes: "錯題本", daily: "每日小挑戰", match: "認詞配對", listen: "聽音揀意思", tone: "聲調辨音", price: "數字價錢", quiz: "詞彙測驗", fill: "填空功能詞", exercises: "造句練習", scenario: "情景對話", order: "點餐模擬", shadow: "跟讀錄音", dict: "聽寫拼音" };
+  /* 練習十四項各自一頁：標題跟嗰項（PRACTICE_TITLES 喺
+     routes.js），返回掣一律返練習列表。未知 tail 落返
+     列表（標題「練習」），返回就返主頁。 */
   if (route.head === "practice" && PRACTICE_TITLES[route.tail]) title = PRACTICE_TITLES[route.tail];
   $("#hdrTitle").textContent = title;
   var back = $("#backBtn");
@@ -45,10 +35,10 @@ function setChrome(route) {
   else if (route.head === "scenario") { back.style.display = ""; back.setAttribute("aria-label", "返回情景清單"); back.onclick = function () {
       location.hash = (typeof ScenNav !== "undefined" && ScenNav.lastList) || "#/scenarios";
     }; }
-  else if (BACKMAP[route.head]) { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = BACKMAP[route.head]; }; }
+  else if (def && def.back) { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = def.back; }; }
   else if (route.head !== "") { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = "#/"; }; }
   else back.style.display = "none";
-  var nav = NAVMAP[route.head] || "";
+  var nav = (def && def.nav) || "";
   $all("#bottomNav a").forEach(function (a) { var on = a.getAttribute("data-nav") === nav; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
 
