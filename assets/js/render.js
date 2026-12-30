@@ -451,7 +451,11 @@ function buildBreakdownIndex(data, bank, scen, gram, extras) {
   });
   (gram.sections || []).forEach(function (sec) {
     sec.examples.forEach(function (e) { scan(e.breakdown, "文法・" + sec.title_zh, srcOf(e)); });
+    (sec.mistakes || []).forEach(function (m) {
+      if (m.right) scan(m.right.breakdown, "文法・" + sec.title_zh, srcOf(m.right));
+    });
   });
+  (gram.drills || []).forEach(function (d) { scan(d.breakdown, "文法・換詞 drill", srcOf(d)); });
   /* 造句練習詞片同歌曲詞例句嘅拆詞卡都有收藏星，索引一定要
      掃埋，唔係收藏咗會變成認唔到出處嘅 bw: 記錄（2026-12-21
      最強 audit 搵到）。日後新增有拆詞卡嘅入口，呢度要跟住加。 */
@@ -593,6 +597,11 @@ function refreshProgressBits() {
     el.textContent = "已學 " + catLearned(el.getAttribute("data-prog-cat")) + " / " + el.getAttribute("data-prog-total") + " 句";
   });
   $all("[data-prog-home]").forEach(function (el) { setHtml(el, homeProgressHtml()); });
+  $all("[data-learned-badge]").forEach(function (el) {
+    var parts = el.getAttribute("data-learned-badge").split(":");
+    el.hidden = !Store.has(parts[0], parts.slice(1).join(":"));
+  });
+  $all("[data-drawer-fav]").forEach(function (el) { el.textContent = favTotalCount() + " 項"; });
   $all("[data-prog-unlearned]").forEach(function (el) {
     var n = unlearnedPhraseCount();
     if (n !== null) el.textContent = n;
@@ -624,7 +633,7 @@ function phraseCard(p, catTitle, key) {
   var th = phraseTh(p), rom = phraseRom(p);
   return '<article class="card">' +
     (catTitle ? '<div class="xs dim" style="margin-bottom:2px">' + esc(catTitle) + "</div>" : "") +
-    '<div class="zh">' + esc(p.zh) + (key && Store.has("lp", key) ? ' <span class="badge gold">學咗</span>' : "") + "</div>" +
+    '<div class="zh">' + esc(p.zh) + (key ? ' <span class="badge gold" data-learned-badge="lp:' + esc(key) + '"' + (Store.has("lp", key) ? "" : " hidden") + ">學咗</span>" : "") + "</div>" +
     gThHtml(p) +
     gRomHtml(p) +
     '<div class="spkrow">' + spkBtn(th, false, null, gPair(p)) + spkBtn(th, true, null, gPair(p)) +
