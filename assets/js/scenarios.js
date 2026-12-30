@@ -150,8 +150,8 @@ function renderScenarios(pack, groupId) {
     (recent.length ? '<h3 class="sec">最近睇過</h3><div class="chiprowwrap scenrecentwrap"><div class="chiprow">' +
       recent.map(function (s) { return '<a class="chip" href="#/scenario/' + esc(s.id) + '">' + esc(s.title_zh) + "</a>"; }).join("") + "</div></div>" : "") +
     '<h3 class="sec">揀分類</h3><div class="scengrid">' +
-    groups.map(function (g) {
-      return '<a class="scencard" href="#/scenarios/' + esc(g.id) + '"><span class="t">' + esc(g.title) + '</span>' +
+    groups.map(function (g, gi) {
+      return '<a class="scencard' + (gi < 6 ? ' enter" style="--i:' + gi : "") + '" href="#/scenarios/' + esc(g.id) + '"><span class="t">' + esc(g.title) + '</span>' +
         '<span class="d">' + esc(g.desc) + '</span><span class="badge">' + g.items.length + ' 個情景</span></a>';
     }).join("") + "</div>" +
     (favN ? '<a class="rowlink scenrow" href="#/favorites"><span class="grow"><span class="t">我收藏咗嘅情景句</span>' +
