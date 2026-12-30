@@ -550,3 +550,28 @@ test("路由表：舊連結 redirect 優先、未知落 fallback、逐條編碼�
   assert.equal(sb.ROUTES[""].nav, "home");
   assert.equal(sb.ROUTES.generator.nav, "grammar");
 });
+
+/* ---------- validator 拆分 fixture ---------- */
+test("validator 原語：重複 id、男女版唔成對、重複 gloss 都捉到", function () {
+  const { createValidator } = require("./validate-lib.js");
+  const ctx = createValidator({});
+  ctx.regId("x-0001", "fixture");
+  ctx.regId("x-0001", "fixture");
+  ctx.regId("", "fixture");
+  assert.equal(ctx.problems.length, 2);
+  const ctx2 = createValidator({});
+  ctx2.checkGender({ th: "สวัสดีค่ะ", rom: "sà-wàt-dii khâ" }, "fixture", true, false);
+  assert.ok(ctx2.problems.length >= 1, "女版冇男版要報錯");
+  const ctx3 = createValidator({});
+  ctx3.checkGender({ th: "สวัสดีค่ะ", rom: "sà-wàt-dii khâ",
+    th_m: "สวัสดีครับ", rom_m: "sà-wàt-dii khráp" }, "fixture", true, false);
+  assert.equal(ctx3.problems.length, 0);
+  const ctx4 = createValidator({});
+  ctx4.checkDuplicateGloss([
+    { th: "กิน", zh: "食飯" }, { th: "ข้าว", zh: "食飯" }], "fixture");
+  assert.ok(ctx4.problems.length >= 1, "唔同詞同一 gloss 要報錯");
+  const ctx5 = createValidator({});
+  ctx5.checkDuplicateGloss([
+    { th: "กิน", zh: "食" }, { th: "ข้าว", zh: "飯" }], "fixture");
+  assert.equal(ctx5.problems.length, 0);
+});
