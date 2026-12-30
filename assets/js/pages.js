@@ -260,6 +260,28 @@ function functionWordsHtml(pack) {
         gr.items.map(function (it) { return functionWordCard(it, null); }).join("");
     }).join("");
 }
+/* 錯例對照：錯句唔俾朗讀掣（唔好用耳學錯），正句先有朗讀同拆解。
+   情景 chip 直達情景詳情，標題由 META.scenarios 查，唔另抄清單。 */
+function grammarMistakesHtml(s) {
+  return (s.mistakes || []).map(function (m) {
+    var r = m.right || {};
+    return '<div class="exbox"><div class="small dim">✕ 中文腦咁講（唔好跟讀）</div>' +
+      (Prefs.showThai ? '<div class="th">' + esc(m.wrong_th) + "</div>" : "") +
+      '<div class="romline rom">' + esc(m.wrong_rom) + "</div>" +
+      '<div class="small dim" style="margin-top:6px">✓ 泰文咁講</div>' + gThHtml(r) + gRomHtml(r) +
+      '<div class="small">' + esc(r.zh) + "</div>" + bdChipsHtml(r.breakdown, true) +
+      '<p class="note">' + esc(m.why_zh) + "</p>" +
+      '<div class="spkrow">' + spkBtn(phraseTh(r), false, null, gPair(r)) + spkBtn(phraseTh(r), true, null, gPair(r)) + "</div></div>";
+  }).join("");
+}
+function grammarScenarioChipsHtml(s) {
+  var list = (typeof META !== "undefined" && META && META.scenarios) || [];
+  var chips = (s.scenarios || []).map(function (id) {
+    var sc = list.filter(function (x) { return x.id === id; })[0];
+    return sc ? '<a class="chip" href="#/scenario/' + esc(id) + '">' + esc(sc.title_zh) + "</a>" : "";
+  }).join("");
+  return chips ? '<p class="note" style="margin-top:8px">去情景用：</p><div class="chiprow">' + chips + "</div>" : "";
+}
 function grammarSectionHtml(s) {
   var exs = s.examples.map(function (e) {
     var bd = bdChipsHtml(e.breakdown, true);
@@ -272,7 +294,8 @@ function grammarSectionHtml(s) {
     '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
     '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
     (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
-    (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs + "</div></details>";
+    (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs +
+    grammarMistakesHtml(s) + grammarScenarioChipsHtml(s) + "</div></details>";
 }
 var grammarBound = false;
 /* 文法頁三個大區塊嘅開合狀態。每次入文法頁預設全部收合，

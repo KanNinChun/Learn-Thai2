@@ -806,11 +806,210 @@
      "zh": "啦（柔和語氣）"
     }
    ]
+  },
+  {
+   "id": "t-0022",
+   "pattern_zh": "เป็น（是）／อยู่（在）／มี（有）＋名詞",
+   "th": "เขาอยู่ที่บ้านค่ะ",
+   "rom": "khǎo yùu thîi bâan khâ",
+   "th_m": "เขาอยู่ที่บ้านครับ",
+   "rom_m": "khǎo yùu thîi bâan khráp",
+   "zh": "他在家。",
+   "note_zh": "身份用เป็น，位置用อยู่，有東西用มี。",
+   "words": [
+    {
+     "th": "เขา",
+     "rom": "khǎo",
+     "zh": "他"
+    },
+    {
+     "th": "อยู่",
+     "rom": "yùu",
+     "zh": "位於"
+    },
+    {
+     "th": "ที่",
+     "rom": "thîi",
+     "zh": "在（地方前面）"
+    },
+    {
+     "th": "บ้าน",
+     "rom": "bâan",
+     "zh": "家"
+    }
+   ]
+  },
+  {
+   "id": "t-0023",
+   "pattern_zh": "動詞＋ได้（可以）",
+   "th": "พูดช้าได้ไหมคะ",
+   "rom": "phûut cháa dâi mǎi khá",
+   "th_m": "พูดช้าได้ไหมครับ",
+   "rom_m": "phûut cháa dâi mǎi khráp",
+   "zh": "可以說慢一點嗎？",
+   "note_zh": "ได้放動詞後是「可以」。",
+   "words": [
+    {
+     "th": "พูด",
+     "rom": "phûut",
+     "zh": "說"
+    },
+    {
+     "th": "ช้า",
+     "rom": "cháa",
+     "zh": "慢"
+    },
+    {
+     "th": "ได้",
+     "rom": "dâi",
+     "zh": "可以"
+    },
+    {
+     "th": "ไหม",
+     "rom": "mǎi",
+     "zh": "嗎"
+    }
+   ]
+  },
+  {
+   "id": "t-0024",
+   "pattern_zh": "句子＋疑問詞（放句尾）",
+   "th": "ห้องน้ำอยู่ที่ไหนคะ",
+   "rom": "hôong-náam yùu thîi-nǎi khá",
+   "th_m": "ห้องน้ำอยู่ที่ไหนครับ",
+   "rom_m": "hôong-náam yùu thîi-nǎi khráp",
+   "zh": "洗手間在哪裡？",
+   "note_zh": "疑問詞多數放句尾。",
+   "words": [
+    {
+     "th": "ห้องน้ำ",
+     "rom": "hôong-náam",
+     "zh": "洗手間"
+    },
+    {
+     "th": "อยู่",
+     "rom": "yùu",
+     "zh": "在"
+    },
+    {
+     "th": "ที่ไหน",
+     "rom": "thîi-nǎi",
+     "zh": "哪裡"
+    }
+   ]
+  },
+  {
+   "id": "t-0025",
+   "pattern_zh": "名詞＋數字＋量詞",
+   "th": "ขอน้ำสองขวดค่ะ",
+   "rom": "khǒo náam sǒong khùat khâ",
+   "th_m": "ขอน้ำสองขวดครับ",
+   "rom_m": "khǒo náam sǒong khùat khráp",
+   "zh": "請給我兩瓶水。",
+   "note_zh": "次序同中文相反。",
+   "words": [
+    {
+     "th": "ขอ",
+     "rom": "khǒo",
+     "zh": "請給"
+    },
+    {
+     "th": "น้ำ",
+     "rom": "náam",
+     "zh": "水"
+    },
+    {
+     "th": "สอง",
+     "rom": "sǒong",
+     "zh": "二"
+    },
+    {
+     "th": "ขวด",
+     "rom": "khùat",
+     "zh": "瓶"
+    }
+   ]
+  },
+  {
+   "id": "t-0026",
+   "pattern_zh": "形容詞＋เกินไป（太過）",
+   "th": "แพงเกินไปค่ะ",
+   "rom": "phaaeng gooen-bpai khâ",
+   "th_m": "แพงเกินไปครับ",
+   "rom_m": "phaaeng gooen-bpai khráp",
+   "zh": "太貴了。",
+   "note_zh": "講價錢、辣度都用得著。",
+   "words": [
+    {
+     "th": "แพง",
+     "rom": "phaaeng",
+     "zh": "貴"
+    },
+    {
+     "th": "เกินไป",
+     "rom": "gooen-bpai",
+     "zh": "太過"
+    }
+   ]
+  },
+  {
+   "id": "t-0027",
+   "pattern_zh": "ลอง（試）＋動詞＋ดู（看）",
+   "th": "ลองกินดูค่ะ",
+   "rom": "loong gin duu khâ",
+   "th_m": "ลองกินดูครับ",
+   "rom_m": "loong gin duu khráp",
+   "zh": "試下吃。",
+   "note_zh": "ลอง同ดู成對，唔好漏ดู。",
+   "words": [
+    {
+     "th": "ลอง",
+     "rom": "loong",
+     "zh": "試"
+    },
+    {
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "th": "ดู",
+     "rom": "duu",
+     "zh": "看（試下）"
+    }
+   ]
+  },
+  {
+   "id": "t-0028",
+   "pattern_zh": "เพื่อ（為了）＋動詞",
+   "th": "เรียนเพื่อทำงานค่ะ",
+   "rom": "riian phûuea tham-ngaan khâ",
+   "th_m": "เรียนเพื่อทำงานครับ",
+   "rom_m": "riian phûuea tham-ngaan khráp",
+   "zh": "為了工作而學。",
+   "note_zh": "เพื่อ後面接目的。",
+   "words": [
+    {
+     "th": "เรียน",
+     "rom": "riian",
+     "zh": "學"
+    },
+    {
+     "th": "เพื่อ",
+     "rom": "phûuea",
+     "zh": "為了"
+    },
+    {
+     "th": "ทำงาน",
+     "rom": "tham-ngaan",
+     "zh": "工作"
+    }
+   ]
   }
  ],
  "function_words": {
   "title_zh": "實用功能詞（砌句零件）",
-  "intro_zh": "泰文有好多細細隻嘅功能詞，加喺動詞前後或者句尾，成句意思就唔同晒，好似中文嘅「咗、緊、未、啦」咁。學識呢 12 個零件，你就可以自己變好多句出嚟，唔使死記成句。",
+  "intro_zh": "泰文有好多細細隻嘅功能詞，加喺動詞前後或者句尾，成句意思就唔同晒，好似中文嘅「咗、緊、未、啦」咁。學識呢 24 個零件，你就可以自己變好多句出嚟，唔使死記成句。",
   "groups": [
    {
     "title_zh": "時間狀態",
@@ -1206,6 +1405,416 @@
           "th": "ไหม",
           "rom": "mǎi",
           "zh": "問句尾（要不要）"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title_zh": "否定同程度",
+    "desc_zh": "講不要、從未、太過、不太，點餐同講感受最常用。",
+    "items": [
+     {
+      "id": "f-0013",
+      "th": "อย่า",
+      "rom": "yàa",
+      "zh": "不要",
+      "pos_zh": "動詞前面",
+      "usage_zh": "อย่า＋動詞＝不要做，叫人停手用。",
+      "examples": [
+       {
+        "th": "อย่าใส่พริกค่ะ",
+        "rom": "yàa sài phrík khâ",
+        "th_m": "อย่าใส่พริกครับ",
+        "rom_m": "yàa sài phrík khráp",
+        "zh": "不要放辣椒。",
+        "words": [
+         {
+          "th": "อย่า",
+          "rom": "yàa",
+          "zh": "不要"
+         },
+         {
+          "th": "ใส่",
+          "rom": "sài",
+          "zh": "放"
+         },
+         {
+          "th": "พริก",
+          "rom": "phrík",
+          "zh": "辣椒"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0014",
+      "th": "ไม่เคย",
+      "rom": "mâi khoei",
+      "zh": "從未",
+      "pos_zh": "動詞前面",
+      "usage_zh": "ไม่เคย＋動詞＝從未試過。",
+      "examples": [
+       {
+        "th": "ไม่เคยกินทุเรียนค่ะ",
+        "rom": "mâi khoei gin thú-riian khâ",
+        "th_m": "ไม่เคยกินทุเรียนครับ",
+        "rom_m": "mâi khoei gin thú-riian khráp",
+        "zh": "我從未吃過榴槤。",
+        "words": [
+         {
+          "th": "ไม่เคย",
+          "rom": "mâi khoei",
+          "zh": "從未"
+         },
+         {
+          "th": "กิน",
+          "rom": "gin",
+          "zh": "吃"
+         },
+         {
+          "th": "ทุเรียน",
+          "rom": "thú-riian",
+          "zh": "榴槤"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0015",
+      "th": "เกินไป",
+      "rom": "gooen-bpai",
+      "zh": "太過",
+      "pos_zh": "形容詞後面",
+      "usage_zh": "形容詞＋เกินไป＝太過頭。",
+      "examples": [
+       {
+        "th": "เผ็ดเกินไปค่ะ",
+        "rom": "phèt gooen-bpai khâ",
+        "th_m": "เผ็ดเกินไปครับ",
+        "rom_m": "phèt gooen-bpai khráp",
+        "zh": "太辣了。",
+        "words": [
+         {
+          "th": "เผ็ด",
+          "rom": "phèt",
+          "zh": "辣"
+         },
+         {
+          "th": "เกินไป",
+          "rom": "gooen-bpai",
+          "zh": "太過"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0016",
+      "th": "ค่อนข้าง",
+      "rom": "khôn-khâang",
+      "zh": "頗為",
+      "pos_zh": "形容詞前面",
+      "usage_zh": "ค่อนข้าง＋形容詞＝頗為。",
+      "examples": [
+       {
+        "th": "วันนี้ค่อนข้างร้อนค่ะ",
+        "rom": "wan-níi khôn-khâang róon khâ",
+        "th_m": "วันนี้ค่อนข้างร้อนครับ",
+        "rom_m": "wan-níi khôn-khâang róon khráp",
+        "zh": "今天頗為熱。",
+        "words": [
+         {
+          "th": "วันนี้",
+          "rom": "wan-níi",
+          "zh": "今天"
+         },
+         {
+          "th": "ค่อนข้าง",
+          "rom": "khôn-khâang",
+          "zh": "頗為"
+         },
+         {
+          "th": "ร้อน",
+          "rom": "róon",
+          "zh": "熱"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0017",
+      "th": "ไม่ค่อย",
+      "rom": "mâi khôi",
+      "zh": "不太",
+      "pos_zh": "動詞／形容詞前面",
+      "usage_zh": "ไม่ค่อย＋動詞＝不太做。",
+      "examples": [
+       {
+        "th": "ไม่ค่อยชอบหวานค่ะ",
+        "rom": "mâi khôi chôop wǎan khâ",
+        "th_m": "ไม่ค่อยชอบหวานครับ",
+        "rom_m": "mâi khôi chôop wǎan khráp",
+        "zh": "我不太喜歡甜。",
+        "words": [
+         {
+          "th": "ไม่ค่อย",
+          "rom": "mâi khôi",
+          "zh": "不太"
+         },
+         {
+          "th": "ชอบ",
+          "rom": "chôop",
+          "zh": "喜歡"
+         },
+         {
+          "th": "หวาน",
+          "rom": "wǎan",
+          "zh": "甜"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title_zh": "實用零件二",
+    "desc_zh": "試下、應該、可能、數量同目的，砌長句靠這組。",
+    "items": [
+     {
+      "id": "f-0018",
+      "th": "ลอง",
+      "rom": "loong",
+      "zh": "試",
+      "pos_zh": "動詞前面（後加ดู）",
+      "usage_zh": "ลอง＋動詞＋ดู＝試下。",
+      "examples": [
+       {
+        "th": "ลองชิมดูค่ะ",
+        "rom": "loong chim duu khâ",
+        "th_m": "ลองชิมดูครับ",
+        "rom_m": "loong chim duu khráp",
+        "zh": "試下嚐。",
+        "words": [
+         {
+          "th": "ลอง",
+          "rom": "loong",
+          "zh": "試"
+         },
+         {
+          "th": "ชิม",
+          "rom": "chim",
+          "zh": "嚐"
+         },
+         {
+          "th": "ดู",
+          "rom": "duu",
+          "zh": "看（試下）"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0019",
+      "th": "ควร",
+      "rom": "khuuan",
+      "zh": "應該",
+      "pos_zh": "動詞前面",
+      "usage_zh": "ควร＋動詞＝應該做。",
+      "examples": [
+       {
+        "th": "ควรจองก่อนค่ะ",
+        "rom": "khuuan joong gòon khâ",
+        "th_m": "ควรจองก่อนครับ",
+        "rom_m": "khuuan joong gòon khráp",
+        "zh": "應該先預訂。",
+        "words": [
+         {
+          "th": "ควร",
+          "rom": "khuuan",
+          "zh": "應該"
+         },
+         {
+          "th": "จอง",
+          "rom": "joong",
+          "zh": "預訂"
+         },
+         {
+          "th": "ก่อน",
+          "rom": "gòon",
+          "zh": "先"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0020",
+      "th": "อาจจะ",
+      "rom": "àat-jà",
+      "zh": "可能",
+      "pos_zh": "動詞前面",
+      "usage_zh": "อาจจะ＋動詞＝可能會。",
+      "examples": [
+       {
+        "th": "อาจจะไปพรุ่งนี้ค่ะ",
+        "rom": "àat-jà bpai phrûng-níi khâ",
+        "th_m": "อาจจะไปพรุ่งนี้ครับ",
+        "rom_m": "àat-jà bpai phrûng-níi khráp",
+        "zh": "可能明天去。",
+        "words": [
+         {
+          "th": "อาจจะ",
+          "rom": "àat-jà",
+          "zh": "可能"
+         },
+         {
+          "th": "ไป",
+          "rom": "bpai",
+          "zh": "去"
+         },
+         {
+          "th": "พรุ่งนี้",
+          "rom": "phrûng-níi",
+          "zh": "明天"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0021",
+      "th": "ทุก",
+      "rom": "thúk",
+      "zh": "每",
+      "pos_zh": "名詞前面",
+      "usage_zh": "ทุก＋名詞＝每一個。",
+      "examples": [
+       {
+        "th": "ทุกวันเดินค่ะ",
+        "rom": "thúk wan doen khâ",
+        "th_m": "ทุกวันเดินครับ",
+        "rom_m": "thúk wan doen khráp",
+        "zh": "每天走路。",
+        "words": [
+         {
+          "th": "ทุกวัน",
+          "rom": "thúk wan",
+          "zh": "每天"
+         },
+         {
+          "th": "เดิน",
+          "rom": "doen",
+          "zh": "走"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0022",
+      "th": "บาง",
+      "rom": "baang",
+      "zh": "有些",
+      "pos_zh": "名詞前面",
+      "usage_zh": "บาง＋名詞＝有些。",
+      "examples": [
+       {
+        "th": "บางวันฝนตกค่ะ",
+        "rom": "baang wan fǒn dtòk khâ",
+        "th_m": "บางวันฝนตกครับ",
+        "rom_m": "baang wan fǒn dtòk khráp",
+        "zh": "有些日子下雨。",
+        "words": [
+         {
+          "th": "บางวัน",
+          "rom": "baang wan",
+          "zh": "有些日子"
+         },
+         {
+          "th": "ฝนตก",
+          "rom": "fǒn dtòk",
+          "zh": "下雨"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0023",
+      "th": "หลาย",
+      "rom": "lǎai",
+      "zh": "很多",
+      "pos_zh": "數字位置（後加量詞）",
+      "usage_zh": "名詞＋หลาย＋量詞＝很多。",
+      "examples": [
+       {
+        "th": "มีร้านหลายร้านค่ะ",
+        "rom": "mii ráan lǎai ráan khâ",
+        "th_m": "มีร้านหลายร้านครับ",
+        "rom_m": "mii ráan lǎai ráan khráp",
+        "zh": "有很多店。",
+        "words": [
+         {
+          "th": "มี",
+          "rom": "mii",
+          "zh": "有"
+         },
+         {
+          "th": "ร้าน",
+          "rom": "ráan",
+          "zh": "店"
+         },
+         {
+          "th": "หลาย",
+          "rom": "lǎai",
+          "zh": "很多"
+         },
+         {
+          "th": "ร้าน",
+          "rom": "ráan",
+          "zh": "店（量詞）"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f-0024",
+      "th": "เพื่อ",
+      "rom": "phûuea",
+      "zh": "為了",
+      "pos_zh": "動詞／名詞前面",
+      "usage_zh": "เพื่อ＋目的＝為了。",
+      "examples": [
+       {
+        "th": "เก็บเงินเพื่อเที่ยวค่ะ",
+        "rom": "gèp ngoen phûuea thîiao khâ",
+        "th_m": "เก็บเงินเพื่อเที่ยวครับ",
+        "rom_m": "gèp ngoen phûuea thîiao khráp",
+        "zh": "存錢為了旅行。",
+        "words": [
+         {
+          "th": "เก็บเงิน",
+          "rom": "gèp ngoen",
+          "zh": "存錢"
+         },
+         {
+          "th": "เพื่อ",
+          "rom": "phûuea",
+          "zh": "為了"
+         },
+         {
+          "th": "เที่ยว",
+          "rom": "thîiao",
+          "zh": "旅行"
          }
         ]
        }
@@ -4127,8 +4736,8 @@
        "role_zh": "疑問詞"
       },
       {
-       "th": "ค่ะ",
-       "rom": "khâ",
+       "th": "คะ",
+       "rom": "khá",
        "th_m": "ครับ",
        "rom_m": "khráp",
        "zh": "女聲禮貌尾音",
@@ -4257,6 +4866,2623 @@
    ],
    "vs_chinese_zh": "同香港比較：香港人傾計直接啲，問年齡、做邊行、人工幾多都算平常；泰國人就含蓄好多，greeng-jai（唔想麻煩人、唔想令人難堪）係做人基本，問年齡體重人工會令人好唔舒服。香港打招呼握手好平常，泰國就用合十禮，異性之間唔會隨便有身體接觸。香港人讚人好直接，泰國讚美要含蓄具體，讚得太誇張反而令人尷尬。兩地共通點：真誠、唔好查家宅、對方話唔方便就要識收，哪裡都係好禮貌。",
    "note_zh": "細節提示：合十禮點做——雙手合十放胸前、指尖向上、微微低頭，後輩先向長輩行禮。叫人用小名加 phîi／nóong，例如 phîi naen（姐姐）、nóong maai（妹妹），即刻親切好多。傾計唔好問：aa-yú thâo-rài（幾歲）、nàk thâo-rài（幾重）、ngoen-duean thâo-rài（人工幾多）、mii faen yang（有冇男朋友／女朋友）追問。想知對方有冇伴侶，輕輕問一次就好，佢唔答就唔好再問。影相、加聯絡方式、約人，全部都要問准先，俾對方選擇權，呢個就係泰國人講嘅 greeng-jai 同禮貌。"
+  },
+  {
+   "id": "copula-pen-yuu-khue-mii",
+   "title_zh": "เป็น／อยู่／คือ／มี：是、在、即是、有",
+   "pattern_zh": "เป็น＋身份；อยู่＋地方；คือ＋解釋；มี＋東西",
+   "rule_zh": "เป็น（bpen）講身份、職業或者狀態；อยู่（yùu）講人或者東西在某個地方，也可以講正在做；คือ（khuue）用來解釋「即是」；มี（mii）講有某樣東西。先想清楚要講身份、位置、解釋還是有東西，再選詞。",
+   "vs_chinese_zh": "中文「是」一個字包完，泰文要分開：是老師用 เป็น，在家用 อยู่，這個即是…用 คือ，有錢用 มี。",
+   "note_zh": "問「在哪裡」用 อยู่ที่ไหน；問「有沒有」用 มี…ไหม。",
+   "scenarios": [
+    "local-smalltalk",
+    "cafe"
+   ],
+   "examples": [
+    {
+     "th": "เขาเป็นครูค่ะ",
+     "rom": "khǎo bpen khruu khâ",
+     "th_m": "เขาเป็นครูครับ",
+     "rom_m": "khǎo bpen khruu khráp",
+     "zh": "他是老師。",
+     "breakdown": [
+      {
+       "th": "เขา",
+       "rom": "khǎo",
+       "zh": "他",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "เป็น",
+       "rom": "bpen",
+       "zh": "是",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ครู",
+       "rom": "khruu",
+       "zh": "老師",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "แม่อยู่ที่บ้านค่ะ",
+     "rom": "mâae yùu thîi bâan khâ",
+     "th_m": "แม่อยู่ที่บ้านครับ",
+     "rom_m": "mâae yùu thîi bâan khráp",
+     "zh": "媽媽在家。",
+     "breakdown": [
+      {
+       "th": "แม่",
+       "rom": "mâae",
+       "zh": "媽媽",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "อยู่",
+       "rom": "yùu",
+       "zh": "位於",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ที่",
+       "rom": "thîi",
+       "zh": "在（地方前）",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "บ้าน",
+       "rom": "bâan",
+       "zh": "家",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "นี่คือเมนูค่ะ",
+     "rom": "nîi khuue mee-nuu khâ",
+     "th_m": "นี่คือเมนูครับ",
+     "rom_m": "nîi khuue mee-nuu khráp",
+     "zh": "這是菜單。",
+     "breakdown": [
+      {
+       "th": "นี่",
+       "rom": "nîi",
+       "zh": "這",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "คือ",
+       "rom": "khuue",
+       "zh": "即是",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เมนู",
+       "rom": "mee-nuu",
+       "zh": "菜單",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ร้านนี้มีกาแฟค่ะ",
+     "rom": "ráan níi mii gaa-faae khâ",
+     "th_m": "ร้านนี้มีกาแฟครับ",
+     "rom_m": "ráan níi mii gaa-faae khráp",
+     "zh": "這家店有咖啡。",
+     "breakdown": [
+      {
+       "th": "ร้านนี้",
+       "rom": "ráan níi",
+       "zh": "這家店",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "มี",
+       "rom": "mii",
+       "zh": "有",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "กาแฟ",
+       "rom": "gaa-faae",
+       "zh": "咖啡",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "เขาอยู่ครู",
+     "wrong_rom": "khǎo yùu khruu",
+     "right": {
+      "th": "เขาเป็นครูค่ะ",
+      "rom": "khǎo bpen khruu khâ",
+      "th_m": "เขาเป็นครูครับ",
+      "rom_m": "khǎo bpen khruu khráp",
+      "zh": "他是老師。",
+      "breakdown": [
+       {
+        "th": "เขา",
+        "rom": "khǎo",
+        "zh": "他",
+        "role_zh": "主詞"
+       },
+       {
+        "th": "เป็น",
+        "rom": "bpen",
+        "zh": "是",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "ครู",
+        "rom": "khruu",
+        "zh": "老師",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "講身份要用 เป็น；อยู่ 是講位置，不可以代替「是」。"
+    }
+   ]
+  },
+  {
+   "id": "dai-three-meanings",
+   "title_zh": "ได้ 三個意思：可以、得到、好啦",
+   "pattern_zh": "動詞＋ได้＝可以；ได้＋名詞＝得到；ได้แล้ว＝好啦",
+   "rule_zh": "ได้（dâi）放動詞後面是「可以做」；放名詞前面是「得到」；ได้แล้ว 放句尾是「好啦、可以啦」。看位置就分得開。ได้ 放動詞前面是「有機會、做到」，同「得到」不同。",
+   "vs_chinese_zh": "中文「可以」和「得到」是兩個詞，泰文同一個 ได้，靠位置分辨。",
+   "note_zh": "ไม่ได้ 有兩讀：動詞＋ไม่ได้ 是不可以；ไม่ได้＋動詞是沒有做到。",
+   "scenarios": [
+    "local-smalltalk",
+    "taxi"
+   ],
+   "examples": [
+    {
+     "th": "พูดภาษาไทยได้นิดหน่อยค่ะ",
+     "rom": "phûut phaa-sǎa thai dâi nít-nòi khâ",
+     "th_m": "พูดภาษาไทยได้นิดหน่อยครับ",
+     "rom_m": "phûut phaa-sǎa thai dâi nít-nòi khráp",
+     "zh": "我可以說一點泰文。",
+     "breakdown": [
+      {
+       "th": "พูด",
+       "rom": "phûut",
+       "zh": "說",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ภาษาไทย",
+       "rom": "phaa-sǎa thai",
+       "zh": "泰文",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ได้",
+       "rom": "dâi",
+       "zh": "可以",
+       "role_zh": "助動詞"
+      },
+      {
+       "th": "นิดหน่อย",
+       "rom": "nít-nòi",
+       "zh": "一點",
+       "role_zh": "程度"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "เขาได้งานใหม่ค่ะ",
+     "rom": "khǎo dâi ngaan mài khâ",
+     "th_m": "เขาได้งานใหม่ครับ",
+     "rom_m": "khǎo dâi ngaan mài khráp",
+     "zh": "他得到一份新工作。",
+     "breakdown": [
+      {
+       "th": "เขา",
+       "rom": "khǎo",
+       "zh": "他",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "ได้",
+       "rom": "dâi",
+       "zh": "得到",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "งาน",
+       "rom": "ngaan",
+       "zh": "工作",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ใหม่",
+       "rom": "mài",
+       "zh": "新",
+       "role_zh": "形容詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "รอแป๊บเดียวได้แล้วค่ะ",
+     "rom": "roo bpàep-diao dâi láew khâ",
+     "th_m": "รอแป๊บเดียวได้แล้วครับ",
+     "rom_m": "roo bpàep-diao dâi láew khráp",
+     "zh": "等一會兒就好啦。",
+     "breakdown": [
+      {
+       "th": "รอ",
+       "rom": "roo",
+       "zh": "等",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "แป๊บเดียว",
+       "rom": "bpàep-diao",
+       "zh": "一會兒",
+       "role_zh": "時間"
+      },
+      {
+       "th": "ได้แล้ว",
+       "rom": "dâi láew",
+       "zh": "好啦",
+       "role_zh": "語氣"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "วันนี้ไปไม่ได้ค่ะ",
+     "rom": "wan-níi bpai mâi-dâi khâ",
+     "th_m": "วันนี้ไปไม่ได้ครับ",
+     "rom_m": "wan-níi bpai mâi-dâi khráp",
+     "zh": "今天不可以去。",
+     "breakdown": [
+      {
+       "th": "วันนี้",
+       "rom": "wan-níi",
+       "zh": "今天",
+       "role_zh": "時間"
+      },
+      {
+       "th": "ไป",
+       "rom": "bpai",
+       "zh": "去",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ไม่ได้",
+       "rom": "mâi-dâi",
+       "zh": "不可以",
+       "role_zh": "否定"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "ได้พูดภาษาไทย",
+     "wrong_rom": "dâi phûut phaa-sǎa thai",
+     "right": {
+      "th": "พูดภาษาไทยได้ค่ะ",
+      "rom": "phûut phaa-sǎa thai dâi khâ",
+      "th_m": "พูดภาษาไทยได้ครับ",
+      "rom_m": "phûut phaa-sǎa thai dâi khráp",
+      "zh": "可以說泰文。",
+      "breakdown": [
+       {
+        "th": "พูด",
+        "rom": "phûut",
+        "zh": "說",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "ภาษาไทย",
+        "rom": "phaa-sǎa thai",
+        "zh": "泰文",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "ได้",
+        "rom": "dâi",
+        "zh": "可以",
+        "role_zh": "助動詞"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "講「可以做」時 ได้ 放動詞後面；放動詞前面是「有機會做到」，意思不同。"
+    }
+   ]
+  },
+  {
+   "id": "negation-complete",
+   "title_zh": "否定補完：不要、不是、不可以、從未",
+   "pattern_zh": "อย่า＋動詞；ไม่ใช่＋名詞；動詞＋ไม่ได้；ไม่เคย＋動詞",
+   "rule_zh": "อย่า（yàa）是叫人不要做；ไม่ใช่（mâi-châi）是否定身份或者東西；ไม่ได้（mâi-dâi）放動詞後是不可以；ไม่เคย（mâi khoei）是從未試過。四個否定各有位置，不可以互換。",
+   "vs_chinese_zh": "中文「不」一個字，泰文要看否定的是動作、身份還是經驗。",
+   "note_zh": "ห้าม（hâam）是禁止，語氣比 อย่า 強，告示牌常見。",
+   "scenarios": [
+    "cafe",
+    "restaurant"
+   ],
+   "examples": [
+    {
+     "th": "อย่าใส่น้ำตาลค่ะ",
+     "rom": "yàa sài náam-dtaan khâ",
+     "th_m": "อย่าใส่น้ำตาลครับ",
+     "rom_m": "yàa sài náam-dtaan khráp",
+     "zh": "不要放糖。",
+     "breakdown": [
+      {
+       "th": "อย่า",
+       "rom": "yàa",
+       "zh": "不要",
+       "role_zh": "否定"
+      },
+      {
+       "th": "ใส่",
+       "rom": "sài",
+       "zh": "放",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "น้ำตาล",
+       "rom": "náam-dtaan",
+       "zh": "糖",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "นี่ไม่ใช่ของเขาค่ะ",
+     "rom": "nîi mâi-châi khǒong khǎo khâ",
+     "th_m": "นี่ไม่ใช่ของเขาครับ",
+     "rom_m": "nîi mâi-châi khǒong khǎo khráp",
+     "zh": "這不是他的東西。",
+     "breakdown": [
+      {
+       "th": "นี่",
+       "rom": "nîi",
+       "zh": "這",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "ไม่ใช่",
+       "rom": "mâi-châi",
+       "zh": "不是",
+       "role_zh": "否定"
+      },
+      {
+       "th": "ของ",
+       "rom": "khǒong",
+       "zh": "的東西",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "เขา",
+       "rom": "khǎo",
+       "zh": "他",
+       "role_zh": "修飾"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "พรุ่งนี้มาไม่ได้ค่ะ",
+     "rom": "phrûng-níi maa mâi-dâi khâ",
+     "th_m": "พรุ่งนี้มาไม่ได้ครับ",
+     "rom_m": "phrûng-níi maa mâi-dâi khráp",
+     "zh": "明天不可以來。",
+     "breakdown": [
+      {
+       "th": "พรุ่งนี้",
+       "rom": "phrûng-níi",
+       "zh": "明天",
+       "role_zh": "時間"
+      },
+      {
+       "th": "มา",
+       "rom": "maa",
+       "zh": "來",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ไม่ได้",
+       "rom": "mâi-dâi",
+       "zh": "不可以",
+       "role_zh": "否定"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "เขาไม่เคยไปเชียงใหม่ค่ะ",
+     "rom": "khǎo mâi khoei bpai chiiang-mài khâ",
+     "th_m": "เขาไม่เคยไปเชียงใหม่ครับ",
+     "rom_m": "khǎo mâi khoei bpai chiiang-mài khráp",
+     "zh": "他從未去過清邁。",
+     "breakdown": [
+      {
+       "th": "เขา",
+       "rom": "khǎo",
+       "zh": "他",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "ไม่เคย",
+       "rom": "mâi khoei",
+       "zh": "從未",
+       "role_zh": "否定"
+      },
+      {
+       "th": "ไป",
+       "rom": "bpai",
+       "zh": "去",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เชียงใหม่",
+       "rom": "chiiang-mài",
+       "zh": "清邁",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "ไม่ใส่น้ำตาลอย่า",
+     "wrong_rom": "mâi sài náam-dtaan yàa",
+     "right": {
+      "th": "อย่าใส่น้ำตาลค่ะ",
+      "rom": "yàa sài náam-dtaan khâ",
+      "th_m": "อย่าใส่น้ำตาลครับ",
+      "rom_m": "yàa sài náam-dtaan khráp",
+      "zh": "不要放糖。",
+      "breakdown": [
+       {
+        "th": "อย่า",
+        "rom": "yàa",
+        "zh": "不要",
+        "role_zh": "否定"
+       },
+       {
+        "th": "ใส่",
+        "rom": "sài",
+        "zh": "放",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "น้ำตาล",
+        "rom": "náam-dtaan",
+        "zh": "糖",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "ไม่ใส่น้ำตาล 本身是「不放糖」，叫人不要放要用 อย่า 放動詞前面，不可以放句尾。"
+    }
+   ]
+  },
+  {
+   "id": "question-words",
+   "title_zh": "疑問詞全套：誰、什麼、哪裡、何時、為什麼",
+   "pattern_zh": "句子＋疑問詞（多數放句尾，ทำไม 常放句首）",
+   "rule_zh": "泰文疑問詞多數放句尾：ใคร（khrai，誰）、อะไร（à-rai，什麼）、ที่ไหน（thîi-nǎi，哪裡）、เมื่อไหร่（mûuea-rài，何時）、อย่างไร（yàang-rai，怎樣）、อันไหน（an-nǎi，哪一個）；ทำไม（tham-mai，為什麼）常放句首；กี่（gìi，幾）要跟量詞。先講完整句，最後才放疑問詞。",
+   "vs_chinese_zh": "中文「你去哪裡」疑問詞在後面，泰文一樣；「誰來」泰文 ใครมา 也可以放前面，日常兩種都聽到。",
+   "note_zh": "聽到句尾有疑問詞，就知道對方在問什麼，先抓最後一個詞。",
+   "scenarios": [
+    "directions-asking",
+    "local-smalltalk"
+   ],
+   "examples": [
+    {
+     "th": "เขาเป็นใครคะ",
+     "rom": "khǎo bpen khrai khá",
+     "th_m": "เขาเป็นใครครับ",
+     "rom_m": "khǎo bpen khrai khráp",
+     "zh": "他是誰？",
+     "breakdown": [
+      {
+       "th": "เขา",
+       "rom": "khǎo",
+       "zh": "他",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "เป็น",
+       "rom": "bpen",
+       "zh": "是",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ใคร",
+       "rom": "khrai",
+       "zh": "誰",
+       "role_zh": "疑問"
+      },
+      {
+       "th": "คะ",
+       "rom": "khá",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "คุณอยากกินอะไรคะ",
+     "rom": "khun yàak gin à-rai khá",
+     "th_m": "คุณอยากกินอะไรครับ",
+     "rom_m": "khun yàak gin à-rai khráp",
+     "zh": "你想吃什麼？",
+     "breakdown": [
+      {
+       "th": "คุณ",
+       "rom": "khun",
+       "zh": "你",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "อยาก",
+       "rom": "yàak",
+       "zh": "想",
+       "role_zh": "助動詞"
+      },
+      {
+       "th": "กิน",
+       "rom": "gin",
+       "zh": "吃",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "อะไร",
+       "rom": "à-rai",
+       "zh": "什麼",
+       "role_zh": "疑問"
+      },
+      {
+       "th": "คะ",
+       "rom": "khá",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ห้องน้ำอยู่ที่ไหนคะ",
+     "rom": "hôong-náam yùu thîi-nǎi khá",
+     "th_m": "ห้องน้ำอยู่ที่ไหนครับ",
+     "rom_m": "hôong-náam yùu thîi-nǎi khráp",
+     "zh": "洗手間在哪裡？",
+     "breakdown": [
+      {
+       "th": "ห้องน้ำ",
+       "rom": "hôong-náam",
+       "zh": "洗手間",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "อยู่",
+       "rom": "yùu",
+       "zh": "在",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ที่ไหน",
+       "rom": "thîi-nǎi",
+       "zh": "哪裡",
+       "role_zh": "疑問"
+      },
+      {
+       "th": "คะ",
+       "rom": "khá",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ทำไมวันนี้ร้อนจังคะ",
+     "rom": "tham-mai wan-níi róon jang khá",
+     "th_m": "ทำไมวันนี้ร้อนจังครับ",
+     "rom_m": "tham-mai wan-níi róon jang khráp",
+     "zh": "為什麼今天這麼熱？",
+     "breakdown": [
+      {
+       "th": "ทำไม",
+       "rom": "tham-mai",
+       "zh": "為什麼",
+       "role_zh": "疑問"
+      },
+      {
+       "th": "วันนี้",
+       "rom": "wan-níi",
+       "zh": "今天",
+       "role_zh": "時間"
+      },
+      {
+       "th": "ร้อน",
+       "rom": "róon",
+       "zh": "熱",
+       "role_zh": "形容詞"
+      },
+      {
+       "th": "จัง",
+       "rom": "jang",
+       "zh": "很",
+       "role_zh": "程度"
+      },
+      {
+       "th": "คะ",
+       "rom": "khá",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "ที่ไหนห้องน้ำอยู่",
+     "wrong_rom": "thîi-nǎi hôong-náam yùu",
+     "right": {
+      "th": "ห้องน้ำอยู่ที่ไหนคะ",
+      "rom": "hôong-náam yùu thîi-nǎi khá",
+      "th_m": "ห้องน้ำอยู่ที่ไหนครับ",
+      "rom_m": "hôong-náam yùu thîi-nǎi khráp",
+      "zh": "洗手間在哪裡？",
+      "breakdown": [
+       {
+        "th": "ห้องน้ำ",
+        "rom": "hôong-náam",
+        "zh": "洗手間",
+        "role_zh": "主詞"
+       },
+       {
+        "th": "อยู่",
+        "rom": "yùu",
+        "zh": "在",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "ที่ไหน",
+        "rom": "thîi-nǎi",
+        "zh": "哪裡",
+        "role_zh": "疑問"
+       },
+       {
+        "th": "คะ",
+        "rom": "khá",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "疑問詞 ที่ไหน 放句尾，不放句首。"
+    }
+   ]
+  },
+  {
+   "id": "degree-complete",
+   "title_zh": "程度補完：太過、頗為、不太、一點",
+   "pattern_zh": "形容詞＋เกินไป；ค่อนข้าง＋形容詞；ไม่ค่อย＋形容詞；形容詞＋นิดหน่อย",
+   "rule_zh": "เกินไป（gooen-bpai）是太過頭；ค่อนข้าง（khôn-khâang）是頗為；ไม่ค่อย（mâi khôi）是不太；นิดหน่อย（nít-nòi）是一點。講辣度、甜度、價錢時最常用。",
+   "vs_chinese_zh": "中文程度詞放形容詞前面，泰文 เกินไป 和 นิดหน่อย 放後面，ค่อนข้าง 和 ไม่ค่อย 放前面，要分開記。",
+   "note_zh": "เผ็ดเกินไป 是辣得太過；เผ็ดนิดหน่อย 是有一點辣，程度差很遠。",
+   "scenarios": [
+    "cafe",
+    "restaurant",
+    "noodle-shop"
+   ],
+   "examples": [
+    {
+     "th": "กาแฟหวานเกินไปค่ะ",
+     "rom": "gaa-faae wǎan gooen-bpai khâ",
+     "th_m": "กาแฟหวานเกินไปครับ",
+     "rom_m": "gaa-faae wǎan gooen-bpai khráp",
+     "zh": "咖啡太甜了。",
+     "breakdown": [
+      {
+       "th": "กาแฟ",
+       "rom": "gaa-faae",
+       "zh": "咖啡",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "หวาน",
+       "rom": "wǎan",
+       "zh": "甜",
+       "role_zh": "形容詞"
+      },
+      {
+       "th": "เกินไป",
+       "rom": "gooen-bpai",
+       "zh": "太過",
+       "role_zh": "程度"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "วันนี้ค่อนข้างร้อนค่ะ",
+     "rom": "wan-níi khôn-khâang róon khâ",
+     "th_m": "วันนี้ค่อนข้างร้อนครับ",
+     "rom_m": "wan-níi khôn-khâang róon khráp",
+     "zh": "今天頗為熱。",
+     "breakdown": [
+      {
+       "th": "วันนี้",
+       "rom": "wan-níi",
+       "zh": "今天",
+       "role_zh": "時間"
+      },
+      {
+       "th": "ค่อนข้าง",
+       "rom": "khôn-khâang",
+       "zh": "頗為",
+       "role_zh": "程度"
+      },
+      {
+       "th": "ร้อน",
+       "rom": "róon",
+       "zh": "熱",
+       "role_zh": "形容詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "เขาไม่ค่อยชอบเผ็ดค่ะ",
+     "rom": "khǎo mâi khôi chôop phèt khâ",
+     "th_m": "เขาไม่ค่อยชอบเผ็ดครับ",
+     "rom_m": "khǎo mâi khôi chôop phèt khráp",
+     "zh": "他不太喜歡辣。",
+     "breakdown": [
+      {
+       "th": "เขา",
+       "rom": "khǎo",
+       "zh": "他",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "ไม่ค่อย",
+       "rom": "mâi khôi",
+       "zh": "不太",
+       "role_zh": "程度"
+      },
+      {
+       "th": "ชอบ",
+       "rom": "chôop",
+       "zh": "喜歡",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เผ็ด",
+       "rom": "phèt",
+       "zh": "辣",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ขอเผ็ดนิดหน่อยค่ะ",
+     "rom": "khǒo phèt nít-nòi khâ",
+     "th_m": "ขอเผ็ดนิดหน่อยครับ",
+     "rom_m": "khǒo phèt nít-nòi khráp",
+     "zh": "請給我一點辣。",
+     "breakdown": [
+      {
+       "th": "ขอ",
+       "rom": "khǒo",
+       "zh": "請給",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เผ็ด",
+       "rom": "phèt",
+       "zh": "辣",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "นิดหน่อย",
+       "rom": "nít-nòi",
+       "zh": "一點",
+       "role_zh": "程度"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "เกินไปหวาน",
+     "wrong_rom": "gooen-bpai wǎan",
+     "right": {
+      "th": "หวานเกินไปค่ะ",
+      "rom": "wǎan gooen-bpai khâ",
+      "th_m": "หวานเกินไปครับ",
+      "rom_m": "wǎan gooen-bpai khráp",
+      "zh": "太甜了。",
+      "breakdown": [
+       {
+        "th": "หวาน",
+        "rom": "wǎan",
+        "zh": "甜",
+        "role_zh": "形容詞"
+       },
+       {
+        "th": "เกินไป",
+        "rom": "gooen-bpai",
+        "zh": "太過",
+        "role_zh": "程度"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "เกินไป 放形容詞後面。"
+    }
+   ]
+  },
+  {
+   "id": "classifiers-common",
+   "title_zh": "常用量詞：人、個、隻、杯、瓶、碟、次",
+   "pattern_zh": "名詞＋數字＋量詞",
+   "rule_zh": "常用量詞：คน（khon，人）、อัน（an，個）、ตัว（dtua，動物和衣服）、แก้ว（gâaew，杯）、ขวด（khùat，瓶）、จาน（jaan，碟）、ครั้ง（khráng，次）、คัน（khan，車）、ใบ（bai，票和紙）、คู่（khûu，對）。先講名詞，再講數字，最後量詞。",
+   "vs_chinese_zh": "中文是「兩杯咖啡」，泰文是「咖啡兩杯」，次序剛好相反。",
+   "note_zh": "指這一個用 อันนี้（an níi）；指那一個用 อันนั้น（an nán）。",
+   "scenarios": [
+    "cafe",
+    "restaurant",
+    "market-fruit"
+   ],
+   "examples": [
+    {
+     "th": "ขอกาแฟสองแก้วค่ะ",
+     "rom": "khǒo gaa-faae sǒong gâaew khâ",
+     "th_m": "ขอกาแฟสองแก้วครับ",
+     "rom_m": "khǒo gaa-faae sǒong gâaew khráp",
+     "zh": "請給我兩杯咖啡。",
+     "breakdown": [
+      {
+       "th": "ขอ",
+       "rom": "khǒo",
+       "zh": "請給",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "กาแฟ",
+       "rom": "gaa-faae",
+       "zh": "咖啡",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "สอง",
+       "rom": "sǒong",
+       "zh": "二",
+       "role_zh": "數字"
+      },
+      {
+       "th": "แก้ว",
+       "rom": "gâaew",
+       "zh": "杯",
+       "role_zh": "量詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ขอน้ำหนึ่งขวดค่ะ",
+     "rom": "khǒo náam nùeng khùat khâ",
+     "th_m": "ขอน้ำหนึ่งขวดครับ",
+     "rom_m": "khǒo náam nùeng khùat khráp",
+     "zh": "請給我一瓶水。",
+     "breakdown": [
+      {
+       "th": "ขอ",
+       "rom": "khǒo",
+       "zh": "請給",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "น้ำ",
+       "rom": "náam",
+       "zh": "水",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "หนึ่ง",
+       "rom": "nùeng",
+       "zh": "一",
+       "role_zh": "數字"
+      },
+      {
+       "th": "ขวด",
+       "rom": "khùat",
+       "zh": "瓶",
+       "role_zh": "量詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "เพื่อนมาสามคนค่ะ",
+     "rom": "phûuean maa sǎam khon khâ",
+     "th_m": "เพื่อนมาสามคนครับ",
+     "rom_m": "phûuean maa sǎam khon khráp",
+     "zh": "有三個朋友來。",
+     "breakdown": [
+      {
+       "th": "เพื่อน",
+       "rom": "phûuean",
+       "zh": "朋友",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "มา",
+       "rom": "maa",
+       "zh": "來",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "สาม",
+       "rom": "sǎam",
+       "zh": "三",
+       "role_zh": "數字"
+      },
+      {
+       "th": "คน",
+       "rom": "khon",
+       "zh": "人（量詞）",
+       "role_zh": "量詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ขอข้าวผัดหนึ่งจานค่ะ",
+     "rom": "khǒo khâao-phàt nùeng jaan khâ",
+     "th_m": "ขอข้าวผัดหนึ่งจานครับ",
+     "rom_m": "khǒo khâao-phàt nùeng jaan khráp",
+     "zh": "請給我一碟炒飯。",
+     "breakdown": [
+      {
+       "th": "ขอ",
+       "rom": "khǒo",
+       "zh": "請給",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ข้าวผัด",
+       "rom": "khâao-phàt",
+       "zh": "炒飯",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "หนึ่ง",
+       "rom": "nùeng",
+       "zh": "一",
+       "role_zh": "數字"
+      },
+      {
+       "th": "จาน",
+       "rom": "jaan",
+       "zh": "碟",
+       "role_zh": "量詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "ขอสองแก้วกาแฟ",
+     "wrong_rom": "khǒo sǒong gâaew gaa-faae",
+     "right": {
+      "th": "ขอกาแฟสองแก้วค่ะ",
+      "rom": "khǒo gaa-faae sǒong gâaew khâ",
+      "th_m": "ขอกาแฟสองแก้วครับ",
+      "rom_m": "khǒo gaa-faae sǒong gâaew khráp",
+      "zh": "請給我兩杯咖啡。",
+      "breakdown": [
+       {
+        "th": "ขอ",
+        "rom": "khǒo",
+        "zh": "請給",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "กาแฟ",
+        "rom": "gaa-faae",
+        "zh": "咖啡",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "สอง",
+        "rom": "sǒong",
+        "zh": "二",
+        "role_zh": "數字"
+       },
+       {
+        "th": "แก้ว",
+        "rom": "gâaew",
+        "zh": "杯",
+        "role_zh": "量詞"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "泰文次序是名詞＋數字＋量詞，不跟中文。"
+    }
+   ]
+  },
+  {
+   "id": "prepositions-place",
+   "title_zh": "介詞位置：跟、在裡面、上面、下面、從、到",
+   "pattern_zh": "กับ／ใน／บน／ใต้／จาก／ถึง／ที่＋地方",
+   "rule_zh": "กับ（gàp，跟）、ใน（nai，在裡面）、บน（bon，上面）、ใต้（dtâai，下面）、จาก（jàak，從）、ถึง（thǔeng，到）、ที่（thîi，在某處）。介詞放地方前面，整組放動詞後面。",
+   "vs_chinese_zh": "中文「在桌子上」和泰文 บนโต๊ะ 次序一樣，介詞都在地方前面。",
+   "note_zh": "ที่ 是在某處，ใน 是在裡面：อยู่ที่ร้าน 是在店那邊，อยู่ในร้าน 是在店裡面。",
+   "scenarios": [
+    "directions-asking",
+    "taxi",
+    "hotel-checkin"
+   ],
+   "examples": [
+    {
+     "th": "ไปกับเพื่อนค่ะ",
+     "rom": "bpai gàp phûuean khâ",
+     "th_m": "ไปกับเพื่อนครับ",
+     "rom_m": "bpai gàp phûuean khráp",
+     "zh": "跟朋友去。",
+     "breakdown": [
+      {
+       "th": "ไป",
+       "rom": "bpai",
+       "zh": "去",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "กับ",
+       "rom": "gàp",
+       "zh": "跟",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "เพื่อน",
+       "rom": "phûuean",
+       "zh": "朋友",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "โทรศัพท์อยู่ในกระเป๋าค่ะ",
+     "rom": "thoo-rá-sàp yùu nai grà-bpǎo khâ",
+     "th_m": "โทรศัพท์อยู่ในกระเป๋าครับ",
+     "rom_m": "thoo-rá-sàp yùu nai grà-bpǎo khráp",
+     "zh": "電話在袋裡面。",
+     "breakdown": [
+      {
+       "th": "โทรศัพท์",
+       "rom": "thoo-rá-sàp",
+       "zh": "電話",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "อยู่",
+       "rom": "yùu",
+       "zh": "在",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ใน",
+       "rom": "nai",
+       "zh": "在裡面",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "กระเป๋า",
+       "rom": "grà-bpǎo",
+       "zh": "袋",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "หนังสืออยู่บนโต๊ะค่ะ",
+     "rom": "nǎng-sǔue yùu bon dtó khâ",
+     "th_m": "หนังสืออยู่บนโต๊ะครับ",
+     "rom_m": "nǎng-sǔue yùu bon dtó khráp",
+     "zh": "書在桌子上面。",
+     "breakdown": [
+      {
+       "th": "หนังสือ",
+       "rom": "nǎng-sǔue",
+       "zh": "書",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "อยู่",
+       "rom": "yùu",
+       "zh": "在",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "บน",
+       "rom": "bon",
+       "zh": "上面",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "โต๊ะ",
+       "rom": "dtó",
+       "zh": "桌子",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "รถจากสนามบินถึงโรงแรมค่ะ",
+     "rom": "rót jàak sà-nǎam-bin thǔeng roong-raaem khâ",
+     "th_m": "รถจากสนามบินถึงโรงแรมครับ",
+     "rom_m": "rót jàak sà-nǎam-bin thǔeng roong-raaem khráp",
+     "zh": "車從機場到酒店。",
+     "breakdown": [
+      {
+       "th": "รถ",
+       "rom": "rót",
+       "zh": "車",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "จาก",
+       "rom": "jàak",
+       "zh": "從",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "สนามบิน",
+       "rom": "sà-nǎam-bin",
+       "zh": "機場",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ถึง",
+       "rom": "thǔeng",
+       "zh": "到",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "โรงแรม",
+       "rom": "roong-raaem",
+       "zh": "酒店",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "ในกระเป๋าโทรศัพท์อยู่",
+     "wrong_rom": "nai grà-bpǎo thoo-rá-sàp yùu",
+     "right": {
+      "th": "โทรศัพท์อยู่ในกระเป๋าค่ะ",
+      "rom": "thoo-rá-sàp yùu nai grà-bpǎo khâ",
+      "th_m": "โทรศัพท์อยู่ในกระเป๋าครับ",
+      "rom_m": "thoo-rá-sàp yùu nai grà-bpǎo khráp",
+      "zh": "電話在袋裡面。",
+      "breakdown": [
+       {
+        "th": "โทรศัพท์",
+        "rom": "thoo-rá-sàp",
+        "zh": "電話",
+        "role_zh": "主詞"
+       },
+       {
+        "th": "อยู่",
+        "rom": "yùu",
+        "zh": "位於",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "ใน",
+        "rom": "nai",
+        "zh": "在裡面",
+        "role_zh": "介詞"
+       },
+       {
+        "th": "กระเป๋า",
+        "rom": "grà-bpǎo",
+        "zh": "袋",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "先講東西，再講在哪裡。"
+    }
+   ]
+  },
+  {
+   "id": "time-prepositions",
+   "title_zh": "時間介詞：之前、之後、從…起、直到、期間",
+   "pattern_zh": "ก่อน／หลัง／ตั้งแต่／จน／ระหว่าง／ตอน＋時間",
+   "rule_zh": "ก่อน（gòon，之前）、หลัง（lǎng，之後）、ตั้งแต่（dtâng-dtàae，從…起）、จน（jon，直到）、ระหว่าง（rá-wàang，期間）、ตอน（dtoon，在…時候）。放時間前面講先後。",
+   "vs_chinese_zh": "中文「吃飯之前」泰文 ก่อนกินข้าว，ก่อน 放前面；但「先吃」是 กินก่อน，ก่อน 放後面，位置不同意思不同。",
+   "note_zh": "ตอนเช้า 是早上，ตอนเย็น 是傍晚，ตอนนี้ 是現在。",
+   "scenarios": [
+    "local-smalltalk",
+    "hotel-checkin"
+   ],
+   "examples": [
+    {
+     "th": "ก่อนนอนดื่มน้ำค่ะ",
+     "rom": "gòon noon dùuem náam khâ",
+     "th_m": "ก่อนนอนดื่มน้ำครับ",
+     "rom_m": "gòon noon dùuem náam khráp",
+     "zh": "睡覺之前喝水。",
+     "breakdown": [
+      {
+       "th": "ก่อน",
+       "rom": "gòon",
+       "zh": "之前",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "นอน",
+       "rom": "noon",
+       "zh": "睡覺",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ดื่ม",
+       "rom": "dùuem",
+       "zh": "喝",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "น้ำ",
+       "rom": "náam",
+       "zh": "水",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "หลังกินข้าวไปเดินเล่นค่ะ",
+     "rom": "lǎng gin khâao bpai doen-lên khâ",
+     "th_m": "หลังกินข้าวไปเดินเล่นครับ",
+     "rom_m": "lǎng gin khâao bpai doen-lên khráp",
+     "zh": "吃飯之後去散步。",
+     "breakdown": [
+      {
+       "th": "หลัง",
+       "rom": "lǎng",
+       "zh": "之後",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "กินข้าว",
+       "rom": "gin khâao",
+       "zh": "吃飯",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ไป",
+       "rom": "bpai",
+       "zh": "去",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เดินเล่น",
+       "rom": "doen-lên",
+       "zh": "散步",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ร้านเปิดตั้งแต่เช้าจนเย็นค่ะ",
+     "rom": "ráan bpòet dtâng-dtàae cháao jon yen khâ",
+     "th_m": "ร้านเปิดตั้งแต่เช้าจนเย็นครับ",
+     "rom_m": "ráan bpòet dtâng-dtàae cháao jon yen khráp",
+     "zh": "店從早上開到傍晚。",
+     "breakdown": [
+      {
+       "th": "ร้าน",
+       "rom": "ráan",
+       "zh": "店",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "เปิด",
+       "rom": "bpòet",
+       "zh": "開",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ตั้งแต่",
+       "rom": "dtâng-dtàae",
+       "zh": "從",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "เช้า",
+       "rom": "cháao",
+       "zh": "早上",
+       "role_zh": "時間"
+      },
+      {
+       "th": "จน",
+       "rom": "jon",
+       "zh": "直到",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "เย็น",
+       "rom": "yen",
+       "zh": "傍晚",
+       "role_zh": "時間"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ตอนเช้าอากาศดีค่ะ",
+     "rom": "dtoon cháao aa-gàat dii khâ",
+     "th_m": "ตอนเช้าอากาศดีครับ",
+     "rom_m": "dtoon cháao aa-gàat dii khráp",
+     "zh": "早上天氣好。",
+     "breakdown": [
+      {
+       "th": "ตอน",
+       "rom": "dtoon",
+       "zh": "在…時候",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "เช้า",
+       "rom": "cháao",
+       "zh": "早上",
+       "role_zh": "時間"
+      },
+      {
+       "th": "อากาศ",
+       "rom": "aa-gàat",
+       "zh": "天氣",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "ดี",
+       "rom": "dii",
+       "zh": "好",
+       "role_zh": "形容詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "นอนก่อนดื่มน้ำ",
+     "wrong_rom": "noon gòon dùuem náam",
+     "right": {
+      "th": "ก่อนนอนดื่มน้ำค่ะ",
+      "rom": "gòon noon dùuem náam khâ",
+      "th_m": "ก่อนนอนดื่มน้ำครับ",
+      "rom_m": "gòon noon dùuem náam khráp",
+      "zh": "睡覺之前喝水。",
+      "breakdown": [
+       {
+        "th": "ก่อน",
+        "rom": "gòon",
+        "zh": "之前",
+        "role_zh": "介詞"
+       },
+       {
+        "th": "นอน",
+        "rom": "noon",
+        "zh": "睡覺",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "ดื่ม",
+        "rom": "dùuem",
+        "zh": "喝",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "น้ำ",
+        "rom": "náam",
+        "zh": "水",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "ก่อน 放前面是之前，放動詞後是先做，意思不同。"
+    }
+   ]
+  },
+  {
+   "id": "direction-complements",
+   "title_zh": "方向補語：上、下、出、入、留住、拿",
+   "pattern_zh": "動詞＋ขึ้น／ลง／ออก／เข้า／ไว้／เอา",
+   "rule_zh": "方向詞放動詞後面：ขึ้น（khûen，上）、ลง（long，下）、ออก（òok，出）、เข้า（khâo，入）、ไว้（wái，留住）、เอา（ao，拿）。動作先，方向後。",
+   "vs_chinese_zh": "中文「拿出來」泰文 เอาออกมา，一樣是動作加方向。",
+   "note_zh": "เก็บไว้（gèp wái）是收好留住，點餐打包和寄存都用得著。",
+   "scenarios": [
+    "taxi",
+    "bts-mrt",
+    "bus-route"
+   ],
+   "examples": [
+    {
+     "th": "ขึ้นรถที่นี่ค่ะ",
+     "rom": "khûen rót thîi nîi khâ",
+     "th_m": "ขึ้นรถที่นี่ครับ",
+     "rom_m": "khûen rót thîi nîi khráp",
+     "zh": "在這裡上車。",
+     "breakdown": [
+      {
+       "th": "ขึ้น",
+       "rom": "khûen",
+       "zh": "上",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "รถ",
+       "rom": "rót",
+       "zh": "車",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ที่นี่",
+       "rom": "thîi nîi",
+       "zh": "這裡",
+       "role_zh": "地方"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ลงรถตรงนี้ค่ะ",
+     "rom": "long rót dtrong-níi khâ",
+     "th_m": "ลงรถตรงนี้ครับ",
+     "rom_m": "long rót dtrong-níi khráp",
+     "zh": "在這裡下車。",
+     "breakdown": [
+      {
+       "th": "ลง",
+       "rom": "long",
+       "zh": "下",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "รถ",
+       "rom": "rót",
+       "zh": "車",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ตรงนี้",
+       "rom": "dtrong-níi",
+       "zh": "這裡",
+       "role_zh": "地方"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "เอาโทรศัพท์ออกมาค่ะ",
+     "rom": "ao thoo-rá-sàp òok maa khâ",
+     "th_m": "เอาโทรศัพท์ออกมาครับ",
+     "rom_m": "ao thoo-rá-sàp òok maa khráp",
+     "zh": "把電話拿出來。",
+     "breakdown": [
+      {
+       "th": "เอา",
+       "rom": "ao",
+       "zh": "拿",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "โทรศัพท์",
+       "rom": "thoo-rá-sàp",
+       "zh": "電話",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ออกมา",
+       "rom": "òok maa",
+       "zh": "出來",
+       "role_zh": "方向"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "เก็บเงินไว้ก่อนค่ะ",
+     "rom": "gèp ngoen wái gòon khâ",
+     "th_m": "เก็บเงินไว้ก่อนครับ",
+     "rom_m": "gèp ngoen wái gòon khráp",
+     "zh": "先把錢收好。",
+     "breakdown": [
+      {
+       "th": "เก็บ",
+       "rom": "gèp",
+       "zh": "收",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เงิน",
+       "rom": "ngoen",
+       "zh": "錢",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ไว้",
+       "rom": "wái",
+       "zh": "留住",
+       "role_zh": "方向"
+      },
+      {
+       "th": "ก่อน",
+       "rom": "gòon",
+       "zh": "先",
+       "role_zh": "時間"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "ออกเอาโทรศัพท์มา",
+     "wrong_rom": "òok ao thoo-rá-sàp maa",
+     "right": {
+      "th": "เอาโทรศัพท์ออกมาค่ะ",
+      "rom": "ao thoo-rá-sàp òok maa khâ",
+      "th_m": "เอาโทรศัพท์ออกมาครับ",
+      "rom_m": "ao thoo-rá-sàp òok maa khráp",
+      "zh": "把電話拿出來。",
+      "breakdown": [
+       {
+        "th": "เอา",
+        "rom": "ao",
+        "zh": "拿",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "โทรศัพท์",
+        "rom": "thoo-rá-sàp",
+        "zh": "電話",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "ออกมา",
+        "rom": "òok maa",
+        "zh": "出來",
+        "role_zh": "方向"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "動作先，方向後。"
+    }
+   ]
+  },
+  {
+   "id": "try-modal",
+   "title_zh": "試下、應該、可能：ลอง／ดู／ควร／อาจจะ／น่าจะ",
+   "pattern_zh": "ลอง＋動詞＋ดู；ควร／อาจจะ／น่าจะ＋動詞",
+   "rule_zh": "ลอง（loong）加動詞再加 ดู（duu）是試下；ควร（khuuan）是應該；อาจจะ（àat-jà）是可能；น่าจะ（nâa-jà）是應該是、估計。邀請人試食、給建議、講推測都用得著。",
+   "vs_chinese_zh": "中文「試下吃」泰文 ลองกินดู，ดู 放最後，不可以漏。",
+   "note_zh": "น่าจะอร่อย 是應該好吃，ยัง未食先估計；อร่อยแน่ 是肯定好吃，語氣強好多。",
+   "scenarios": [
+    "restaurant",
+    "local-smalltalk",
+    "cafe-chat"
+   ],
+   "examples": [
+    {
+     "th": "ลองกินดูค่ะ",
+     "rom": "loong gin duu khâ",
+     "th_m": "ลองกินดูครับ",
+     "rom_m": "loong gin duu khráp",
+     "zh": "試下吃。",
+     "breakdown": [
+      {
+       "th": "ลอง",
+       "rom": "loong",
+       "zh": "試",
+       "role_zh": "助動詞"
+      },
+      {
+       "th": "กิน",
+       "rom": "gin",
+       "zh": "吃",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ดู",
+       "rom": "duu",
+       "zh": "看（試下）",
+       "role_zh": "方向"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "คุณควรนอนเร็วค่ะ",
+     "rom": "khun khuuan noon reo khâ",
+     "th_m": "คุณควรนอนเร็วครับ",
+     "rom_m": "khun khuuan noon reo khráp",
+     "zh": "你應該早睡。",
+     "breakdown": [
+      {
+       "th": "คุณ",
+       "rom": "khun",
+       "zh": "你",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "ควร",
+       "rom": "khuuan",
+       "zh": "應該",
+       "role_zh": "助動詞"
+      },
+      {
+       "th": "นอน",
+       "rom": "noon",
+       "zh": "睡覺",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เร็ว",
+       "rom": "reo",
+       "zh": "早",
+       "role_zh": "形容詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "พรุ่งนี้อาจจะฝนตกค่ะ",
+     "rom": "phrûng-níi àat-jà fǒn dtòk khâ",
+     "th_m": "พรุ่งนี้อาจจะฝนตกครับ",
+     "rom_m": "phrûng-níi àat-jà fǒn dtòk khráp",
+     "zh": "明天可能會下雨。",
+     "breakdown": [
+      {
+       "th": "พรุ่งนี้",
+       "rom": "phrûng-níi",
+       "zh": "明天",
+       "role_zh": "時間"
+      },
+      {
+       "th": "อาจจะ",
+       "rom": "àat-jà",
+       "zh": "可能",
+       "role_zh": "助動詞"
+      },
+      {
+       "th": "ฝนตก",
+       "rom": "fǒn dtòk",
+       "zh": "下雨",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ร้านนี้น่าจะอร่อยค่ะ",
+     "rom": "ráan níi nâa-jà à-ròi khâ",
+     "th_m": "ร้านนี้น่าจะอร่อยครับ",
+     "rom_m": "ráan níi nâa-jà à-ròi khráp",
+     "zh": "這家店應該好吃。",
+     "breakdown": [
+      {
+       "th": "ร้านนี้",
+       "rom": "ráan níi",
+       "zh": "這家店",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "น่าจะ",
+       "rom": "nâa-jà",
+       "zh": "應該是",
+       "role_zh": "助動詞"
+      },
+      {
+       "th": "อร่อย",
+       "rom": "à-ròi",
+       "zh": "好吃",
+       "role_zh": "形容詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "ดูกินลอง",
+     "wrong_rom": "duu gin loong",
+     "right": {
+      "th": "ลองกินดูค่ะ",
+      "rom": "loong gin duu khâ",
+      "th_m": "ลองกินดูครับ",
+      "rom_m": "loong gin duu khráp",
+      "zh": "試下吃。",
+      "breakdown": [
+       {
+        "th": "ลอง",
+        "rom": "loong",
+        "zh": "試",
+        "role_zh": "助動詞"
+       },
+       {
+        "th": "กิน",
+        "rom": "gin",
+        "zh": "吃",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "ดู",
+        "rom": "duu",
+        "zh": "看（試下）",
+        "role_zh": "方向"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "次序是 ลอง＋動詞＋ดู。"
+    }
+   ]
+  },
+  {
+   "id": "quantity-words",
+   "title_zh": "數量詞：每、有些、很多、每一個",
+   "pattern_zh": "ทุก／บาง／หลาย／แต่ละ＋名詞",
+   "rule_zh": "ทุก（thúk，每）、บาง（baang，有些）、หลาย（lǎai，很多）、แต่ละ（dtàae-lá，每一個）。放名詞前面講數量範圍。",
+   "vs_chinese_zh": "中文「每個人」泰文 ทุกคน，一樣放前面；但「很多人」泰文 คนหลายคน，หลาย 要有量詞跟住。",
+   "note_zh": "ทุกวัน 是每天，ทุกครั้ง 是每次，記住成組用。",
+   "scenarios": [
+    "market-fruit",
+    "cafe",
+    "clothes-shopping"
+   ],
+   "examples": [
+    {
+     "th": "ทุกวันดื่มกาแฟค่ะ",
+     "rom": "thúk wan dùuem gaa-faae khâ",
+     "th_m": "ทุกวันดื่มกาแฟครับ",
+     "rom_m": "thúk wan dùuem gaa-faae khráp",
+     "zh": "每天喝咖啡。",
+     "breakdown": [
+      {
+       "th": "ทุกวัน",
+       "rom": "thúk wan",
+       "zh": "每天",
+       "role_zh": "時間"
+      },
+      {
+       "th": "ดื่ม",
+       "rom": "dùuem",
+       "zh": "喝",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "กาแฟ",
+       "rom": "gaa-faae",
+       "zh": "咖啡",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "บางร้านปิดเร็วค่ะ",
+     "rom": "baang ráan bpìt reo khâ",
+     "th_m": "บางร้านปิดเร็วครับ",
+     "rom_m": "baang ráan bpìt reo khráp",
+     "zh": "有些店很早關門。",
+     "breakdown": [
+      {
+       "th": "บางร้าน",
+       "rom": "baang ráan",
+       "zh": "有些店",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "ปิด",
+       "rom": "bpìt",
+       "zh": "關門",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เร็ว",
+       "rom": "reo",
+       "zh": "早",
+       "role_zh": "形容詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "วันนี้คนหลายคนค่ะ",
+     "rom": "wan-níi khon lǎai khon khâ",
+     "th_m": "วันนี้คนหลายคนครับ",
+     "rom_m": "wan-níi khon lǎai khon khráp",
+     "zh": "今天有很多人。",
+     "breakdown": [
+      {
+       "th": "วันนี้",
+       "rom": "wan-níi",
+       "zh": "今天",
+       "role_zh": "時間"
+      },
+      {
+       "th": "คน",
+       "rom": "khon",
+       "zh": "人",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "หลาย",
+       "rom": "lǎai",
+       "zh": "很多",
+       "role_zh": "數量"
+      },
+      {
+       "th": "คน",
+       "rom": "khon",
+       "zh": "人（量詞）",
+       "role_zh": "量詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "แต่ละแก้วราคาเท่าไหร่คะ",
+     "rom": "dtàae-lá gâaew raa-khaa thâo-rài khá",
+     "th_m": "แต่ละแก้วราคาเท่าไหร่ครับ",
+     "rom_m": "dtàae-lá gâaew raa-khaa thâo-rài khráp",
+     "zh": "每一杯多少錢？",
+     "breakdown": [
+      {
+       "th": "แต่ละ",
+       "rom": "dtàae-lá",
+       "zh": "每一個",
+       "role_zh": "數量"
+      },
+      {
+       "th": "แก้ว",
+       "rom": "gâaew",
+       "zh": "杯",
+       "role_zh": "量詞"
+      },
+      {
+       "th": "ราคา",
+       "rom": "raa-khaa",
+       "zh": "價錢",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "เท่าไหร่",
+       "rom": "thâo-rài",
+       "zh": "多少",
+       "role_zh": "疑問"
+      },
+      {
+       "th": "คะ",
+       "rom": "khá",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "วันทุกดื่มกาแฟ",
+     "wrong_rom": "wan thúk dùuem gaa-faae",
+     "right": {
+      "th": "ทุกวันดื่มกาแฟค่ะ",
+      "rom": "thúk wan dùuem gaa-faae khâ",
+      "th_m": "ทุกวันดื่มกาแฟครับ",
+      "rom_m": "thúk wan dùuem gaa-faae khráp",
+      "zh": "每天喝咖啡。",
+      "breakdown": [
+       {
+        "th": "ทุกวัน",
+        "rom": "thúk wan",
+        "zh": "每天",
+        "role_zh": "時間"
+       },
+       {
+        "th": "ดื่ม",
+        "rom": "dùuem",
+        "zh": "喝",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "กาแฟ",
+        "rom": "gaa-faae",
+        "zh": "咖啡",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "ทุก 放時間名詞前面。"
+    }
+   ]
+  },
+  {
+   "id": "purpose-about",
+   "title_zh": "目的同關於：為了、給、關於",
+   "pattern_zh": "เพื่อ＋動詞；สำหรับ＋人；เกี่ยวกับ＋事情",
+   "rule_zh": "เพื่อ（phûuea，為了）後面接目的；สำหรับ（sǎm-ràp，給、用來）後面接人或者用途；เกี่ยวกับ（gìiao-gàp，關於）後面接話題。砌長一點的句子靠這三個。",
+   "vs_chinese_zh": "中文「為了健康」泰文 เพื่อสุขภาพ，次序一樣。",
+   "note_zh": "สำหรับคุณ 是給你的，買手信送人時講。",
+   "scenarios": [
+    "hotel-checkin",
+    "local-smalltalk",
+    "clothes-shopping"
+   ],
+   "examples": [
+    {
+     "th": "ออกกำลังกายเพื่อสุขภาพค่ะ",
+     "rom": "òok-gam-lang-gaai phûuea sùk-khà-phâap khâ",
+     "th_m": "ออกกำลังกายเพื่อสุขภาพครับ",
+     "rom_m": "òok-gam-lang-gaai phûuea sùk-khà-phâap khráp",
+     "zh": "做運動為了健康。",
+     "breakdown": [
+      {
+       "th": "ออกกำลังกาย",
+       "rom": "òok-gam-lang-gaai",
+       "zh": "做運動",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เพื่อ",
+       "rom": "phûuea",
+       "zh": "為了",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "สุขภาพ",
+       "rom": "sùk-khà-phâap",
+       "zh": "健康",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "ของขวัญนี้สำหรับคุณค่ะ",
+     "rom": "khǒong-khwǎn níi sǎm-ràp khun khâ",
+     "th_m": "ของขวัญนี้สำหรับคุณครับ",
+     "rom_m": "khǒong-khwǎn níi sǎm-ràp khun khráp",
+     "zh": "這份禮物是給你的。",
+     "breakdown": [
+      {
+       "th": "ของขวัญ",
+       "rom": "khǒong-khwǎn",
+       "zh": "禮物",
+       "role_zh": "主詞"
+      },
+      {
+       "th": "นี้",
+       "rom": "níi",
+       "zh": "這",
+       "role_zh": "修飾"
+      },
+      {
+       "th": "สำหรับ",
+       "rom": "sǎm-ràp",
+       "zh": "給",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "คุณ",
+       "rom": "khun",
+       "zh": "你",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "อยากถามเกี่ยวกับห้องค่ะ",
+     "rom": "yàak thǎam gìiao-gàp hôong khâ",
+     "th_m": "อยากถามเกี่ยวกับห้องครับ",
+     "rom_m": "yàak thǎam gìiao-gàp hôong khráp",
+     "zh": "我想問關於房間的事。",
+     "breakdown": [
+      {
+       "th": "อยาก",
+       "rom": "yàak",
+       "zh": "想",
+       "role_zh": "助動詞"
+      },
+      {
+       "th": "ถาม",
+       "rom": "thǎam",
+       "zh": "問",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "เกี่ยวกับ",
+       "rom": "gìiao-gàp",
+       "zh": "關於",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "ห้อง",
+       "rom": "hôong",
+       "zh": "房間",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    },
+    {
+     "th": "เรียนภาษาไทยเพื่อคุยกับเพื่อนค่ะ",
+     "rom": "riian phaa-sǎa thai phûuea khui gàp phûuean khâ",
+     "th_m": "เรียนภาษาไทยเพื่อคุยกับเพื่อนครับ",
+     "rom_m": "riian phaa-sǎa thai phûuea khui gàp phûuean khráp",
+     "zh": "學泰文為了跟朋友聊天。",
+     "breakdown": [
+      {
+       "th": "เรียน",
+       "rom": "riian",
+       "zh": "學",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "ภาษาไทย",
+       "rom": "phaa-sǎa thai",
+       "zh": "泰文",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "เพื่อ",
+       "rom": "phûuea",
+       "zh": "為了",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "คุย",
+       "rom": "khui",
+       "zh": "聊天",
+       "role_zh": "動詞"
+      },
+      {
+       "th": "กับ",
+       "rom": "gàp",
+       "zh": "跟",
+       "role_zh": "介詞"
+      },
+      {
+       "th": "เพื่อน",
+       "rom": "phûuean",
+       "zh": "朋友",
+       "role_zh": "受詞"
+      },
+      {
+       "th": "ค่ะ",
+       "rom": "khâ",
+       "th_m": "ครับ",
+       "rom_m": "khráp",
+       "zh": "女聲禮貌尾音",
+       "zh_m": "男聲禮貌尾音",
+       "role_zh": "禮貌助詞"
+      }
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong_th": "สุขภาพเพื่อออกกำลังกาย",
+     "wrong_rom": "sùk-khà-phâap phûuea òok-gam-lang-gaai",
+     "right": {
+      "th": "ออกกำลังกายเพื่อสุขภาพค่ะ",
+      "rom": "òok-gam-lang-gaai phûuea sùk-khà-phâap khâ",
+      "th_m": "ออกกำลังกายเพื่อสุขภาพครับ",
+      "rom_m": "òok-gam-lang-gaai phûuea sùk-khà-phâap khráp",
+      "zh": "做運動為了健康。",
+      "breakdown": [
+       {
+        "th": "ออกกำลังกาย",
+        "rom": "òok-gam-lang-gaai",
+        "zh": "做運動",
+        "role_zh": "動詞"
+       },
+       {
+        "th": "เพื่อ",
+        "rom": "phûuea",
+        "zh": "為了",
+        "role_zh": "介詞"
+       },
+       {
+        "th": "สุขภาพ",
+        "rom": "sùk-khà-phâap",
+        "zh": "健康",
+        "role_zh": "受詞"
+       },
+       {
+        "th": "ค่ะ",
+        "rom": "khâ",
+        "th_m": "ครับ",
+        "rom_m": "khráp",
+        "zh": "女聲禮貌尾音",
+        "zh_m": "男聲禮貌尾音",
+        "role_zh": "禮貌助詞"
+       }
+      ]
+     },
+     "why_zh": "先講做的事，再講目的。"
+    }
+   ]
   }
  ],
  "exercises": [
@@ -4298,7 +7524,13 @@
     }
    ],
    "answer_th_m": "ผมอยากดื่มอเมริกาโน่เย็น ไม่หวานครับ",
-   "answer_rom_m": "phǒm yàak dùuem à-mee-rí-gaa-nôo yen, mâi wǎan khráp"
+   "answer_rom_m": "phǒm yàak dùuem à-mee-rí-gaa-nôo yen, mâi wǎan khráp",
+   "tags": [
+    "basic",
+    "degree"
+   ],
+   "lesson": 1,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0002",
@@ -4328,7 +7560,12 @@
     }
    ],
    "answer_th_m": "ขอเผ็ดน้อยครับ",
-   "answer_rom_m": "khǒo phèt nóoi khráp"
+   "answer_rom_m": "khǒo phèt nóoi khráp",
+   "tags": [
+    "degree"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0003",
@@ -4363,7 +7600,13 @@
     }
    ],
    "answer_th_m": "ขอถ้วยหน่อยครับ",
-   "answer_rom_m": "khǒo thûai nòi khráp"
+   "answer_rom_m": "khǒo thûai nòi khráp",
+   "tags": [
+    "request",
+    "classifier"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0004",
@@ -4393,7 +7636,12 @@
     }
    ],
    "answer_th_m": "อันนี้เท่าไหร่ครับ",
-   "answer_rom_m": "an-níi thâo-rài khráp"
+   "answer_rom_m": "an-níi thâo-rài khráp",
+   "tags": [
+    "question"
+   ],
+   "lesson": 4,
+   "scenario_cat": "life"
   },
   {
    "id": "e-0005",
@@ -4436,7 +7684,13 @@
     }
    ],
    "answer_th_m": "ผมไม่กินเผ็ดครับ",
-   "answer_rom_m": "phǒm mâi gin phèt khráp"
+   "answer_rom_m": "phǒm mâi gin phèt khráp",
+   "tags": [
+    "negation",
+    "degree"
+   ],
+   "lesson": 2,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0006",
@@ -4466,7 +7720,13 @@
     }
    ],
    "answer_th_m": "แก้วกลาง ไม่ใส่น้ำแข็งครับ",
-   "answer_rom_m": "gâaew glaang, mâi sài náam-khǎeng khráp"
+   "answer_rom_m": "gâaew glaang, mâi sài náam-khǎeng khráp",
+   "tags": [
+    "classifier",
+    "negation"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0007",
@@ -4509,7 +7769,12 @@
     }
    ],
    "answer_th_m": "ผมอยากไปสนามบินครับ",
-   "answer_rom_m": "phǒm yàak bpai sà-nǎam-bin khráp"
+   "answer_rom_m": "phǒm yàak bpai sà-nǎam-bin khráp",
+   "tags": [
+    "basic"
+   ],
+   "lesson": 1,
+   "scenario_cat": "travel"
   },
   {
    "id": "e-0008",
@@ -4544,7 +7809,12 @@
     }
    ],
    "answer_th_m": "ร้านนี้อร่อยมากครับ",
-   "answer_rom_m": "ráan níi à-ròi mâak khráp"
+   "answer_rom_m": "ráan níi à-ròi mâak khráp",
+   "tags": [
+    "degree"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0009",
@@ -4584,7 +7854,13 @@
     }
    ],
    "answer_th_m": "คุณกินข้าวหรือยังครับ",
-   "answer_rom_m": "khun gin khâao rǔue yang khráp"
+   "answer_rom_m": "khun gin khâao rǔue yang khráp",
+   "tags": [
+    "question",
+    "time"
+   ],
+   "lesson": 2,
+   "scenario_cat": "social"
   },
   {
    "id": "e-0010",
@@ -4632,7 +7908,12 @@
     }
    ],
    "answer_th_m": "ผมกำลังกินข้าวอยู่ครับ",
-   "answer_rom_m": "phǒm gam-lang gin khâao yùu khráp"
+   "answer_rom_m": "phǒm gam-lang gin khâao yùu khráp",
+   "tags": [
+    "time"
+   ],
+   "lesson": 5,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0011",
@@ -4667,7 +7948,13 @@
     }
    ],
    "answer_th_m": "ขอตะเกียบหน่อยครับ",
-   "answer_rom_m": "khǒo dtà-gìiap nòi khráp"
+   "answer_rom_m": "khǒo dtà-gìiap nòi khráp",
+   "tags": [
+    "request",
+    "classifier"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0012",
@@ -4706,7 +7993,12 @@
     }
    ],
    "answer_th_m": "เอาน้ำเย็นหนึ่งแก้วครับ",
-   "answer_rom_m": "ao náam yen nùeng gâaew khráp"
+   "answer_rom_m": "ao náam yen nùeng gâaew khráp",
+   "tags": [
+    "classifier"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0013",
@@ -4745,7 +8037,12 @@
     }
    ],
    "answer_th_m": "ร้านนี้อร่อยกว่าร้านนั้นครับ",
-   "answer_rom_m": "ráan níi à-ròi gwàa ráan nán khráp"
+   "answer_rom_m": "ráan níi à-ròi gwàa ráan nán khráp",
+   "tags": [
+    "comparison"
+   ],
+   "lesson": 4,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0014",
@@ -4784,7 +8081,12 @@
     }
    ],
    "answer_th_m": "ช่วยถ่ายรูปให้หน่อยครับ",
-   "answer_rom_m": "chûai thàai-rûup hâi nòi khráp"
+   "answer_rom_m": "chûai thàai-rûup hâi nòi khráp",
+   "tags": [
+    "request"
+   ],
+   "lesson": 3,
+   "scenario_cat": "sightseeing"
   },
   {
    "id": "e-0015",
@@ -4827,7 +8129,12 @@
     }
    ],
    "answer_th_m": "ผมอยากไปโรงแรมครับ",
-   "answer_rom_m": "phǒm yàak bpai roong-raaem khráp"
+   "answer_rom_m": "phǒm yàak bpai roong-raaem khráp",
+   "tags": [
+    "basic"
+   ],
+   "lesson": 1,
+   "scenario_cat": "travel"
   },
   {
    "id": "e-0016",
@@ -4861,7 +8168,14 @@
     }
    ],
    "answer_th_m": "เอาแก้วกลาง ไม่หวานเลยครับ",
-   "answer_rom_m": "ao gâaew glaang, mâi wǎan loei khráp"
+   "answer_rom_m": "ao gâaew glaang, mâi wǎan loei khráp",
+   "tags": [
+    "classifier",
+    "negation",
+    "degree"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0017",
@@ -4900,7 +8214,12 @@
     }
    ],
    "answer_th_m": "เสื้อตัวนี้ใหญ่กว่าตัวนั้นครับ",
-   "answer_rom_m": "sûuea dtua-níi yài gwàa dtua nân khráp"
+   "answer_rom_m": "sûuea dtua-níi yài gwàa dtua nân khráp",
+   "tags": [
+    "comparison"
+   ],
+   "lesson": 4,
+   "scenario_cat": "life"
   },
   {
    "id": "e-0018",
@@ -4947,7 +8266,12 @@
     }
    ],
    "answer_th_m": "ผมซื้ออันนี้ให้เพื่อนครับ",
-   "answer_rom_m": "phǒm súue an níi hâi phûuean khráp"
+   "answer_rom_m": "phǒm súue an níi hâi phûuean khráp",
+   "tags": [
+    "purpose"
+   ],
+   "lesson": 6,
+   "scenario_cat": "social"
   },
   {
    "id": "e-0019",
@@ -4994,7 +8318,12 @@
     }
    ],
    "answer_th_m": "เพราะฝนตก ผมก็เลยอยู่โรงแรมครับ",
-   "answer_rom_m": "phró fǒn dtòk, phǒm gôo loei yùu roong-raaem khráp"
+   "answer_rom_m": "phró fǒn dtòk, phǒm gôo loei yùu roong-raaem khráp",
+   "tags": [
+    "basic"
+   ],
+   "lesson": 6,
+   "scenario_cat": "travel"
   },
   {
    "id": "e-0020",
@@ -5033,7 +8362,12 @@
     }
    ],
    "answer_th_m": "ถ้าไม่เผ็ด ก็กินครับ",
-   "answer_rom_m": "thâa mâi phèt, gôo gin khráp"
+   "answer_rom_m": "thâa mâi phèt, gôo gin khráp",
+   "tags": [
+    "negation"
+   ],
+   "lesson": 6,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0021",
@@ -5067,7 +8401,12 @@
    "answer_zh": "一起去吃飯啦。",
    "explain_zh": "去＋食飯＋gan（一齊，放動詞後）＋ná khá（邀請軟化）。",
    "answer_th_m": "ไปกินข้าวกันนะครับ",
-   "answer_rom_m": "bpai gin-khâao gan ná khráp"
+   "answer_rom_m": "bpai gin-khâao gan ná khráp",
+   "tags": [
+    "question"
+   ],
+   "lesson": 7,
+   "scenario_cat": "social"
   },
   {
    "id": "e-0022",
@@ -5101,7 +8440,12 @@
    "answer_zh": "那你呢，想喝什麼？",
    "explain_zh": "khun＋lâ（追問）＋khá；後面接想飲咩。",
    "answer_th_m": "คุณล่ะครับ อยากดื่มอะไร",
-   "answer_rom_m": "khun lâ khráp yàak dùuem à-rai"
+   "answer_rom_m": "khun lâ khráp yàak dùuem à-rai",
+   "tags": [
+    "question"
+   ],
+   "lesson": 2,
+   "scenario_cat": "social"
   },
   {
    "id": "e-0023",
@@ -5135,7 +8479,13 @@
    "answer_zh": "好吃的店在哪裡呀？",
    "explain_zh": "名詞＋thîi＋修飾句，ráan thîi à-ròi 就係好食嘅舖。",
    "answer_th_m": "ร้านที่อร่อยอยู่ไหนครับ",
-   "answer_rom_m": "ráan thîi à-ròi yùu nǎi khráp"
+   "answer_rom_m": "ráan thîi à-ròi yùu nǎi khráp",
+   "tags": [
+    "question",
+    "preposition"
+   ],
+   "lesson": 2,
+   "scenario_cat": "food"
   },
   {
    "id": "e-0024",
@@ -5169,7 +8519,13 @@
    "answer_zh": "買的東西在哪裡呀？",
    "explain_zh": "khǒong＋thîi＋súue＝買嘅嘢，thîi 後面嗰句形容前面個名詞。",
    "answer_th_m": "ของที่ซื้ออยู่ไหนครับ",
-   "answer_rom_m": "khǒong thîi súue yùu nǎi khráp"
+   "answer_rom_m": "khǒong thîi súue yùu nǎi khráp",
+   "tags": [
+    "question",
+    "preposition"
+   ],
+   "lesson": 4,
+   "scenario_cat": "life"
   },
   {
    "id": "e-0025",
@@ -5203,7 +8559,12 @@
    "answer_zh": "被蚊子咬了，很癢。",
    "explain_zh": "被動用 doon＋動詞，唔好嘅事先用被動。",
    "answer_th_m": "โดนยุงกัดครับ คันมาก",
-   "answer_rom_m": "doon yung-gàt khráp khan mâak"
+   "answer_rom_m": "doon yung-gàt khráp khan mâak",
+   "tags": [
+    "basic"
+   ],
+   "lesson": 7,
+   "scenario_cat": "health"
   },
   {
    "id": "e-0026",
@@ -5233,7 +8594,12 @@
    "answer_th": "ฝนทำให้ถนนลื่นมาก",
    "answer_rom": "fǒn tham-hâi thà-nǒn lûuen mâak",
    "answer_zh": "下雨讓條路很滑。",
-   "explain_zh": "主詞＋tham hâi＋結果，使役句式。"
+   "explain_zh": "主詞＋tham hâi＋結果，使役句式。",
+   "tags": [
+    "basic"
+   ],
+   "lesson": 6,
+   "scenario_cat": "transport"
   },
   {
    "id": "e-0027",
@@ -5262,7 +8628,12 @@
    "answer_zh": "請給我止痛藥。",
    "explain_zh": "khǒo＋名詞＋nòi；yaa gâe bpùat 係砌詞：藥＋治＋痛。",
    "answer_th_m": "ขอยาแก้ปวดหน่อยครับ",
-   "answer_rom_m": "khǒo yaa-gâe-bpùat nòi khráp"
+   "answer_rom_m": "khǒo yaa-gâe-bpùat nòi khráp",
+   "tags": [
+    "request"
+   ],
+   "lesson": 3,
+   "scenario_cat": "health"
   },
   {
    "id": "e-0028",
@@ -5291,7 +8662,13 @@
    "answer_zh": "洗手間在哪裡呀？",
    "explain_zh": "hôong（房）＋náam（水）＝hôong-náam（廁所），砌詞法。",
    "answer_th_m": "ห้องน้ำอยู่ไหนครับ",
-   "answer_rom_m": "hôong-náam yùu nǎi khráp"
+   "answer_rom_m": "hôong-náam yùu nǎi khráp",
+   "tags": [
+    "question",
+    "preposition"
+   ],
+   "lesson": 2,
+   "scenario_cat": "life"
   },
   {
    "id": "e-0029",
@@ -5320,7 +8697,13 @@
    "answer_zh": "四百五十銖，是不是？",
    "explain_zh": "聽到 róoi 就知過百；確認價錢加 châi mǎi khá 最穩陣。",
    "answer_th_m": "สี่ร้อยห้าสิบบาท ใช่ไหมครับ",
-   "answer_rom_m": "sìi-róoi-hâa-sìp bàat châi mǎi khráp"
+   "answer_rom_m": "sìi-róoi-hâa-sìp bàat châi mǎi khráp",
+   "tags": [
+    "question",
+    "classifier"
+   ],
+   "lesson": 4,
+   "scenario_cat": "money"
   },
   {
    "id": "e-0030",
@@ -5344,7 +8727,1093 @@
    "answer_zh": "不貴。",
    "explain_zh": "否定＋ròok 軟化語氣，聽落安慰啲，唔會咁硬。",
    "answer_th_m": "ไม่แพงหรอกครับ",
-   "answer_rom_m": "mâi phaaeng ròok khráp"
+   "answer_rom_m": "mâi phaaeng ròok khráp",
+   "tags": [
+    "negation",
+    "degree"
+   ],
+   "lesson": 3,
+   "scenario_cat": "life"
+  },
+  {
+   "id": "e-0031",
+   "prompt_zh": "他是老師。",
+   "answer_th": "เขาเป็นครูค่ะ",
+   "answer_rom": "khǎo bpen khruu khâ",
+   "answer_th_m": "เขาเป็นครูครับ",
+   "answer_rom_m": "khǎo bpen khruu khráp",
+   "answer_zh": "他是老師。",
+   "explain_zh": "身份用เป็น。",
+   "tags": [
+    "copula"
+   ],
+   "lesson": 1,
+   "scenario_cat": "social",
+   "words": [
+    {
+     "th": "เขา",
+     "rom": "khǎo",
+     "zh": "他"
+    },
+    {
+     "th": "เป็น",
+     "rom": "bpen",
+     "zh": "是"
+    },
+    {
+     "th": "ครู",
+     "rom": "khruu",
+     "zh": "老師"
+    }
+   ]
+  },
+  {
+   "id": "e-0032",
+   "prompt_zh": "媽媽在家。",
+   "answer_th": "แม่อยู่ที่บ้านค่ะ",
+   "answer_rom": "mâae yùu thîi bâan khâ",
+   "answer_th_m": "แม่อยู่ที่บ้านครับ",
+   "answer_rom_m": "mâae yùu thîi bâan khráp",
+   "answer_zh": "媽媽在家。",
+   "explain_zh": "位置用อยู่。",
+   "tags": [
+    "copula",
+    "preposition"
+   ],
+   "lesson": 1,
+   "scenario_cat": "life",
+   "words": [
+    {
+     "th": "แม่",
+     "rom": "mâae",
+     "zh": "媽媽"
+    },
+    {
+     "th": "อยู่",
+     "rom": "yùu",
+     "zh": "位於"
+    },
+    {
+     "th": "ที่",
+     "rom": "thîi",
+     "zh": "在"
+    },
+    {
+     "th": "บ้าน",
+     "rom": "bâan",
+     "zh": "家"
+    }
+   ]
+  },
+  {
+   "id": "e-0033",
+   "prompt_zh": "這家店有咖啡。",
+   "answer_th": "ร้านนี้มีกาแฟค่ะ",
+   "answer_rom": "ráan níi mii gaa-faae khâ",
+   "answer_th_m": "ร้านนี้มีกาแฟครับ",
+   "answer_rom_m": "ráan níi mii gaa-faae khráp",
+   "answer_zh": "這家店有咖啡。",
+   "explain_zh": "有東西用มี。",
+   "tags": [
+    "copula"
+   ],
+   "lesson": 1,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "ร้านนี้",
+     "rom": "ráan níi",
+     "zh": "這家店"
+    },
+    {
+     "th": "มี",
+     "rom": "mii",
+     "zh": "有"
+    },
+    {
+     "th": "กาแฟ",
+     "rom": "gaa-faae",
+     "zh": "咖啡"
+    }
+   ]
+  },
+  {
+   "id": "e-0034",
+   "prompt_zh": "可以說慢一點嗎？",
+   "answer_th": "พูดช้าได้ไหมคะ",
+   "answer_rom": "phûut cháa dâi mǎi khá",
+   "answer_th_m": "พูดช้าได้ไหมครับ",
+   "answer_rom_m": "phûut cháa dâi mǎi khráp",
+   "answer_zh": "可以說慢一點嗎？",
+   "explain_zh": "動詞＋ได้＝可以。",
+   "tags": [
+    "dai",
+    "question"
+   ],
+   "lesson": 2,
+   "scenario_cat": "social",
+   "words": [
+    {
+     "th": "พูด",
+     "rom": "phûut",
+     "zh": "說"
+    },
+    {
+     "th": "ช้า",
+     "rom": "cháa",
+     "zh": "慢"
+    },
+    {
+     "th": "ได้",
+     "rom": "dâi",
+     "zh": "可以"
+    },
+    {
+     "th": "ไหม",
+     "rom": "mǎi",
+     "zh": "嗎"
+    }
+   ]
+  },
+  {
+   "id": "e-0035",
+   "prompt_zh": "不要放糖。",
+   "answer_th": "อย่าใส่น้ำตาลค่ะ",
+   "answer_rom": "yàa sài náam-dtaan khâ",
+   "answer_th_m": "อย่าใส่น้ำตาลครับ",
+   "answer_rom_m": "yàa sài náam-dtaan khráp",
+   "answer_zh": "不要放糖。",
+   "explain_zh": "อย่า放動詞前面。",
+   "tags": [
+    "negation"
+   ],
+   "lesson": 2,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "อย่า",
+     "rom": "yàa",
+     "zh": "不要"
+    },
+    {
+     "th": "ใส่",
+     "rom": "sài",
+     "zh": "放"
+    },
+    {
+     "th": "น้ำตาล",
+     "rom": "náam-dtaan",
+     "zh": "糖"
+    }
+   ]
+  },
+  {
+   "id": "e-0036",
+   "prompt_zh": "我從未吃過榴槤。",
+   "answer_th": "ไม่เคยกินทุเรียนค่ะ",
+   "answer_rom": "mâi khoei gin thú-riian khâ",
+   "answer_th_m": "ไม่เคยกินทุเรียนครับ",
+   "answer_rom_m": "mâi khoei gin thú-riian khráp",
+   "answer_zh": "我從未吃過榴槤。",
+   "explain_zh": "ไม่เคย＝從未。",
+   "tags": [
+    "negation"
+   ],
+   "lesson": 2,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "ไม่เคย",
+     "rom": "mâi khoei",
+     "zh": "從未"
+    },
+    {
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "th": "ทุเรียน",
+     "rom": "thú-riian",
+     "zh": "榴槤"
+    }
+   ]
+  },
+  {
+   "id": "e-0037",
+   "prompt_zh": "洗手間在哪裡？",
+   "answer_th": "ห้องน้ำอยู่ที่ไหนคะ",
+   "answer_rom": "hôong-náam yùu thîi-nǎi khá",
+   "answer_th_m": "ห้องน้ำอยู่ที่ไหนครับ",
+   "answer_rom_m": "hôong-náam yùu thîi-nǎi khráp",
+   "answer_zh": "洗手間在哪裡？",
+   "explain_zh": "疑問詞放句尾。",
+   "tags": [
+    "question"
+   ],
+   "lesson": 2,
+   "scenario_cat": "life",
+   "words": [
+    {
+     "th": "ห้องน้ำ",
+     "rom": "hôong-náam",
+     "zh": "洗手間"
+    },
+    {
+     "th": "อยู่",
+     "rom": "yùu",
+     "zh": "位於"
+    },
+    {
+     "th": "ที่ไหน",
+     "rom": "thîi-nǎi",
+     "zh": "哪裡"
+    }
+   ]
+  },
+  {
+   "id": "e-0038",
+   "prompt_zh": "你想吃什麼？",
+   "answer_th": "คุณอยากกินอะไรคะ",
+   "answer_rom": "khun yàak gin à-rai khá",
+   "answer_th_m": "คุณอยากกินอะไรครับ",
+   "answer_rom_m": "khun yàak gin à-rai khráp",
+   "answer_zh": "你想吃什麼？",
+   "explain_zh": "อะไร放句尾。",
+   "tags": [
+    "question"
+   ],
+   "lesson": 2,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "คุณ",
+     "rom": "khun",
+     "zh": "你"
+    },
+    {
+     "th": "อยาก",
+     "rom": "yàak",
+     "zh": "想"
+    },
+    {
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "th": "อะไร",
+     "rom": "à-rai",
+     "zh": "什麼"
+    }
+   ]
+  },
+  {
+   "id": "e-0039",
+   "prompt_zh": "咖啡太甜了。",
+   "answer_th": "กาแฟหวานเกินไปค่ะ",
+   "answer_rom": "gaa-faae wǎan gooen-bpai khâ",
+   "answer_th_m": "กาแฟหวานเกินไปครับ",
+   "answer_rom_m": "gaa-faae wǎan gooen-bpai khráp",
+   "answer_zh": "咖啡太甜了。",
+   "explain_zh": "形容詞＋เกินไป。",
+   "tags": [
+    "degree"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "กาแฟ",
+     "rom": "gaa-faae",
+     "zh": "咖啡"
+    },
+    {
+     "th": "หวาน",
+     "rom": "wǎan",
+     "zh": "甜"
+    },
+    {
+     "th": "เกินไป",
+     "rom": "gooen-bpai",
+     "zh": "太過"
+    }
+   ]
+  },
+  {
+   "id": "e-0040",
+   "prompt_zh": "今天頗為熱。",
+   "answer_th": "วันนี้ค่อนข้างร้อนค่ะ",
+   "answer_rom": "wan-níi khôn-khâang róon khâ",
+   "answer_th_m": "วันนี้ค่อนข้างร้อนครับ",
+   "answer_rom_m": "wan-níi khôn-khâang róon khráp",
+   "answer_zh": "今天頗為熱。",
+   "explain_zh": "ค่อนข้าง放形容詞前面。",
+   "tags": [
+    "degree"
+   ],
+   "lesson": 3,
+   "scenario_cat": "social",
+   "words": [
+    {
+     "th": "วันนี้",
+     "rom": "wan-níi",
+     "zh": "今天"
+    },
+    {
+     "th": "ค่อนข้าง",
+     "rom": "khôn-khâang",
+     "zh": "頗為"
+    },
+    {
+     "th": "ร้อน",
+     "rom": "róon",
+     "zh": "熱"
+    }
+   ]
+  },
+  {
+   "id": "e-0041",
+   "prompt_zh": "請給我兩杯咖啡。",
+   "answer_th": "ขอกาแฟสองแก้วค่ะ",
+   "answer_rom": "khǒo gaa-faae sǒong gâaew khâ",
+   "answer_th_m": "ขอกาแฟสองแก้วครับ",
+   "answer_rom_m": "khǒo gaa-faae sǒong gâaew khráp",
+   "answer_zh": "請給我兩杯咖啡。",
+   "explain_zh": "名詞＋數字＋量詞。",
+   "tags": [
+    "classifier",
+    "request"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "ขอ",
+     "rom": "khǒo",
+     "zh": "請給"
+    },
+    {
+     "th": "กาแฟ",
+     "rom": "gaa-faae",
+     "zh": "咖啡"
+    },
+    {
+     "th": "สอง",
+     "rom": "sǒong",
+     "zh": "二"
+    },
+    {
+     "th": "แก้ว",
+     "rom": "gâaew",
+     "zh": "杯"
+    }
+   ]
+  },
+  {
+   "id": "e-0042",
+   "prompt_zh": "請給我一瓶水。",
+   "answer_th": "ขอน้ำหนึ่งขวดค่ะ",
+   "answer_rom": "khǒo náam nùeng khùat khâ",
+   "answer_th_m": "ขอน้ำหนึ่งขวดครับ",
+   "answer_rom_m": "khǒo náam nùeng khùat khráp",
+   "answer_zh": "請給我一瓶水。",
+   "explain_zh": "量詞ขวด用於瓶。",
+   "tags": [
+    "classifier"
+   ],
+   "lesson": 3,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "ขอ",
+     "rom": "khǒo",
+     "zh": "請給"
+    },
+    {
+     "th": "น้ำ",
+     "rom": "náam",
+     "zh": "水"
+    },
+    {
+     "th": "หนึ่ง",
+     "rom": "nùeng",
+     "zh": "一"
+    },
+    {
+     "th": "ขวด",
+     "rom": "khùat",
+     "zh": "瓶"
+    }
+   ]
+  },
+  {
+   "id": "e-0043",
+   "prompt_zh": "電話在袋裡面。",
+   "answer_th": "โทรศัพท์อยู่ในกระเป๋าค่ะ",
+   "answer_rom": "thoo-rá-sàp yùu nai grà-bpǎo khâ",
+   "answer_th_m": "โทรศัพท์อยู่ในกระเป๋าครับ",
+   "answer_rom_m": "thoo-rá-sàp yùu nai grà-bpǎo khráp",
+   "answer_zh": "電話在袋裡面。",
+   "explain_zh": "ใน＝在裡面。",
+   "tags": [
+    "preposition"
+   ],
+   "lesson": 4,
+   "scenario_cat": "life",
+   "words": [
+    {
+     "th": "โทรศัพท์",
+     "rom": "thoo-rá-sàp",
+     "zh": "電話"
+    },
+    {
+     "th": "อยู่",
+     "rom": "yùu",
+     "zh": "位於"
+    },
+    {
+     "th": "ใน",
+     "rom": "nai",
+     "zh": "在裡面"
+    },
+    {
+     "th": "กระเป๋า",
+     "rom": "grà-bpǎo",
+     "zh": "袋"
+    }
+   ]
+  },
+  {
+   "id": "e-0044",
+   "prompt_zh": "跟朋友去。",
+   "answer_th": "ไปกับเพื่อนค่ะ",
+   "answer_rom": "bpai gàp phûuean khâ",
+   "answer_th_m": "ไปกับเพื่อนครับ",
+   "answer_rom_m": "bpai gàp phûuean khráp",
+   "answer_zh": "跟朋友去。",
+   "explain_zh": "กับ＝跟。",
+   "tags": [
+    "preposition"
+   ],
+   "lesson": 4,
+   "scenario_cat": "social",
+   "words": [
+    {
+     "th": "ไป",
+     "rom": "bpai",
+     "zh": "去"
+    },
+    {
+     "th": "กับ",
+     "rom": "gàp",
+     "zh": "跟"
+    },
+    {
+     "th": "เพื่อน",
+     "rom": "phûuean",
+     "zh": "朋友"
+    }
+   ]
+  },
+  {
+   "id": "e-0045",
+   "prompt_zh": "睡覺之前喝水。",
+   "answer_th": "ก่อนนอนดื่มน้ำค่ะ",
+   "answer_rom": "gòon noon dùuem náam khâ",
+   "answer_th_m": "ก่อนนอนดื่มน้ำครับ",
+   "answer_rom_m": "gòon noon dùuem náam khráp",
+   "answer_zh": "睡覺之前喝水。",
+   "explain_zh": "ก่อน放前面是之前。",
+   "tags": [
+    "time"
+   ],
+   "lesson": 4,
+   "scenario_cat": "life",
+   "words": [
+    {
+     "th": "ก่อน",
+     "rom": "gòon",
+     "zh": "之前"
+    },
+    {
+     "th": "นอน",
+     "rom": "noon",
+     "zh": "睡覺"
+    },
+    {
+     "th": "ดื่ม",
+     "rom": "dùuem",
+     "zh": "喝"
+    },
+    {
+     "th": "น้ำ",
+     "rom": "náam",
+     "zh": "水"
+    }
+   ]
+  },
+  {
+   "id": "e-0046",
+   "prompt_zh": "每天喝咖啡。",
+   "answer_th": "ทุกวันดื่มกาแฟค่ะ",
+   "answer_rom": "thúk wan dùuem gaa-faae khâ",
+   "answer_th_m": "ทุกวันดื่มกาแฟครับ",
+   "answer_rom_m": "thúk wan dùuem gaa-faae khráp",
+   "answer_zh": "每天喝咖啡。",
+   "explain_zh": "ทุกวัน＝每天。",
+   "tags": [
+    "quantity",
+    "time"
+   ],
+   "lesson": 4,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "ทุกวัน",
+     "rom": "thúk wan",
+     "zh": "每天"
+    },
+    {
+     "th": "ดื่ม",
+     "rom": "dùuem",
+     "zh": "喝"
+    },
+    {
+     "th": "กาแฟ",
+     "rom": "gaa-faae",
+     "zh": "咖啡"
+    }
+   ]
+  },
+  {
+   "id": "e-0047",
+   "prompt_zh": "在這裡下車。",
+   "answer_th": "ลงรถตรงนี้ค่ะ",
+   "answer_rom": "long rót dtrong-níi khâ",
+   "answer_th_m": "ลงรถตรงนี้ครับ",
+   "answer_rom_m": "long rót dtrong-níi khráp",
+   "answer_zh": "在這裡下車。",
+   "explain_zh": "ลงรถ＝下車。",
+   "tags": [
+    "direction"
+   ],
+   "lesson": 5,
+   "scenario_cat": "transport",
+   "words": [
+    {
+     "th": "ลง",
+     "rom": "long",
+     "zh": "下"
+    },
+    {
+     "th": "รถ",
+     "rom": "rót",
+     "zh": "車"
+    },
+    {
+     "th": "ตรงนี้",
+     "rom": "dtrong-níi",
+     "zh": "這裡"
+    }
+   ]
+  },
+  {
+   "id": "e-0048",
+   "prompt_zh": "把電話拿出來。",
+   "answer_th": "เอาโทรศัพท์ออกมาค่ะ",
+   "answer_rom": "ao thoo-rá-sàp òok maa khâ",
+   "answer_th_m": "เอาโทรศัพท์ออกมาครับ",
+   "answer_rom_m": "ao thoo-rá-sàp òok maa khráp",
+   "answer_zh": "把電話拿出來。",
+   "explain_zh": "ออกมา＝出來。",
+   "tags": [
+    "direction"
+   ],
+   "lesson": 5,
+   "scenario_cat": "life",
+   "words": [
+    {
+     "th": "เอา",
+     "rom": "ao",
+     "zh": "拿"
+    },
+    {
+     "th": "โทรศัพท์",
+     "rom": "thoo-rá-sàp",
+     "zh": "電話"
+    },
+    {
+     "th": "ออกมา",
+     "rom": "òok maa",
+     "zh": "出來"
+    }
+   ]
+  },
+  {
+   "id": "e-0049",
+   "prompt_zh": "試下吃。",
+   "answer_th": "ลองกินดูค่ะ",
+   "answer_rom": "loong gin duu khâ",
+   "answer_th_m": "ลองกินดูครับ",
+   "answer_rom_m": "loong gin duu khráp",
+   "answer_zh": "試下吃。",
+   "explain_zh": "ลอง＋動詞＋ดู。",
+   "tags": [
+    "modal"
+   ],
+   "lesson": 5,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "ลอง",
+     "rom": "loong",
+     "zh": "試"
+    },
+    {
+     "th": "กิน",
+     "rom": "gin",
+     "zh": "吃"
+    },
+    {
+     "th": "ดู",
+     "rom": "duu",
+     "zh": "看（試下）"
+    }
+   ]
+  },
+  {
+   "id": "e-0050",
+   "prompt_zh": "你應該早睡。",
+   "answer_th": "คุณควรนอนเร็วค่ะ",
+   "answer_rom": "khun khuuan noon reo khâ",
+   "answer_th_m": "คุณควรนอนเร็วครับ",
+   "answer_rom_m": "khun khuuan noon reo khráp",
+   "answer_zh": "你應該早睡。",
+   "explain_zh": "ควร＝應該。",
+   "tags": [
+    "modal"
+   ],
+   "lesson": 5,
+   "scenario_cat": "health",
+   "words": [
+    {
+     "th": "คุณ",
+     "rom": "khun",
+     "zh": "你"
+    },
+    {
+     "th": "ควร",
+     "rom": "khuuan",
+     "zh": "應該"
+    },
+    {
+     "th": "นอน",
+     "rom": "noon",
+     "zh": "睡覺"
+    },
+    {
+     "th": "เร็ว",
+     "rom": "reo",
+     "zh": "早"
+    }
+   ]
+  },
+  {
+   "id": "e-0051",
+   "prompt_zh": "明天可能會下雨。",
+   "answer_th": "พรุ่งนี้อาจจะฝนตกค่ะ",
+   "answer_rom": "phrûng-níi àat-jà fǒn dtòk khâ",
+   "answer_th_m": "พรุ่งนี้อาจจะฝนตกครับ",
+   "answer_rom_m": "phrûng-níi àat-jà fǒn dtòk khráp",
+   "answer_zh": "明天可能會下雨。",
+   "explain_zh": "อาจจะ＝可能。",
+   "tags": [
+    "modal"
+   ],
+   "lesson": 5,
+   "scenario_cat": "social",
+   "words": [
+    {
+     "th": "พรุ่งนี้",
+     "rom": "phrûng-níi",
+     "zh": "明天"
+    },
+    {
+     "th": "อาจจะ",
+     "rom": "àat-jà",
+     "zh": "可能"
+    },
+    {
+     "th": "ฝนตก",
+     "rom": "fǒn dtòk",
+     "zh": "下雨"
+    }
+   ]
+  },
+  {
+   "id": "e-0052",
+   "prompt_zh": "學泰文為了跟朋友聊天。",
+   "answer_th": "เรียนภาษาไทยเพื่อคุยกับเพื่อนค่ะ",
+   "answer_rom": "riian phaa-sǎa thai phûuea khui gàp phûuean khâ",
+   "answer_th_m": "เรียนภาษาไทยเพื่อคุยกับเพื่อนครับ",
+   "answer_rom_m": "riian phaa-sǎa thai phûuea khui gàp phûuean khráp",
+   "answer_zh": "學泰文為了跟朋友聊天。",
+   "explain_zh": "เพื่อ後面接目的。",
+   "tags": [
+    "purpose"
+   ],
+   "lesson": 6,
+   "scenario_cat": "social",
+   "words": [
+    {
+     "th": "เรียน",
+     "rom": "riian",
+     "zh": "學"
+    },
+    {
+     "th": "ภาษาไทย",
+     "rom": "phaa-sǎa thai",
+     "zh": "泰文"
+    },
+    {
+     "th": "เพื่อ",
+     "rom": "phûuea",
+     "zh": "為了"
+    },
+    {
+     "th": "คุย",
+     "rom": "khui",
+     "zh": "聊天"
+    },
+    {
+     "th": "กับ",
+     "rom": "gàp",
+     "zh": "跟"
+    },
+    {
+     "th": "เพื่อน",
+     "rom": "phûuean",
+     "zh": "朋友"
+    }
+   ]
+  },
+  {
+   "id": "e-0053",
+   "prompt_zh": "這份禮物是給你的。",
+   "answer_th": "ของขวัญนี้สำหรับคุณค่ะ",
+   "answer_rom": "khǒong-khwǎn níi sǎm-ràp khun khâ",
+   "answer_th_m": "ของขวัญนี้สำหรับคุณครับ",
+   "answer_rom_m": "khǒong-khwǎn níi sǎm-ràp khun khráp",
+   "answer_zh": "這份禮物是給你的。",
+   "explain_zh": "สำหรับ＝給。",
+   "tags": [
+    "purpose"
+   ],
+   "lesson": 6,
+   "scenario_cat": "social",
+   "words": [
+    {
+     "th": "ของขวัญ",
+     "rom": "khǒong-khwǎn",
+     "zh": "禮物"
+    },
+    {
+     "th": "นี้",
+     "rom": "níi",
+     "zh": "這"
+    },
+    {
+     "th": "สำหรับ",
+     "rom": "sǎm-ràp",
+     "zh": "給"
+    },
+    {
+     "th": "คุณ",
+     "rom": "khun",
+     "zh": "你"
+    }
+   ]
+  },
+  {
+   "id": "e-0054",
+   "prompt_zh": "有些店很早關門。",
+   "answer_th": "บางร้านปิดเร็วค่ะ",
+   "answer_rom": "baang ráan bpìt reo khâ",
+   "answer_th_m": "บางร้านปิดเร็วครับ",
+   "answer_rom_m": "baang ráan bpìt reo khráp",
+   "answer_zh": "有些店很早關門。",
+   "explain_zh": "บาง＝有些。",
+   "tags": [
+    "quantity"
+   ],
+   "lesson": 6,
+   "scenario_cat": "life",
+   "words": [
+    {
+     "th": "บางร้าน",
+     "rom": "baang ráan",
+     "zh": "有些店"
+    },
+    {
+     "th": "ปิด",
+     "rom": "bpìt",
+     "zh": "關門"
+    },
+    {
+     "th": "เร็ว",
+     "rom": "reo",
+     "zh": "早"
+    }
+   ]
+  },
+  {
+   "id": "e-0055",
+   "prompt_zh": "今天有很多人。",
+   "answer_th": "วันนี้คนหลายคนค่ะ",
+   "answer_rom": "wan-níi khon lǎai khon khâ",
+   "answer_th_m": "วันนี้คนหลายคนครับ",
+   "answer_rom_m": "wan-níi khon lǎai khon khráp",
+   "answer_zh": "今天有很多人。",
+   "explain_zh": "หลาย後面加量詞。",
+   "tags": [
+    "quantity",
+    "classifier"
+   ],
+   "lesson": 6,
+   "scenario_cat": "sightseeing",
+   "words": [
+    {
+     "th": "วันนี้",
+     "rom": "wan-níi",
+     "zh": "今天"
+    },
+    {
+     "th": "คน",
+     "rom": "khon",
+     "zh": "人"
+    },
+    {
+     "th": "หลาย",
+     "rom": "lǎai",
+     "zh": "很多"
+    },
+    {
+     "th": "คน",
+     "rom": "khon",
+     "zh": "人（量詞）"
+    }
+   ]
+  },
+  {
+   "id": "e-0056",
+   "prompt_zh": "這不是他的東西。",
+   "answer_th": "นี่ไม่ใช่ของเขาค่ะ",
+   "answer_rom": "nîi mâi-châi khǒong khǎo khâ",
+   "answer_th_m": "นี่ไม่ใช่ของเขาครับ",
+   "answer_rom_m": "nîi mâi-châi khǒong khǎo khráp",
+   "answer_zh": "這不是他的東西。",
+   "explain_zh": "ไม่ใช่否定身份。",
+   "tags": [
+    "negation",
+    "copula"
+   ],
+   "lesson": 7,
+   "scenario_cat": "life",
+   "words": [
+    {
+     "th": "นี่",
+     "rom": "nîi",
+     "zh": "這"
+    },
+    {
+     "th": "ไม่ใช่",
+     "rom": "mâi-châi",
+     "zh": "不是"
+    },
+    {
+     "th": "ของ",
+     "rom": "khǒong",
+     "zh": "的東西"
+    },
+    {
+     "th": "เขา",
+     "rom": "khǎo",
+     "zh": "他"
+    }
+   ]
+  },
+  {
+   "id": "e-0057",
+   "prompt_zh": "他得到一份新工作。",
+   "answer_th": "เขาได้งานใหม่ค่ะ",
+   "answer_rom": "khǎo dâi ngaan mài khâ",
+   "answer_th_m": "เขาได้งานใหม่ครับ",
+   "answer_rom_m": "khǎo dâi ngaan mài khráp",
+   "answer_zh": "他得到一份新工作。",
+   "explain_zh": "ได้＋名詞＝得到。",
+   "tags": [
+    "dai"
+   ],
+   "lesson": 7,
+   "scenario_cat": "social",
+   "words": [
+    {
+     "th": "เขา",
+     "rom": "khǎo",
+     "zh": "他"
+    },
+    {
+     "th": "ได้",
+     "rom": "dâi",
+     "zh": "得到"
+    },
+    {
+     "th": "งาน",
+     "rom": "ngaan",
+     "zh": "工作"
+    },
+    {
+     "th": "ใหม่",
+     "rom": "mài",
+     "zh": "新"
+    }
+   ]
+  },
+  {
+   "id": "e-0058",
+   "prompt_zh": "店從早上開到傍晚。",
+   "answer_th": "ร้านเปิดตั้งแต่เช้าจนเย็นค่ะ",
+   "answer_rom": "ráan bpòet dtâng-dtàae cháao jon yen khâ",
+   "answer_th_m": "ร้านเปิดตั้งแต่เช้าจนเย็นครับ",
+   "answer_rom_m": "ráan bpòet dtâng-dtàae cháao jon yen khráp",
+   "answer_zh": "店從早上開到傍晚。",
+   "explain_zh": "ตั้งแต่…จน…＝從…到…。",
+   "tags": [
+    "time"
+   ],
+   "lesson": 7,
+   "scenario_cat": "life",
+   "words": [
+    {
+     "th": "ร้าน",
+     "rom": "ráan",
+     "zh": "店"
+    },
+    {
+     "th": "เปิด",
+     "rom": "bpòet",
+     "zh": "開"
+    },
+    {
+     "th": "ตั้งแต่",
+     "rom": "dtâng-dtàae",
+     "zh": "從"
+    },
+    {
+     "th": "เช้า",
+     "rom": "cháao",
+     "zh": "早上"
+    },
+    {
+     "th": "จน",
+     "rom": "jon",
+     "zh": "直到"
+    },
+    {
+     "th": "เย็น",
+     "rom": "yen",
+     "zh": "傍晚"
+    }
+   ]
+  },
+  {
+   "id": "e-0059",
+   "prompt_zh": "每一杯多少錢？",
+   "answer_th": "แต่ละแก้วราคาเท่าไหร่คะ",
+   "answer_rom": "dtàae-lá gâaew raa-khaa thâo-rài khá",
+   "answer_th_m": "แต่ละแก้วราคาเท่าไหร่ครับ",
+   "answer_rom_m": "dtàae-lá gâaew raa-khaa thâo-rài khráp",
+   "answer_zh": "每一杯多少錢？",
+   "explain_zh": "แต่ละ＝每一個。",
+   "tags": [
+    "quantity",
+    "question"
+   ],
+   "lesson": 7,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "แต่ละ",
+     "rom": "dtàae-lá",
+     "zh": "每一個"
+    },
+    {
+     "th": "แก้ว",
+     "rom": "gâaew",
+     "zh": "杯"
+    },
+    {
+     "th": "ราคา",
+     "rom": "raa-khaa",
+     "zh": "價錢"
+    },
+    {
+     "th": "เท่าไหร่",
+     "rom": "thâo-rài",
+     "zh": "多少"
+    }
+   ]
+  },
+  {
+   "id": "e-0060",
+   "prompt_zh": "這家店應該好吃。",
+   "answer_th": "ร้านนี้น่าจะอร่อยค่ะ",
+   "answer_rom": "ráan níi nâa-jà à-ròi khâ",
+   "answer_th_m": "ร้านนี้น่าจะอร่อยครับ",
+   "answer_rom_m": "ráan níi nâa-jà à-ròi khráp",
+   "answer_zh": "這家店應該好吃。",
+   "explain_zh": "น่าจะ＝應該是。",
+   "tags": [
+    "modal",
+    "degree"
+   ],
+   "lesson": 7,
+   "scenario_cat": "food",
+   "words": [
+    {
+     "th": "ร้านนี้",
+     "rom": "ráan níi",
+     "zh": "這家店"
+    },
+    {
+     "th": "น่าจะ",
+     "rom": "nâa-jà",
+     "zh": "應該是"
+    },
+    {
+     "th": "อร่อย",
+     "rom": "à-ròi",
+     "zh": "好吃"
+    }
+   ]
   }
+ ],
+ "grammar_tags": [
+  "copula",
+  "dai",
+  "negation",
+  "question",
+  "degree",
+  "classifier",
+  "preposition",
+  "time",
+  "direction",
+  "modal",
+  "purpose",
+  "quantity",
+  "basic",
+  "request",
+  "comparison"
  ]
 }
