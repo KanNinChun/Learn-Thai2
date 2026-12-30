@@ -460,8 +460,45 @@ for (const gr of (G.function_words && G.function_words.groups) || []) {
     }
   }
 }
+/* 女聲疑問句尾音係คะ（khá）唔係ค่ะ（khâ）：中文以？結尾而泰文以ค่ะ結尾即報錯 */
+(function () {
+  const walkQ = (o) => {
+    if (Array.isArray(o)) { o.forEach(walkQ); return; }
+    if (!o || typeof o !== "object") return;
+    const zh = o.zh || o.answer_zh || "";
+    for (const k of ["th", "answer_th"]) {
+      if (typeof o[k] === "string" && zh.endsWith("？") && o[k].endsWith("ค่ะ")) {
+        bad("文法疑問句女聲尾音應該係คะ唔係ค่ะ：「" + o[k] + "」");
+      }
+    }
+    Object.values(o).forEach(walkQ);
+  };
+  walkQ(G);
+})();
+const GRAMMAR_TAGS = new Set(Array.isArray(G.grammar_tags) ? G.grammar_tags : []);
+if (!GRAMMAR_TAGS.size) bad("grammar.json：冇 grammar_tags 受控標籤表");
+const SCEN_IDS = new Set((S.scenarios || []).map((sc) => sc.id));
+const SCEN_CATS = new Set((S.scenario_groups || []).map((g) => g.id));
+const secTitles = new Set();
 for (const sec of G.sections) {
   regSlugId(sec.id, "文法章節 " + sec.title_zh);
+  for (const k of ["title_zh", "pattern_zh", "rule_zh", "vs_chinese_zh", "note_zh"]) {
+    if (!isStr(sec[k])) bad("文法章節 " + (sec.id || "?") + "：缺 " + k);
+  }
+  if (secTitles.has(sec.title_zh)) bad("文法章節標題重複：" + sec.title_zh);
+  secTitles.add(sec.title_zh);
+  if (!Array.isArray(sec.examples) || sec.examples.length < 4) bad("文法 " + sec.title_zh + "：例句少過 4 條");
+  for (const sid of sec.scenarios || []) {
+    if (!SCEN_IDS.has(sid)) bad("文法 " + sec.title_zh + "：情景參照不存在「" + sid + "」");
+  }
+  for (const m of sec.mistakes || []) {
+    if (!isStr(m.wrong_th) || !isStr(m.wrong_rom) || !isStr(m.why_zh) || !m.right) bad("文法 " + sec.title_zh + "：錯例缺欄位");
+    else {
+      if (m.wrong_th === m.right.th) bad("文法 " + sec.title_zh + "：錯例同正句一樣");
+      checkGender(m.right, "文法 " + sec.title_zh + " 錯例正句", true);
+      checkCards(m.right.breakdown, m.right.th, m.right.th_m, "文法 " + sec.title_zh + " 錯例正句");
+    }
+  }
   const seenEx = new Set();
   for (const ex of sec.examples || []) {
     if (seenEx.has(ex.th)) bad("文法 " + sec.title_zh + "：例句重複「" + ex.th + "」，同一節唔好出兩次同一句");
@@ -480,6 +517,10 @@ for (const ex of G.exercises || []) {
   checkGender({ th: ex.answer_th, rom: ex.answer_rom, th_m: ex.answer_th_m, rom_m: ex.answer_rom_m },
     "造句練習 " + ex.id + " 答案", true);
   checkCards(ex.words, ex.answer_th, ex.answer_th_m, "造句練習 " + ex.id, { noResidue: true });
+  if (!Array.isArray(ex.tags) || !ex.tags.length) bad("造句練習 " + ex.id + "：冇 tags 標籤");
+  for (const t of ex.tags || []) if (!GRAMMAR_TAGS.has(t)) bad("造句練習 " + ex.id + "：tag「" + t + "」唔喺受控表");
+  if (!(ex.lesson >= 1 && ex.lesson <= 7)) bad("造句練習 " + ex.id + "：lesson 要 1-7");
+  if (!SCEN_CATS.has(ex.scenario_cat)) bad("造句練習 " + ex.id + "：scenario_cat 唔係已知情景組");
 }
 
 /* ---------- extras.json ---------- */
