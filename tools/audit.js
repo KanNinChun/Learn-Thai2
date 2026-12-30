@@ -29,7 +29,8 @@ const path = require("path");
 const vm = require("vm");
 const zlib = require("zlib");
 const { execFileSync } = require("child_process");
-const { parseIndexScripts, parsePrecache, reconcileAssets } = require("./audit-lib.js");
+const { parseIndexScripts, parsePrecache, reconcileAssets, PERF_BUDGET,
+  checkPerfBudget, findLayoutAnimations, findDuplicateGlobals } = require("./audit-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -355,44 +356,38 @@ function audit() {
   const scatteredMs = (allJs.match(/\bms:\s*\d+/g) || []).length;
   if (scatteredMs) problems.push("散寫 toast 秒數 " + scatteredMs +
     " 處，應該用 TOAST_MS 常數");
+  /* 全域函數重名（拆檔搬檔後載蓋先載）＋版面動畫零容忍：
+     兩樣都係 hard fail，純函數喺 audit-lib 有 negative test */
+  const dupGlobals = findDuplicateGlobals(jsFiles.map((f) => ({
+    file: f, src: fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8") })));
+  if (dupGlobals.length) problems.push("全域函數重名：" + dupGlobals.join("、"));
+  findLayoutAnimations(cssSrc).forEach((x) => problems.push("版面動畫：" + x));
 
   /* 7. 檔案大細＋效能預算（量度唔估；超標出警告唔即刻 fail，
         俾人手決定係內容增長定係失控。INP/CLS 要真機量，
         呢度量唔到，報告未實測會寫明。） */
-  const warnings = [];
   const sizes = ["data", "vocab", "scenarios", "grammar", "extras", "meta",
     "registry", "bd-alias"].map((name) => {
     const kb = Math.round(fs.statSync(path.join(DATA_DIR, name + ".json")).size / 1024);
     return name + " " + kb + "KB";
   }).join("、");
-  const PERF_BUDGET = {
-    firstScreenGzipKB: 260,   /* index+css+全部 JS，gzip 後 */
-    metaKB: 40,               /* 首屏唯一資料檔，要保持細 */
-    dataMB: 4.2, vocabMB: 3.2, scenariosMB: 2.6,
-    singleJsKB: 80, cssKB: 60
-  };
-  const firstScreen = ["index.html", "assets/style.css"]
-    .concat(jsFiles.map((f) => "assets/js/" + f))
-    .map((p) => fs.readFileSync(path.join(ROOT, p))).reduce((a, b) => Buffer.concat([a, b]));
-  const firstGzipKB = Math.round(zlib.gzipSync(firstScreen).length / 1024);
-  if (firstGzipKB > PERF_BUDGET.firstScreenGzipKB) {
-    warnings.push("首屏 gzip " + firstGzipKB + "KB 超預算 " + PERF_BUDGET.firstScreenGzipKB + "KB");
-  }
   const sizeOf = (p) => fs.statSync(path.join(ROOT, p)).size;
-  if (sizeOf("assets/data/meta.json") / 1024 > PERF_BUDGET.metaKB) {
-    warnings.push("meta.json 超預算 " + PERF_BUDGET.metaKB + "KB，首屏會慢");
-  }
-  [["data", PERF_BUDGET.dataMB], ["vocab", PERF_BUDGET.vocabMB],
-   ["scenarios", PERF_BUDGET.scenariosMB]].forEach(([name, mb]) => {
-    const actual = sizeOf("assets/data/" + name + ".json") / 1048576;
-    if (actual > mb) warnings.push(name + ".json " + actual.toFixed(2) + "MB 超預算 " + mb + "MB");
-  });
-  jsFiles.forEach((f) => {
-    const kb = sizeOf("assets/js/" + f) / 1024;
-    if (kb > PERF_BUDGET.singleJsKB) warnings.push(f + " " + Math.round(kb) + "KB 超單檔預算 " + PERF_BUDGET.singleJsKB + "KB，考慮拆檔");
-  });
-  if (sizeOf("assets/style.css") / 1024 > PERF_BUDGET.cssKB) {
-    warnings.push("style.css 超預算 " + PERF_BUDGET.cssKB + "KB");
+  const gzipKB = (rel) => zlib.gzipSync(fs.readFileSync(path.join(ROOT, rel))).length / 1024;
+  const firstFiles = ["index.html", "assets/style.css"]
+    .concat(jsFiles.map((f) => "assets/js/" + f));
+  const firstGzipKB = firstFiles.reduce((n, rel) => n + gzipKB(rel), 0);
+  const singleJs = jsFiles.map((f) => ({ file: f, kb: gzipKB("assets/js/" + f) }));
+  const maxJs = singleJs.reduce((a, b) => (b.kb > a.kb ? b : a), singleJs[0]);
+  const packs = DATA_FILES.map((name) => ({
+    file: name + ".json", kb: gzipKB("assets/data/" + name + ".json") }));
+  const precacheGzipKB = precache.reduce((n, rel) =>
+    n + gzipKB(rel === "./" ? "index.html" : rel), 0);
+  const warnings = checkPerfBudget({
+    firstScreenGzipKB: firstGzipKB, singleJs: singleJs,
+    cssGzipKB: gzipKB("assets/style.css"), packs: packs,
+    precacheGzipKB: precacheGzipKB });
+  if (sizeOf("assets/data/meta.json") / 1024 > 40) {
+    warnings.push("meta.json 超 40KB，首屏會慢");
   }
 
   /* 8. 無障礙自動掃（唔加依賴）：lang/viewport、img alt、
@@ -468,8 +463,14 @@ function audit() {
     "、資料檔 " + diskData.length + " 份預載齊、manifest icon 齊、" +
     "冇 analytics/push、tap highlight 熄、scrollbar 單色、" +
     "確認取消掣標記 " + cancelCount + " 處、分類 bar scrollLeft 保存邏輯存在。");
-  lines.push("- Code quality：函數 " + fnNames.length + " 個、死函數 " + deadFns.length + " 個、散寫 toast 秒數 " + scatteredMs + " 處。");
-  lines.push("- 檔案大細：" + sizes + "；首屏 gzip " + firstGzipKB + "KB（預算 " + PERF_BUDGET.firstScreenGzipKB + "KB）。");
+  lines.push("- Code quality：函數 " + fnNames.length + " 個、死函數 " + deadFns.length + " 個、全域重名 " + dupGlobals.length + " 個、散寫 toast 秒數 " + scatteredMs + " 處。");
+  lines.push("- 檔案大細：" + sizes + "；效能預算（gzip 逐檔計）：首屏 " +
+    Math.round(firstGzipKB) + "/" + PERF_BUDGET.firstScreenGzipKB + "KB、最大單 JS " +
+    maxJs.file + " " + Math.round(maxJs.kb) + "/" + PERF_BUDGET.singleJsGzipKB +
+    "KB、CSS " + Math.round(gzipKB("assets/style.css")) + "/" + PERF_BUDGET.cssGzipKB +
+    "KB、入頁 pack " + packs.map((x) => x.file.replace(".json", "") + " " + Math.round(x.kb)).join("/") +
+    "（每份 ≤" + PERF_BUDGET.packGzipKB + "KB）、SW 預載 " + Math.round(precacheGzipKB) +
+    "/" + PERF_BUDGET.precacheGzipKB + "KB；版面動畫 0（零容忍守衛）。");
   lines.push("- 無障礙自動掃：lang/viewport、img alt、focus-visible、reduced-motion、對比度 " + contrastChecked + " 對（淺/深色，WCAG AA >= 4.5:1）。");
   if (warnings.length) lines.push("- 效能預算警告：" + warnings.join("；") + "。");
   lines.push("");

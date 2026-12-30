@@ -400,7 +400,7 @@ function exProgressHtml() {
     "</span></div>" +
     resetButtonsHtml(armed, "data-ex-reset-progress", "data-ex-reset-cancel", "造句練習") + "</div>" +
     '<div class="exbar' + (roundDone ? " full" : "") + '" role="progressbar" aria-label="本輪練習進度" aria-valuemin="0" aria-valuemax="' +
-    GAME_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="width:' + roundPct + '%"></span></div>' +
+    GAME_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="' + exbarStyle(roundPct) + '"></span></div>' +
     '<div class="exprogress-total">累計已做 ' + st.done + " 題・答啱 " + st.correct + " 題" +
     (st.done ? "（" + pct + "%）" : "") +
     "・練過 " + seenCount + " / " + (exercisePool || []).length + " 題</div></div>";

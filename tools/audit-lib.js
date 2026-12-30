@@ -70,4 +70,84 @@ function reconcileAssets(indexScripts, precache, diskJs, diskData) {
   return problems;
 }
 
-module.exports = { parseIndexScripts, parsePrecache, reconcileAssets };
+/* 效能預算（全部 gzip KB，逐檔 gzip 後加總，唔用合併 gzip
+   扮細——瀏覽器係逐個檔案下載）。超標出警告唔 fail：內容
+   增長定失控要人手判斷；版面動畫就零容忍（見下面）。 */
+const PERF_BUDGET = {
+  firstScreenGzipKB: 250, /* index+css+全部 JS */
+  singleJsGzipKB: 25,     /* 任何一份 JS */
+  cssGzipKB: 20,
+  packGzipKB: 300,        /* 入頁先載嘅每份資料 pack */
+  precacheGzipKB: 1638    /* SW 預載全部（1.6MB） */
+};
+function checkPerfBudget(m) {
+  const warnings = [];
+  const over = (label, kb, budget) => {
+    if (kb > budget) warnings.push(label + " gzip " + Math.round(kb) +
+      "KB 超預算 " + budget + "KB");
+  };
+  over("首屏", m.firstScreenGzipKB, PERF_BUDGET.firstScreenGzipKB);
+  (m.singleJs || []).forEach((x) => over(x.file, x.kb, PERF_BUDGET.singleJsGzipKB));
+  over("style.css", m.cssGzipKB, PERF_BUDGET.cssGzipKB);
+  (m.packs || []).forEach((x) => over(x.file + "（入頁 pack）", x.kb, PERF_BUDGET.packGzipKB));
+  over("SW 預載", m.precacheGzipKB, PERF_BUDGET.precacheGzipKB);
+  return warnings;
+}
+
+/* 版面動畫零容忍：transition／@keyframes 唔准郁 width/height
+   （同 min/max 變體、margin/padding/top/left 等觸發 reflow
+   嘅屬性），動畫淨准 transform/opacity（visibility 延遲
+   切換、background/color 呢啲 paint-only 照舊）。回傳違例
+   描述陣列，空陣列先合格。 */
+const LAYOUT_PROPS = ["width", "height", "min-width", "max-width",
+  "min-height", "max-height", "margin", "margin-top", "margin-bottom",
+  "margin-left", "margin-right", "padding", "padding-top",
+  "padding-bottom", "padding-left", "padding-right", "top", "left",
+  "right", "bottom", "flex-basis"];
+function findLayoutAnimations(css) {
+  const src = String(css).replace(/\/\*[\s\S]*?\*\//g, "");
+  const bad = [];
+  const propRe = new RegExp("(?:^|[\\s,])(" + LAYOUT_PROPS.join("|") + ")(?=[\\s,;]|$)");
+  /* transition / transition-property 宣告入面出現版面屬性 */
+  Array.from(src.matchAll(/transition(?:-property)?\s*:\s*([^;}]+)/g)).forEach((m) => {
+    const hit = propRe.exec(" " + m[1].trim());
+    if (hit) bad.push("transition 郁版面屬性 " + hit[1] + "：" + m[1].trim().slice(0, 60));
+    if (/^\s*all\b/.test(m[1]) || /,\s*all\b/.test(m[1]))
+      bad.push("transition: all 會連版面屬性一齊郁：" + m[1].trim().slice(0, 60));
+  });
+  /* @keyframes 入面宣告版面屬性（括號配對抽 body，
+     一行寫法同多行寫法都捉） */
+  Array.from(src.matchAll(/@keyframes\s+([\w-]+)\s*\{/g)).forEach((m) => {
+    let depth = 1, i = m.index + m[0].length;
+    const start = i;
+    while (i < src.length && depth > 0) {
+      if (src[i] === "{") depth += 1;
+      else if (src[i] === "}") depth -= 1;
+      i += 1;
+    }
+    const body = src.slice(start, i - 1);
+    LAYOUT_PROPS.forEach((prop) => {
+      if (new RegExp("(?:^|[;{\\s])" + prop + "\\s*:").test(body))
+        bad.push("@keyframes " + m[1] + " 郁版面屬性 " + prop);
+    });
+  });
+  return bad;
+}
+
+/* 全域函數重名：classic script 共用全域，兩份檔定義同名
+   function 後載嗰份靜靜蓋走先載嗰份，拆檔搬檔最易中。
+   入參係 [{file, src}]，淨認行首 function 宣告。 */
+function findDuplicateGlobals(files) {
+  const seen = new Map(), dups = [];
+  (files || []).forEach(({ file, src }) => {
+    Array.from(String(src).matchAll(/^function\s+([A-Za-z_$][\w$]*)\s*\(/gm))
+      .forEach((m) => {
+        if (seen.has(m[1])) dups.push(m[1] + "（" + seen.get(m[1]) + "＋" + file + "）");
+        else seen.set(m[1], file);
+      });
+  });
+  return dups;
+}
+
+module.exports = { parseIndexScripts, parsePrecache, reconcileAssets,
+  PERF_BUDGET, checkPerfBudget, findLayoutAnimations, findDuplicateGlobals };

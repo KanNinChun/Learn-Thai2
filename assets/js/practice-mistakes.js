@@ -315,7 +315,7 @@ function mbRenderReview() {
     '<span class="exround">到期溫習 <b>' + mbReview.done + " / " + mbReview.total + "</b> 題</span>" +
     '<span class="exround-sub">' + (mbReview.cur ? "答啱升級，答錯聽日再溫" : "★ 今次到期溫習做晒！") + "</span></div></div>" +
     '<div class="exbar' + (mbReview.cur ? "" : " full") + '" role="progressbar" aria-label="到期溫習進度" aria-valuemin="0" aria-valuemax="' +
-    mbReview.total + '" aria-valuenow="' + mbReview.done + '"><span style="width:' + pct + '%"></span></div>' +
+    mbReview.total + '" aria-valuenow="' + mbReview.done + '"><span style="' + exbarStyle(pct) + '"></span></div>' +
     '<div class="exprogress-total">' + esc(capLine) +
     "。錯題本到期 " + c.due + " 項・詞彙溫習池 " + sc.total + " 隻詞（到期 " + sc.due +
     "・未到期 " + sc.upcoming + "・已畢業 " + sc.grad + "）" +

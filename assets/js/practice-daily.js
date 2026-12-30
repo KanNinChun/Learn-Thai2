@@ -349,7 +349,7 @@ function dailyProgressHtml(st) {
     "</div>" +
     '<div class="exbar' + (st.phase === "done" ? " full" : "") +
     '" role="progressbar" aria-label="今日挑戰進度" aria-valuemin="0" aria-valuemax="' + GAME_ROUND_SIZE + '" aria-valuenow="' +
-    doneN + '"><span style="width:' + pct + '%"></span></div>' +
+    doneN + '"><span style="' + exbarStyle(pct) + '"></span></div>' +
     '<div class="exprogress-total">連續完成 ' + s.streak + " 日" +
     (s.best ? "・最長連續 " + s.best + " 日" : "") +
     "・累計已做 " + g.done + " 題・答啱 " + g.correct + " 題" +

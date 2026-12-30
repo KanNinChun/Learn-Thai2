@@ -211,7 +211,7 @@ function orderProgressHtml(st) {
     '<span class="exround-sub">' + (st.phase === "done" ? "★ 點完啦！" : "跟住店員問題一步步揀") + "</span></div>" +
     resetButtonsHtml(!!st.confirmReset, "data-order-reset", "data-order-reset-cancel", "點餐模擬") + "</div>" +
     '<div class="exbar' + (st.phase === "done" ? " full" : "") + '" role="progressbar" aria-label="點餐進度" aria-valuemin="0" aria-valuemax="' +
-    total + '" aria-valuenow="' + doneSteps + '"><span style="width:' + pct + '%"></span></div>' +
+    total + '" aria-valuenow="' + doneSteps + '"><span style="' + exbarStyle(pct) + '"></span></div>' +
     '<div class="exprogress-total">累計已做 ' + g.done + " 步・揀啱 " + g.correct + " 步" +
     (g.done ? "（" + Math.round(g.correct / g.done * 100) + "%）" : "") + "</div></div></div>";
 }
