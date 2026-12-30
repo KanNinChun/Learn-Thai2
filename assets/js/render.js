@@ -679,19 +679,68 @@ var detailObserver = ("IntersectionObserver" in window) ? new IntersectionObserv
     else if (rect.top >= window.innerHeight) collapseDetail(el, false); /* 向上滑走咗 */
   });
 }, { threshold: 0 }) : null;
-function collapseDetail(el, aboveViewport) {
-  if (el.style.display === "none") return;
-  var h = el.getBoundingClientRect().height + 8; /* +8 係 .detail 嘅 margin-top */
-  el.style.display = "none";
-  setToggleBtn(el, false);
+function watchAutoCollapse(el) {
+  var rect = el.getBoundingClientRect();
+  if (rect.bottom > 0 && rect.top < window.innerHeight) markDetailSeen(el);
+  else clearDetailSeen(el);
+  if (detailObserver) detailObserver.observe(el);
+}
+function unwatchAutoCollapse(el) {
   if (detailObserver) detailObserver.unobserve(el);
   clearDetailSeen(el);
+}
+/* 靜靜收埋容器入面所有自動收合區（.detail 同 details.gsec）：
+   大區塊收合之前叫，唔好等 observer 見到佢哋突然消失誤判
+   捲離畫面而補償捲動搞到彈位。 */
+function closeAutoCollapseInside(root) {
+  root.querySelectorAll(".detail").forEach(function (el) {
+    if (el.style.display === "none") return;
+    el.style.display = "none";
+    setToggleBtn(el, false);
+    unwatchAutoCollapse(el);
+  });
+  root.querySelectorAll("details.gsec[open]").forEach(function (det) {
+    var body = det.querySelector(".gsec-body");
+    if (body) unwatchAutoCollapse(body);
+    det.open = false;
+  });
+}
+function collapseDetail(el, aboveViewport) {
+  var det = el.closest ? el.closest("details.gsec") : null;
+  var h;
+  if (det) {
+    if (!det.open) return;
+    var before = det.getBoundingClientRect().height;
+    unwatchAutoCollapse(el);
+    closeAutoCollapseInside(det);
+    det.open = false;
+    h = before - det.getBoundingClientRect().height;
+  } else {
+    if (el.style.display === "none") return;
+    h = el.getBoundingClientRect().height + 8; /* +8 係 .detail 嘅 margin-top */
+    el.style.display = "none";
+    setToggleBtn(el, false);
+    unwatchAutoCollapse(el);
+  }
   if (aboveViewport && h > 0 && window.scrollY > 0) {
     var dy = -Math.min(h, window.scrollY);
     adjustPageScrollAnim(dy);
     window.scrollBy(0, dy);
   }
 }
+/* details.gsec（逐課／文法講解／附錄節）同 .detail 一樣捲離
+   畫面自動收合：觀察 body 唔係成個 details，summary 喺畫面
+   底邊、body 未入過畫面嗰陣唔會即刻收返。toggle 事件程式
+   改 .open 都會觸發，chip 跳轉開節都覆蓋到。容器層
+   （.gblock 大區塊、收藏分組、全部對話分段）唔 auto 收。 */
+document.addEventListener("toggle", function (ev) {
+  var det = ev.target;
+  if (!det.classList || !det.classList.contains("gsec")) return;
+  var body = det.querySelector(".gsec-body");
+  if (!body) return;
+  if (det.open) watchAutoCollapse(body);
+  else unwatchAutoCollapse(body);
+}, true);
 document.addEventListener("click", function (ev) {
   var t = ev.target.closest ? ev.target.closest("[data-toggle]") : null;
   if (!t) return;
@@ -701,18 +750,13 @@ document.addEventListener("click", function (ev) {
   if (open) {
     el.style.display = "none";
     setToggleBtn(el, false);
-    if (detailObserver) detailObserver.unobserve(el);
-    clearDetailSeen(el);
+    unwatchAutoCollapse(el);
   } else {
     el.style.display = "";
     setToggleBtn(el, true);
-    /* 即刻量一次：展開區有任何部分喺畫面入面就當入過畫面，
-       唔好等 observer 回調——用戶展開完即刻快速滑走嗰陣，
-       回調嚟到嗰區已經離開畫面，冇呢步就會漏收。 */
-    var rect = el.getBoundingClientRect();
-    if (rect.bottom > 0 && rect.top < window.innerHeight) markDetailSeen(el);
-    else clearDetailSeen(el);
-    if (detailObserver) detailObserver.observe(el);
+    /* 即刻量一次（watchAutoCollapse 入面做）：唔好等 observer
+       回調，用戶展開完即刻快速滑走嗰陣唔會漏收。 */
+    watchAutoCollapse(el);
   }
 });
 /* 學咗／收藏掣：即場切換 Store 同掣嘅樣，唔成頁重繪（唔會跳返去頂）。

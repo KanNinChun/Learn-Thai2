@@ -240,7 +240,7 @@ function appendixSectionHtml(s) {
   return '<details class="card catd gsec"><summary><span class="grow"><span class="zh">' + esc(s.title_zh) + '</span><br><span class="dim small">' + esc(s.pattern_zh) + "</span></span>" +
     favBtnFx(appendixKey(s), true) +
     '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
-    '<div style="margin-top:8px"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
+    '<div class="gsec-body"><p style="margin:4px 0;font-size:14px">' + esc(s.rule_zh) + "</p>" +
     (s.vs_chinese_zh ? '<p class="note"><b>同中文比：</b>' + esc(s.vs_chinese_zh) + "</p>" : "") +
     (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") +
     s.examples.map(function (e) {
