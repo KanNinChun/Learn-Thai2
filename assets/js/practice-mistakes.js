@@ -165,10 +165,10 @@ function mbTeachCardHtml(item, entry, noteText) {
 }
 function srsScheduleText(e) {
   if (!e) return "";
-  if (e.grad) return "詞彙溫習：已畢業，唔會再到期";
+  if (e.grad) return "溫習：已畢業，唔會再到期";
   var today = Store.mbToday(0);
-  if (e.due && e.due <= today) return "詞彙溫習：今日到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
-  return "詞彙溫習：下次 " + e.due + " 到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
+  if (e.due && e.due <= today) return "溫習：今日到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
+  return "溫習：下次 " + e.due + " 到期・隔 " + Store.MB_INTERVALS[e.stage] + " 日嗰級";
 }
 
 /* ---------- 到期溫習（今日溫習最頂：錯題＋詞彙 SRS） ----------

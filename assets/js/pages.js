@@ -191,7 +191,7 @@ function bdChipsHtml(breakdown, genderSwitch) {
   return '<div class="wordchips" style="margin-top:6px">' + breakdown.map(function (b) {
     var sw = genderSwitch && b.th_m;
     var id = regSpk(sw ? phraseTh(b) : b.th, false, sw ? gPair(b) : null);
-    return '<span class="wchip bdchip"><button class="wchip-speak" data-spk="' + id + '" aria-label="聽呢個詞：' + esc(b.zh) + '"><span class="badge" style="margin-right:4px">' + esc(b.role_zh) + "</span>" +
+    return '<span class="wchip bdchip rf' + roleFamily(b.role_zh) + '"><button class="wchip-speak" data-spk="' + id + '" aria-label="聽呢個詞：' + esc(b.zh) + '"><span class="badge" style="margin-right:4px">' + esc(b.role_zh) + "</span>" +
       (Prefs.showThai ? gText("", b.th, sw ? b.th_m : null) + " · " : "") +
       gText("r rom", b.rom, sw ? b.rom_m : null) + " " + gText("", b.zh, sw ? b.zh_m : null) + "</button>" + bdFavBtn(b) + "</span>";
   }).join("") + "</div>";
@@ -288,7 +288,7 @@ function grammarSectionHtml(s) {
     return '<div class="exbox">' + gThHtml(e) + gRomHtml(e) + '<div class="small">' + esc(e.zh) + "</div>" + bd +
       '<div class="spkrow">' + spkBtn(phraseTh(e), false, null, gPair(e)) + spkBtn(phraseTh(e), true, null, gPair(e)) + "</div></div>";
   }).join("");
-  return '<details class="card catd gsec"><summary><span class="grow"><span class="zh">' + esc(s.title_zh) +
+  return '<details class="card catd gsec" id="gsec-' + esc(s.id) + '"><summary><span class="grow"><span class="zh">' + esc(s.title_zh) +
     '</span> <span class="badge">' + s.examples.length + ' 例句</span><br><span class="dim small">' + esc(s.pattern_zh) +
     '</span></span>' + favBtnFx(grammarSectionKey(s), true) +
     '<span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
@@ -297,6 +297,62 @@ function grammarSectionHtml(s) {
     (s.note_zh ? '<p class="note">' + esc(s.note_zh) + "</p>" : "") + exs +
     grammarMistakesHtml(s) + grammarScenarioChipsHtml(s) + "</div></details>";
 }
+/* 逐課路徑：7 課順住學，每課有講解節跳轉、換詞 drill 同進度。
+   進度由 drill 答啱記錄（ex.seen 句型 key，備份格式唔使加新欄）；
+   drill 答啱句型入 SRS、答錯入錯題本，唔加造句練習入口。 */
+var drillState = {};
+function lessonProgress(pack, lessonNo) {
+  var seen = (Store.data().ex && Store.data().ex.seen) || {};
+  var ds = (pack.drills || []).map(function (d, di) { return { d: d, di: di }; })
+    .filter(function (x) { return x.d.lesson === lessonNo; });
+  var done = ds.filter(function (x) { return seen["gd:" + lessonNo + "-" + x.di]; }).length;
+  return { done: done, total: ds.length };
+}
+function drillHtml(pack, d, idx) {
+  var seen = (Store.data().ex && Store.data().ex.seen) || {};
+  var st = drillState[idx] || (seen["gd:" + d.lesson + "-" + idx] ? { picked: d.answer_index, right: true, restored: true } : null);
+  var opts = d.options.map(function (o, oi) {
+    var cls = "chip" + (st && oi === d.answer_index ? " on" : "");
+    var mark = st ? (oi === d.answer_index ? "✓ " : (st.picked === oi ? "✕ " : "")) : "";
+    return '<button class="' + cls + '" data-drill="' + idx + '" data-opt="' + oi + '"' +
+      (st ? " disabled" : "") + ">" + mark + (Prefs.showThai ? esc(o.th) + " " : "") + esc(o.rom) + "</button>";
+  }).join(" ");
+  var fb = "";
+  if (st) {
+    fb = '<p class="note" role="status">' + (st.restored ? "✓ 已完成。" : st.right ? "✓ 答啱。" : "✕ 唔啱，正確係 " + esc(d.options[d.answer_index].rom) + "。") +
+      esc(d.explain_zh) + "</p>" + gThHtml(d) + gRomHtml(d) +
+      '<div class="spkrow">' + spkBtn(phraseTh(d), false, null, gPair(d)) + spkBtn(phraseTh(d), true, null, gPair(d)) + "</div>";
+  }
+  return '<div class="exbox" id="drill-' + idx + '"><div class="small"><b>換詞砌句：</b>' + esc(d.prompt_zh) + '</div>' +
+    '<div class="romline rom">' + gText("", d.stem_rom, d.stem_rom_m) + '</div><div class="wrapchips">' + opts + "</div>" + fb + "</div>";
+}
+function lessonsHtml(pack) {
+  var secById = {};
+  pack.sections.forEach(function (s) { secById[s.id] = s; });
+  var totalDone = 0, totalAll = 0;
+  var rows = (pack.lessons || []).map(function (ls, li) {
+    var pr = lessonProgress(pack, li + 1); totalDone += pr.done; totalAll += pr.total;
+    var chips = ls.sections.map(function (id) {
+      return secById[id] ? '<button class="chip" data-gsec="' + esc(id) + '">' + esc(secById[id].title_zh) + "</button>" : "";
+    }).join(" ");
+    var drills = (pack.drills || []).map(function (d, di) {
+      return d.lesson === li + 1 ? drillHtml(pack, d, di) : "";
+    }).join("");
+    return '<details class="card catd gsec"><summary><span class="grow"><span class="zh">' + esc(ls.title_zh) +
+      '</span> <span class="badge" id="lesson-badge-' + (li + 1) + '">drill ' + pr.done + "/" + pr.total + '</span><br><span class="dim small">' +
+      esc(ls.desc_zh) + '</span></span><span class="gchev" aria-hidden="true">' + ICON_CHEV + "</span></summary>" +
+       '<div style="margin-top:8px"><div class="wrapchips">' + chips + "</div>" + drills + "</div></details>";
+  }).join("");
+  var contrasts = (pack.contrasts || []).map(function (c) {
+    return '<div class="exbox"><div class="small"><b>' + esc(c.title_zh) + '</b></div>' +
+      '<div class="small">A ' + (Prefs.showThai ? esc(c.a_th) + " " : "") + '<span class="rom">' + esc(c.a_rom) + "</span> " + esc(c.a_zh) + "</div>" +
+      '<div class="small">B ' + (Prefs.showThai ? esc(c.b_th) + " " : "") + '<span class="rom">' + esc(c.b_rom) + "</span> " + esc(c.b_zh) + "</div>" +
+      '<p class="note">' + esc(c.note_zh) + "</p></div>";
+  }).join("");
+  return '<p class="lead" id="lessons-progress">順住 7 課學，唔鎖課。換詞 drill 進度 ' + totalDone + "/" + totalAll +
+    '，答啱句型入今日溫習。</p>' + rows +
+    '<h4 class="ggroup">對比小卡（最易撈亂）</h4>' + contrasts;
+}
 var grammarBound = false;
 /* 文法頁三個大區塊嘅開合狀態。每次入文法頁預設全部收合，
    入頁一眼睇晒有咩學；由「基本句型」／「實用功能詞」入口入嚟
@@ -304,14 +360,14 @@ var grammarBound = false;
    捲動位置、已展開嘅卡、男女聲原地換字全部唔受影響。
    造句練習 2026-12-28 搬咗去練習頁自己一頁（#/practice/exercises），
    文法頁唔放入口（用戶要求刪走，練習頁已有，唔重複）。 */
-var grammarOpen = { fw: false, patterns: false, sections: false };
+var grammarOpen = { lessons: false, fw: false, patterns: false, sections: false };
 /* 文法頁 lazy render（2026-12-28 P3：三個區塊一次過起晒有
    約 7,000 個 DOM 節點，手機入頁窒）：收合緊嘅區塊唔起內容，
    第一次展開先起，之後收合唔拆（展開過嘅卡狀態保留）。
    同「全部對話」頁展開先渲染同一做法。builder 用嗰刻嘅
    Prefs.gender 出男女版，之後切換照 applyGender 原地換字。 */
 var grammarPack = null;
-var grammarRendered = { fw: false, patterns: false, sections: false };
+var grammarRendered = { lessons: false, fw: false, patterns: false, sections: false };
 function grammarBodyHtml(key) {
   var pack = grammarPack;
   if (!pack) return "";
@@ -319,6 +375,7 @@ function grammarBodyHtml(key) {
     return '<p class="lead">記熟公式，換走入面嘅名詞／動詞／地方，就講到自己想講嘅嘢。</p>' +
       (pack.sentence_patterns || []).map(sentencePatternCard).join("");
   }
+  if (key === "lessons") return lessonsHtml(pack);
   if (key === "fw") return functionWordsHtml(pack);
   return pack.sections.map(grammarSectionHtml).join("");
 }
@@ -367,16 +424,18 @@ function renderGrammar(pack, focus) {
   var patterns = pack.sentence_patterns || [];
   var fwCount = ((pack.function_words && pack.function_words.groups) || []).reduce(function (n, gr) { return n + gr.items.length; }, 0);
   grammarPack = pack;
-  grammarRendered = { fw: false, patterns: false, sections: false };
-  grammarOpen = { fw: focus === "function-words", patterns: focus === "patterns", sections: false };
+  grammarRendered = { lessons: false, fw: false, patterns: false, sections: false }; drillState = {};
+  grammarOpen = { lessons: false, fw: focus === "function-words", patterns: focus === "patterns", sections: false };
   setHtml(viewEl(), '<h2 class="page">文法教室</h2>' +
-    '<p class="lead">順住三個區塊學：基本句型 → 砌句零件 → 文法講解。撳標題展開／收合。</p>' +
-    gblockHtml("patterns", "basic-patterns", 1, "基本句型", patterns.length + " 個",
+    '<p class="lead">新手順住逐課路徑學；想查邊樣就開下面三個區塊。</p>' +
+    gblockHtml("lessons", "grammar-lessons", 1, "逐課路徑", (pack.lessons || []).length + " 課",
+      "7 課順住學：每課講解跳轉＋換詞 drill＋對比小卡，答啱句型入今日溫習") +
+    gblockHtml("patterns", "basic-patterns", 2, "基本句型", patterns.length + " 個",
       "新手最常用嘅句型公式，換個詞就砌到新句，逐個有例句、朗讀同逐詞拆解") +
-    gblockHtml("fw", "function-words", 2,
+    gblockHtml("fw", "function-words", 3,
       (pack.function_words && pack.function_words.title_zh) || "實用功能詞（砌句零件）", fwCount + " 個",
       "時間狀態・加強語氣・日常實用三組 — 加喺動詞前後或者句尾，成句意思即刻唔同，識用就自己變到好多句") +
-    gblockHtml("sections", "grammar-sections", 3, "文法講解", pack.sections.length + " 節",
+    gblockHtml("sections", "grammar-sections", 4, "文法講解", pack.sections.length + " 節",
       "語序、問句、時態、量詞…講清泰文點砌句、同中文有咩唔同，逐節有拆解例句") +
     '<div style="margin-top:12px">' +
       navCard("#/generator", "產生器", "砌你自己嘅自我介紹，同即揀即砌造句") +
@@ -392,6 +451,36 @@ function renderGrammar(pack, focus) {
    嘅 practiceClick，兩邊 selector 唔重疊，行為不變。 */
 function grammarClick(ev) {
   if (!ev.target.closest) return;
+  var db = ev.target.closest("[data-drill]");
+  if (db && grammarPack) {
+    var di = +db.getAttribute("data-drill"), oi = +db.getAttribute("data-opt");
+    var d = (grammarPack.drills || [])[di];
+    if (d && !drillState[di]) {
+      var right = oi === d.answer_index;
+      drillState[di] = { picked: oi, right: right };
+      var saved = Store.recordMistake("gp:" + d.pattern_id, "exercises", right);
+      if (right) {
+        Store.data().ex.seen["gd:" + d.lesson + "-" + di] = 1;
+        saved = Store.save() && saved;
+      }
+      if (!saved) toastSaveFail();
+      /* 原地更新嗰題同 badge，唔重繪成課（唔收合、唔失 focus 位） */
+      var box = document.getElementById("drill-" + di);
+      if (box) { var tmp = document.createElement("div"); setHtml(tmp, drillHtml(grammarPack, d, di)); box.replaceWith(tmp.firstChild); }
+      var badge = document.getElementById("lesson-badge-" + d.lesson);
+      if (badge) { var pr2 = lessonProgress(grammarPack, d.lesson); badge.textContent = "drill " + pr2.done + "/" + pr2.total; }
+      var fbEl = document.querySelector("#drill-" + di + " [role=status]");
+      if (fbEl) { fbEl.setAttribute("tabindex", "-1"); fbEl.focus({ preventScroll: true }); }
+    }
+    return;
+  }
+  var gb = ev.target.closest("[data-gsec]");
+  if (gb) {
+    setGblock("sections", true);
+    var target = document.getElementById("gsec-" + gb.getAttribute("data-gsec"));
+    if (target) { target.open = true; target.scrollIntoView({ block: "start", behavior: smoothBehavior() }); }
+    return;
+  }
   var ghead = ev.target.closest("[data-gblock]");
   if (ghead) {
     var gkey = ghead.getAttribute("data-gblock");

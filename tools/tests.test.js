@@ -482,6 +482,20 @@ test("共用搜尋原語：normLooseLatin 剝拉丁聲調唔剝泰文，sortByRa
   assert.deepEqual(ranks, ranks.slice().sort((x, y) => x - y));
 });
 
+test("語序色塊角色族同句型 SRS key", function () {
+  const sb = loadSite().sandbox;
+  assert.equal(sb.roleFamily("主詞"), 0);
+  assert.equal(sb.roleFamily("動詞"), 1);
+  assert.equal(sb.roleFamily("受詞"), 2);
+  assert.equal(sb.roleFamily("程度"), 3);
+  assert.equal(sb.roleFamily("介詞"), 4);
+  assert.equal(sb.roleFamily("疑問詞"), 5);
+  assert.equal(sb.roleFamily("禮貌助詞"), 6);
+  assert.equal(sb.roleFamily(""), 6);
+  assert.equal(sb.Store.recordMistake("gp:t-0022", "exercises", true), true);
+  assert.ok(sb.Store.data().srs["gp:t-0022"], "句型答啱入 SRS");
+});
+
 /* ---------- 路由表完整性 ---------- */
 test("路由表：舊連結 redirect 優先、未知落 fallback、逐條編碼齊", function () {
   const sb = {};
