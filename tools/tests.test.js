@@ -481,3 +481,72 @@ test("共用搜尋原語：normLooseLatin 剝拉丁聲調唔剝泰文，sortByRa
   const ranks = sb.scenSearch(pack, "咖啡").map((h) => h.rank);
   assert.deepEqual(ranks, ranks.slice().sort((x, y) => x - y));
 });
+
+/* ---------- 路由表完整性 ---------- */
+test("路由表：舊連結 redirect 優先、未知落 fallback、逐條編碼齊", function () {
+  const sb = {};
+  vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/routes.js"), "utf8"),
+    sb, { filename: "routes.js" });
+  /* 舊連結三條 */
+  assert.equal(sb.routeFor("grammar", "exercises").redirect, "#/practice/exercises");
+  assert.equal(sb.routeFor("review", "").redirect, "#/practice/review");
+  assert.equal(sb.routeFor("quiz", "").redirect, "#/practice/quiz");
+  /* grammar 本身唔俾 redirect 遮 */
+  assert.equal(sb.routeFor("grammar", "").render, "renderGrammar");
+  assert.equal(sb.routeFor("grammar", "patterns").render, "renderGrammar");
+  /* 練習子頁精確鍵、列表、未知 tail 落 practice 本身 */
+  assert.equal(sb.routeFor("practice", "review").render, "renderReview");
+  assert.equal(sb.routeFor("practice", "quiz").render, "renderQuiz");
+  assert.equal(sb.routeFor("practice", "").progressCatch, true);
+  assert.equal(sb.routeFor("practice", "match").render, "renderPractice");
+  assert.equal(sb.routeFor("practice", "唔存在").render, "renderPractice");
+  /* 未知 head fallback（null，app 落主頁） */
+  assert.equal(sb.routeFor("唔存在", ""), null);
+  assert.equal(sb.routeFor("", "").render, "renderHome");
+  /* 逐條：有 title；render 同 redirect 二揀一；load 名合法；
+     args 編碼合法；extrasAt 指向 load 入面 */
+  const loaders = ["data", "vocab", "scenarios", "grammar", "extras", "progress"];
+  Object.keys(sb.ROUTES).forEach(function (key) {
+    const r = sb.ROUTES[key];
+    assert.ok(r.title, key + " 冇 title");
+    assert.ok(!!r.render !== !!r.redirect, key + " render/redirect 要二揀一");
+    (r.load || []).forEach(function (n) {
+      assert.ok(loaders.includes(n), key + " load 名唔合法 " + n);
+    });
+    (r.args || []).forEach(function (a) {
+      assert.ok(["META", "tail", "head", "empty", "appendixFlag", "grammarFocus"]
+        .includes(a) || /^load\d+$/.test(a), key + " args 編碼唔合法 " + a);
+      if (/^load\d+$/.test(a)) {
+        assert.ok(r.load && r.load[Number(a.slice(4))], key + " " + a + " 超出 load");
+      }
+    });
+    if (r.extrasAt !== undefined) assert.equal(r.load[r.extrasAt], "extras", key);
+    if (r.redirect) assert.ok(r.redirect.startsWith("#/"), key);
+  });
+  /* DISPATCH 登記齊表入面每個 render 名，函數真係定義咗 */
+  const appSrc = fs.readFileSync(path.join(ROOT, "assets/js/app.js"), "utf8");
+  const allJs = fs.readdirSync(path.join(ROOT, "assets/js"))
+    .map((f) => fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8")).join("\n");
+  const renderNames = new Set(Object.values(sb.ROUTES)
+    .map((r) => r.render).filter(Boolean));
+  renderNames.forEach(function (name) {
+    assert.ok(appSrc.includes(name + ": " + name), "DISPATCH 漏登記 " + name);
+    assert.ok(allJs.includes("function " + name + "("), name + " 冇定義");
+  });
+  assert.equal(Object.keys(sb.PRACTICE_TITLES).length, 14);
+  /* 標題/nav 同舊 TITLES/NAVMAP 快照一致 */
+  const titles = { "": "泰文學習", sentences: "句子分類", vocab: "詞語",
+    scenarios: "情景問答", grammar: "文法教室", quiz: "詞彙測驗",
+    slang: "俚語聽得明", songs: "歌曲學泰文", generator: "產生器",
+    appendix: "發音同附錄", practice: "練習", guide: "發音同附錄",
+    roadmap: "學習路線", dialogues: "全部對話", path: "學習路線",
+    favorites: "我嘅收藏", review: "今日溫習", backup: "進度備份／還原",
+    category: "句子分類", scenario: "情景問答", search: "搜尋詞語" };
+  Object.keys(titles).forEach(function (head) {
+    assert.equal(sb.ROUTES[head].title, titles[head], head + " title 走樣");
+  });
+  assert.equal(sb.ROUTES.category.back, "#/sentences");
+  assert.equal(sb.ROUTES[""].nav, "home");
+  assert.equal(sb.ROUTES.generator.nav, "grammar");
+});

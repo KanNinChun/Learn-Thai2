@@ -229,14 +229,22 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 之後改 code 跟呢個邊界，唔好將嘢塞返入 `index.html`：
 
 - `index.html`（約 95 行）：head、header、底部六分頁骨架，同埋
-  載入 `assets/style.css` 同二十一份 JS。淨係加新檔案嗰陣先改佢。
+  載入 `assets/style.css` 同二十二份 JS。淨係加新檔案嗰陣先改佢。
 - `assets/style.css`：全部樣式。淺色版 `--gold` 對比由
   `tools/validate-data.js` 讀呢份檔把關，改色唔好跌穿 AA。
 - `assets/js/store.js`：boot guard、小工具（`$`／`esc`）、`Prefs`、
   `Store`（localStorage 進度）、進度 key、toast。第一個載入。
+- `assets/js/routes.js`：路由表純數據（store 之後載入）：每條 route
+  編碼 title／nav／back／loading／load pack／render 字串名／args／
+  resetSpk／extrasAt／redirect，`routeFor(head, tail)` 精確鍵優先
+  （舊連結 `#/grammar/exercises`、`#/review`、`#/quiz` redirect 優先
+  過同 head 正常 route），未知 head 落主頁。app.js `DISPATCH`／
+  `LOADERS` 用字串名對返函數，ui.js `setChrome` 讀表（唔再有
+  TITLES／NAVMAP／BACKMAP），parseHash 留 ui.js。加新頁：routes.js
+  加一條＋DISPATCH 登記 render 名。
 - `assets/js/speak.js`：朗讀引擎 `Speak`＋朗讀掣登記表 SPK／SEQ。
 - `assets/js/data.js`：資料載入、進度遷移、備份／還原驗證邏輯。
-- `assets/js/ui.js`：路由表、選單、全屏／安裝、男女聲、捲動手感。
+- `assets/js/ui.js`：parseHash／setChrome、選單、全屏／安裝、男女聲、捲動手感。
 - `assets/js/render.js`：通用 render、卡片、收藏去重、拆詞索引、
   展開收合、學咗／收藏掣處理。`favContentKey` 喺呢度，要同
   `tools/registry-lib.js` 嗰個保持一致。
@@ -260,11 +268,11 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 - `assets/js/favourites.js`：收藏頁＋今日溫習。
 - `assets/js/app.js`：主路由 `render()`、啟動、SW 登記。最後載入。
 
-載入次序寫死喺 `index.html` 底部（store → speak → data → ui →
+載入次序寫死喺 `index.html` 底部（store → routes → speak → data → ui →
 render → search → pages → scenarios → practice-list → practice-games-basic →
 practice-tone → practice-scenario → practice-order → practice-shadow → practice-sentence →
 practice-fill-price → practice-daily → practice-mistakes → extras →
-favourites → app），二十一份都係
+favourites → app），二十二份都係
 普通 classic script、共用全域變數、每份開頭 `"use strict";`，
 唔用 module／import／build 工具。後面嘅
 檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚

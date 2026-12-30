@@ -87,9 +87,10 @@
 | `index.html` | 網站骨架（約 95 行，唔好喺呢度加功能） |
 | `assets/style.css` | 全部樣式 |
 | `assets/js/store.js` | 設定、進度儲存、工具函數 |
+| `assets/js/routes.js` | 路由表（純數據：標題、載邊份資料、舊連結跳轉） |
 | `assets/js/speak.js` | 朗讀引擎 |
 | `assets/js/data.js` | 載入資料、舊進度遷移、備份驗證 |
-| `assets/js/ui.js` | 路由表、選單、全屏、男女聲切換 |
+| `assets/js/ui.js` | 選單、全屏、男女聲切換、捲動手感 |
 | `assets/js/render.js` | 通用卡片、收藏去重 |
 | `assets/js/search.js` | 主頁（連弱項面板）同詞語搜尋 |
 | `assets/js/pages.js` | 句子、詞語、文法頁 |
