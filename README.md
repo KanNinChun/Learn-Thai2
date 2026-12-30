@@ -84,7 +84,7 @@
 
 | 檔案 | 係咩 |
 |---|---|
-| `index.html` | 網站骨架（約 95 行，唔好喺呢度加功能） |
+| `index.html` | 網站骨架（約 100 行，唔好喺呢度加功能） |
 | `assets/style.css` | 全部樣式 |
 | `assets/js/store.js` | 設定、進度儲存、工具函數 |
 | `assets/js/toast.js` | 全站提示訊息（toast） |
@@ -111,13 +111,13 @@
 | `assets/data/scenarios.json` | 40 個情景問答 |
 | `assets/data/grammar.json` | 功能詞、基本句型、文法講解 |
 | `assets/data/extras.json` | 測驗、俚語、歌曲、附錄、產生器選項 |
-| `assets/manifest.webmanifest`、`assets/icon-*` | 安裝做 App 用 |
+| `assets/manifest.webmanifest`、`assets/icon.svg` | 安裝做 App 用 |
 | `tools/assign-ids.js` | 派編號＋重新產生登記表 |
 | `tools/validate-data.js` | 檢查資料完整性 |
 | `tools/audit.js` | 全站檢查一條指令（`node tools/audit.js`），含 index／sw 預載／磁碟三邊對數 |
 | `tools/audit-lib.js` | audit 三邊對數純函數（有 unit test） |
 | `tools/tests.test.js` | 自動測試（`node --test tools/tests.test.js`） |
-| `workflows/ci.yml` | CI 檢查，搬去 `.github/workflows/` 先生效 |
+| `.github/workflows/ci.yml` | CI 檢查（push／PR 自動跑驗證） |
 | `tools/id-counters.json` | 編號記錄，唔好刪、唔好手改 |
 | `audits/` | 檢查報告同進度表（唔好放根目錄） |
 | `.github/workflows/release.yml` | 自動打包 zip |
@@ -136,10 +136,13 @@
    - 情景、文法、俚語等分別喺 `scenarios.json`、`grammar.json`、
      `extras.json`，跟返檔案入面現有條目嘅形狀抄。
 2. 一條最少要有泰文 `th`、拼音 `rom`、中文 `zh`；
-   句子同例句要埋逐詞拆解 `words`（每個詞一張卡，
-   禮貌尾音 ครับ／ค่ะ 唔使拆）。**唔使填 `id`**，更加唔好自己作。
+   詞語要埋詞性 `pos_zh` 同例句 `example`（例句本身要有
+   `th`／`rom`／`zh`／`words`，男女版齊全，見下面範例形狀）；
+   句子同例句要埋逐詞拆解 `words`（每個實詞一張卡，
+   禮貌尾音 ครับ／ค่ะ 唔計覆蓋、唔使拆，範例都冇拆）。
+   **唔使填 `id`**，更加唔好自己作。
    有男聲版就加 `th_m`／`rom_m`（女版寫 `th`／`rom`）。
-3. 喺網站根目錄順序跑三句，全部冇報錯先算完成：
+3. 喺網站根目錄順序跑四句，全部冇報錯先算完成：
 
    ```sh
    node tools/assign-ids.js        # 自動派 id、重生 meta/登記表
@@ -162,9 +165,7 @@
   "rom_m": "khòop-khun khráp",
   "zh": "謝謝",
   "words": [
-    { "th": "ขอบคุณ", "rom": "khòop-khun", "zh": "謝謝" },
-    { "th": "ค่ะ", "rom": "khâ", "th_m": "ครับ", "rom_m": "khráp",
-      "zh": "女聲禮貌尾音", "zh_m": "男聲禮貌尾音" }
+    { "th": "ขอบคุณ", "rom": "khòop-khun", "zh": "謝謝" }
   ]
 }
 ```

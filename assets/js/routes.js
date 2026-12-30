@@ -1,6 +1,6 @@
 /* ================================================================
    assets/js/routes.js — 路由表（純數據，唔掂 DOM、唔載資料）。
-     store.js 之後載入；app.js 嘅 DISPATCH 用字串名對返 render／
+     toast.js 之後載入；app.js 嘅 DISPATCH 用字串名對返 render／
      loader 函數，ui.js setChrome 讀呢度嘅 title／nav／back。
      parseHash 留喺 ui.js，唔搬。
    每條 route 編碼：
@@ -96,9 +96,17 @@ var ROUTES = {
 
 /* 查表：精確 "head/tail"（redirect／練習子頁）優先，
    再 "head/"（練習列表 tail 空），再 head 本身；
-   全部冇就返 null，呼叫方落 fallback 主頁。 */
+   全部冇就返 null，呼叫方落 fallback 主頁。
+   head／tail 嚟自網址，一定要查自有 key：直接 ROUTES[head]
+   撞 "constructor"／"toString" 會攞到 prototype 嘅函數扮
+   route，之後 DISPATCH[def.render] 就 crash（唔白屏原則）。
+   呢份檔要可以獨立載入（unit test），唔靠 store.js 嘅 ownValue。 */
 function routeFor(head, tail) {
-  if (tail && ROUTES[head + "/" + tail]) return ROUTES[head + "/" + tail];
-  if (!tail && ROUTES[head + "/"]) return ROUTES[head + "/"];
-  return ROUTES[head] || null;
+  var own = function (key) {
+    return Object.prototype.hasOwnProperty.call(ROUTES, key)
+      ? ROUTES[key] : null;
+  };
+  if (tail) { var exact = own(head + "/" + tail); if (exact) return exact; }
+  if (!tail) { var slash = own(head + "/"); if (slash) return slash; }
+  return own(head);
 }

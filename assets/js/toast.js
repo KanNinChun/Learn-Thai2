@@ -113,7 +113,7 @@ function toast(opts) {
     if (oldest) removeToastSlot(oldest);
     else stack.firstElementChild.remove();
   }
-  var type = TOAST_ICONS[opts.type] ? opts.type : "info";
+  var type = ownValue(TOAST_ICONS, opts.type) ? opts.type : "info";
   var el = document.createElement("div");
   el.className = "toast t-" + type;
   el.setAttribute("role", "status");

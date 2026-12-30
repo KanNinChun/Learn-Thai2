@@ -1,6 +1,6 @@
 /* ================================================================
-   assets/js/extras.js — 詞彙測驗、俚語、歌曲、附錄章節卡、自我介紹／造句產生器
-     同進度備份／還原頁（備份邏輯喺 data.js）。
+   assets/js/extras.js — 詞彙測驗、俚語、歌曲、附錄章節卡、自我介紹／造句產生器。
+     進度備份核心喺 backup.js、備份頁畫面喺 backup-page.js。
    載入次序固定（見 index.html 底部 script 標籤次序），全站共用
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
    ================================================================ */
@@ -208,7 +208,7 @@ function renderSongs(extras) {
         return '<div class="exbox">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(songLineKey(l)) + "</div>" +
           (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") + "</div>";
       }).join("");
-      var lines = song.lines && song.lines.length ? "<h4 style='margin:12px 0 4px;font-size:15px'>歌詞逐句</h4>" + song.lines.map(function (l) {
+      var lines = song.lines && song.lines.length ? "<h4 style='margin:12px 0 4px;font-size:var(--fs-md)'>歌詞逐句</h4>" + song.lines.map(function (l) {
         return '<div style="padding:6px 0;border-bottom:1px dashed var(--border)">' + thHtml(l.th) + '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + '</div><div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(songLineKey(l)) + "</div>" +
           (l.words && l.words.length ? '<div style="margin-top:6px">' + wordsHtml(l.words, null) + "</div>" : "") + "</div>";
       }).join("") : "";
@@ -225,8 +225,8 @@ function renderSongs(extras) {
         '<div class="small dim">' + esc(song.artist) + "</div>" +
         '<p class="note">' + esc(song.intro_zh) + "</p>" +
         '<p style="margin:8px 0"><a class="btn ghost" href="' + esc(song.url) + '" target="_blank" rel="noopener">去 YouTube 聽原曲</a></p>' +
-        "<h4 style='margin:12px 0 4px;font-size:15px'>副歌重點句</h4>" + chorus + lines +
-        "<h4 style='margin:12px 0 4px;font-size:15px'>重點詞（" + song.vocab.length + "）</h4>" + vocab +
+        "<h4 style='margin:12px 0 4px;font-size:var(--fs-md)'>副歌重點句</h4>" + chorus + lines +
+        "<h4 style='margin:12px 0 4px;font-size:var(--fs-md)'>重點詞（" + song.vocab.length + "）</h4>" + vocab +
         '<p class="note">' + esc(song.note_zh) + "</p></article>";
     }).join(""));
 }

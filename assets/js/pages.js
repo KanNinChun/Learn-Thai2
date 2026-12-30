@@ -21,7 +21,7 @@ function renderSentences(meta) {
   setHtml(viewEl(), chipRow(meta, null) +
     '<p class="lead">' + meta.stats.categories + " 個分類、" + meta.stats.phrases + ' 句日常對話句。每個分類入面撳「分類朗讀」，就可以成段跟讀（慢速逐句＋自然對話），用裝置語音即場讀出。撳分類入去學。</p>' +
     meta.categories.map(function (c, ci) {
-      return '<a class="rowlink' + (ci < 6 ? ' enter" style="--i:' + ci : "") + '" href="#/category/' + esc(c.id) + '"><span class="grow"><span class="t">' + esc(c.title_zh) + '</span><br><span class="d">' + esc(c.desc_zh) + "・" + c.phraseCount + ' 句</span></span>' + ICON_CHEV + "</a>";
+      return '<a class="rowlink' + (ci < LIST_ENTER_CAP ? ' enter" style="--i:' + ci : "") + '" href="#/category/' + esc(c.id) + '"><span class="grow"><span class="t">' + esc(c.title_zh) + '</span><br><span class="d">' + esc(c.desc_zh) + "・" + c.phraseCount + ' 句</span></span>' + ICON_CHEV + "</a>";
     }).join("") +
     "<h3 class='sec'>全部對話</h3>" +
     '<a class="rowlink" href="#/dialogues"><span class="grow"><span class="t">全部對話</span><br><span class="d">' + meta.stats.dialogues + ' 段分類對話，一次睇晒，撳掣成段讀出嚟</span></span>' + ICON_CHEV + "</a>");

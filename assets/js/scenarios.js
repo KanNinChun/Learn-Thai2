@@ -25,7 +25,8 @@ function scenGroupDefs(pack) {
 /* 情景導航 state 集中 ScenNav（唔再散做三個全域變數）：
    searchQ 只留記憶體（唔入 hash、唔記錄查詢），清單 render 讀寫、
    離開情景區 app.js 清空；lastList 由清單 render 寫、ui.js
-   返回掣讀；restoreOnReturn app.js 路由讀一次即清。 */
+   返回掣讀；restoreOnReturn 由 ui.js header 返回掣寫（返回邊頁
+   就寫邊頁 hash），app.js 路由讀一次即清，還原嗰頁捲動位置。 */
 var ScenNav = { searchQ: "", lastList: "#/scenarios", restoreOnReturn: null };
 function scenGroupsOf(pack, groupDefs) {
   var defs = groupDefs || scenGroupDefs(pack);
@@ -71,7 +72,8 @@ var SCEN_ALIASES = { taxi: "出租車", "的士": "出租車", hotel: "酒店", 
   "埋單": "結賬", "廁所": "洗手間", sim: "SIM" };
 function scenSearch(pack, q) {
   var raw = q.trim();
-  var needle = scenNorm(SCEN_ALIASES[raw.toLowerCase()] || SCEN_ALIASES[raw] || raw);
+  /* raw 係用戶搜尋字："constructor" 唔可以攞到 prototype 函數 */
+  var needle = scenNorm(ownValue(SCEN_ALIASES, raw.toLowerCase()) || ownValue(SCEN_ALIASES, raw) || raw);
   if (!needle) return [];
   var groupOf = {};
   scenGroupsOf(pack).forEach(function (g) {
@@ -151,7 +153,7 @@ function renderScenarios(pack, groupId) {
       { wrapClass: "scenrecentwrap" }) : "") +
     '<h3 class="sec">揀分類</h3><div class="scengrid">' +
     groups.map(function (g, gi) {
-      return '<a class="scencard' + (gi < 6 ? ' enter" style="--i:' + gi : "") + '" href="#/scenarios/' + esc(g.id) + '"><span class="t">' + esc(g.title) + '</span>' +
+      return '<a class="scencard enter" style="--i:' + Math.min(gi, ENTER_STAGGER_MAX_I) + '" href="#/scenarios/' + esc(g.id) + '"><span class="t">' + esc(g.title) + '</span>' +
         '<span class="d">' + esc(g.desc) + '</span><span class="badge">' + g.items.length + ' 個情景</span></a>';
     }).join("") + "</div>" +
     (favN ? '<a class="rowlink scenrow" href="#/favorites"><span class="grow"><span class="t">我收藏咗嘅情景句</span>' +

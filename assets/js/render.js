@@ -747,12 +747,24 @@ document.addEventListener("click", function (ev) {
     else Store.dropSrs(key);
   }
   /* 星彈淨俾撳嗰粒、淨加入收藏嗰下；syncFavBtn 同步去重
-     嗰啲唔彈，取消收藏唔彈。reduced-motion CSS 會熄 animation。 */
-  if (on && (kind === "fp" || kind === "fw" || kind === "fx")) {
+     嗰啲唔彈，取消收藏唔彈。reduced-motion 直接唔加 pop：
+     CSS 熄咗 animation，animationend 永遠唔嚟，listener 會
+     一直留喺粒掣度累積。正常模式用具名 handler，重新觸發
+     前先移除舊嗰個，end／cancel 都清理，唔累積。 */
+  if (on && (kind === "fp" || kind === "fw" || kind === "fx") &&
+      !(typeof reduceMotion === "function" && reduceMotion())) {
+    var clearPop = function () {
+      b.classList.remove("pop");
+      b.removeEventListener("animationend", clearPop);
+      b.removeEventListener("animationcancel", clearPop);
+    };
+    if (b._clearPop) b._clearPop();
+    b._clearPop = clearPop;
     b.classList.remove("pop");
     void b.offsetWidth; /* 重新觸發 animation */
     b.classList.add("pop");
-    b.addEventListener("animationend", function () { b.classList.remove("pop"); }, { once: true });
+    b.addEventListener("animationend", clearPop);
+    b.addEventListener("animationcancel", clearPop);
   }
   keys.forEach(function (k) {
     $all('[data-' + kind + '="' + k + '"]').forEach(function (x) {

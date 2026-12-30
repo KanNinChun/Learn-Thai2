@@ -381,6 +381,7 @@ test("效能預算：超標逐項出警告，啱啱好唔出", function () {
   assert.equal(PERF_BUDGET.singleJsGzipKB, 25);
   assert.equal(PERF_BUDGET.cssGzipKB, 20);
   assert.equal(PERF_BUDGET.packGzipKB, 300);
+  assert.equal(PERF_BUDGET.metaRawKB, 40);
   assert.ok(PERF_BUDGET.precacheGzipKB <= 1638);
   const atBudget = { firstScreenGzipKB: 250, cssGzipKB: 20, precacheGzipKB: 1638,
     singleJs: [{ file: "a.js", kb: 25 }], packs: [{ file: "data.json", kb: 300 }] };
@@ -563,6 +564,49 @@ test("路由表：舊連結 redirect 優先、未知落 fallback、逐條編碼�
   assert.equal(sb.ROUTES.category.back, "#/sentences");
   assert.equal(sb.ROUTES[""].nav, "home");
   assert.equal(sb.ROUTES.generator.nav, "grammar");
+});
+
+test("prototype key 網址唔 crash：未知落 fallback", function () {
+  const sb = loadSite(null, { files: ["routes.js", "scenarios.js",
+    "practice-fill-price.js"] }).sandbox;
+  /* #/constructor、#/toString 呢啲 head 唔係 route，返 null 落主頁 */
+  ["constructor", "toString", "hasOwnProperty", "__proto__",
+   "valueOf", "prototype"].forEach(function (head) {
+    assert.equal(sb.routeFor(head, ""), null, head);
+    assert.equal(sb.routeFor(head, "constructor"), null, head + "/constructor");
+  });
+  /* #/practice/constructor 落返練習列表，唔入假遊戲 */
+  assert.equal(sb.routeFor("practice", "constructor").render, "renderPractice");
+  assert.equal(sb.routeFor("practice", "toString").render, "renderPractice");
+  assert.equal(sb.routeFor("grammar", "constructor").render, "renderGrammar");
+  /* 查表原語同各表：prototype key 一律當冇 */
+  assert.equal(sb.ownValue(sb.PRACTICE_TITLES, "constructor"), undefined);
+  assert.equal(sb.ownValue(sb.PRACTICE_TITLES, "review"), "今日溫習");
+  assert.equal(sb.ownValue(sb.QG_DEFS, "constructor"), undefined);
+  assert.ok(sb.ownValue(sb.QG_DEFS, "fill"));
+  assert.equal(sb.renderQgPage("constructor"), undefined);
+  assert.equal(sb.ownValue(null, "constructor"), undefined);
+  /* 情景搜尋打 prototype 字唔 crash，照常返陣列 */
+  const pack = JSON.parse(fs.readFileSync(
+    path.join(ROOT, "assets/data/scenarios.json"), "utf8"));
+  assert.ok(Array.isArray(sb.scenSearch(pack, "constructor")));
+  assert.ok(Array.isArray(sb.scenSearch(pack, "toString")));
+});
+
+test("ScenNav.restoreOnReturn 有 writer，唔係死路", function () {
+  /* 類守衛：restoreOnReturn 唔可以淨係 app.js 讀＋清 null，
+     一定要有其他檔案寫入目標 hash，唔係還原分支永遠行唔到 */
+  const jsDir = path.join(ROOT, "assets/js");
+  const writers = fs.readdirSync(jsDir).filter(function (f) {
+    if (f === "app.js" || f === "scenarios.js") return false;
+    const src = fs.readFileSync(path.join(jsDir, f), "utf8");
+    return /ScenNav\.restoreOnReturn\s*=\s*(?!null\b)/.test(src);
+  });
+  assert.ok(writers.includes("ui.js"),
+    "header 返回掣（ui.js）要寫 restoreOnReturn，現有 writer：" + writers);
+  const appSrc = fs.readFileSync(path.join(jsDir, "app.js"), "utf8");
+  assert.ok(appSrc.includes("ScenNav.restoreOnReturn === prevHash"),
+    "app.js 要讀 restoreOnReturn 還原捲動");
 });
 
 /* ---------- validator 拆分 fixture ---------- */
