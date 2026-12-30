@@ -627,7 +627,9 @@ function catVocabCard(cat, v) {
 }
 
 var detailSeq = 0;
-function phraseCard(p, catTitle, key) {
+/* extraBtnHtml：額外操作掣（例如今日溫習「唔識，入錯題本」），
+   入卡內操作行，唔好喺卡外另起一行做孤兒掣。 */
+function phraseCard(p, catTitle, key, extraBtnHtml) {
   detailSeq += 1;
   var did = "pd" + detailSeq;
   var th = phraseTh(p), rom = phraseRom(p);
@@ -638,7 +640,8 @@ function phraseCard(p, catTitle, key) {
     gRomHtml(p) +
     '<div class="spkrow">' + spkBtn(th, false, null, gPair(p)) + spkBtn(th, true, null, gPair(p)) +
       '<button class="toggle" data-toggle="' + did + '" aria-expanded="false">拆詞＋例句 ▾</button>' +
-      (key ? learnBtn("lp", key) + favBtn("fp", key) : "") + "</div>" +
+      (key ? learnBtn("lp", key) + favBtn("fp", key) : "") +
+      (extraBtnHtml || "") + "</div>" +
     '<div class="detail" id="' + did + '" style="display:none">' +
       wordsHtml(p.words, "逐詞拆解（撳卡朗讀，撳星收藏）", true) + exampleHtml(p.example, p.th) +
       (p.note_zh ? '<p class="note">' + esc(p.note_zh) + "</p>" : "") +

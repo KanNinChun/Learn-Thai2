@@ -513,7 +513,7 @@ function mistakeClick(ev) {
   if (!ev.target.closest) return;
   var route = parseHash();
   if (route.head !== "practice") return;
-  /* 今日溫習句子卡下面「唔識，入錯題本」 */
+  /* 今日溫習句子卡內「唔識，入錯題本」 */
   var unknown = ev.target.closest("[data-mb-unknown]");
   if (unknown) {
     var ukey = unknown.getAttribute("data-mb-unknown");
