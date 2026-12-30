@@ -17,7 +17,7 @@ var prevHash = location.hash || "#/";
    橫向位置）；撳 tab／入新頁就照舊去頁頂。scrollRestoration
    交俾我哋自己管，唔好俾瀏覽器同 render 搶。 */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-var scrollMemory = {};
+var scrollMemory = Object.create(null); /* key 係 hash，唔俾 prototype key 扮記憶 */
 var backNav = false;
 window.addEventListener("popstate", function () { backNav = true; });
 function routeFamily(hash) {
@@ -116,10 +116,15 @@ function renderRoute() {
       if (a.indexOf("load") === 0) return loaded[Number(a.slice(4))];
       return null;
     });
-    DISPATCH[def.render].apply(null, args);
+    var renderFn = ownValue(DISPATCH, def.render);
+    if (!renderFn) { renderHome(META); return; } /* 表寫錯都唔白屏 */
+    renderFn.apply(null, args);
   };
   if (!def.load) { renderIt(null); return; }
-  var pending = Promise.all(def.load.map(function (name) { return LOADERS[name](); }));
+  var pending = Promise.all(def.load.map(function (name) {
+    var loader = ownValue(LOADERS, name);
+    return loader ? loader() : Promise.reject(new Error("unknown loader " + name));
+  }));
   if (def.progressCatch) {
     /* 練習列表卡進度摘要要準：等進度登記／遷移好先 render，
        失敗都照 render，唔好白屏。淨係 registry，唔載題池。 */

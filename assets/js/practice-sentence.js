@@ -6,7 +6,7 @@
    行為零改變：九份 practice-*.js 串連（去檔頭同 strict）同原檔逐行一致，
    event listener 綁定次序都冇郁。練習模組載入次序（index.html 底部）：
    list → games-basic → tone → scenario → order → shadow → sentence → fill-price → daily → mistakes；
-   之後先 extras → favourites → app。全站共用全域變數，唔用
+   之後先 extras → backup-page → favourites → app。全站共用全域變數，唔用
    module／import／build 工具；調次序或者搬函數之前，諗清楚邊個
    喺載入嗰陣即刻行（綁 listener）、邊個淨係撳掣先行。
    ================================================================ */

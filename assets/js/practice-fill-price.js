@@ -5,7 +5,7 @@
    行為零改變：九份 practice-*.js 串連（去檔頭同 strict）同原檔逐行一致，
    event listener 綁定次序都冇郁。練習模組載入次序（index.html 底部）：
    list → games-basic → tone → scenario → order → shadow → sentence → fill-price → daily → mistakes；
-   之後先 extras → favourites → app。全站共用全域變數，唔用
+   之後先 extras → backup-page → favourites → app。全站共用全域變數，唔用
    module／import／build 工具；調次序或者搬函數之前，諗清楚邊個
    喺載入嗰陣即刻行（綁 listener）、邊個淨係撳掣先行。
    ================================================================ */
@@ -333,7 +333,7 @@ var QG_DEFS = {
     }
   }
 };
-var qgState = {};
+var qgState = Object.create(null); /* key 嚟自網址 tail，唔俾 prototype key 扮 state */
 var qgSessionKeys = {};
 function qgNewState(gameId) {
   return {
@@ -376,7 +376,8 @@ function qgPickRound(gameId, pool, count) {
   return gameShuffle(picked);
 }
 function renderQgPage(gameId) {
-  var def = QG_DEFS[gameId];
+  var def = ownValue(QG_DEFS, gameId); /* gameId 嚟自網址，唔識就唔好入 */
+  if (!def) return;
   if (!qgState[gameId]) qgState[gameId] = qgNewState(gameId);
   var st = qgState[gameId];
   st.confirmReset = false;
@@ -520,7 +521,7 @@ function qgAnswer(st, right) {
 function qgClick(ev) {
   if (!ev.target.closest) return;
   var route = parseHash();
-  if (route.head !== "practice" || !QG_DEFS[route.tail]) return;
+  if (route.head !== "practice" || !ownValue(QG_DEFS, route.tail)) return;
   var st = qgState[route.tail];
   if (!st) return;
   var def = QG_DEFS[st.gameId];

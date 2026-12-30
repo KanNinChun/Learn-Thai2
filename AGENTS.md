@@ -95,7 +95,7 @@ UI 設計原則（跟主流網站做法，唔好自創奇怪設計）：
   同一功能唔好喺兩頁重複出現（例如主頁唔再放「句子分類」區塊，
   分類清單喺句子頁已經有；主頁淨係搜尋、統計、進度、繼續學習、
   四張捷徑卡同「探索」俚語／歌曲，唔好加返「專區同練習」雜物區）。
-  長頁用收合分區（例如文法頁四個大區塊預設收合（逐課路徑行先）），入頁一眼睇晒有咩；唔加「全部展開」掣，一次過展開晒會令頁面超長兼同自動收合打交，逐區展開。情景頁入頁先出搜尋＋最近睇過＋分類格仔，揀分類先出緊湊清單，唔好平鋪全部情景；分類入資料：scenarios.json／meta.json 每個情景有 category 欄（八組：social 社交傾計、food 飲食點餐、life 生活服務、transport 交通出行、travel 機場住宿、health 健康求助、money 金錢通訊、sightseeing 觀光居住），組定義唯一來源係 scenarios.json 頂層 scenario_groups（次序即顯示次序，社交第一），assign-ids 鏡像入 meta.scenarioGroups，scenarios.js 同 validator 都讀同一份，唔准再抄清單；validator 驗 category 屬已知組、組 id 唯一、每組至少一個情景；「其他情景」只係舊 cache 缺欄 fallback。Route：#/scenarios 入口、#/scenarios/<group> 分類、#/scenarios/all 全部、#/scenario/<slug> 詳情，未知 group／slug 有返回出路。頁內搜尋跨全部情景，索引標題／setting／問答中文泰文拼音／when_zh，排序標題＞setting＞問答，搜尋字只留記憶體唔入 hash、唔記錄查詢。最近睇過存 thai-scen-recent-v1（上限 6、去重、唔入備份、清除全部進度一齊清；讀寫經 Store.scenRecentIds／Store.scenRemember，情景導航 state 集中 ScenNav：searchQ 只留記憶體、lastList 俾返回掣、restoreOnReturn 路由讀一次即清；情景搜尋只共用 search.js 嘅 normLooseLatin／sortByRank 原語，索引範圍同詞語搜尋分開，IME composition 期間唔 paint）。加新情景要填 category，meta 由 assign-ids 自動同步；返回要保留分類、搜尋字、捲動同分類 bar 位置，app 返回掣同瀏覽器 back 一致。
+  長頁用收合分區（例如文法頁四個大區塊預設收合（逐課路徑行先）），入頁一眼睇晒有咩；唔加「全部展開」掣，一次過展開晒會令頁面超長兼同自動收合打交，逐區展開。情景頁入頁先出搜尋＋最近睇過＋分類格仔，揀分類先出緊湊清單，唔好平鋪全部情景；分類入資料：scenarios.json／meta.json 每個情景有 category 欄（八組：social 社交傾計、food 飲食點餐、life 生活服務、transport 交通出行、travel 機場住宿、health 健康求助、money 金錢通訊、sightseeing 觀光居住），組定義唯一來源係 scenarios.json 頂層 scenario_groups（次序即顯示次序，社交第一），assign-ids 鏡像入 meta.scenarioGroups，scenarios.js 同 validator 都讀同一份，唔准再抄清單；validator 驗 category 屬已知組、組 id 唯一、每組至少一個情景；「其他情景」只係舊 cache 缺欄 fallback。Route：#/scenarios 入口、#/scenarios/<group> 分類、#/scenarios/all 全部、#/scenario/<slug> 詳情，未知 group／slug 有返回出路。頁內搜尋跨全部情景，索引標題／setting／問答中文泰文拼音／when_zh，排序標題＞setting＞問答，搜尋字只留記憶體唔入 hash、唔記錄查詢。最近睇過存 thai-scen-recent-v1（上限 6、去重、唔入備份、清除全部進度一齊清；讀寫經 Store.scenRecentIds／Store.scenRemember，情景導航 state 集中 ScenNav：searchQ 只留記憶體、lastList 俾返回掣、restoreOnReturn 由 ui.js header 返回掣寫入目標 hash、路由讀一次即清（冇 writer 就係死路，改返回邏輯要連 writer 一齊驗）；情景搜尋只共用 search.js 嘅 normLooseLatin／sortByRank 原語，索引範圍同詞語搜尋分開，IME composition 期間唔 paint）。加新情景要填 category，meta 由 assign-ids 自動同步；返回要保留分類、搜尋字、捲動同分類 bar 位置，app 返回掣同瀏覽器 back 一致。
 - **三種操作都要 work**：觸控滑動、滑鼠拖拉、滾輪捲動，手機同桌面都試過。
   chip 行橫捲要可以拖、可以滾輪推；展開區捲離畫面自動收合，上下捲都生效、
   眼前內容唔彈位。
@@ -255,7 +255,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 拆做九份 `practice-*.js`（見下），全部行為零改變（逐行對照驗證過）。
 之後改 code 跟呢個邊界，唔好將嘢塞返入 `index.html`：
 
-- `index.html`（約 95 行）：head、header、底部六分頁骨架，同埋
+- `index.html`（約 100 行）：head、header、底部六分頁骨架，同埋
   載入 `assets/style.css` 同二十五份 JS。淨係加新檔案嗰陣先改佢。
 - `assets/style.css`：全部樣式。淺色版 `--gold` 對比由
   `tools/validate-data.js` 讀呢份檔把關，改色唔好跌穿 AA。
@@ -264,19 +264,23 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 - `assets/js/toast.js`：全站 toast（store 之後載入），定版款式／
   時間／堆疊唔好改；`toastMsFor(len, ms)` 揀顯示時間（短 1.2s／
   中 1.5s／長 2.2s，ms 覆寫優先），有 unit test 驗界線。
-- `assets/js/routes.js`：路由表純數據（store 之後載入）：每條 route
+- `assets/js/routes.js`：路由表純數據（toast 之後載入）：每條 route
   編碼 title／nav／back／loading／load pack／render 字串名／args／
   resetSpk／extrasAt／redirect，`routeFor(head, tail)` 精確鍵優先
   （舊連結 `#/grammar/exercises`、`#/review`、`#/quiz` redirect 優先
   過同 head 正常 route），未知 head 落主頁。app.js `DISPATCH`／
   `LOADERS` 用字串名對返函數，ui.js `setChrome` 讀表（唔再有
   TITLES／NAVMAP／BACKMAP），parseHash 留 ui.js。加新頁：routes.js
-  加一條＋DISPATCH 登記 render 名。
+  加一條＋DISPATCH 登記 render 名。網址／用戶輸入做 key 查表一律
+  用 `ownValue(table, key)`（store.js）或者查自有 key，唔准直接
+  `table[key]`：`#/constructor`、`#/practice/toString` 呢啲
+  prototype key 會扮有值 crash，未知一律落 fallback 唔白屏。
 - `assets/js/speak.js`：朗讀引擎 `Speak`＋朗讀掣登記表 SPK／SEQ。
 - `assets/js/data.js`：資料載入、進度遷移。
 - `assets/js/backup.js`：備份核心（data 之後載入）：格式 version 1、
   驗證、建立備份，`window.ThaiProgressBackup` 介面名唔改。
-- `assets/js/backup-page.js`：備份／還原頁畫面（extras 之後載入）。
+- `assets/js/backup-page.js`：備份／還原頁畫面（實際載入喺 extras 之後、
+  favourites 之前；呢度跟 backup.js 一齊講）。
 - `assets/js/ui.js`：parseHash／setChrome、`chipRowHtml`（分類 chip
   行共用產生器：esc／aria-current／aria-pressed／count／rowId，
   新 chip 行用佢唔好手砌字串）、選單、全屏／安裝、男女聲、捲動手感。
@@ -303,11 +307,11 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 - `assets/js/favourites.js`：收藏頁＋今日溫習。
 - `assets/js/app.js`：主路由 `render()`、啟動、SW 登記。最後載入。
 
-載入次序寫死喺 `index.html` 底部（store → toast → routes → speak → data → ui →
-render → search → pages → scenarios → practice-list → practice-games-basic →
-practice-tone → practice-scenario → practice-order → practice-shadow → practice-sentence →
-practice-fill-price → practice-daily → practice-mistakes → extras →
-favourites → app），二十五份都係
+載入次序寫死喺 `index.html` 底部（store → toast → routes → speak → data →
+backup → ui → render → search → pages → scenarios → practice-list →
+practice-games-basic → practice-tone → practice-scenario → practice-order →
+practice-shadow → practice-sentence → practice-fill-price → practice-daily →
+practice-mistakes → extras → backup-page → favourites → app），二十五份都係
 普通 classic script、共用全域變數、每份開頭 `"use strict";`，
 唔用 module／import／build 工具。後面嘅
 檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚
@@ -653,12 +657,12 @@ favourites → app），二十五份都係
   清零、存唔到、語音播唔到呢類取消／移除／失敗）、`info` 藍 i
   （中性狀態）、`warning` 全站金 !（確認清零、未砌完就檢查
   呢類要留意先再行）。用法 `toast({ type, title, detail, ms })`
-  （`assets/js/store.js`）：全部 toast 統一右下角堆疊容器
+  （`assets/js/toast.js`）：全部 toast 統一右下角堆疊容器
   `#toastStack`，好似 app 訊息咁疊起——新訊息喺最底
   由右滑入淡入、舊嘅平滑向上推，每個各自計時，夠鐘／撳 ✕
   向右滑出、由深變淺淡出，淡完先移除、其他順住滑埋；同時最多
   4 個，超出最舊即刻淡出讓位。顯示時間按文字長度分三級，
-  集中定義喺 `assets/js/store.js` 嘅 `TOAST_MS`
+  集中定義喺 `assets/js/toast.js` 嘅 `TOAST_MS`
   （`short`／`mid`／`long`）：改時間只改常數，全站呼叫
   用常數名（例如 `ms: TOAST_MS.short`），唔准散寫秒數數字。
   同一原則：重複出現／會調整／跨檔案共用嘅設定（朗讀速度
@@ -687,7 +691,7 @@ favourites → app），二十五份都係
   清除全部學習進度、收藏頁清除顯示唔到嘅舊記錄；備份還原
   確認框本來已有取消。新增同類確認跟返，唔好得一粒
   「再撳一次確認」冇出口。
-- **Motion／字級 token**：動畫時間三級 `--dur-press` 120ms／`--dur-state` 200ms／`--dur-enter` 320ms＋`--ease-out`，定義喺 `assets/style.css` :root，新動畫用 token 唔散寫秒數；`prefers-reduced-motion` 喺 token 層歸零，逐元件 `transition: none` 保留做第二重。例外：toast 同 `#swUpdate` 已定版規格，秒數原封唔入 token、唔好改。字級 `--fs-xs/sm/md/lg/xl` = 11/13/15/17/23，第一步淨遷移等值嘅現有字級（零視覺變化）；12/12.5/13.5/14/16/19 係例外，逐個 probe（360px 唔爆版）先決定入唔入刻度，唔一刀切。動畫淨 transform/opacity，audit 版面動畫守衛把關。返頂掣常駐淡入（opacity/visibility/translate，收埋 pointer-events none）；skeleton 淨 opacity 呼吸 1.6s 唔 shimmer；收藏星彈淨撳嗰粒加入嗰下（唔喺 syncFavBtn，同步去重唔彈），星字級固定用 scale；分類頭 6 張淡入（--i 30ms 逐張、translateY 4px，delay 只喺 no-preference 包）；seg 選中滑塊 ::before thumb（--seg-i/--seg-n，零額外 DOM）。
+- **Motion／字級 token**：動畫時間三級 `--dur-press` 120ms／`--dur-state` 200ms／`--dur-enter` 320ms＋`--ease-out`，定義喺 `assets/style.css` :root，新動畫用 token 唔散寫秒數；`prefers-reduced-motion` 喺 token 層歸零，逐元件 `transition: none` 保留做第二重。例外：toast 同 `#swUpdate` 已定版規格，秒數原封唔入 token、唔好改。字級 `--fs-xs/sm/md/lg/xl` = 11/13/15/17/23，第一步淨遷移等值嘅現有字級（零視覺變化）；12/12.5/13.5/14/16/19 係例外，逐個 probe（360px 唔爆版）先決定入唔入刻度，唔一刀切；JS inline font-size 等值 15px 用 `var(--fs-md)`，餘下例外登記：選單標題同歌曲標題 16px（ui.js／extras.js）、測驗完成 19px（extras.js）、規則／目標清單 14px（extras.js／pages.js），新 inline 字級唔准再散寫，要用 token 或者喺呢度登記。動畫淨 transform/opacity，audit 版面動畫守衛把關。返頂掣常駐淡入（opacity/visibility/translate，收埋 pointer-events none）；skeleton 淨 opacity 呼吸（`--dur-skel`）唔 shimmer；收藏星彈淨撳嗰粒加入嗰下（唔喺 syncFavBtn，同步去重唔彈），星字級固定用 scale；分類清單頭 `LIST_ENTER_CAP` 張淡入、情景八組全淡入（--i 步距 `--dur-stagger`、延遲封頂 `ENTER_STAGGER_MAX_I`、translateY 4px，delay 只喺 no-preference 包）；seg 選中滑塊 ::before thumb（--seg-i/--seg-n，零額外 DOM）。
 - **漢堡選單開合動畫**：選單同遮罩開閂都要平滑 fade＋slide，
   唔好用 display 硬切；收埋時 visibility 延遲到動畫完、
   pointer-events none，JS 同步 inert＋aria-hidden，focus
@@ -1086,14 +1090,14 @@ favourites → app），二十五份都係
 - **錯誤邊界**：render() 包 try/catch，renderRoute 出錯出 loadFailHtml（重新載入＋返回主頁，role=alert）唔白屏；boot guard 包 error＋unhandledrejection，開站後淨係空白/載入骨架先換畫面，正常使用小錯誤唔冚頁；Store.save() 寫唔到（空間滿/封鎖）第一次出 toastSaveFail，saveFailed 標記，唔靜靜扮成功。loadFailHtml 入面自己 esc，呼叫方傳原文唔好預先 esc。
 - **JSDoc 同 CSS 變數**：核心函數（esc/setHtml、搜尋計分、備份/SRS、每日出題、朗讀按鈕）有 JSDoc 型別註解，新核心函數跟住加，唔使 TypeScript。CSS 顏色、間距（--space-xs/sm/md/lg/xl）、圓角（--radius/-sm/-lg/-pill）集中喺 :root 變數，重複值用變數唔散寫；一次性版面數字就地寫。
 - **三邊對數守衛**：`tools/audit.js` 真解析 index.html script 標籤、sw.js PRECACHE 同磁碟 `assets/js`／`assets/data` 逐項對數（孤兒、漏預載、多餘、重複、JS 次序唔一致全部 fail），解析同對數喺 `tools/audit-lib.js` 純函數，unit test 含 negative fixture；加新 JS／資料檔要同步 index 同 sw，唔同步 CI 會捉。
-- **效能預算同無障礙掃**：`tools/audit.js` 逐檔 gzip 量度（唔用合併 gzip 扮細），預算定義喺 `tools/audit-lib.js` `PERF_BUDGET`：首屏（index+css+全部 JS）≤250KB、單份 JS ≤25KB、CSS ≤20KB、入頁先載嘅每份資料 pack ≤300KB、SW 預載全部 ≤1.6MB。超預算出警告唔即刻 fail（內容增長定失控人手判斷）；data/vocab pack 現時超 300KB 警告屬已知，唔准為咗熄警告調高預算。版面動畫零容忍係 hard fail：transition/@keyframes 唔准郁 width/height/margin/padding/top/left 等 reflow 屬性，動畫淨 transform/opacity（paint-only 顏色照舊）；進度條用 `exbarStyle()` scaleX，唔准寫返 width%。全域函數重名（classic script 後載蓋先載）audit hard fail。無障礙自動掃 lang/viewport、img alt、:focus-visible、prefers-reduced-motion、CSS 變數對比度（淺/深色 >= 4.5:1）。INP/CLS、screen reader 要真機，報告寫明未實測，唔准扮量咗。
+- **效能預算同無障礙掃**：`tools/audit.js` 逐檔 gzip 量度（唔用合併 gzip 扮細），預算定義喺 `tools/audit-lib.js` `PERF_BUDGET`：首屏（index+css+全部 JS+meta.json+registry.json，開頁真係載嗰啲全部計）≤250KB、meta.json 原始 ≤40KB（`metaRawKB`）、單份 JS ≤25KB、CSS ≤20KB、入頁先載嘅每份資料 pack ≤300KB、SW 預載全部 ≤1.6MB。超預算出警告唔即刻 fail（內容增長定失控人手判斷）；data/vocab pack 現時超 300KB 警告屬已知，唔准為咗熄警告調高預算。版面動畫零容忍係 hard fail：transition/@keyframes 唔准郁 width/height/margin/padding/top/left 等 reflow 屬性，動畫淨 transform/opacity（paint-only 顏色照舊）；進度條用 `exbarStyle()` scaleX，唔准寫返 width%。全域函數重名（classic script 後載蓋先載）audit hard fail。無障礙自動掃 lang/viewport、img alt、:focus-visible、prefers-reduced-motion、CSS 變數對比度（淺/深色文字 >= 4.5:1、語序色塊 `--rf-*` 對 chip 底非文字 >= 3:1）。INP/CLS、screen reader 要真機，報告寫明未實測，唔准扮量咗。
 - **Validator 拆分**：`tools/validate-data.js` 淨係入口（讀 JSON、
   照序跑、總結），檢查分 `validate-lib.js`（共用原語：id 登記、
   拆解卡、男女版、例句）、`validate-content.js`（內容結構）、
   `validate-meta.js`（id counters＋meta 對數）、`validate-text.js`
   （文字守衛），共用同一個 ctx、problems 累積一處。拆分前後
   stdout 零 diff 驗證過；加新守衛揀啱檔，唔好塞返入口。
-- **自動測試同 CI**：`node --test tools/tests.test.js`（Node 內建，唔加依賴）覆蓋搜尋配對/同義、備份合併、SRS/錯題本排程、每日挑戰種子同干擾項；改呢啲邏輯要跑測試，修 bug 要加回歸測試。CI workflow 暫存 `workflows/ci.yml`（connector 冇 `.github/workflows` 權限，要人手搬），內容係 node --check＋validate-data＋audit.js＋測試，權限淨 contents: read。
+- **自動測試同 CI**：`node --test tools/tests.test.js`（Node 內建，唔加依賴）覆蓋搜尋配對/同義、備份合併、SRS/錯題本排程、每日挑戰種子同干擾項；改呢啲邏輯要跑測試，修 bug 要加回歸測試。CI workflow 喺 `.github/workflows/ci.yml`（push／PR 自動跑），內容係 node --check＋validate-data＋audit.js＋測試，權限淨 contents: read。
 - **Release workflow**（`.github/workflows/release.yml`）：
   每次 push `main` 自動打包 zip，更新固定 `latest`
   release（同名 asset `--clobber` 覆寫、其他舊 asset

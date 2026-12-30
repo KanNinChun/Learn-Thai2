@@ -74,10 +74,14 @@ function reconcileAssets(indexScripts, precache, diskJs, diskData) {
    扮細——瀏覽器係逐個檔案下載）。超標出警告唔 fail：內容
    增長定失控要人手判斷；版面動畫就零容忍（見下面）。 */
 const PERF_BUDGET = {
-  firstScreenGzipKB: 250, /* index+css+全部 JS */
+  /* 首屏 = index+css+全部 JS+meta.json+registry.json：開頁
+     真係會載呢啲（meta 阻塞首 render，registry 背景登記
+     收藏去重），唔可以唔計扮細。超標出警告，唔調高預算熄警告。 */
+  firstScreenGzipKB: 250,
   singleJsGzipKB: 25,     /* 任何一份 JS */
   cssGzipKB: 20,
   packGzipKB: 300,        /* 入頁先載嘅每份資料 pack */
+  metaRawKB: 40,          /* meta.json 原始大細上限（首屏阻塞） */
   precacheGzipKB: 1638    /* SW 預載全部（1.6MB） */
 };
 function checkPerfBudget(m) {

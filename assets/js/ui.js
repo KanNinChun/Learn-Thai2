@@ -20,20 +20,33 @@ function parseHash() {
   return { head: parts[0] || "", tail: tail };
 }
 function setChrome(route) {
-  var def = routeFor(route.head, route.tail) || ROUTES[route.head] || null;
+  var def = routeFor(route.head, route.tail);
   var title = (def && def.title) || "泰文學習";
   if (route.head === "grammar" && route.tail === "patterns") title = "基本句型";
   if (route.head === "grammar" && route.tail === "function-words") title = "實用功能詞";
   /* 練習十四項各自一頁：標題跟嗰項（PRACTICE_TITLES 喺
      routes.js），返回掣一律返練習列表。未知 tail 落返
      列表（標題「練習」），返回就返主頁。 */
-  if (route.head === "practice" && PRACTICE_TITLES[route.tail]) title = PRACTICE_TITLES[route.tail];
+  /* tail 嚟自網址：ownValue 查自有 key，"constructor" 呢啲
+     prototype key 唔可以扮練習標題（見 store.js ownValue） */
+  var practiceTitle = route.head === "practice"
+    ? ownValue(PRACTICE_TITLES, route.tail) : undefined;
+  if (practiceTitle) title = practiceTitle;
   $("#hdrTitle").textContent = title;
   var back = $("#backBtn");
-  if (route.head === "practice" && PRACTICE_TITLES[route.tail]) { back.style.display = ""; back.setAttribute("aria-label", "返回練習列表"); back.onclick = function () { location.hash = "#/practice"; }; }
-  else if (route.head === "scenarios" && route.tail) { back.style.display = ""; back.setAttribute("aria-label", "返回情景分類"); back.onclick = function () { location.hash = "#/scenarios"; }; }
+  if (practiceTitle) { back.style.display = ""; back.setAttribute("aria-label", "返回練習列表"); back.onclick = function () { location.hash = "#/practice"; }; }
+  else if (route.head === "scenarios" && route.tail) { back.style.display = ""; back.setAttribute("aria-label", "返回情景分類"); back.onclick = function () {
+      /* 返回情景主頁還原離開嗰陣嘅捲動位置（搜尋字照保留）：
+         restoreOnReturn 係 writer，app.js 路由讀一次即清 */
+      if (typeof ScenNav !== "undefined") ScenNav.restoreOnReturn = "#/scenarios";
+      location.hash = "#/scenarios";
+    }; }
   else if (route.head === "scenario") { back.style.display = ""; back.setAttribute("aria-label", "返回情景清單"); back.onclick = function () {
-      location.hash = (typeof ScenNav !== "undefined" && ScenNav.lastList) || "#/scenarios";
+      var target = (typeof ScenNav !== "undefined" && ScenNav.lastList) || "#/scenarios";
+      /* 返回清單還原入情景之前嘅捲動位置，分類／搜尋字保留：
+         冇呢行 writer，app.js 嘅還原分支永遠行唔到（死路） */
+      if (typeof ScenNav !== "undefined") ScenNav.restoreOnReturn = target;
+      location.hash = target;
     }; }
   else if (def && def.back) { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = def.back; }; }
   else if (route.head !== "") { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = "#/"; }; }

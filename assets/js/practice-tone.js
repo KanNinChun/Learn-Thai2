@@ -3,7 +3,7 @@
    練習模組載入次序（index.html 底部）：
    list → games-basic → tone → scenario → order → shadow →
    sentence → fill-price → daily → mistakes；之後先
-   extras → favourites → app。題池同朗讀共用
+   extras → backup-page → favourites → app。題池同朗讀共用
    practice-games-basic.js 嘅 loadGamePool／gameSpeak，
    所以要排喺佢後面。全站共用全域變數，唔用
    module／import／build 工具。

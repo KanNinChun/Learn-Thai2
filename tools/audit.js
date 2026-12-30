@@ -376,7 +376,9 @@ function audit() {
   }).join("、");
   const sizeOf = (p) => fs.statSync(path.join(ROOT, p)).size;
   const gzipKB = (rel) => zlib.gzipSync(fs.readFileSync(path.join(ROOT, rel))).length / 1024;
-  const firstFiles = ["index.html", "assets/style.css"]
+  /* 首屏定義跟 PERF_BUDGET 註解：shell＋meta＋registry 全部計 */
+  const firstFiles = ["index.html", "assets/style.css",
+    "assets/data/meta.json", "assets/data/registry.json"]
     .concat(jsFiles.map((f) => "assets/js/" + f));
   const firstGzipKB = firstFiles.reduce((n, rel) => n + gzipKB(rel), 0);
   const singleJs = jsFiles.map((f) => ({ file: f, kb: gzipKB("assets/js/" + f) }));
@@ -389,8 +391,8 @@ function audit() {
     firstScreenGzipKB: firstGzipKB, singleJs: singleJs,
     cssGzipKB: gzipKB("assets/style.css"), packs: packs,
     precacheGzipKB: precacheGzipKB });
-  if (sizeOf("assets/data/meta.json") / 1024 > 40) {
-    warnings.push("meta.json 超 40KB，首屏會慢");
+  if (sizeOf("assets/data/meta.json") / 1024 > PERF_BUDGET.metaRawKB) {
+    warnings.push("meta.json 超 " + PERF_BUDGET.metaRawKB + "KB，首屏會慢");
   }
 
   /* 8. 無障礙自動掃（唔加依賴）：lang/viewport、img alt、
@@ -438,6 +440,20 @@ function audit() {
         problems.push(label + "對比不足：" + fg + " 對 " + bg + " 得 " + ratio.toFixed(2) + ":1（要 >= 4.5）");
       }
     });
+    /* 語序色塊頂邊係非文字圖形：--rf-* 對 chip 底要 >= 3:1 */
+    for (let i = 0; i <= 6; i++) {
+      const fg = "--rf-" + i;
+      if (!vars[fg] || !vars["--chip-bg"]) {
+        problems.push(label + "缺語序色 token " + fg);
+        continue;
+      }
+      contrastChecked += 1;
+      const ratio = contrast(vars[fg], vars["--chip-bg"]);
+      if (ratio < 3) {
+        problems.push(label + "語序色對比不足：" + fg + " 對 --chip-bg 得 " +
+          ratio.toFixed(2) + ":1（非文字圖形要 >= 3）");
+      }
+    }
   });
 
   /* ---------- 精簡報告 ---------- */
@@ -476,7 +492,7 @@ function audit() {
     "KB、入頁 pack " + packs.map((x) => x.file.replace(".json", "") + " " + Math.round(x.kb)).join("/") +
     "（每份 ≤" + PERF_BUDGET.packGzipKB + "KB）、SW 預載 " + Math.round(precacheGzipKB) +
     "/" + PERF_BUDGET.precacheGzipKB + "KB；版面動畫 0（零容忍守衛）。");
-  lines.push("- 無障礙自動掃：lang/viewport、img alt、focus-visible、reduced-motion、對比度 " + contrastChecked + " 對（淺/深色，WCAG AA >= 4.5:1）。");
+  lines.push("- 無障礙自動掃：lang/viewport、img alt、focus-visible、reduced-motion、對比度 " + contrastChecked + " 對（淺/深色，文字 WCAG AA >= 4.5:1、語序色塊 >= 3:1）。");
   if (warnings.length) lines.push("- 效能預算警告：" + warnings.join("；") + "。");
   lines.push("");
   lines.push("## 搵到嘅問題（" + problems.length + "）");

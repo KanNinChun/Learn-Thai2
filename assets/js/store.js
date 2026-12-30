@@ -1,5 +1,5 @@
 /* ================================================================
-   assets/js/store.js — 開站守衛、小工具、全域設定 Prefs、學習進度 Store、進度 key 同 toast。
+   assets/js/store.js — 開站守衛、小工具、全域設定 Prefs、學習進度 Store 同進度 key（toast 喺 toast.js）。
      第一個載入：其他檔案全部靠呢度嘅 $／esc／Prefs／Store。
    載入次序固定（見 index.html 底部 script 標籤次序），全站共用
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
@@ -50,6 +50,14 @@ function setHtml(el, html) {
   // codeql[js/xss]
   el.innerHTML = html;
 }
+/* 查表原語：key 嚟自網址／用戶輸入嗰陣一定要用呢個，唔好直接
+   table[key]——"constructor"／"toString"／"__proto__" 呢啲
+   prototype key 會攞到 Object 嘅嘢，扮有值跟住 crash。
+   冇呢個自有 key 就返 undefined，呼叫方落 fallback。 */
+function ownValue(table, key) {
+  return table && Object.prototype.hasOwnProperty.call(table, key)
+    ? table[key] : undefined;
+}
 function $(sel, el) { return (el || document).querySelector(sel); }
 function $all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
 
@@ -74,6 +82,8 @@ var DAILY_WEAK_QUOTA = 4;              /* 每日挑戰弱項題最多佔幾題 *
 var SCEN_RECENT_KEY = "thai-scen-recent-v1"; /* 情景頁「最近睇過」id 清單 */
 var SCEN_RECENT_MAX = 6;               /* 最近睇過最多記幾多個情景 */
 var TAP_DEBOUNCE_MS = 300;             /* 同一張卡連撳防重複朗讀間隔 */
+var LIST_ENTER_CAP = 6;                /* 分類清單頭幾張淡入（其餘即出，唔拖長入場） */
+var ENTER_STAGGER_MAX_I = 5;           /* 淡入延遲 --i 封頂（情景八組全淡入都唔等太耐） */
 /* 遊戲 id 係進度 schema（gm 欄位名、備份白名單）：只准加、唔准改名唔准刪，
    改名等於用戶嗰個遊戲成績變無主。唯一來源喺呢度，唔好再抄清單。 */
 var GAME_IDS = ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
