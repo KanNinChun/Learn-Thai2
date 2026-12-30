@@ -858,6 +858,27 @@ var Store = (function () {
     }
     return { saved: save(), completedNow: completedNow };
   }
+  /* 情景「最近睇過」：key thai-scen-recent-v1、上限 SCEN_RECENT_MAX、
+     去重、新嘅排頭；唔入備份（snapshot 唔包），清除全部進度一齊清。
+     壞資料／存唔到靜靜算數，唔阻學習。格式原封，唔好改 key。 */
+  function scenRecentIds() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(SCEN_RECENT_KEY) || "[]");
+      if (!Array.isArray(raw)) return [];
+      var seen = {};
+      return raw.filter(function (x) {
+        if (typeof x !== "string" || seen[x]) return false;
+        seen[x] = 1; return true;
+      }).slice(0, SCEN_RECENT_MAX);
+    } catch (e) { return []; }
+  }
+  function scenRemember(id) {
+    try {
+      var ids = scenRecentIds().filter(function (x) { return x !== id; });
+      ids.unshift(id);
+      localStorage.setItem(SCEN_RECENT_KEY, JSON.stringify(ids.slice(0, SCEN_RECENT_MAX)));
+    } catch (e) { /* 存唔到唔阻學習，唔出聲 */ }
+  }
   function clearAll() {
     data = freshData();
     save();
@@ -1056,6 +1077,7 @@ var Store = (function () {
     data: function () { return data; },
     has: has, toggle: toggle, set: set, count: count,
     setLast: setLast, recordQuiz: recordQuiz, clearAll: clearAll,
+    scenRecentIds: scenRecentIds, scenRemember: scenRemember,
     recordExerciseDone: recordExerciseDone, recordExerciseCorrect: recordExerciseCorrect,
     resetExercise: resetExercise,
     recordGame: recordGame, markGameSeen: markGameSeen, resetGame: resetGame,

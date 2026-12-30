@@ -43,7 +43,7 @@ function loadSite(extraStorage, opts) {
   sandbox.normalizeRom = function (s) { return String(s || "").toLowerCase().replace(/[\s-]+/g, ""); };
   sandbox.viewEl = function () { return { addEventListener: function () {} }; };
   vm.createContext(sandbox);
-  ["store.js", "search.js", "practice-daily.js"].forEach(function (f) {
+  ["store.js", "search.js", "practice-daily.js"].concat((opts && opts.files) || []).forEach(function (f) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8"), sandbox, { filename: f });
   });
   return { sandbox: sandbox, store: store };
@@ -175,8 +175,7 @@ test("錯誤邊界：localStorage 爆滿唔 throw，saveFailed 標記", function
 
 /* ---------- 情景頁分組同搜尋 ---------- */
 test("情景：40 個恰好入一組，搜尋中文／拼音命中，零結果空", function () {
-  const sb = loadSite().sandbox;
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8"), sb, { filename: "scenarios.js" });
+  const sb = loadSite(null, { files: ["scenarios.js"] }).sandbox;
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/data/scenarios.json"), "utf8"));
   const groups = sb.scenGroupsOf(pack);
   const ids = groups.reduce(function (all, g) { return all.concat(g.items.map(function (s) { return s.id; })); }, []);
@@ -191,8 +190,7 @@ test("情景：40 個恰好入一組，搜尋中文／拼音命中，零結果�
 });
 
 test("情景收藏計數：包 dl 對話句，同一內容去重只計一次", function () {
-  const sb = loadSite().sandbox;
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8"), sb, { filename: "scenarios.js" });
+  const sb = loadSite(null, { files: ["scenarios.js"] }).sandbox;
   const item = { id: "a-9001", th: "ขอบคุณ", zh: "謝謝" };
   const pack = { scenarios: [{ id: "x", category: "social", title_zh: "x", setting_zh: "x",
     exchanges: [{ ask: { id: "q-9001", th: "อะไร", zh: "什麼" }, answers: [item] }],
@@ -206,18 +204,17 @@ test("情景收藏計數：包 dl 對話句，同一內容去重只計一次", f
 });
 
 test("情景最近睇過：cap 6、去重、壞資料唔死", function () {
-  const sb = loadSite().sandbox;
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8"), sb, { filename: "scenarios.js" });
-  for (let i = 0; i < 8; i++) sb.scenRemember("s" + i);
-  assert.equal(sb.scenRecentIds().length, 6);
-  assert.equal(sb.scenRecentIds()[0], "s7");
-  sb.scenRemember("s5");
-  assert.equal(sb.scenRecentIds()[0], "s5");
-  assert.equal(new Set(sb.scenRecentIds()).size, sb.scenRecentIds().length);
+  const sb = loadSite(null, { files: ["scenarios.js"] }).sandbox;
+  for (let i = 0; i < 8; i++) sb.Store.scenRemember("s" + i);
+  assert.equal(sb.Store.scenRecentIds().length, 6);
+  assert.equal(sb.Store.scenRecentIds()[0], "s7");
+  sb.Store.scenRemember("s5");
+  assert.equal(sb.Store.scenRecentIds()[0], "s5");
+  assert.equal(new Set(sb.Store.scenRecentIds()).size, sb.Store.scenRecentIds().length);
   sb.localStorage.setItem(sb.SCEN_RECENT_KEY, "{壞json");
-  assert.equal(sb.scenRecentIds().length, 0);
+  assert.equal(sb.Store.scenRecentIds().length, 0);
   sb.localStorage.setItem(sb.SCEN_RECENT_KEY, JSON.stringify(["a", "a", 123, null, "b"]));
-  assert.equal(sb.scenRecentIds().join(","), "a,b");
+  assert.equal(sb.Store.scenRecentIds().join(","), "a,b");
 });
 
 test("情景分類單一來源：組定義喺 scenarios.json，meta 鏡像一致，未知組唔入", function () {
@@ -229,8 +226,7 @@ test("情景分類單一來源：組定義喺 scenarios.json，meta 鏡像一致
   assert.equal(new Set(ids).size, ids.length);
   pack.scenarios.forEach(function (sc) { assert.ok(ids.includes(sc.category), sc.id); });
   assert.ok(!ids.includes("unknown-group"));
-  const sb = loadSite().sandbox;
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8"), sb, { filename: "scenarios.js" });
+  const sb = loadSite(null, { files: ["scenarios.js"] }).sandbox;
   /* 舊 cache：pack 冇 scenario_groups，用 META 鏡像照分組 */
   sb.META = meta;
   const oldPack = { scenarios: pack.scenarios };
@@ -443,4 +439,45 @@ test("進度條 exbarStyle：scaleX 唔用 width，夾 0–100", function () {
   assert.equal(sb.exbarStyle(150), "transform:scaleX(1)");
   assert.equal(sb.exbarStyle(-20), "transform:scaleX(0)");
   assert.equal(sb.exbarStyle("壞"), "transform:scaleX(0)");
+});
+
+/* ---------- 情景 ScenNav／Store 最近／共用搜尋原語 ---------- */
+test("情景最近入 Store API：唔入備份 snapshot，clearAll 一齊清", function () {
+  const sb = loadSite().sandbox;
+  sb.Store.scenRemember("cafe");
+  sb.Store.scenRemember("taxi");
+  assert.deepEqual(Array.from(sb.Store.scenRecentIds()), ["taxi", "cafe"]);
+  const snap = JSON.stringify(sb.Store.snapshot());
+  assert.ok(!snap.includes("cafe") && !snap.includes("thai-scen-recent"),
+    "最近睇過唔入備份");
+  sb.Store.clearAll();
+  assert.deepEqual(Array.from(sb.Store.scenRecentIds()), []);
+});
+
+test("ScenNav state 集中：預設值同寫入", function () {
+  const sb = loadSite(null, { files: ["scenarios.js"] }).sandbox;
+  assert.equal(sb.ScenNav.searchQ, "");
+  assert.equal(sb.ScenNav.lastList, "#/scenarios");
+  assert.equal(sb.ScenNav.restoreOnReturn, null);
+  sb.ScenNav.lastList = "#/scenarios/food";
+  assert.equal(sb.ScenNav.lastList, "#/scenarios/food");
+  /* 舊散全域唔應該再存在 */
+  assert.equal(typeof sb.scenSearchQ, "undefined");
+  assert.equal(typeof sb.scenLastList, "undefined");
+});
+
+test("共用搜尋原語：normLooseLatin 剝拉丁聲調唔剝泰文，sortByRank 穩定", function () {
+  const sb = loadSite(null, { files: ["scenarios.js"] }).sandbox;
+  assert.equal(sb.normLooseLatin("Khâang-Bon"), "khaangbon");
+  assert.equal(sb.normLooseLatin("ขอบคุณ"), "ขอบคุณ", "泰文原封");
+  assert.equal(sb.scenNorm("Café"), sb.normLooseLatin("Café"));
+  const hits = [{ id: "a", rank: 2 }, { id: "b", rank: 0 },
+    { id: "c", rank: 2 }, { id: "d", rank: 1 }];
+  assert.deepEqual(Array.from(sb.sortByRank(hits), (h) => h.id),
+    ["b", "d", "a", "c"], "同 rank 保持原次序");
+  /* 情景搜尋排序不變：標題命中排 setting/問答之前 */
+  const pack = JSON.parse(fs.readFileSync(
+    path.join(ROOT, "assets/data/scenarios.json"), "utf8"));
+  const ranks = sb.scenSearch(pack, "咖啡").map((h) => h.rank);
+  assert.deepEqual(ranks, ranks.slice().sort((x, y) => x - y));
 });

@@ -45,7 +45,7 @@ function renderRoute() {
   }
   if (routeFamily(leavingHash) === "scenarios" || routeFamily(leavingHash) === "scenario") {
     if (routeFamily(location.hash) !== "scenarios" && routeFamily(location.hash) !== "scenario" &&
-        typeof scenSearchQ !== "undefined") scenSearchQ = "";
+        typeof ScenNav !== "undefined") ScenNav.searchQ = "";
   }
   prevHash = location.hash || "#/";
   setChrome(route);
@@ -61,8 +61,8 @@ function renderRoute() {
     restore = { y: Math.min(mem.y, mem.contentStart), rows: mem.rows };
   }
   else if (backNav && scrollMemory[prevHash]) restore = scrollMemory[prevHash];
-  else if (typeof scenRestoreOnReturn !== "undefined" && scenRestoreOnReturn === prevHash && scrollMemory[prevHash]) restore = scrollMemory[prevHash];
-  if (typeof scenRestoreOnReturn !== "undefined") scenRestoreOnReturn = null;
+  else if (typeof ScenNav !== "undefined" && ScenNav.restoreOnReturn === prevHash && scrollMemory[prevHash]) restore = scrollMemory[prevHash];
+  if (typeof ScenNav !== "undefined") ScenNav.restoreOnReturn = null;
   backNav = false;
   if (restore) restoreChipStateSoon(restore);
   else window.scrollTo(0, 0);
