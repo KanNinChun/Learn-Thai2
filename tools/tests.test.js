@@ -240,7 +240,7 @@ test("audit 三邊對數：孤兒、漏預載、多餘、重複、次序、註�
   assert.throws(function () { parsePrecache("var PRECACHE = buildList();"); });
   const diskJs = ["assets/js/a.js", "assets/js/b.js"];
   const diskData = ["assets/data/meta.json"];
-  const good = ["./", "assets/js/a.js", "assets/js/b.js", "assets/data/meta.json"];
+  const good = ["./", "index.html", "assets/style.css", "assets/manifest.webmanifest", "assets/icon.svg", "assets/js/a.js", "assets/js/b.js", "assets/data/meta.json"];
   assert.deepEqual(reconcileAssets(idx, good, diskJs, diskData), []);
   assert.ok(reconcileAssets(idx, good, diskJs.concat("assets/js/orphan.js"), diskData)
     .some(function (p) { return p.includes("孤兒"); }));
@@ -250,8 +250,14 @@ test("audit 三邊對數：孤兒、漏預載、多餘、重複、次序、註�
     .some(function (p) { return p.includes("多咗"); }));
   assert.ok(reconcileAssets(idx.concat("assets/js/a.js"), good, diskJs, diskData)
     .some(function (p) { return p.includes("重複"); }));
-  assert.ok(reconcileAssets(idx, ["./", "assets/js/b.js", "assets/js/a.js", "assets/data/meta.json"], diskJs, diskData)
+  assert.ok(reconcileAssets(idx, good.slice(0,5).concat(["assets/js/b.js", "assets/js/a.js", "assets/data/meta.json"]), diskJs, diskData)
     .some(function (p) { return p.includes("次序"); }));
   assert.ok(reconcileAssets(idx, good, diskJs, diskData.concat("assets/data/new.json"))
     .some(function (p) { return p.includes("資料檔"); }));
+  assert.ok(reconcileAssets(idx, good.filter(function (p) { return p !== "assets/style.css"; }), diskJs, diskData)
+    .some(function (p) { return p.includes("shell"); }), "style.css 唔預載要捉");
+  assert.deepEqual(parsePrecache('var PRECACHE = [\n // "assets/js/a.js"\n "assets/js/b.js"\n];'),
+    ["assets/js/b.js"], "行註解扮預載唔計");
+  assert.deepEqual(parseIndexScripts('<!<!-- -->-- <script src="assets/js/ghost.js"></script> -->' +
+    '<script src="assets/js/a.js"></script>'), ["assets/js/a.js"], "巢狀註解要剝清");
 });

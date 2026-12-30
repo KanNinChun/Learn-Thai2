@@ -19,7 +19,11 @@ function parseIndexScripts(html) {
 function parsePrecache(swSrc) {
   const m = /var PRECACHE = \[([\s\S]*?)\];/.exec(String(swSrc));
   if (!m) throw new Error("sw.js 搵唔到 PRECACHE 字面陣列");
-  const body = m[1].replace(/\/\*[\s\S]*?\*\//g, "");
+  let body = m[1];
+  let prev;
+  do { prev = body; body = body.replace(/\/\*[\s\S]*?\*\//g, ""); }
+  while (body !== prev);
+  body = body.replace(/\/\/[^\n]*/g, "");
   return Array.from(body.matchAll(/"([^"]+)"/g)).map((x) => x[1]);
 }
 
@@ -53,6 +57,10 @@ function reconcileAssets(indexScripts, precache, diskJs, diskData) {
       precacheJs.every((p) => indexScripts.includes(p))) {
     problems.push("sw.js 預載 JS 次序同 index.html 載入次序唔一致");
   }
+  ["./", "index.html", "assets/style.css",
+   "assets/manifest.webmanifest", "assets/icon.svg"].forEach((p) => {
+    if (!precache.includes(p)) problems.push("sw.js 預載漏咗 shell 檔：" + p);
+  });
   diskData.forEach((p) => {
     if (!precacheData.includes(p)) problems.push("sw.js 預載漏咗資料檔：" + p);
   });
