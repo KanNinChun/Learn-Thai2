@@ -176,7 +176,7 @@ test("錯誤邊界：localStorage 爆滿唔 throw，saveFailed 標記", function
 /* ---------- 情景頁分組同搜尋 ---------- */
 test("情景：40 個恰好入一組，搜尋中文／拼音命中，零結果空", function () {
   const sb = loadSite().sandbox;
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8"), sb, { filename: "pages.js" });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8"), sb, { filename: "scenarios.js" });
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/data/scenarios.json"), "utf8"));
   const groups = sb.scenGroupsOf(pack);
   const ids = groups.reduce(function (all, g) { return all.concat(g.items.map(function (s) { return s.id; })); }, []);
@@ -192,7 +192,7 @@ test("情景：40 個恰好入一組，搜尋中文／拼音命中，零結果�
 
 test("情景收藏計數：包 dl 對話句，同一內容去重只計一次", function () {
   const sb = loadSite().sandbox;
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8"), sb, { filename: "pages.js" });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8"), sb, { filename: "scenarios.js" });
   const item = { id: "a-9001", th: "ขอบคุณ", zh: "謝謝" };
   const pack = { scenarios: [{ id: "x", category: "social", title_zh: "x", setting_zh: "x",
     exchanges: [{ ask: { id: "q-9001", th: "อะไร", zh: "什麼" }, answers: [item] }],
@@ -207,7 +207,7 @@ test("情景收藏計數：包 dl 對話句，同一內容去重只計一次", f
 
 test("情景最近睇過：cap 6、去重、壞資料唔死", function () {
   const sb = loadSite().sandbox;
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8"), sb, { filename: "pages.js" });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8"), sb, { filename: "scenarios.js" });
   for (let i = 0; i < 8; i++) sb.scenRemember("s" + i);
   assert.equal(sb.scenRecentIds().length, 6);
   assert.equal(sb.scenRecentIds()[0], "s7");
@@ -230,7 +230,7 @@ test("情景分類單一來源：組定義喺 scenarios.json，meta 鏡像一致
   pack.scenarios.forEach(function (sc) { assert.ok(ids.includes(sc.category), sc.id); });
   assert.ok(!ids.includes("unknown-group"));
   const sb = loadSite().sandbox;
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8"), sb, { filename: "pages.js" });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8"), sb, { filename: "scenarios.js" });
   /* 舊 cache：pack 冇 scenario_groups，用 META 鏡像照分組 */
   sb.META = meta;
   const oldPack = { scenarios: pack.scenarios };

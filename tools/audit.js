@@ -324,11 +324,14 @@ function audit() {
   const uiSrc = fs.readFileSync(path.join(ROOT, "assets/js/ui.js"), "utf8");
   if (uiSrc.indexOf("scrollLeft") < 0) problems.push("ui.js 冇分類 bar scrollLeft 保存邏輯");
   /* 情景頁：入頁先分類＋搜尋，唔好一次 render 晒全部情景對話 */
+  var scenSrc = fs.readFileSync(path.join(ROOT, "assets/js/scenarios.js"), "utf8");
   var pagesSrc = fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8");
-  if (pagesSrc.indexOf("scenGroupDefs") < 0 || pagesSrc.indexOf("scenSearch") < 0)
+  if (scenSrc.indexOf("scenGroupDefs") < 0 || scenSrc.indexOf("scenSearch") < 0)
     problems.push("情景頁冇分類／搜尋（scenGroupDefs／scenSearch）");
-  if (pagesSrc.indexOf("var SCEN_GROUPS") >= 0)
-    problems.push("pages.js 又抄咗一份情景分類清單（唯一來源係 scenarios.json scenario_groups）");
+  if (scenSrc.indexOf("var SCEN_GROUPS") >= 0 || pagesSrc.indexOf("var SCEN_GROUPS") >= 0)
+    problems.push("scenarios.js／pages.js 又抄咗一份情景分類清單（唯一來源係 scenarios.json scenario_groups）");
+  if (pagesSrc.indexOf("function scenGroupDefs") >= 0 || pagesSrc.indexOf("function renderScenarios") >= 0)
+    problems.push("情景頁 code 搬返入 pages.js（屋企係 scenarios.js）");
 
   /* 6. Code quality：死函數、重複 toast/errbox 字面、散寫 toast 秒數。
         函數名喺全站 JS 只出現一次（即定義本身）= 冇人用。 */

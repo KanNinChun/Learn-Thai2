@@ -28,7 +28,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2026-12-29-1"; /* 2026-12-29 預載清單移除唔存在嘅 PNG icon（icon 統一用 icon.svg） */
+var SW_VERSION = "2026-12-30-1"; /* 2026-12-30 情景頁拆出 scenarios.js，預載清單加新檔 */
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -44,6 +44,7 @@ var PRECACHE = [
   "assets/js/render.js",
   "assets/js/search.js",
   "assets/js/pages.js",
+  "assets/js/scenarios.js",
   "assets/js/practice-list.js",
   "assets/js/practice-games-basic.js",
   "assets/js/practice-tone.js",

@@ -68,7 +68,7 @@ UI 設計原則（跟主流網站做法，唔好自創奇怪設計）：
   同一功能唔好喺兩頁重複出現（例如主頁唔再放「句子分類」區塊，
   分類清單喺句子頁已經有；主頁淨係搜尋、統計、進度、繼續學習、
   四張捷徑卡同「探索」俚語／歌曲，唔好加返「專區同練習」雜物區）。
-  長頁用收合分區（例如文法頁三個大區塊預設收合），入頁一眼睇晒有咩。情景頁入頁先出搜尋＋最近睇過＋分類格仔，揀分類先出緊湊清單，唔好平鋪全部情景；分類入資料：scenarios.json／meta.json 每個情景有 category 欄（八組：social 社交傾計、food 飲食點餐、life 生活服務、transport 交通出行、travel 機場住宿、health 健康求助、money 金錢通訊、sightseeing 觀光居住），組定義唯一來源係 scenarios.json 頂層 scenario_groups（次序即顯示次序，社交第一），assign-ids 鏡像入 meta.scenarioGroups，pages.js 同 validator 都讀同一份，唔准再抄清單；validator 驗 category 屬已知組、組 id 唯一、每組至少一個情景；「其他情景」只係舊 cache 缺欄 fallback。Route：#/scenarios 入口、#/scenarios/<group> 分類、#/scenarios/all 全部、#/scenario/<slug> 詳情，未知 group／slug 有返回出路。頁內搜尋跨全部情景，索引標題／setting／問答中文泰文拼音／when_zh，排序標題＞setting＞問答，搜尋字只留記憶體唔入 hash、唔記錄查詢。最近睇過存 thai-scen-recent-v1（上限 6、去重、唔入備份、清除全部進度一齊清）。加新情景要填 category，meta 由 assign-ids 自動同步；返回要保留分類、搜尋字、捲動同分類 bar 位置，app 返回掣同瀏覽器 back 一致。
+  長頁用收合分區（例如文法頁三個大區塊預設收合），入頁一眼睇晒有咩。情景頁入頁先出搜尋＋最近睇過＋分類格仔，揀分類先出緊湊清單，唔好平鋪全部情景；分類入資料：scenarios.json／meta.json 每個情景有 category 欄（八組：social 社交傾計、food 飲食點餐、life 生活服務、transport 交通出行、travel 機場住宿、health 健康求助、money 金錢通訊、sightseeing 觀光居住），組定義唯一來源係 scenarios.json 頂層 scenario_groups（次序即顯示次序，社交第一），assign-ids 鏡像入 meta.scenarioGroups，scenarios.js 同 validator 都讀同一份，唔准再抄清單；validator 驗 category 屬已知組、組 id 唯一、每組至少一個情景；「其他情景」只係舊 cache 缺欄 fallback。Route：#/scenarios 入口、#/scenarios/<group> 分類、#/scenarios/all 全部、#/scenario/<slug> 詳情，未知 group／slug 有返回出路。頁內搜尋跨全部情景，索引標題／setting／問答中文泰文拼音／when_zh，排序標題＞setting＞問答，搜尋字只留記憶體唔入 hash、唔記錄查詢。最近睇過存 thai-scen-recent-v1（上限 6、去重、唔入備份、清除全部進度一齊清）。加新情景要填 category，meta 由 assign-ids 自動同步；返回要保留分類、搜尋字、捲動同分類 bar 位置，app 返回掣同瀏覽器 back 一致。
 - **三種操作都要 work**：觸控滑動、滑鼠拖拉、滾輪捲動，手機同桌面都試過。
   chip 行橫捲要可以拖、可以滾輪推；展開區捲離畫面自動收合，上下捲都生效、
   眼前內容唔彈位。
@@ -229,7 +229,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 之後改 code 跟呢個邊界，唔好將嘢塞返入 `index.html`：
 
 - `index.html`（約 95 行）：head、header、底部六分頁骨架，同埋
-  載入 `assets/style.css` 同二十份 JS。淨係加新檔案嗰陣先改佢。
+  載入 `assets/style.css` 同二十一份 JS。淨係加新檔案嗰陣先改佢。
 - `assets/style.css`：全部樣式。淺色版 `--gold` 對比由
   `tools/validate-data.js` 讀呢份檔把關，改色唔好跌穿 AA。
 - `assets/js/store.js`：boot guard、小工具（`$`／`esc`）、`Prefs`、
@@ -241,7 +241,8 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   展開收合、學咗／收藏掣處理。`favContentKey` 喺呢度，要同
   `tools/registry-lib.js` 嗰個保持一致。
 - `assets/js/search.js`：主頁＋詞語搜尋（只搜詞庫＋分類詞彙，2026-12-29 ；句子／情景／文法／俚語／歌曲唔出結果；結果自成一頁 #/search/<字>，有返回主頁同清除搜尋，唔塞主頁下面；索引只用詞條本身泰文／拼音／中文意思＋同義詞，例句／拆解卡／備註唔入索引，唔好因為例句有嗰個字就出卡）。
-- `assets/js/pages.js`：句子、詞語、情景、文法頁。
+- `assets/js/pages.js`：句子、詞語、文法頁。
+- `assets/js/scenarios.js`：情景問答（分類格仔、頁內搜尋、最近睇過、詳情），2026-12-30 由 pages.js 原文搬出；排 pages 之後、practice-list 之前。
 - 練習十份（2026-12-28 由 4326 行 practice.js 按原 code 次序連續切做九份，
   同日加聲調辨音 `practice-tone.js` 做第十份；
   邊項練習改邊份檔一睇名就知，唔好再合返做一份大檔）：
@@ -260,10 +261,10 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 - `assets/js/app.js`：主路由 `render()`、啟動、SW 登記。最後載入。
 
 載入次序寫死喺 `index.html` 底部（store → speak → data → ui →
-render → search → pages → practice-list → practice-games-basic →
+render → search → pages → scenarios → practice-list → practice-games-basic →
 practice-tone → practice-scenario → practice-order → practice-shadow → practice-sentence →
 practice-fill-price → practice-daily → practice-mistakes → extras →
-favourites → app），二十份都係
+favourites → app），二十一份都係
 普通 classic script、共用全域變數、每份開頭 `"use strict";`，
 唔用 module／import／build 工具。後面嘅
 檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚
