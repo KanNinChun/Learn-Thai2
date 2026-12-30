@@ -210,7 +210,7 @@ function gameTeachCardHtml(item, compact) {
 /* 選項／配對標籤：短解釋用返完整中文（「我（男講）」唔好
    斬到淨返「我」，唔係同ฉัน分唔開），長解釋先用核心意思。 */
 function gameLabel(item) {
-  return item.zh && item.zh.length <= 10 ? item.zh : item.core;
+  return item.zh && item.zh.length <= LABEL_ZH_MAX ? item.zh : item.core;
 }
 function gameFindItem(key) {
   return (gamePool || []).filter(function (it) { return it.key === key; })[0] || null;
@@ -263,7 +263,7 @@ function renderGamePage(gameId) {
   if (!gameState[gameId]) gameState[gameId] = gameNewState(gameId);
   var st = gameState[gameId];
   setHtml(viewEl(), '<h2 class="page">' + esc(def.title) + "</h2>" +
-    '<p class="lead">' + esc(def.desc) + "。每輪 10 題，冇計時、唔扣分；作答前唔會顯示答案，答完先出正解。" +
+    '<p class="lead">' + esc(def.desc) + "。每輪 " + GAME_ROUND_SIZE + " 題，冇計時、唔扣分；作答前唔會顯示答案，答完先出正解。" +
     (gameId === "match" ? "撳牌唔會出聲，正解卡撳「聽讀音」先播。" : "入題唔會自動出聲，撳「聽讀音」先播。") +
     "唔識可以撳「顯示答案」（當未識，隔幾題會再出），或者重做／換一題。</p>" +
     '<div id="gameBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
@@ -285,7 +285,7 @@ function gameStartRound(st) {
   st.completed = 0;
   st.boardNo = 0;
   st.feedback = "";
-  if (st.gameId === "match") gameStartBoard(st, st.queue.slice(0, 5));
+  if (st.gameId === "match") gameStartBoard(st, st.queue.slice(0, MATCH_BOARD_SIZE));
   else gameStartQuestion(st);
 }
 function gameStartQuestion(st) {
@@ -537,12 +537,12 @@ function gameNext(st) {
     /* 第二板：上一板配錯過嘅詞優先再出，唔夠五個就用
        本輪剩低嘅新詞補齊，總數保持 10 對。 */
     var wrongItems = st.board.items.filter(function (it) { return st.board.wrongAttempt[it.key]; });
-    var rest = st.queue.slice(5).filter(function (it) {
+    var rest = st.queue.slice(MATCH_BOARD_SIZE).filter(function (it) {
       return !wrongItems.some(function (w) { return w.key === it.key; });
     });
-    var items = wrongItems.concat(rest).slice(0, 5);
-    if (items.length < 5) {
-      items = items.concat(gamePickRound(st.gameId, st.level, 5 - items.length));
+    var items = wrongItems.concat(rest).slice(0, MATCH_BOARD_SIZE);
+    if (items.length < MATCH_BOARD_SIZE) {
+      items = items.concat(gamePickRound(st.gameId, st.level, MATCH_BOARD_SIZE - items.length));
     }
     gameStartBoard(st, items);
     return;
@@ -553,8 +553,8 @@ function gameNext(st) {
 /* 換一題／換一板：唔計分、唔入錯題，抽新詞頂上 */
 function gameSkip(st) {
   if (st.gameId === "match") {
-    var items = gamePickRound(st.gameId, st.level, 5);
-    st.queue = items.concat(st.queue.slice(5));
+    var items = gamePickRound(st.gameId, st.level, MATCH_BOARD_SIZE);
+    st.queue = items.concat(st.queue.slice(MATCH_BOARD_SIZE));
     st.boardNo -= 1;
     gameStartBoard(st, items);
     return;

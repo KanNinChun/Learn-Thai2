@@ -273,7 +273,7 @@ function dailyProgressText() {
   var s = Store.dailyStatus();
   var streak = s.streak ? "・連續 " + s.streak + " 日" : "";
   if (s.completed) return "・今日完成" + streak;
-  if (s.doneN) return "・今日做咗 " + s.doneN + " / 10 題" + streak;
+  if (s.doneN) return "・今日做咗 " + s.doneN + " / " + GAME_ROUND_SIZE + " 題" + streak;
   return "・今日未做" + streak;
 }
 function renderDailyPage() {
@@ -288,7 +288,7 @@ function renderDailyPage() {
   var st = dailyState;
   st.confirmReset = false;
   setHtml(viewEl(), '<h2 class="page">每日小挑戰</h2>' +
-    '<p class="lead">今日 10 題混合練習，由易到難，同一日入幾多次都係同一組題。' +
+    '<p class="lead">今日 " + GAME_ROUND_SIZE + " 題混合練習，由易到難，同一日入幾多次都係同一組題。' +
     "冇計時、唔扣分；入題唔會自動出聲，撳播放掣先播。唔識可以撳「顯示答案」（當未識，入錯題本）。</p>" +
     '<div id="dailyBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊今日題目…</p></div>');
   Promise.all([loadGamePool(), loadScenPool(), loadFillPool()]).then(function () {
@@ -393,7 +393,7 @@ function dailyTeachHtml(st, q) {
 function dailyQuestionHtml(st) {
   var q = st.questions[st.pos];
   var head = '<div class="xs dim" style="font-weight:700">每日小挑戰・第 ' + (st.pos + 1) +
-    " / 10 題・" + esc(DAILY_TYPE_ZH[q.type]) + "</div>";
+    " / " + GAME_ROUND_SIZE + " 題・" + esc(DAILY_TYPE_ZH[q.type]) + "</div>";
   var body = "";
   if (q.type === "match") {
     body = '<div class="zh" style="margin:4px 0 8px">' + esc(q.item.zh) + "，拼音係邊個？</div>" +
@@ -461,7 +461,7 @@ function dailyQuestionHtml(st) {
       }).join("");
     /* fill questionHtml 自己有「第 N 題」標題，唔好同上面重複 */
     head = '<div class="xs dim" style="font-weight:700">每日小挑戰・第 ' + (st.pos + 1) +
-      " / 10 題・填空功能詞</div>";
+      " / " + GAME_ROUND_SIZE + " 題・填空功能詞</div>";
   } else if (q.type === "scenario") {
     var it = q.item, ask = it.ask;
     body = '<p class="note" style="margin:4px 0 8px">' + esc(it.setting) + "</p>" +
@@ -538,11 +538,11 @@ function dailyRender(st) {
     var s = Store.dailyStatus();
     var wrongN = GAME_ROUND_SIZE - s.correctN;
     html += '<div class="card flat game-done"><div class="zh">今日挑戰完成！</div>' +
-      '<p class="note">今日答啱 ' + s.correctN + " / 10 題，連續完成 " + s.streak + " 日" +
+      '<p class="note">今日答啱 ' + s.correctN + " / " + GAME_ROUND_SIZE + " 題，連續完成 " + s.streak + " 日" +
       (s.best > s.streak ? "（最長連續 " + s.best + " 日）" : "") + "。" +
       (wrongN ? "答錯嗰 " + wrongN + " 題入咗錯題本，聽日喺今日溫習再出俾你溫。"
               : "全對，好勁。") +
-      "聽日會有新一組 10 題。</p>" +
+      "聽日會有新一組 " + GAME_ROUND_SIZE + " 題。</p>" +
       '<div class="spkrow"><button class="spk speak" data-daily-again>再練一次（唔計分）</button>' +
       '<a class="spk plain" href="#/practice/mistakes">去錯題本</a></div></div>';
   } else {

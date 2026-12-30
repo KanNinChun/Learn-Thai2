@@ -5,6 +5,11 @@
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
    ================================================================ */
 "use strict";
+/* 捲動物理／時間常數（檔頭集中，唔散寫）： */
+var CHIP_CLICK_BLOCK_MS = 350; /* chip 拖拉後封鎖誤觸點擊（同更新條 350 唔同意） */
+var CHIP_EASE_TAU_MS = 110;    /* chip 行緩動時間常數 */
+var CHIP_INERTIA_TAU_MS = 420; /* chip 行慣性衰減時間常數 */
+var HEADER_OFFSET_PX = 56;     /* 耦合 header 高度 52 + 4 間距，改 header 要跟住改 */
 
 /* ---------- 路由 ---------- */
 function parseHash() {
@@ -389,10 +394,10 @@ function runChipAnim(row) {
       if (Math.abs(diff) < 0.4) { row.scrollLeft = st.target; st.target = null; return; }
       /* 指數緩動，時間常數約 110ms：起步唔會一格彈出去，
          收尾慢慢貼埋目標；dt 正規化，60Hz／120Hz 手感一致 */
-      row.scrollLeft += diff * (1 - Math.exp(-dt / 110));
+      row.scrollLeft += diff * (1 - Math.exp(-dt / CHIP_EASE_TAU_MS));
     } else if (st.vel) {
       row.scrollLeft += st.vel * dt;
-      st.vel *= Math.exp(-dt / 420); /* 慣性衰減，約 0.42 秒時間常數，滑得耐啲先停 */
+      st.vel *= Math.exp(-dt / CHIP_INERTIA_TAU_MS); /* 慣性衰減，約 0.42 秒時間常數，滑得耐啲先停 */
       if (Math.abs(st.vel) < 0.012 || row.scrollLeft <= 0 || row.scrollLeft >= max) { st.vel = 0; return; }
     } else return;
     st.raf = requestAnimationFrame(step);
@@ -412,7 +417,7 @@ function captureChipState() {
   var wrap = $(".chiprowwrap");
   /* chip bar 係 sticky，捲到好深都撳到分類；切換後停喺內容
      開頭（bar 下面）先即刻睇到新分類，唔好停喺新內容中間 */
-  var contentStart = wrap ? Math.max(0, wrap.offsetTop - 56) : window.scrollY;
+  var contentStart = wrap ? Math.max(0, wrap.offsetTop - HEADER_OFFSET_PX) : window.scrollY;
   return { y: window.scrollY, rows: rows, contentStart: contentStart };
 }
 function restoreChipState(state) {
@@ -501,7 +506,7 @@ function endChipDrag(ev) {
   chipDrag = null;
   drag.row.classList.remove("dragging");
   if (!drag.moved) return;
-  chipClickBlockUntil = Date.now() + 350;
+  chipClickBlockUntil = Date.now() + CHIP_CLICK_BLOCK_MS;
   /* 放手慣性：啱啱仲郁緊先滑（停低超過 90ms 先放手就唔好自己走） */
   if (ev.type === "pointerup" && !reduceMotion() &&
       ev.timeStamp - drag.lastT < 90 && Math.abs(drag.vel) > 0.08) {

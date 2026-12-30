@@ -64,7 +64,12 @@ var DEFAULT_SPEED = 0.75;              /* 朗讀速度預設（用戶可改） *
 var SPEAK_RATE = { slow: 0.6, sentence: 0.85, shortWord: 1.0,
                    sequence: 0.95, min: 0.5, max: 1.1 }; /* 朗讀基速同上下限 */
 var SEQ_PAUSE_MS = { slow: 900, normal: 450 }; /* 成段朗讀行與行之間停頓 */
-var GAME_ROUND_SIZE = 10;              /* 練習每輪題數（全站共用） */
+var GAME_ROUND_SIZE = 10;              /* 練習每輪題數（全站共用，造句/每日挑戰跟呢個） */
+var MATCH_BOARD_SIZE = 5;              /* 認詞配對每板對數 */
+var GAME_OPTION_COUNT = 4;             /* 挑戰模式選項數 */
+var TODAY_SENTENCE_COUNT = 10;         /* 今日溫習每日新句數（同每輪題數係兩回事） */
+var LABEL_ZH_MAX = 10;                 /* 標籤用中文意思嘅長度上限，長過用核心意思 */
+var WAIT_TIMEOUT_MS = 2500;            /* 等裝置語音清單／等進度遷移嘅共用等待上限 */
 var DAILY_WEAK_QUOTA = 4;              /* 每日挑戰弱項題最多佔幾題 */
 var SCEN_RECENT_KEY = "thai-scen-recent-v1"; /* 情景頁「最近睇過」id 清單 */
 var SCEN_RECENT_MAX = 6;               /* 最近睇過最多記幾多個情景 */
@@ -835,7 +840,7 @@ var Store = (function () {
       return g.today.answered[k];
     }).length;
     var completedNow = false;
-    if (Object.keys(g.today.answered).length >= 10 && !g.days[today]) {
+    if (Object.keys(g.today.answered).length >= GAME_ROUND_SIZE && !g.days[today]) {
       g.days[today] = 1;
       g.last = today;
       g.streak = dailyStreakOf(g.days, today);
@@ -1162,6 +1167,7 @@ var TOAST_MAX = 4;        /* 同時最多疊幾多個 */
 /* 顯示時間集中一處定義：改時間只改呢度，全站呼叫用常數名，唔散寫數字 */
 var TOAST_MS = { short: 1200, mid: 1500, long: 2200 };
 var TOAST_FADE_MS = 320;  /* 退場滑出時間，要同 style.css .leaving 一致 */
+var TOAST_REMOVE_SLACK_MS = 30; /* 退場動畫完先移除節點嘅緩衝 */
 var TOAST_FLIP_MS = 360;  /* 堆疊位移（推上／滑埋）時間，同入場滑入一致 */
 var TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -1216,7 +1222,7 @@ function dismissToast(el) {
   if (el.contains(document.activeElement)) document.activeElement.blur();
   if (toastReducedMotion()) { removeToastSlot(el); return; }
   el.classList.add("leaving");
-  el._toastTimer = setTimeout(function () { removeToastSlot(el); }, TOAST_FADE_MS + 30);
+  el._toastTimer = setTimeout(function () { removeToastSlot(el); }, TOAST_FADE_MS + TOAST_REMOVE_SLACK_MS);
 }
 function toast(opts) {
   opts = opts || {};

@@ -106,13 +106,13 @@ function renderPractice(meta, focus) {
   setHtml(viewEl(), '<h2 class="page">練習</h2>' +
     '<p class="lead">由易到難揀一項嚟練，撳入去先開始嗰項。全部冇計時、唔扣分；答錯會入錯題本，學咗嘅詞入詞彙溫習池，隔 1、3、7、14 日再出俾你溫，答啱先升級。</p>' +
     '<div class="grid2">' +
-      navCard("#/practice/review", "今日溫習", "先溫到期錯題同詞彙，再每日抽 10 句未學／未熟嘅句子" +
+      navCard("#/practice/review", "今日溫習", "先溫到期錯題同詞彙，再每日抽 " + TODAY_SENTENCE_COUNT + " 句未學／未熟嘅句子" +
         "・今日到期 " + (dueN + srsDueN) + " 項（錯題 " + dueN + "・詞彙 " + srsDueN +
         "），溫習上限每日 " + capStatus.cap + " 題" +
         (capStatus.doneToday ? "，今日已溫 " + capStatus.doneToday + " 題" : "") +
         reviewProgressText(meta)) +
       navCard("#/practice/mistakes", "錯題本", "全部練習答錯嘅詞同句集中一處，按到期日排" + mistakeProgressText()) +
-      navCard("#/practice/daily", "每日小挑戰", "今日 10 題混合練習，由易到難" + dailyProgressText()) +
+      navCard("#/practice/daily", "每日小挑戰", "今日 " + GAME_ROUND_SIZE + " 題混合練習，由易到難" + dailyProgressText()) +
       navCard("#/practice/match", "認詞配對", GAME_DEFS[0].desc + gameProgressText("match")) +
       navCard("#/practice/listen", "聽音揀意思", GAME_DEFS[1].desc + gameProgressText("listen")) +
       navCard("#/practice/tone", "聲調辨音", "同一個音聲調唔同意思就唔同，先聽熟一對再分辨" + gameProgressText("tone")) +

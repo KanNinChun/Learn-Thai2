@@ -370,7 +370,6 @@ function exPickNext() {
    唔 motivate——答啱第一題就 100% 滿晒）。由 0 開始
    逐題升，滿 10 題慶祝一句，再做一題自動開新一輪。
    已做總數／答啱／練過題池照舊喺下面細字交代。 */
-var EX_ROUND_SIZE = 10;
 function exProgressHtml() {
   var st = Store.data().ex || { done: 0, correct: 0, seen: {} };
   var poolKeys = {};
@@ -379,10 +378,10 @@ function exProgressHtml() {
   var pct = st.done ? Math.round(st.correct / st.done * 100) : 0;
   /* 本輪進度：做滿嗰下停喺 10／10 俾用戶睇到完成，
      下一題先跳返 1／10 開新一輪，唔好滿完即刻歸零。 */
-  var inRound = st.done ? ((st.done - 1) % EX_ROUND_SIZE) + 1 : 0;
-  var roundNo = st.done ? Math.floor((st.done - 1) / EX_ROUND_SIZE) + 1 : 1;
-  var roundPct = Math.round(inRound / EX_ROUND_SIZE * 100);
-  var roundDone = inRound === EX_ROUND_SIZE;
+  var inRound = st.done ? ((st.done - 1) % GAME_ROUND_SIZE) + 1 : 0;
+  var roundNo = st.done ? Math.floor((st.done - 1) / GAME_ROUND_SIZE) + 1 : 1;
+  var roundPct = Math.round(inRound / GAME_ROUND_SIZE * 100);
+  var roundDone = inRound === GAME_ROUND_SIZE;
   /* 重置進度掣（2026-12-28 用戶要求）：放進度數字旁邊，
      兩段確認（跟選單「清除全部學習進度」同一做法）——
      第一撳變紅兼講明淨清造句、收藏同其他進度唔郁，
@@ -393,15 +392,15 @@ function exProgressHtml() {
      唔好夾喺標題同條中間。 */
   return '<div class="exprogress">' +
     '<div class="exprogress-row"><div class="exprogress-text" role="status">' +
-    '<span class="exround">練習 <b>' + inRound + " / " + EX_ROUND_SIZE + "</b> 題</span>" +
+    '<span class="exround">練習 <b>' + inRound + " / " + GAME_ROUND_SIZE + "</b> 題</span>" +
     '<span class="exround-sub">' +
     (roundDone ? "★ 完成第 " + roundNo + " 輪！再做一題開新一輪"
-      : st.done ? "第 " + roundNo + " 輪・仲差 " + (EX_ROUND_SIZE - inRound) + " 題完成一輪"
+      : st.done ? "第 " + roundNo + " 輪・仲差 " + (GAME_ROUND_SIZE - inRound) + " 題完成一輪"
       : "做一題升一格") +
     "</span></div>" +
     resetButtonsHtml(armed, "data-ex-reset-progress", "data-ex-reset-cancel", "造句練習") + "</div>" +
     '<div class="exbar' + (roundDone ? " full" : "") + '" role="progressbar" aria-label="本輪練習進度" aria-valuemin="0" aria-valuemax="' +
-    EX_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="width:' + roundPct + '%"></span></div>' +
+    GAME_ROUND_SIZE + '" aria-valuenow="' + inRound + '"><span style="width:' + roundPct + '%"></span></div>' +
     '<div class="exprogress-total">累計已做 ' + st.done + " 題・答啱 " + st.correct + " 題" +
     (st.done ? "（" + pct + "%）" : "") +
     "・練過 " + seenCount + " / " + (exercisePool || []).length + " 題</div></div>";

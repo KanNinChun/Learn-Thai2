@@ -5,6 +5,11 @@
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
    ================================================================ */
 "use strict";
+/* 朗讀估時（onend 唔嚟嗰陣清 UI 狀態用，唔掂引擎）： */
+var SPEAK_EST_BASE_MS = 1200;
+var SPEAK_EST_PER_CHAR_MS = 160;
+var SPEAK_EST_MAX_MS = 30000;
+var SPEAK_EST_MIN_RATE = 0.3;
 
 /* ================================================================
    朗讀引擎（照舊站 tts.js 寫法）：只用裝置本身嘅 speechSynthesis。
@@ -88,7 +93,7 @@ var Speak = (function () {
       } else {
         window.speechSynthesis.onvoiceschanged = onVC;
       }
-      setTimeout(function () { voicesSettled = true; updateVoiceHint(); }, 2500);
+      setTimeout(function () { voicesSettled = true; updateVoiceHint(); }, WAIT_TIMEOUT_MS);
     }
   } catch (e) { voicesSettled = true; }
 
@@ -176,7 +181,7 @@ var Speak = (function () {
     return text.length <= 6 && !/\s/.test(text);
   }
   function estMs(text, rate) {
-    return Math.min(30000, 1200 + text.length * 160 / Math.max(rate, 0.3));
+    return Math.min(SPEAK_EST_MAX_MS, SPEAK_EST_BASE_MS + text.length * SPEAK_EST_PER_CHAR_MS / Math.max(rate, SPEAK_EST_MIN_RATE));
   }
   /* 起一段聲：一個 utterance、叫一次 synth.speak()，完。
      冇重試、冇 onend 之後再讀、冇計時器 cancel 完再排一段。

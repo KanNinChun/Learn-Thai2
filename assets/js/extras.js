@@ -399,7 +399,7 @@ function waitForProgressMigration() {
      還原嗰邊識得遷移，唔好因為網絡慢就備份唔到。 */
   return Promise.race([
     ensureProgressReady(),
-    new Promise(function (resolve) { setTimeout(resolve, 2500); })
+    new Promise(function (resolve) { setTimeout(resolve, WAIT_TIMEOUT_MS); })
   ]).catch(function () {});
 }
 function makeProgressBackupText() {

@@ -202,7 +202,7 @@ function renderTonePage() {
   var st = toneState;
   setHtml(viewEl(), '<h2 class="page">聲調辨音</h2>' +
     '<p class="lead">同一個音，聲調唔同，意思就唔同。入門會先俾你聽熟一對詞，先至考你聽到邊個；' +
-    "每輪 10 題，冇計時、唔扣分，入題唔會自動出聲，撳朗讀掣先播。唔識可以撳「顯示答案」" +
+    "每輪 " + GAME_ROUND_SIZE + " 題，冇計時、唔扣分，入題唔會自動出聲，撳朗讀掣先播。唔識可以撳「顯示答案」" +
     "（當未識，隔幾題會再出），或者重做／換一題。</p>" +
     '<div id="toneBox"><div class="skel"></div><p class="dim small" style="text-align:center">抽緊題目…</p></div>');
   loadGamePool().then(function () {
