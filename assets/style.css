@@ -5,6 +5,8 @@
    ================================================================ */
 
 :root {
+  --header-h: 52px;
+  --z-sticky: 30;
   color-scheme: light dark;
   --bg: #fbfbf9;
   --surface: #ffffff;
@@ -130,7 +132,7 @@ a:active, details > summary:active { opacity: .75; }
 header {
   position: sticky; top: 0; z-index: 40;
   /* 全屏／app 模式冇狀態列墊底，header 自己留返瀏海安全區（普通瀏覽器入面係 0，唔變樣） */
-  height: calc(52px + env(safe-area-inset-top, 0px));
+  height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
   display: flex; align-items: center; gap: var(--space-xs);
   padding: env(safe-area-inset-top, 0px) 8px 0;
   background: var(--bg); /* fallback：唔支援 backdrop-filter 嘅瀏覽器用實色 */
@@ -225,7 +227,7 @@ p.lead { margin: 0 0 10px; color: var(--dim); font-size: 14px; }
   display: inline-flex; align-items: center; text-decoration: none;
 }
 .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.chiprowwrap { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 30; background: var(--bg); }
+.chiprowwrap { position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); z-index: var(--z-sticky); background: var(--bg); }
 
 /* ---------- phrase / word rows ---------- */
 .zh { font-weight: 600; font-size: 15px; }
@@ -876,5 +878,6 @@ details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
 .scenrecentwrap { position: static; }
 .scenrecentwrap .chip { text-decoration: none; }
 @media (min-width: 640px) { .scengrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.scen-backrow { margin-top: 12px; }
 .scenfav { color: var(--gold); font-size: 13px; }
-#scenSearchForm { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 30; background: var(--bg); padding: 4px 0; }
+#scenSearchForm { position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); z-index: var(--z-sticky); background: var(--bg); padding: 4px 0; }

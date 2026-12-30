@@ -196,9 +196,11 @@ var SCEN_GROUPS = [
   { id: "sightseeing", title: "觀光居住", desc: "門票、寺廟、租屋" }
 ];
 var scenSearchQ = "";
+/* 情景 state 地圖：scenLastList 由清單 render 寫、ui.js 返回掣讀；
+   scenRestoreOnReturn 由 ui.js 寫、app.js 路由讀一次即清；
+   scenSearchQ 只留記憶體（唔入 hash、唔記錄查詢），清單 render 讀寫。 */
 var scenLastList = "#/scenarios";
 var scenRestoreOnReturn = null;
-var scenCameFromList = false;
 function scenGroupsOf(pack) {
   var groups = SCEN_GROUPS.map(function (g) {
     return { id: g.id, title: g.title, desc: g.desc,
@@ -243,7 +245,7 @@ function scenFavCount(pack) {
   var fx = (Store.data() && Store.data().fx) || {};
   var seen = {};
   var add = function (key, item) {
-    if (fx[key]) seen[item.th + "\u0000" + item.zh] = 1;
+    if (fx[key]) seen[item.th + "\u0000" + item.zh] = true;
   };
   pack.scenarios.forEach(function (s) {
     s.exchanges.forEach(function (e) {
@@ -259,6 +261,7 @@ function scenNorm(t) {
     return c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }).replace(/[\s-]+/g, "");
 }
+var SCEN_RANK = { title: 0, setting: 1, qa: 2, other: 3 };
 var SCEN_ALIASES = { taxi: "出租車", "的士": "出租車", hotel: "酒店", cafe: "咖啡",
   "埋單": "結賬", "廁所": "洗手間", sim: "SIM" };
 function scenSearch(pack, q) {
@@ -282,14 +285,14 @@ function scenSearch(pack, q) {
       });
     });
     var rank = -1, snippet = s.setting_zh;
-    if (scenNorm(s.title_zh).indexOf(needle) >= 0) rank = 0;
+    if (scenNorm(s.title_zh).indexOf(needle) >= 0) rank = SCEN_RANK.title;
     else {
       for (var i = 0; i < zhFields.length; i++) {
-        if (scenNorm(zhFields[i]).indexOf(needle) >= 0) { rank = i === 0 ? 1 : 2; snippet = zhFields[i]; break; }
+        if (scenNorm(zhFields[i]).indexOf(needle) >= 0) { rank = i === 0 ? SCEN_RANK.setting : SCEN_RANK.qa; snippet = zhFields[i]; break; }
       }
       if (rank < 0) {
         for (var j = 0; j < otherFields.length; j++) {
-          if (scenNorm(otherFields[j]).indexOf(needle) >= 0) { rank = 3; break; }
+          if (scenNorm(otherFields[j]).indexOf(needle) >= 0) { rank = SCEN_RANK.other; break; }
         }
       }
     }
@@ -299,7 +302,6 @@ function scenSearch(pack, q) {
   return hits;
 }
 function renderScenarios(pack, groupId) {
-  scenCameFromList = true;
   var groups = scenGroupsOf(pack);
   if (groupId === "all") {
     scenLastList = "#/scenarios/all";
@@ -412,7 +414,7 @@ function renderScenario(pack, id) {
   }
   setHtml(viewEl(), '<p class="lead">' + esc(sc.setting_zh) + "</p>" + exHtml + dialogueHtml(dlg, true) +
     (next ? '<h3 class="sec">同組下一個情景</h3>' + scenRow(next)
-      : grp ? '<p style="margin-top:12px"><a class="btn ghost" href="#/scenarios/' + esc(grp.id) + '">返' + esc(grp.title) + '清單</a></p>' : ""));
+      : grp ? '<p class="scen-backrow"><a class="btn ghost" href="#/scenarios/' + esc(grp.id) + '">返' + esc(grp.title) + '清單</a></p>' : ""));
 }
 
 /* ================================================================

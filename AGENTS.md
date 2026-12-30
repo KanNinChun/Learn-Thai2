@@ -68,7 +68,7 @@ UI 設計原則（跟主流網站做法，唔好自創奇怪設計）：
   同一功能唔好喺兩頁重複出現（例如主頁唔再放「句子分類」區塊，
   分類清單喺句子頁已經有；主頁淨係搜尋、統計、進度、繼續學習、
   四張捷徑卡同「探索」俚語／歌曲，唔好加返「專區同練習」雜物區）。
-  長頁用收合分區（例如文法頁三個大區塊預設收合），入頁一眼睇晒有咩。情景頁入頁先出搜尋＋最近睇過＋分類格仔，揀分類先出緊湊清單，唔好平鋪全部情景；分類係 pages.js 嘅 SCEN_GROUPS UI 對照（唔改資料），新情景未入組自動落「其他情景」；返回要保留分類、搜尋字、捲動同分類 bar 位置，app 返回掣同瀏覽器 back 一致。
+  長頁用收合分區（例如文法頁三個大區塊預設收合），入頁一眼睇晒有咩。情景頁入頁先出搜尋＋最近睇過＋分類格仔，揀分類先出緊湊清單，唔好平鋪全部情景；分類入資料：scenarios.json／meta.json 每個情景有 category 欄（八組：social 社交傾計、food 飲食點餐、life 生活服務、transport 交通出行、travel 機場住宿、health 健康求助、money 金錢通訊、sightseeing 觀光居住），pages.js SCEN_GROUPS 只管組標題／次序（社交第一），validator 驗 category 屬已知組兼 meta 同步；「其他情景」只係舊 cache 缺欄 fallback。Route：#/scenarios 入口、#/scenarios/<group> 分類、#/scenarios/all 全部、#/scenario/<slug> 詳情，未知 group／slug 有返回出路。頁內搜尋跨全部情景，索引標題／setting／問答中文泰文拼音／when_zh，排序標題＞setting＞問答，搜尋字只留記憶體唔入 hash、唔記錄查詢。最近睇過存 thai-scen-recent-v1（上限 6、去重、唔入備份、清除全部進度一齊清）。加新情景要填 category 兼同步 meta 嗰行；返回要保留分類、搜尋字、捲動同分類 bar 位置，app 返回掣同瀏覽器 back 一致。
 - **三種操作都要 work**：觸控滑動、滑鼠拖拉、滾輪捲動，手機同桌面都試過。
   chip 行橫捲要可以拖、可以滾輪推；展開區捲離畫面自動收合，上下捲都生效、
   眼前內容唔彈位。
