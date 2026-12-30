@@ -359,8 +359,8 @@ function currentProgressSummary() {
   var q = Store.data().quiz;
   var ex = Store.data().ex || { done: 0, correct: 0 };
   var gm = Store.data().gm || {};
-  var gameDone = ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"].reduce(function (n, id) { return n + ((gm[id] && gm[id].done) || 0); }, 0);
-  var gameCorrect = ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"].reduce(function (n, id) { return n + ((gm[id] && gm[id].correct) || 0); }, 0);
+  var gameDone = GAME_IDS.reduce(function (n, id) { return n + ((gm[id] && gm[id].done) || 0); }, 0);
+  var gameCorrect = GAME_IDS.reduce(function (n, id) { return n + ((gm[id] && gm[id].correct) || 0); }, 0);
   return {
     learnedPhrases: Store.count("lp"),
     learnedWords: Store.count("lw"),

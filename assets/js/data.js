@@ -460,7 +460,7 @@ var ORDER_KEY_RE = /^(wd:w-\d+|ph:p-\d+)$/;
 var DAILY_KEY_RE = /^(wd:w-\d+|gf:f-\d+|sa:a-\d+|pr:\d{1,7}|(ph:p-\d+|wd:w-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+|gf:f-\d+)(:example)?|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+)$/;
 function validateBackupGames(value, counter) {
   var out = {};
-  ["match", "listen", "tone", "dict", "scenario", "fill", "price", "order", "daily", "shadow"].forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
+  GAME_IDS.forEach(function (id) { out[id] = { done: 0, correct: 0, seen: {}, wrong: {} }; });
   out.daily.days = {}; out.daily.streak = 0; out.daily.best = 0; out.daily.last = "";
   out.daily.today = { date: "", answered: {}, correct: 0, weak: null };
   if (value === undefined) return out;
@@ -570,7 +570,6 @@ function validateBackupGames(value, counter) {
    ex:／句型 gp:／測驗 qz:，例句加 :example，文法講解例句
    gs:<slug>:example<序號>），格式唔啱成份備份唔收。 */
 var MISTAKE_KEY_RE = /^((wd:w-\d+|gf:f-\d+|ph:p-\d+|sa:a-\d+|ex:e-\d+|gp:t-\d+)(:example)?|qz:[a-z0-9]+(-[a-z0-9]+)*|gs:[a-z0-9]+(-[a-z0-9]+)*:example\d+|pr:\d{1,7})$/;
-var MISTAKE_SOURCES = ["review", "match", "listen", "tone", "quiz", "exercises", "dict", "scenario", "fill", "price", "order", "daily", "shadow"];
 function validateBackupMistakes(value, counter) {
   if (value === undefined) return undefined;
   if (!isPlainObject(value)) backupFail("備份格式唔啱：錯題本應該係一個清單。冇寫入任何進度。");
@@ -613,7 +612,7 @@ function validateBackupMistakes(value, counter) {
     if (e.src !== undefined) {
       if (!isPlainObject(e.src)) backupFail("備份格式唔啱：錯題出處應該係一個清單。冇寫入任何進度。");
       Object.keys(e.src).forEach(function (s) {
-        if (MISTAKE_SOURCES.indexOf(s) < 0 || (e.src[s] !== 1 && e.src[s] !== true)) {
+        if (MB_SOURCES.indexOf(s) < 0 || (e.src[s] !== 1 && e.src[s] !== true)) {
           backupFail("備份格式唔啱：錯題出處有唔識認嘅練習。冇寫入任何進度。");
         }
         entry.src[s] = 1;
