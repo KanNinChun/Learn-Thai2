@@ -335,7 +335,7 @@ function renderReview() {
     if (picks.length < TODAY_SENTENCE_COUNT) picks = picks.concat(learned.slice(0, TODAY_SENTENCE_COUNT - picks.length));
     var dateStr = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
     setHtml(viewEl(), '<h2 class="page">今日溫習</h2>' +
-      '<p class="lead">' + dateStr + "：先溫到期錯題同詞彙（學咗嘅詞全部入詞彙溫習池，隔 1、3、7、14 日再溫，每日上限 " + Store.SRS_CAP + " 題，超出嘅聽日再溫），跟住抽咗 " + picks.length + " 句出嚟溫（優先抽未學嘅）。全站仲有 " + unlearned.length + " 句未標記學咗；學識邊句就撳嗰張卡嘅「標記學咗」，唔識就撳「唔識，入錯題本」，聽日會再出俾你溫。</p>" +
+      '<p class="lead">' + dateStr + "：先溫到期錯題同詞彙（學咗嘅詞全部入詞彙溫習池，隔 1、3、7、14 日再溫，每日上限 " + Store.SRS_CAP + " 題，超出嘅聽日再溫），跟住抽咗 " + picks.length + " 句出嚟溫（優先抽未學嘅）。全站仲有 <span data-prog-unlearned>" + unlearned.length + "</span> 句未標記學咗；學識邊句就撳嗰張卡嘅「標記學咗」，唔識就撳「唔識，入錯題本」，聽日會再出俾你溫。</p>" +
       '<div id="mbReviewBox"></div>' +
       '<h3 class="sec">今日句子（' + picks.length + "）</h3>" +
       (picks.length ? picks.map(function (it) {

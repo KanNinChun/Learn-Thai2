@@ -301,6 +301,24 @@ function grammarSectionHtml(s) {
    進度由 drill 答啱記錄（ex.seen 句型 key，備份格式唔使加新欄）；
    drill 答啱句型入 SRS、答錯入錯題本，唔加造句練習入口。 */
 var drillState = {};
+/* drill 進度單一來源：badge 同總進度都由呢度計，
+   答啱後 updateDrillProgress 一次更新兩處，唔好各自計。 */
+function lessonsProgress(pack) {
+  var done = 0, total = 0;
+  (pack.lessons || []).forEach(function (ls, li) {
+    var pr = lessonProgress(pack, li + 1); done += pr.done; total += pr.total;
+  });
+  return { done: done, total: total };
+}
+function updateDrillProgress(pack, lessonNo) {
+  var badge = document.getElementById("lesson-badge-" + lessonNo);
+  if (badge) { var pr = lessonProgress(pack, lessonNo); badge.textContent = "drill " + pr.done + "/" + pr.total; }
+  var total = document.getElementById("lessons-progress");
+  if (total) {
+    var all = lessonsProgress(pack);
+    total.textContent = "順住 7 課學，唔鎖課。換詞 drill 進度 " + all.done + "/" + all.total + "，答啱句型入今日溫習。";
+  }
+}
 function lessonProgress(pack, lessonNo) {
   var seen = (Store.data().ex && Store.data().ex.seen) || {};
   var ds = (pack.drills || []).map(function (d, di) { return { d: d, di: di }; })
@@ -320,7 +338,7 @@ function drillHtml(pack, d, idx) {
   var fb = "";
   if (st) {
     fb = '<p class="note" role="status">' + (st.restored ? "✓ 已完成。" : st.right ? "✓ 答啱。" : "✕ 唔啱，正確係 " + esc(d.options[d.answer_index].rom) + "。") +
-      esc(d.explain_zh) + "</p>" + gThHtml(d) + gRomHtml(d) +
+      esc(d.explain_zh) + "</p>" + gThHtml(d) + gRomHtml(d) + bdChipsHtml(d.breakdown, true) +
       '<div class="spkrow">' + spkBtn(phraseTh(d), false, null, gPair(d)) + spkBtn(phraseTh(d), true, null, gPair(d)) + "</div>";
   }
   return '<div class="exbox" id="drill-' + idx + '"><div class="small"><b>換詞砌句：</b>' + esc(d.prompt_zh) + '</div>' +
@@ -329,9 +347,9 @@ function drillHtml(pack, d, idx) {
 function lessonsHtml(pack) {
   var secById = {};
   pack.sections.forEach(function (s) { secById[s.id] = s; });
-  var totalDone = 0, totalAll = 0;
+  var allPr = lessonsProgress(pack);
   var rows = (pack.lessons || []).map(function (ls, li) {
-    var pr = lessonProgress(pack, li + 1); totalDone += pr.done; totalAll += pr.total;
+    var pr = lessonProgress(pack, li + 1);
     var chips = ls.sections.map(function (id) {
       return secById[id] ? '<button class="chip" data-gsec="' + esc(id) + '">' + esc(secById[id].title_zh) + "</button>" : "";
     }).join(" ");
@@ -349,7 +367,7 @@ function lessonsHtml(pack) {
       '<div class="small">B ' + (Prefs.showThai ? esc(c.b_th) + " " : "") + '<span class="rom">' + esc(c.b_rom) + "</span> " + esc(c.b_zh) + "</div>" +
       '<p class="note">' + esc(c.note_zh) + "</p></div>";
   }).join("");
-  return '<p class="lead" id="lessons-progress">順住 7 課學，唔鎖課。換詞 drill 進度 ' + totalDone + "/" + totalAll +
+  return '<p class="lead" id="lessons-progress">順住 7 課學，唔鎖課。換詞 drill 進度 ' + allPr.done + "/" + allPr.total +
     '，答啱句型入今日溫習。</p>' + rows +
     '<h4 class="ggroup">對比小卡（最易撈亂）</h4>' + contrasts;
 }
@@ -467,8 +485,7 @@ function grammarClick(ev) {
       /* 原地更新嗰題同 badge，唔重繪成課（唔收合、唔失 focus 位） */
       var box = document.getElementById("drill-" + di);
       if (box) { var tmp = document.createElement("div"); setHtml(tmp, drillHtml(grammarPack, d, di)); box.replaceWith(tmp.firstChild); }
-      var badge = document.getElementById("lesson-badge-" + d.lesson);
-      if (badge) { var pr2 = lessonProgress(grammarPack, d.lesson); badge.textContent = "drill " + pr2.done + "/" + pr2.total; }
+      updateDrillProgress(grammarPack, d.lesson);
       var fbEl = document.querySelector("#drill-" + di + " [role=status]");
       if (fbEl) { fbEl.setAttribute("tabindex", "-1"); fbEl.focus({ preventScroll: true }); }
     }
