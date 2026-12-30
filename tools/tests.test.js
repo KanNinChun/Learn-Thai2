@@ -43,7 +43,7 @@ function loadSite(extraStorage, opts) {
   sandbox.normalizeRom = function (s) { return String(s || "").toLowerCase().replace(/[\s-]+/g, ""); };
   sandbox.viewEl = function () { return { addEventListener: function () {} }; };
   vm.createContext(sandbox);
-  ["store.js", "search.js", "practice-daily.js"].concat((opts && opts.files) || []).forEach(function (f) {
+  ["store.js", "toast.js", "search.js", "practice-daily.js"].concat((opts && opts.files) || []).forEach(function (f) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8"), sandbox, { filename: f });
   });
   return { sandbox: sandbox, store: store };
@@ -574,4 +574,21 @@ test("validator 原語：重複 id、男女版唔成對、重複 gloss 都捉到
   ctx5.checkDuplicateGloss([
     { th: "กิน", zh: "食" }, { th: "ข้าว", zh: "飯" }], "fixture");
   assert.equal(ctx5.problems.length, 0);
+});
+
+/* ---------- toast 時間界線 ---------- */
+test("toastMsFor：短 1.2s／中 1.5s／長 2.2s，ms 覆寫優先", function () {
+  const sb = {};
+  vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/toast.js"), "utf8"),
+    sb, { filename: "toast.js" });
+  assert.equal(sb.toastMsFor(0), 1200);
+  assert.equal(sb.toastMsFor(24), 1200);
+  assert.equal(sb.toastMsFor(25), 1500);
+  assert.equal(sb.toastMsFor(60), 1500);
+  assert.equal(sb.toastMsFor(61), 2200);
+  assert.equal(sb.toastMsFor(500), 2200);
+  assert.equal(sb.toastMsFor(10, 9999), 9999);
+  assert.equal(sb.toastMsFor(500, 300), 300);
+  assert.equal(sb.TOAST_MAX, 4);
 });

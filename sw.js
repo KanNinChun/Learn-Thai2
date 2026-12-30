@@ -28,7 +28,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2026-12-30-2"; /* 2026-12-30 路由表拆出 routes.js，預載清單加新檔 */
+var SW_VERSION = "2026-12-30-3"; /* 2026-12-30 toast 拆出 toast.js，預載清單加新檔 */
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -38,6 +38,7 @@ var PRECACHE = [
   "index.html",
   "assets/style.css",
   "assets/js/store.js",
+  "assets/js/toast.js",
   "assets/js/routes.js",
   "assets/js/speak.js",
   "assets/js/data.js",

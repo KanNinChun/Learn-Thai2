@@ -87,6 +87,7 @@
 | `index.html` | 網站骨架（約 95 行，唔好喺呢度加功能） |
 | `assets/style.css` | 全部樣式 |
 | `assets/js/store.js` | 設定、進度儲存、工具函數 |
+| `assets/js/toast.js` | 全站提示訊息（toast） |
 | `assets/js/routes.js` | 路由表（純數據：標題、載邊份資料、舊連結跳轉） |
 | `assets/js/speak.js` | 朗讀引擎 |
 | `assets/js/data.js` | 載入資料、舊進度遷移、備份驗證 |
