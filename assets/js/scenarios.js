@@ -22,12 +22,11 @@ function scenGroupDefs(pack) {
     return META.scenarioGroups;
   return [];
 }
-var scenSearchQ = "";
-/* 情景 state 地圖：scenLastList 由清單 render 寫、ui.js 返回掣讀；
-   scenRestoreOnReturn 由 ui.js 寫、app.js 路由讀一次即清；
-   scenSearchQ 只留記憶體（唔入 hash、唔記錄查詢），清單 render 讀寫。 */
-var scenLastList = "#/scenarios";
-var scenRestoreOnReturn = null;
+/* 情景導航 state 集中 ScenNav（唔再散做三個全域變數）：
+   searchQ 只留記憶體（唔入 hash、唔記錄查詢），清單 render 讀寫、
+   離開情景區 app.js 清空；lastList 由清單 render 寫、ui.js
+   返回掣讀；restoreOnReturn app.js 路由讀一次即清。 */
+var ScenNav = { searchQ: "", lastList: "#/scenarios", restoreOnReturn: null };
 function scenGroupsOf(pack, groupDefs) {
   var defs = groupDefs || scenGroupDefs(pack);
   var groups = defs.map(function (g) {
@@ -51,24 +50,6 @@ function scenRow(s, snippet) {
     '<span class="d scen-d">' + esc(snippet || s.setting_zh) + '</span></span>' +
     '<span class="badge">' + s.exchanges.length + " 問・" + scenAnswers(s) + " 答</span>" + ICON_CHEV + "</a>";
 }
-function scenRecentIds() {
-  try {
-    var raw = JSON.parse(localStorage.getItem(SCEN_RECENT_KEY) || "[]");
-    if (!Array.isArray(raw)) return [];
-    var seen = {};
-    return raw.filter(function (x) {
-      if (typeof x !== "string" || seen[x]) return false;
-      seen[x] = 1; return true;
-    }).slice(0, SCEN_RECENT_MAX);
-  } catch (e) { return []; }
-}
-function scenRemember(id) {
-  try {
-    var ids = scenRecentIds().filter(function (x) { return x !== id; });
-    ids.unshift(id);
-    localStorage.setItem(SCEN_RECENT_KEY, JSON.stringify(ids.slice(0, SCEN_RECENT_MAX)));
-  } catch (e) { /* 存唔到唔阻學習，唔出聲 */ }
-}
 function scenFavCount(pack) {
   var fx = (Store.data() && Store.data().fx) || {};
   var seen = {};
@@ -84,11 +65,7 @@ function scenFavCount(pack) {
   });
   return Object.keys(seen).length;
 }
-function scenNorm(t) {
-  return String(t || "").toLowerCase().replace(/[\u00e0-\u1ef9]/g, function (c) {
-    return c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  }).replace(/[\s-]+/g, "");
-}
+function scenNorm(t) { return normLooseLatin(t); }
 var SCEN_RANK = { title: 0, setting: 1, qa: 2, other: 3 };
 var SCEN_ALIASES = { taxi: "出租車", "的士": "出租車", hotel: "酒店", cafe: "咖啡",
   "埋單": "結賬", "廁所": "洗手間", sim: "SIM" };
@@ -126,13 +103,12 @@ function scenSearch(pack, q) {
     }
     if (rank >= 0) hits.push({ s: s, snippet: (groupOf[s.id] ? groupOf[s.id] + "・" : "") + snippet, rank: rank });
   });
-  hits.sort(function (a, b) { return a.rank - b.rank; });
-  return hits;
+  return sortByRank(hits);
 }
 function renderScenarios(pack, groupId) {
   var groups = scenGroupsOf(pack);
   if (groupId === "all") {
-    scenLastList = "#/scenarios/all";
+    ScenNav.lastList = "#/scenarios/all";
     setHtml(viewEl(), '<h2 class="page">全部情景（' + pack.scenarios.length + '）</h2>' +
       '<p class="lead">想逐個睇晒先用呢頁；平時返上一頁揀分類或者搜尋會快啲。</p>' +
       pack.scenarios.map(function (s) { return scenRow(s); }).join(""));
@@ -141,7 +117,7 @@ function renderScenarios(pack, groupId) {
   var group = null;
   groups.forEach(function (g) { if (g.id === groupId) group = g; });
   if (group) {
-    scenLastList = "#/scenarios/" + group.id;
+    ScenNav.lastList = "#/scenarios/" + group.id;
     var chips = '<div class="chiprowwrap"><div class="chiprow">' +
       '<a class="chip" href="#/scenarios">分類主頁</a>' +
       groups.map(function (g) {
@@ -159,15 +135,15 @@ function renderScenarios(pack, groupId) {
     setHtml(viewEl(), '<p class="dim">搵唔到呢個情景分類。</p><p><a class="btn ghost" href="#/scenarios">返回情景分類</a></p>');
     return;
   }
-  scenLastList = "#/scenarios";
+  ScenNav.lastList = "#/scenarios";
   var byId = {};
   pack.scenarios.forEach(function (s) { byId[s.id] = s; });
-  var recent = scenRecentIds().map(function (id) { return byId[id]; }).filter(Boolean);
+  var recent = Store.scenRecentIds().map(function (id) { return byId[id]; }).filter(Boolean);
   var favN = scenFavCount(pack);
   setHtml(viewEl(), '<h2 class="page">情景問答</h2>' +
     '<p class="lead">' + pack.scenarios.length + ' 個真實場景。先揀分類，或者搜尋你想練嘅嘢，唔使碌晒成條清單。</p>' +
     '<form class="searchbox" id="scenSearchForm"><span class="search-field">' +
-      '<input class="txt" id="scenSearchInput" type="search" aria-label="搜尋情景" placeholder="搜尋情景：中文／泰文／拼音，例如 咖啡、taxi" autocomplete="off" value="' + esc(scenSearchQ) + '">' +
+      '<input class="txt" id="scenSearchInput" type="search" aria-label="搜尋情景" placeholder="搜尋情景：中文／泰文／拼音，例如 咖啡、taxi" autocomplete="off" value="' + esc(ScenNav.searchQ) + '">' +
       '<button class="search-clear" id="scenSearchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span></form>' +
     '<div id="scenSearchResults"></div>' +
     '<div id="scenHome">' +
@@ -186,7 +162,7 @@ function renderScenarios(pack, groupId) {
   var input = $("#scenSearchInput"), clear = $("#scenSearchClear");
   var paint = function () {
     var q = input.value;
-    scenSearchQ = q;
+    ScenNav.searchQ = q;
     clear.classList.toggle("show", !!q);
     var box = $("#scenSearchResults"), home = $("#scenHome");
     if (!q.trim()) { setHtml(box, ""); home.hidden = false; return; }
@@ -215,7 +191,7 @@ function renderScenario(pack, id) {
   pack.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
   if (!sc) { setHtml(viewEl(), '<p class="dim">搵唔到呢個情景。</p><p><a class="btn ghost" href="#/scenarios">返回情景分類</a></p>'); return; }
   $("#hdrTitle").textContent = sc.title_zh;
-  scenRemember(sc.id);
+  Store.scenRemember(sc.id);
   var exHtml = sc.exchanges.map(function (e, i) {
     var answers = e.answers.map(function (a) {
       return '<div style="margin-top:8px"><div class="xs dim" style="font-weight:700">你答' + (a.when_zh ? "（" + esc(a.when_zh) + "）" : "") + "</div>" +

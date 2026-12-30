@@ -12,6 +12,22 @@
 function normQ(s) { return String(s || "").toLowerCase().trim(); }
 function stripTones(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 function looseForm(s) { return stripTones(s).replace(/[\s-]+/g, ""); }
+/* 情景搜尋共用原語（只共用正規化／排序，唔共用索引範圍：
+   詞語搜尋只搜詞條、情景搜尋搜情景，兩邊欄位各自砌）。
+   normLooseLatin：細楷＋拉丁拼音去聲調符＋去空格連字號；
+   泰文原封（唔剝泰文聲調記號，同情景舊 scenNorm 一致）。 */
+function normLooseLatin(t) {
+  return String(t || "").toLowerCase().replace(/[\u00e0-\u1ef9]/g, function (c) {
+    return c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }).replace(/[\s-]+/g, "");
+}
+/* 按 rank 穩定排序（同 rank 保持原次序）：情景搜尋
+   標題＞setting＞問答＞其他用呢個，唔靠引擎 sort 穩定性。 */
+function sortByRank(hits) {
+  return hits.map(function (h, i) { return { h: h, i: i }; })
+    .sort(function (a, b) { return (a.h.rank - b.h.rank) || (a.i - b.i); })
+    .map(function (x) { return x.h; });
+}
 /* 全站搜尋配對同排序（2026-12-21 用戶投訴搜「上面」出
    Wi-Fi 密碼、僧侶嗰啲卡，卡面又冇「上面」）：
    真兇唔係拆單字 OR 配對，係舊版將中文翻譯、泰文、拼音、
