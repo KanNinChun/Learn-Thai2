@@ -98,7 +98,8 @@
 | `assets/js/favourites.js` | 收藏頁同今日溫習 |
 | `assets/js/app.js` | 主路由、啟動、service worker 登記（最後載入） |
 | `sw.js` | 離線用，手寫 |
-| `assets/data/meta.json` | 分類清單同統計（保持細） |
+| `assets/data/meta.json` | 分類清單同統計（自動產生，唔好手改） |
+| `tools/meta-lib.js` | meta.json 產生器純函數（有 unit test） |
 | `assets/data/registry.json`、`bd-alias.json` | 自動產生，唔好手改 |
 | `assets/data/data.json` | 句子、分類詞彙、對話、發音指南、學習路線 |
 | `assets/data/vocab.json` | 詞庫 1599 詞 |
@@ -127,7 +128,7 @@
 2. 根目錄跑 `node tools/assign-ids.js` 再 `node tools/validate-data.js`，
    冇報錯先上站。全站檢查跑 `node tools/audit.js`，
    自動測試跑 `node --test tools/tests.test.js`。
-3. 分類／句子／詞語數量有變，同步更新 `meta.json` 數字。
+3. `meta.json` 唔使人手同步：assign-ids 會自動重新產生，連同改好嘅 JSON 一齊保存。
 4. 上站成個資料夾一齊上，包括 `assets/`。
 
 改內容唔會整唔見學習進度同收藏，唔使清瀏覽器資料。

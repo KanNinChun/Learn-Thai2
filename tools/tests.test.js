@@ -261,3 +261,49 @@ test("audit 三邊對數：孤兒、漏預載、多餘、重複、次序、註�
   assert.deepEqual(parseIndexScripts('<!<!-- -->-- <script src="assets/js/ghost.js"></script> -->' +
     '<script src="assets/js/a.js"></script>'), ["assets/js/a.js"], "巢狀註解要剝清");
 });
+
+/* ---------- meta 自動產生 ---------- */
+test("meta 產生器：細 fixture 人手數期望值，唔用真資料自證", function () {
+  const { buildMeta, diffPaths } = require("./meta-lib.js");
+  const data = { title_zh: "T", subtitle_zh: "S", categories: [
+    { id: "a", title_zh: "甲", desc_zh: "d1", phrases: [{}, {}], vocab: [{}],
+      dialogue: { lines: [{}, {}, {}] } },
+    { id: "b", title_zh: "乙", desc_zh: "d2", phrases: [{}], vocab: [],
+      dialogue: { lines: [] } } ] };
+  const vocab = { groups: [
+    { stage: 1, words: [{}, {}] }, { stage: 2, words: [{}] },
+    { stage: 3, words: [{}, {}, {}] } ] };
+  const scen = { scenarios: [{ id: "s1", category: "social", title_zh: "情",
+    setting_zh: "設", exchanges: [{ answers: [{}, {}] }, { answers: [{}] }] }] };
+  const gram = { sections: [{}, {}], sentence_patterns: [{}],
+    function_words: { groups: [{ items: [{}, {}] }] }, exercises: [{}, {}, {}] };
+  const extras = { slang: { entries: [{}] },
+    songs: { songs: [{ vocab: [{}, {}] }] }, quiz: { questions: [{}, {}] },
+    appendix: { sections: [{}] } };
+  const m = buildMeta(data, vocab, scen, gram, extras);
+  assert.deepEqual(m.stats, { categories: 2, phrases: 3, vocab: 1, dialogues: 2, dialogue_lines: 3 });
+  assert.deepEqual(m.vocabStats, { groups: 3, words: 6, stage1: 2, stage2: 1, stage3_nouns: 3 });
+  assert.equal(m.scenarios[0].exchangeCount, 2);
+  assert.equal(m.scenarios[0].answerCount, 3);
+  assert.equal(m.teachingSectionCount, 3);
+  assert.equal(m.grammarFunctionWordCount, 2);
+  /* negative：改壞任何一處 diffPaths 都要捉 */
+  assert.deepEqual(diffPaths(m, JSON.parse(JSON.stringify(m))), []);
+  const bad1 = JSON.parse(JSON.stringify(m)); bad1.stats.phrases = 99;
+  assert.ok(diffPaths(m, bad1).some(function (d) { return d.includes("stats.phrases"); }));
+  const bad2 = JSON.parse(JSON.stringify(m)); delete bad2.scenarios;
+  assert.ok(diffPaths(m, bad2).some(function (d) { return d.includes("scenarios"); }));
+  const bad3 = JSON.parse(JSON.stringify(m)); bad3.handField = 1;
+  assert.ok(diffPaths(m, bad3).some(function (d) { return d.includes("未知欄位"); }));
+  const badProto = JSON.parse(JSON.stringify(m)); badProto.toString = 1; badProto.constructor = 2;
+  assert.ok(diffPaths(m, badProto).some(function (d) { return d.includes("未知欄位"); }),
+    "prototype 名未知欄位都要捉");
+  assert.equal(m.title_zh, "T"); assert.equal(m.grammarSectionCount, 2);
+  assert.equal(m.grammarPatternCount, 1); assert.equal(m.slangCount, 1);
+  assert.equal(m.songCount, 1); assert.equal(m.songVocabCount, 2);
+  assert.equal(m.quizCount, 2); assert.equal(m.appendixSectionCount, 1);
+  assert.deepEqual(m.categories[0], { id: "a", title_zh: "甲", desc_zh: "d1",
+    phraseCount: 2, vocabCount: 1 });
+  const bad4 = JSON.parse(JSON.stringify(m)); bad4.categories[0].title_zh = "改咗";
+  assert.ok(diffPaths(m, bad4).some(function (d) { return d.includes("title_zh"); }));
+});

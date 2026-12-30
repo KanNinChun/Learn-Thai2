@@ -90,6 +90,7 @@
 const fs = require("fs");
 const path = require("path");
 const { buildRegistry, buildBdAlias } = require("./registry-lib.js");
+const { buildMeta, diffPaths } = require("./meta-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -624,6 +625,20 @@ M.scenarios.forEach((ms, i) => {
 for (const [label, got, want] of expect) {
   if (got !== want) bad("meta：" + label + " 寫 " + got + "，實際 " + want);
 }
+/* meta 全形狀深比對：上面 expect 係獨立重算（第二套計法，唔好刪，
+   產生器公式寫錯靠佢捉）；呢度捉多／少欄位、標題漂移、次序錯。
+   data/vocab 內嵌 stats 同 meta 同一份，唔准漂移。 */
+diffPaths(buildMeta(D, V, S, G, E), M).forEach((d) =>
+  bad("meta 同自動產生唔一致（跑 node tools/assign-ids.js）：" + d));
+if (JSON.stringify(D.stats) !== JSON.stringify(M.stats))
+  bad("data.json 內嵌 stats 同 meta.stats 唔一致（跑 node tools/assign-ids.js）");
+if (JSON.stringify(V.stats) !== JSON.stringify(M.vocabStats))
+  bad("vocab.json 內嵌 stats 同 meta.vocabStats 唔一致（跑 node tools/assign-ids.js）");
+/* cross-foot：分類加總要對返總數，公式錯會自己打自己 */
+if (M.categories.reduce((n, c) => n + c.phraseCount, 0) !== M.stats.phrases)
+  bad("meta：分類 phraseCount 加總 != stats.phrases");
+if (M.vocabStats.stage1 + M.vocabStats.stage2 + M.vocabStats.stage3_nouns !== M.vocabStats.words)
+  bad("meta：stage1+2+3 != vocabStats.words");
 
 /* ---------- 拼音一致性（見檔頭第 10 點） ----------
    掃全部 data 入面 th/rom、th_m/rom_m、answer_th/answer_rom、

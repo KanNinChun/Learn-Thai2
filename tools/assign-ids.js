@@ -29,7 +29,8 @@
    就算刪走咗最大號嗰條，下次派發都唔會重用佢個號碼。
    ⚠️ 唔好刪 id-counters.json，唔好手改入面啲數字調低。
 
-   派完 id 會順手重新產生 assets/data/registry.json（收藏去重
+   派完 id 會順手重新產生 assets/data/meta.json（首屏鏡像，唔好手改）
+   同 assets/data/registry.json（收藏去重
    登記表，見 tools/registry-lib.js），唔好手改嗰份檔案。
 
    用法：
@@ -44,6 +45,7 @@
 const fs = require("fs");
 const path = require("path");
 const { buildRegistry, buildBdAlias } = require("./registry-lib.js");
+const { buildMeta, diffPaths } = require("./meta-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -192,10 +194,28 @@ function main() {
     for (const e of errors) console.error("  - " + e);
     process.exit(1);
   }
+  /* meta.json 係自動產生嘅首屏鏡像（見 meta-lib.js），唔好手改。
+     --check 同時驗 meta 新鮮度：改咗內容未跑 assign-ids 就報錯。 */
+  const meta = buildMeta(data, vocab, scen, gram, extras);
   if (CHECK_ONLY) {
-    console.log("\n✅ --check：全部 id 唯一、格式正確、冇漏派。");
+    const metaPath = path.join(DATA_DIR, "meta.json");
+    const curMeta = fs.existsSync(metaPath) ? readJSON(metaPath) : null;
+    const stale = curMeta ? diffPaths(meta, curMeta) : ["meta.json 唔存在"];
+    if (JSON.stringify(data.stats) !== JSON.stringify(meta.stats))
+      stale.push("data.json 內嵌 stats 過期");
+    if (JSON.stringify(vocab.stats) !== JSON.stringify(meta.vocabStats))
+      stale.push("vocab.json 內嵌 stats 過期");
+    if (stale.length) {
+      console.error("\n❌ meta.json 過期（改咗內容未重新產生），跑 node tools/assign-ids.js 修復：");
+      stale.forEach((d) => console.error("  - " + d));
+      process.exit(1);
+    }
+    console.log("\n✅ --check：全部 id 唯一、格式正確、冇漏派，meta.json 新鮮。");
     return;
   }
+  /* data/vocab 內嵌 stats 同 meta 同一份計數，一齊刷新唔留冇人驗嘅副本 */
+  data.stats = meta.stats;
+  vocab.stats = meta.vocabStats;
   writeJSON(files.data, data);
   writeJSON(files.vocab, vocab);
   writeJSON(files.scen, scen);
@@ -215,7 +235,9 @@ function main() {
      會報錯；網站嗰邊對唔上 meta 數字亦會退返舊路。 */
   const bdAlias = buildBdAlias(data, vocab, scen, gram, extras);
   fs.writeFileSync(path.join(DATA_DIR, "bd-alias.json"), JSON.stringify(bdAlias), "utf8");
-  console.log(`\n✅ 完成：新派 ${assigned} 個 id；資料檔、id-counters.json、registry.json 同 bd-alias.json 已更新。`);
+  fs.writeFileSync(path.join(DATA_DIR, "meta.json"),
+    JSON.stringify(meta, null, 1) + "\n", "utf8");
+  console.log(`\n✅ 完成：新派 ${assigned} 個 id；資料檔、id-counters.json、registry.json、bd-alias.json 同 meta.json 已更新。`);
 }
 
 main();
