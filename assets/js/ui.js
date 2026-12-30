@@ -85,7 +85,7 @@ function buildDrawer(meta) {
     '<a class="ditem" href="#/scenarios">情景問答<span class="n">' + meta.scenarios.length + ' 個</span></a>' +
     '<a class="ditem" href="#/practice">練習<span class="n">溫習・遊戲・測驗・造句</span></a>' +
     '<a class="ditem" href="#/path">學習路線<span class="n">新手次序</span></a>' +
-    '<a class="ditem" href="#/favorites">我嘅收藏<span class="n">' + favTotalCount() + ' 項</span></a>' +
+    '<a class="ditem" href="#/favorites">我嘅收藏<span class="n" data-drawer-fav>' + favTotalCount() + ' 項</span></a>' +
     "<h4>探索</h4>" +
     '<a class="ditem" href="#/slang">俚語聽得明<span class="n">' + meta.slangCount + ' 則</span></a>' +
     '<a class="ditem" href="#/songs">歌曲學泰文<span class="n">' + meta.songCount + ' 首</span></a>' +
