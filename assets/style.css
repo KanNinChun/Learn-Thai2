@@ -808,9 +808,6 @@ details.catd > summary::-webkit-details-marker { display: none; }
    三個大區塊（句型／功能詞／講解）預設全部收合，入頁一眼
    睇晒有咩學，撳標題先展開；教學章節本身再逐節收合。
    展開／收合即時切換，唔做高度動畫，免捲動跳位。 */
-.gleadrow { display: flex; align-items: flex-start; gap: var(--space-md); margin-bottom: 10px; }
-.gleadrow p.lead { flex: 1; margin: 0; }
-.gleadrow .toggle { flex: none; padding: 0 2px; }
 .gblock { margin-bottom: 8px; scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
 .gblock-head {
   width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left;
