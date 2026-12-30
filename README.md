@@ -92,7 +92,8 @@
 | `assets/js/ui.js` | 路由表、選單、全屏、男女聲切換 |
 | `assets/js/render.js` | 通用卡片、收藏去重 |
 | `assets/js/search.js` | 主頁（連弱項面板）同詞語搜尋 |
-| `assets/js/pages.js` | 句子、詞語、情景、文法頁 |
+| `assets/js/pages.js` | 句子、詞語、文法頁 |
+| `assets/js/scenarios.js` | 情景問答（分類、搜尋、最近睇過、詳情） |
 | `assets/js/practice-*.js` | 練習十份檔案，按項分工（列表／遊戲／造句／錯題本等） |
 | `assets/js/extras.js` | 測驗、俚語、歌曲、產生器、備份頁 |
 | `assets/js/favourites.js` | 收藏頁同今日溫習 |
