@@ -6,7 +6,10 @@
 
 /* index：剝 HTML 註解先，淨認 <script src="assets/js/...">，保留次序 */
 function parseIndexScripts(html) {
-  const noComments = String(html).replace(/<!--[\s\S]*?-->/g, "");
+  let noComments = String(html);
+  let prev;
+  do { prev = noComments; noComments = noComments.replace(/<!--[\s\S]*?-->/g, ""); }
+  while (noComments !== prev);
   return Array.from(noComments.matchAll(/<script\s+src="(assets\/js\/[\w-]+\.js)"><\/script>/g))
     .map((m) => m[1]);
 }
