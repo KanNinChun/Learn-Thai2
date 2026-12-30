@@ -23,6 +23,7 @@ function routeFamily(hash) {
   var h = (hash || "").replace(/^#\//, "").split("/")[0];
   /* 句子列表↔分類、分類↔分類係同一版面撳分類 chip 切換 */
   if (h === "sentences" || h === "category") return "sentences";
+  if (h === "scenarios") return "scenarios";
   return h;
 }
 function renderRoute() {
@@ -30,7 +31,9 @@ function renderRoute() {
   var leavingHash = prevHash;
   var samePageSwitch = leavingHash !== (location.hash || "#/") &&
     routeFamily(leavingHash) === routeFamily(location.hash) &&
-    routeFamily(location.hash) === "sentences";
+    (routeFamily(location.hash) === "sentences" ||
+     (routeFamily(location.hash) === "scenarios" &&
+      /#\/scenarios\/.+/.test(leavingHash) && /#\/scenarios\/.+/.test(location.hash)));
   /* 離開嗰頁嘅捲動位置記低，返回嗰陣還原 */
   if (leavingHash && leavingHash !== (location.hash || "#/")) {
     scrollMemory[leavingHash] = captureChipState();
@@ -53,6 +56,8 @@ function renderRoute() {
     restore = { y: Math.min(mem.y, mem.contentStart), rows: mem.rows };
   }
   else if (backNav && scrollMemory[prevHash]) restore = scrollMemory[prevHash];
+  else if (typeof scenRestoreOnReturn !== "undefined" && scenRestoreOnReturn === prevHash && scrollMemory[prevHash]) restore = scrollMemory[prevHash];
+  if (typeof scenRestoreOnReturn !== "undefined") scenRestoreOnReturn = null;
   backNav = false;
   if (restore) restoreChipStateSoon(restore);
   else window.scrollTo(0, 0);
@@ -73,7 +78,7 @@ function renderRoute() {
   if (head === "roadmap") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META, route.tail); }).catch(loadError); return; }
   if (head === "path") { loading(); loadData().then(function (d) { if (stillHere()) renderPath(d, META, route.tail); }).catch(loadError); return; }
   if (head === "vocab") { loading(); Promise.all([loadVocab(), ensureProgressReady()]).then(function (a) { if (stillHere()) { SPK = []; renderVocab(a[0], route.tail); } }).catch(loadError); return; }
-  if (head === "scenarios") { loading(); loadScenarios().then(function (p) { if (stillHere()) renderScenarios(p); }).catch(loadError); return; }
+  if (head === "scenarios") { loading(); loadScenarios().then(function (p) { if (stillHere()) renderScenarios(p, route.tail); }).catch(loadError); return; }
   if (head === "scenario") { loading(); loadScenarios().then(function (p) { if (stillHere()) { SPK = []; renderScenario(p, route.tail); } }).catch(loadError); return; }
   /* 練習各項各自一頁（2026-12-28 用戶要求）：#/practice
      淨係列表，撳邊項先入邊頁載邊樣。舊連結跳去對應新頁，

@@ -313,6 +313,10 @@ function audit() {
   if (cancelCount < 4) problems.push("確認取消掣數量異常少：" + cancelCount);
   const uiSrc = fs.readFileSync(path.join(ROOT, "assets/js/ui.js"), "utf8");
   if (uiSrc.indexOf("scrollLeft") < 0) problems.push("ui.js 冇分類 bar scrollLeft 保存邏輯");
+  /* 情景頁：入頁先分類＋搜尋，唔好一次 render 晒全部情景對話 */
+  var pagesSrc = fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8");
+  if (pagesSrc.indexOf("SCEN_GROUPS") < 0 || pagesSrc.indexOf("scenSearch") < 0)
+    problems.push("情景頁冇分類／搜尋（SCEN_GROUPS／scenSearch）");
 
   /* 6. Code quality：死函數、重複 toast/errbox 字面、散寫 toast 秒數。
         函數名喺全站 JS 只出現一次（即定義本身）= 冇人用。 */

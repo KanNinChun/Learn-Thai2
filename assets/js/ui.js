@@ -36,6 +36,11 @@ function setChrome(route) {
   $("#hdrTitle").textContent = title;
   var back = $("#backBtn");
   if (route.head === "practice" && PRACTICE_TITLES[route.tail]) { back.style.display = ""; back.setAttribute("aria-label", "返回練習列表"); back.onclick = function () { location.hash = "#/practice"; }; }
+  else if (route.head === "scenarios" && route.tail) { back.style.display = ""; back.setAttribute("aria-label", "返回情景分類"); back.onclick = function () { location.hash = "#/scenarios"; }; }
+  else if (route.head === "scenario") { back.style.display = ""; back.setAttribute("aria-label", "返回情景清單"); back.onclick = function () {
+      if (typeof scenCameFromList !== "undefined" && scenCameFromList && history.length > 1) history.back();
+      else location.hash = (typeof scenLastList !== "undefined" && scenLastList) || "#/scenarios";
+    }; }
   else if (BACKMAP[route.head]) { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = BACKMAP[route.head]; }; }
   else if (route.head !== "") { back.style.display = ""; back.setAttribute("aria-label", "返回"); back.onclick = function () { location.hash = "#/"; }; }
   else back.style.display = "none";

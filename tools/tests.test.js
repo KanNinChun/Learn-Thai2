@@ -172,3 +172,20 @@ test("錯誤邊界：localStorage 爆滿唔 throw，saveFailed 標記", function
   assert.equal(sb.Store.saveFailed(), true);
   assert.equal(sb.Store.has("lw", "wd:w-0001"), true); /* 記憶體仲有，唔白屏 */
 });
+
+/* ---------- 情景頁分組同搜尋 ---------- */
+test("情景：40 個恰好入一組，搜尋中文／拼音命中，零結果空", function () {
+  const sb = loadSite().sandbox;
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8"), sb, { filename: "pages.js" });
+  const pack = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/data/scenarios.json"), "utf8"));
+  const groups = sb.scenGroupsOf(pack);
+  const ids = groups.reduce(function (all, g) { return all.concat(g.items.map(function (s) { return s.id; })); }, []);
+  assert.equal(ids.length, pack.scenarios.length);
+  assert.equal(new Set(ids).size, pack.scenarios.length);
+  assert.ok(sb.scenSearch(pack, "咖啡").some(function (h) { return h.s.id === "cafe"; }));
+  assert.ok(sb.scenSearch(pack, "的士").some(function (h) { return h.s.id === "taxi"; }));
+  assert.ok(sb.scenSearch(pack, "taxi").some(function (h) { return h.s.id === "taxi"; }));
+  assert.ok(sb.scenSearch(pack, "租屋").some(function (h) { return h.s.id === "renting-room"; }));
+  assert.ok(sb.scenSearch(pack, "充電").some(function (h) { return h.s.id === "borrow-charger"; }));
+  assert.equal(sb.scenSearch(pack, "zzzzqqqq").length, 0);
+});

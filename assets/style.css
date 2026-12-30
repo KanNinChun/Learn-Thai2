@@ -858,3 +858,23 @@ details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
   display: flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: 14px; margin-top: 1px;
 }
+
+/* ---------- 情景頁：分類格仔＋緊湊清單 ---------- */
+.scengrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.scencard {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  text-decoration: none; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 12px; min-width: 0;
+}
+.scencard .t { font-weight: 700; font-size: 15px; }
+.scencard .d { font-size: 13px; color: var(--dim); line-height: 1.4; }
+.scencard:active, .scenrow:active { filter: brightness(.97); }
+.scenrow .badge { flex: none; }
+.scen-d {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.scenrecentwrap { position: static; }
+.scenrecentwrap .chip { text-decoration: none; }
+@media (min-width: 640px) { .scengrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.scenfav { color: var(--gold); font-size: 13px; }
+#scenSearchForm { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 30; background: var(--bg); padding: 4px 0; }
