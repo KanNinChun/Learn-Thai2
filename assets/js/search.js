@@ -762,7 +762,7 @@ function bankWordCard(w, groupTitle, key) {
   var did = "wd" + detailSeq;
   return '<article class="card">' +
     (groupTitle ? '<div class="xs dim" style="margin-bottom:2px">' + esc(groupTitle) + "</div>" : "") +
-    '<div class="zh">' + esc(w.zh) + ' <span class="badge">' + esc(w.pos_zh) + "</span>" + (key && Store.has("lw", key) ? ' <span class="badge gold">學咗</span>' : "") + "</div>" +
+    '<div class="zh">' + esc(w.zh) + ' <span class="badge">' + esc(w.pos_zh) + "</span>" + (key ? ' <span class="badge gold" data-learned-badge="lw:' + esc(key) + '"' + (Store.has("lw", key) ? "" : " hidden") + ">學咗</span>" : "") + "</div>" +
     thHtml(w.th) +
     '<div class="romline rom">' + esc(w.rom) + "</div>" +
     '<div class="spkrow">' + spkBtn(w.th, false) + spkBtn(w.th, true) +
