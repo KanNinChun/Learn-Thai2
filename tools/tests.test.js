@@ -811,3 +811,94 @@ test("drill：答啱即時更新 badge+總進度，答後有拆解，reload 還�
     assert.ok(Array.isArray(d.breakdown) && d.breakdown.length, "drill " + i + " 要有拆解");
   });
 });
+
+/* ---------- 文法 sub content 自動收合旅程 ---------- */
+test("自動收合：文法節展開捲離收合，未入畫面唔收，靜靜收埋唔補償", function () {
+  const sb = loadSite().sandbox;
+  const listeners = {};
+  sb.document.addEventListener = function (type, fn) { listeners[type] = fn; };
+  sb.window.innerHeight = 800;
+  sb.window.scrollY = 1000;
+  const scrolls = [];
+  sb.window.scrollBy = function (x, y) { scrolls.push(y); };
+  sb.adjustPageScrollAnim = function () {};
+  sb.setToggleBtn = function () {};
+  let ioCallback = null;
+  const observed = new Set();
+  sb.IntersectionObserver = function (cb) {
+    ioCallback = cb;
+    this.observe = function (el) { observed.add(el); };
+    this.unobserve = function (el) { observed.delete(el); };
+  };
+  const src = fs.readFileSync(path.join(ROOT, "assets/js/render.js"), "utf8");
+  const seg = src.slice(src.indexOf("var detailSeen"), src.indexOf("/* 學咗／收藏掣"));
+  vm.runInContext(seg, sb);
+  assert.equal(typeof listeners.toggle, "function", "要有 toggle 監聽接入 gsec");
+
+  function makeSection(bodyRect) {
+    const body = {
+      style: {}, isConnected: true,
+      classList: { contains: function (c) { return c === "gsec-body"; } },
+      contains: function () { return false; },
+      getBoundingClientRect: function () { return bodyRect; },
+      closest: function () { return det; }
+    };
+    const det = {
+      open: false,
+      classList: { contains: function (c) { return c === "gsec"; } },
+      querySelector: function (sel) { return sel === "summary" ? det.summary : body; },
+      querySelectorAll: function () { return []; },
+      getBoundingClientRect: function () { return { height: det.open ? 340 : 60 }; }
+    };
+    return { det: det, body: body };
+  }
+
+  /* 展開、body 喺畫面入面：開始觀察；向下滑走成區離開上方：收合＋補償 */
+  const a = makeSection({ top: 100, bottom: 400 });
+  a.det.open = true;
+  listeners.toggle({ target: a.det });
+  assert.ok(observed.has(a.body), "展開後要觀察 body");
+  ioCallback([{ target: a.body, isIntersecting: false, boundingClientRect: { top: -300, bottom: -10 } }]);
+  assert.equal(a.det.open, false, "捲離畫面要自動收合");
+  assert.ok(!observed.has(a.body), "收合後唔再觀察");
+  assert.deepEqual(scrolls, [-280], "上方收合要補償高度差，眼前內容唔彈位");
+
+  /* summary 喺底邊、body 未入過畫面：唔可以即刻收返 */
+  const b = makeSection({ top: 820, bottom: 1100 });
+  b.det.open = true;
+  listeners.toggle({ target: b.det });
+  ioCallback([{ target: b.body, isIntersecting: false, boundingClientRect: { top: 820, bottom: 1100 } }]);
+  assert.equal(b.det.open, true, "未入過畫面唔收");
+
+  /* 大區塊收合前靜靜收埋：唔補償捲動 */
+  scrolls.length = 0;
+  const root = {
+    querySelectorAll: function (sel) { return sel.includes("gsec") ? [b.det] : []; }
+  };
+  sb.closeAutoCollapseInside(root);
+  assert.equal(b.det.open, false);
+  assert.deepEqual(scrolls, [], "靜靜收埋唔可以補償捲動");
+
+  /* 巢狀 .detail 捲離只收自己，唔收成節；focus 喺入面搬去 summary */
+  const c = makeSection({ top: 100, bottom: 400 });
+  c.det.open = true;
+  let focused = false;
+  c.det.summary = { focus: function () { focused = true; } };
+  c.body.contains = function () { return true; };
+  sb.document.activeElement = {};
+  sb.collapseDetail(c.body, true);
+  assert.equal(c.det.open, false);
+  assert.ok(focused, "focus 要搬去 summary，唔跌返 body");
+  sb.document.activeElement = null;
+  const nested = {
+    style: {}, id: "nested1",
+    classList: { contains: function () { return false; } },
+    contains: function () { return false; },
+    closest: function () { return c.det; },
+    getBoundingClientRect: function () { return { height: 50 }; }
+  };
+  c.det.open = true;
+  sb.collapseDetail(nested, false);
+  assert.equal(nested.style.display, "none", "巢狀 detail 收自己");
+  assert.equal(c.det.open, true, "唔可以收成節");
+});

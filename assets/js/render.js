@@ -680,6 +680,9 @@ var detailObserver = ("IntersectionObserver" in window) ? new IntersectionObserv
   });
 }, { threshold: 0 }) : null;
 function watchAutoCollapse(el) {
+  /* 即刻量一次：展開區有任何部分喺畫面入面就當入過畫面，
+     唔好等 observer 回調——用戶展開完即刻快速滑走嗰陣，
+     回調嚟到嗰區已經離開畫面，冇呢步就會漏收。 */
   var rect = el.getBoundingClientRect();
   if (rect.bottom > 0 && rect.top < window.innerHeight) markDetailSeen(el);
   else clearDetailSeen(el);
@@ -690,8 +693,8 @@ function unwatchAutoCollapse(el) {
   clearDetailSeen(el);
 }
 /* 靜靜收埋容器入面所有自動收合區（.detail 同 details.gsec）：
-   大區塊收合之前叫，唔好等 observer 見到佢哋突然消失誤判
-   捲離畫面而補償捲動搞到彈位。 */
+   大區塊收合或者跳轉之前叫，唔好等 observer 見到佢哋突然
+   消失誤判捲離畫面而補償捲動搞到彈位。 */
 function closeAutoCollapseInside(root) {
   root.querySelectorAll(".detail").forEach(function (el) {
     if (el.style.display === "none") return;
@@ -706,8 +709,19 @@ function closeAutoCollapseInside(root) {
   });
 }
 function collapseDetail(el, aboveViewport) {
-  var det = el.closest ? el.closest("details.gsec") : null;
+  /* 淨係 .gsec-body 本身捲離先收成節；節入面巢狀 .detail
+     捲離只收自己，唔好成節陪葬。 */
+  var det = (el.classList && el.classList.contains("gsec-body") && el.closest)
+    ? el.closest("details.gsec") : null;
   var h;
+  /* focus 喺收合區入面（例如 drill 答完 focus 喺 feedback）：
+     收合前搬去 summary／展開掣，唔好跌返 body 由頁頂 Tab。 */
+  var active = document.activeElement;
+  if (active && el.contains && el.contains(active)) {
+    var anchor = det ? det.querySelector("summary")
+      : document.querySelector('[data-toggle="' + el.id + '"]');
+    if (anchor && anchor.focus) anchor.focus({ preventScroll: true });
+  }
   if (det) {
     if (!det.open) return;
     var before = det.getBoundingClientRect().height;
@@ -754,8 +768,6 @@ document.addEventListener("click", function (ev) {
   } else {
     el.style.display = "";
     setToggleBtn(el, true);
-    /* 即刻量一次（watchAutoCollapse 入面做）：唔好等 observer
-       回調，用戶展開完即刻快速滑走嗰陣唔會漏收。 */
     watchAutoCollapse(el);
   }
 });
