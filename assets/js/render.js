@@ -615,7 +615,7 @@ function refreshProgressBits() {
 function continueHtml() {
   var last = Store.data().last;
   if (!last || !last.hash || last.hash === "#/" || last.hash === "#") return "";
-  return '<a class="rowlink" href="' + esc(last.hash) + '"><span class="grow"><span class="t">繼續學習</span><br><span class="d">上次睇到：' + esc(last.label || "上次嗰頁") + '</span></span>' + ICON_CHEV + "</a>";
+  return '<a class="rowlink home-continue" href="' + esc(last.hash) + '"><span class="grow"><span class="t">繼續學習</span><br><span class="d">上次睇到：' + esc(last.label || "上次嗰頁") + '</span></span>' + ICON_CHEV + "</a>";
 }
 function catVocabCard(cat, v) {
   var key = wordKey(v);

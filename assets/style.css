@@ -226,8 +226,8 @@ p.lead { margin: 0 0 10px; color: var(--dim); font-size: 14px; }
 .navcard .t { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
 .navcard .d { font-size: var(--fs-sm); color: var(--dim); line-height: 1.45; }
 
-/* 主頁弱項分析＋學習進度面板：緊湊三行，唔好推走搜尋同
-   進度數字；每一行成行撳得（去練嗰類／嗰項／嗰一步），
+/* 主頁弱項分析＋學習進度面板（回顧區，收藏卡下面）：緊湊三行；
+   每一行成行撳得（去練嗰類／嗰項／嗰一步），
    標籤＋數值＋依據三層字，唔淨靠顏色分。 */
 .weakpanel { padding: 10px 12px 4px; scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
 .card[id] { scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
@@ -818,10 +818,20 @@ p.lead.ex-lead { margin-bottom: 8px; font-size: 13.5px; }
 @media (prefers-reduced-motion: reduce) {
   .skel, .enter, .act-fav.pop { animation: none; }
 }
+/* 主頁次序同間距：行動組（hero／繼續／捷徑／收藏）先，
+   回顧組（弱項／統計進度）後，探索最後；區塊間距統一
+   --space-lg，唔散寫 inline style。 */
+p.lead.home-lead { margin-top: 2px; }
+.home-grid, .home-fav, .rowlink.home-continue { margin-bottom: var(--space-lg); }
+.home-fav .card { margin-bottom: 0; }
+.home-strip { margin: var(--space-lg) 0 0; }
+.home-strip .stats { margin: 0 0 var(--space-sm); }
+.home-prog { margin: 0; color: var(--dim); }
+h3.sec.home-sec { margin-top: var(--space-xl); }
 /* 主頁今日溫習 hero：全闊深綠色塊，金字標題（成就／今日語意），
-   喺弱項面板之後、捷徑卡之前；唔加 DOM 掃資料，文案固定短句 */
+   搜尋之後第一個主 CTA；唔加 DOM 掃資料，文案固定短句 */
 .hero-review {
-  display: block; text-decoration: none; margin: 0 0 10px;
+  display: block; text-decoration: none; margin: 0 0 var(--space-lg);
   background: var(--hero-bg); border: 1px solid var(--hero-border);
   border-radius: var(--radius-lg);
   padding: 14px 16px; color: var(--hero-text);
