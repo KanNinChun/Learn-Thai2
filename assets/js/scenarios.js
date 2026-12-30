@@ -118,12 +118,11 @@ function renderScenarios(pack, groupId) {
   groups.forEach(function (g) { if (g.id === groupId) group = g; });
   if (group) {
     ScenNav.lastList = "#/scenarios/" + group.id;
-    var chips = '<div class="chiprowwrap"><div class="chiprow">' +
-      '<a class="chip" href="#/scenarios">分類主頁</a>' +
-      groups.map(function (g) {
-        return '<a class="chip' + (g.id === group.id ? " on" : "") + '" href="#/scenarios/' + esc(g.id) + '"' +
-          (g.id === group.id ? ' aria-current="page"' : "") + ">" + esc(g.title) + "（" + g.items.length + "）</a>";
-      }).join("") + "</div></div>";
+    var chips = chipRowHtml([{ label: "分類主頁", href: "#/scenarios" }]
+      .concat(groups.map(function (g) {
+        return { label: g.title, count: g.items.length,
+          href: "#/scenarios/" + g.id, on: g.id === group.id, aria: "current" };
+      })));
     setHtml(viewEl(), chips +
       '<h2 class="page">' + esc(group.title) + "（" + group.items.length + ' 個情景）</h2>' +
       '<p class="lead">' + esc(group.desc) + "。撳一個情景入去練對答。</p>" +
@@ -147,8 +146,9 @@ function renderScenarios(pack, groupId) {
       '<button class="search-clear" id="scenSearchClear" type="button" aria-label="清除搜尋" title="清除搜尋">✕</button></span></form>' +
     '<div id="scenSearchResults"></div>' +
     '<div id="scenHome">' +
-    (recent.length ? '<h3 class="sec">最近睇過</h3><div class="chiprowwrap scenrecentwrap"><div class="chiprow">' +
-      recent.map(function (s) { return '<a class="chip" href="#/scenario/' + esc(s.id) + '">' + esc(s.title_zh) + "</a>"; }).join("") + "</div></div>" : "") +
+    (recent.length ? '<h3 class="sec">最近睇過</h3>' + chipRowHtml(
+      recent.map(function (s) { return { label: s.title_zh, href: "#/scenario/" + s.id }; }),
+      { wrapClass: "scenrecentwrap" }) : "") +
     '<h3 class="sec">揀分類</h3><div class="scengrid">' +
     groups.map(function (g, gi) {
       return '<a class="scencard' + (gi < 6 ? ' enter" style="--i:' + gi : "") + '" href="#/scenarios/' + esc(g.id) + '"><span class="t">' + esc(g.title) + '</span>' +

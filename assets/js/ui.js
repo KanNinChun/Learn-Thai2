@@ -42,6 +42,34 @@ function setChrome(route) {
   $all("#bottomNav a").forEach(function (a) { var on = a.getAttribute("data-nav") === nav; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
 
+/* ---------- chip 行共用產生器 ----------
+   全站分類 chip 行同一副骨架，唔好逐頁手砌字串（esc／aria
+   漏一個就係 bug）。items 每項：
+     label 顯示字（自動 esc）；count 有就跟「（count）」
+     href 有就 <a>，冇就 <button>（dataName/dataValue 出 data- 屬性）
+     on 選中（.on）；aria "current" 選中先出 aria-current="page"，
+        "pressed" 一律出 aria-pressed="true/false"
+   opts：wrapClass 加喺 .chiprowwrap、rowId 出 id、bare 淨返 chips
+   （外層自己包）。分類 bar 捲動位置保存靠 .chiprowwrap/.chiprow
+   結構同 rowId，改呢度要連 captureChipState 一齊諗。 */
+function chipRowHtml(items, opts) {
+  opts = opts || {};
+  var chips = items.map(function (it) {
+    var cls = "chip" + (it.on ? " on" : "");
+    var aria = "";
+    if (it.aria === "current" && it.on) aria = ' aria-current="page"';
+    else if (it.aria === "pressed") aria = ' aria-pressed="' + !!it.on + '"';
+    var label = esc(it.label) + (it.count !== undefined ? "（" + it.count + "）" : "");
+    if (it.href) return '<a class="' + cls + '" href="' + esc(it.href) + '"' + aria + ">" + label + "</a>";
+    var data = it.dataName ? " data-" + it.dataName + '="' + esc(it.dataValue) + '"' : "";
+    return '<button class="' + cls + '"' + data + aria + ">" + label + "</button>";
+  }).join("");
+  if (opts.bare) return chips;
+  return '<div class="chiprowwrap' + (opts.wrapClass ? " " + opts.wrapClass : "") +
+    '"><div class="chiprow"' + (opts.rowId ? ' id="' + esc(opts.rowId) + '"' : "") +
+    ">" + chips + "</div></div>";
+}
+
 /* ---------- 漢堡選單 ---------- */
 function buildDrawer(meta) {
   var d = $("#drawer");

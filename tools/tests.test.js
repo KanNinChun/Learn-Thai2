@@ -592,3 +592,34 @@ test("toastMsFor：短 1.2s／中 1.5s／長 2.2s，ms 覆寫優先", function (
   assert.equal(sb.toastMsFor(500, 300), 300);
   assert.equal(sb.TOAST_MAX, 4);
 });
+
+/* ---------- chipRowHtml fixture ---------- */
+test("chipRowHtml：esc、aria-current/pressed、count、rowId", function () {
+  /* ui.js 頂層綁 DOM listener，抽 chipRowHtml 原文入 sandbox 驗 */
+  const sb = loadSite().sandbox;
+  const uiSrc = fs.readFileSync(path.join(ROOT, "assets/js/ui.js"), "utf8");
+  const fnSrc = uiSrc.slice(uiSrc.indexOf("function chipRowHtml"),
+    uiSrc.indexOf("/* ---------- 漢堡選單"));
+  vm.runInContext(fnSrc, sb);
+  const link = sb.chipRowHtml([
+    { label: "全部", href: "#/sentences", on: true, aria: "current" },
+    { label: "<b>咖啡</b>", href: '#/category/x"y', on: false, aria: "current" },
+    { label: "餐廳", count: 12, href: "#/category/food", on: false, aria: "current" }
+  ]);
+  assert.ok(link.startsWith('<div class="chiprowwrap"><div class="chiprow">'));
+  assert.ok(link.includes('<a class="chip on" href="#/sentences" aria-current="page">全部</a>'));
+  assert.ok(link.includes("&lt;b&gt;咖啡&lt;/b&gt;"), "label 要 esc");
+  assert.ok(!link.includes('href="#/category/x"y"'), "href 要 esc 引號");
+  assert.equal((link.match(/aria-current/g) || []).length, 1, "淨選中嗰粒有 aria-current");
+  assert.ok(link.includes("餐廳（12）"));
+  const btn = sb.chipRowHtml([
+    { label: "階段一", dataName: "stage", dataValue: 1, on: true, aria: "pressed" },
+    { label: "階段二", dataName: "stage", dataValue: '2"', on: false, aria: "pressed" }
+  ], { rowId: "stageRow" });
+  assert.ok(btn.includes('<div class="chiprow" id="stageRow">'));
+  assert.ok(btn.includes('data-stage="1" aria-pressed="true"'));
+  assert.ok(btn.includes('aria-pressed="false"'), "未選中都要 aria-pressed=false");
+  assert.ok(!btn.includes('data-stage="2""'), "dataValue 要 esc");
+  const bare = sb.chipRowHtml([{ label: "最近", href: "#/scenario/cafe" }], { bare: true });
+  assert.equal(bare, '<a class="chip" href="#/scenario/cafe">最近</a>');
+});
