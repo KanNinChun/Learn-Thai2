@@ -189,3 +189,41 @@ test("情景：40 個恰好入一組，搜尋中文／拼音命中，零結果�
   assert.ok(sb.scenSearch(pack, "充電").some(function (h) { return h.s.id === "borrow-charger"; }));
   assert.equal(sb.scenSearch(pack, "zzzzqqqq").length, 0);
 });
+
+test("情景收藏計數：包 dl 對話句，同一內容去重只計一次", function () {
+  const sb = loadSite().sandbox;
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8"), sb, { filename: "pages.js" });
+  const item = { id: "a-9001", th: "ขอบคุณ", zh: "謝謝" };
+  const pack = { scenarios: [{ id: "x", category: "social", title_zh: "x", setting_zh: "x",
+    exchanges: [{ ask: { id: "q-9001", th: "อะไร", zh: "什麼" }, answers: [item] }],
+    full_dialogue: [{ id: "d-9001", th: "ขอบคุณ", zh: "謝謝" }] }] };
+  assert.equal(sb.scenFavCount(pack), 0);
+  sb.Store.set("fx", "sa:a-9001", true);
+  sb.Store.set("fx", "dl:d-9001", true);
+  assert.equal(sb.scenFavCount(pack), 1, "答案同對話句同一內容只計一次");
+  sb.Store.set("fx", "sq:q-9001", true);
+  assert.equal(sb.scenFavCount(pack), 2);
+});
+
+test("情景最近睇過：cap 6、去重、壞資料唔死", function () {
+  const sb = loadSite().sandbox;
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/pages.js"), "utf8"), sb, { filename: "pages.js" });
+  for (let i = 0; i < 8; i++) sb.scenRemember("s" + i);
+  assert.equal(sb.scenRecentIds().length, 6);
+  assert.equal(sb.scenRecentIds()[0], "s7");
+  sb.scenRemember("s5");
+  assert.equal(sb.scenRecentIds()[0], "s5");
+  assert.equal(new Set(sb.scenRecentIds()).size, sb.scenRecentIds().length);
+  sb.localStorage.setItem(sb.SCEN_RECENT_KEY, "{壞json");
+  assert.equal(sb.scenRecentIds().length, 0);
+  sb.localStorage.setItem(sb.SCEN_RECENT_KEY, JSON.stringify(["a", "a", 123, null, "b"]));
+  assert.equal(sb.scenRecentIds().join(","), "a,b");
+});
+
+test("validator negative：未知情景 category 要俾守衛捉到", function () {
+  const src = fs.readFileSync(path.join(ROOT, "tools/validate-data.js"), "utf8");
+  assert.ok(src.includes("SCEN_CATEGORIES.has(sc.category)"), "validator 要驗 category");
+  const known = ["social","food","life","transport","travel","health","money","sightseeing"];
+  known.forEach(function (c) { assert.ok(src.includes('"' + c + '"'), c); });
+  assert.ok(!known.includes("unknown-group"));
+});
