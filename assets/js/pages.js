@@ -326,23 +326,52 @@ function lessonProgress(pack, lessonNo) {
   var done = ds.filter(function (x) { return seen["gd:" + lessonNo + "-" + x.di]; }).length;
   return { done: done, total: ds.length };
 }
+/* drill 作答狀態轉移（純函數，tests 直接驗）：
+   答錯唔鎖死——錯選記入 wrong、其餘選項即時可以再揀，
+   唔使 refresh；未揀啱之前唔出正確答案、解釋同拆解。
+   first 只喺第一次作答係 true：錯題本／SRS 只記第一次，
+   之後改啱淨係計 drill 進度，同其他練習重做唔重複計一致。
+   已答啱或者撳返已揀錯嘅選項，回傳 null 即係唔使處理。 */
+function drillAnswerState(prev, oi, answerIndex) {
+  if (prev && prev.right) return null;
+  var wrong = prev ? (prev.wrong || []).slice() : [];
+  if (wrong.indexOf(oi) >= 0) return null;
+  var right = oi === answerIndex;
+  if (!right) wrong.push(oi);
+  return {
+    state: { picked: oi, right: right, wrong: wrong },
+    first: !prev,
+    right: right
+  };
+}
 function drillHtml(pack, d, idx) {
   var seen = (Store.data().ex && Store.data().ex.seen) || {};
   var st = drillState[idx] || (seen["gd:" + d.lesson + "-" + idx] ? { picked: d.answer_index, right: true, restored: true } : null);
+  var wrong = st ? (st.wrong || (st.right ? [] : [st.picked])) : [];
   var opts = d.options.map(function (o, oi) {
-    var cls = "chip" + (st && oi === d.answer_index ? " on" : "");
-    var mark = st ? (oi === d.answer_index ? "✓ " : (st.picked === oi ? "✕ " : "")) : "";
-    return '<button class="' + cls + '" data-drill="' + idx + '" data-opt="' + oi + '"' +
-      (st ? " disabled" : "") + ">" + mark + (Prefs.showThai ? esc(o.th) + " " : "") + esc(o.rom) + "</button>";
+    var isWrong = wrong.indexOf(oi) >= 0;
+    var cls = "chip" + (st && st.right && oi === d.answer_index ? " on" : isWrong ? " wrong" : "");
+    var mark = st && st.right && oi === d.answer_index ? "✓ " : (isWrong ? "✕ " : "");
+    /* 答錯淨係鎖嗰個錯選，其餘即時再揀；答啱先全部鎖 */
+    var dis = (st && st.right) || isWrong;
+    var label = (Prefs.showThai ? o.th + " " : "") + o.rom +
+      (isWrong ? "（揀錯咗）" : st && st.right && oi === d.answer_index ? "（答啱）" : "");
+    return '<button type="button" class="' + cls + '" data-drill="' + idx + '" data-opt="' + oi + '"' +
+      ' aria-label="' + esc(label) + '"' + (dis ? " disabled" : "") + ">" + mark +
+      (Prefs.showThai ? esc(o.th) + " " : "") + esc(o.rom) + "</button>";
   }).join(" ");
   var fb = "";
-  if (st) {
-    fb = '<p class="note" role="status">' + (st.restored ? "✓ 已完成。" : st.right ? "✓ 答啱。" : "✕ 唔啱，正確係 " + esc(d.options[d.answer_index].rom) + "。") +
+  if (st && !st.right) {
+    fb = '<p class="note" role="status">✕ 唔啱，再揀一次。揀啱會出解釋同逐詞拆解。</p>';
+  } else if (st) {
+    fb = '<p class="note" role="status">' + (st.restored ? "✓ 已完成。" :
+      wrong.length ? "✓ 啱喇，第一次揀錯咗，呢句會入錯題本溫習。" : "✓ 答啱。") +
       esc(d.explain_zh) + "</p>" + gThHtml(d) + gRomHtml(d) + bdChipsHtml(d.breakdown, true) +
       '<div class="spkrow">' + spkBtn(phraseTh(d), false, null, gPair(d)) + spkBtn(phraseTh(d), true, null, gPair(d)) + "</div>";
   }
   return '<div class="exbox" id="drill-' + idx + '"><div class="small"><b>換詞砌句：</b>' + esc(d.prompt_zh) + '</div>' +
-    '<div class="romline rom">' + gText("", d.stem_rom, d.stem_rom_m) + '</div><div class="wrapchips">' + opts + "</div>" + fb + "</div>";
+    '<div class="romline rom">' + gText("", d.stem_rom, d.stem_rom_m) +
+    '</div><div class="wrapchips" role="group" aria-label="揀啱嘅詞">' + opts + "</div>" + fb + "</div>";
 }
 function lessonsHtml(pack) {
   var secById = {};
@@ -467,21 +496,34 @@ function grammarClick(ev) {
   if (db && grammarPack) {
     var di = +db.getAttribute("data-drill"), oi = +db.getAttribute("data-opt");
     var d = (grammarPack.drills || [])[di];
-    if (d && !drillState[di]) {
-      var right = oi === d.answer_index;
-      drillState[di] = { picked: oi, right: right };
-      var saved = Store.recordMistake("gp:" + d.pattern_id, "exercises", right);
-      if (right) {
+    var seen = (Store.data().ex && Store.data().ex.seen) || {};
+    var next = d && !seen["gd:" + d.lesson + "-" + di] ?
+      drillAnswerState(drillState[di], oi, d.answer_index) : null;
+    if (next) {
+      drillState[di] = next.state;
+      /* 錯題本／SRS 只記第一次作答；改啱淨計 drill 進度 */
+      var saved = next.first ?
+        Store.recordMistake("gp:" + d.pattern_id, "exercises", next.right) : true;
+      if (next.right) {
         Store.data().ex.seen["gd:" + d.lesson + "-" + di] = 1;
         saved = Store.save() && saved;
       }
       if (!saved) toastSaveFail();
-      /* 原地更新嗰題同 badge，唔重繪成課（唔收合、唔失 focus 位） */
+      /* 原地更新嗰題，唔重繪成課（唔收合）；進度完成嗰刻先更新 */
       var box = document.getElementById("drill-" + di);
       if (box) { var tmp = document.createElement("div"); setHtml(tmp, drillHtml(grammarPack, d, di)); box.replaceWith(tmp.firstChild); }
-      updateDrillProgress(grammarPack, d.lesson);
-      var fbEl = document.querySelector("#drill-" + di + " [role=status]");
-      if (fbEl) { fbEl.setAttribute("tabindex", "-1"); fbEl.focus({ preventScroll: true }); }
+      if (next.right) updateDrillProgress(grammarPack, d.lesson);
+      /* 鍵盤作答先移 focus（答錯去第一個未揀選項、答啱去回饋），
+         滑鼠／觸控唔搶 focus 唔捲動 */
+      if (ev.detail === 0) {
+        var focusEl = next.right ?
+          document.querySelector("#drill-" + di + " [role=status]") :
+          document.querySelector("#drill-" + di + " [data-drill]:not([disabled])");
+        if (focusEl) {
+          if (next.right) focusEl.setAttribute("tabindex", "-1");
+          focusEl.focus({ preventScroll: true });
+        }
+      }
     }
     return;
   }

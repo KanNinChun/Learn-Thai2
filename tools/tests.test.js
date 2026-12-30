@@ -768,13 +768,35 @@ test("drill：答啱即時更新 badge+總進度，答後有拆解，reload 還�
   vm.runInContext(fnSrc, sb);
   assert.equal(sb.lessonsProgress(pack).done, 0);
   assert.equal(sb.lessonsProgress(pack).total, 21);
-  /* 答錯唔計進度，答後出拆解 */
-  sb.drillState[0] = { picked: 1, right: false };
+  /* 答錯唔鎖死：錯選 disabled＋✕，其餘即時再揀，
+     未揀啱唔出正確標記、解釋同拆解，唔計進度 */
+  let step = sb.drillAnswerState(null, 1, pack.drills[0].answer_index);
+  assert.equal(step.first, true);
+  assert.equal(step.right, false);
+  sb.drillState[0] = step.state;
   let html = sb.drillHtml(pack, pack.drills[0], 0);
-  assert.ok(html.includes("✕ 唔啱") && html.includes("ฉัน:我（女說）") && html.includes("นักเรียน:學生"));
+  assert.ok(html.includes("✕ 唔啱，再揀一次"));
+  assert.ok(html.includes('data-opt="1" aria-label="อยู่ yùu（揀錯咗）" disabled'));
+  assert.ok(!html.includes('data-opt="0" aria-label="เป็น bpen（答啱）"'));
+  assert.ok(!html.includes("ฉัน:我（女說）") && !html.includes(pack.drills[0].explain_zh));
   assert.equal(sb.lessonsProgress(pack).done, 0);
+  /* 再答錯：唔係第一次（錯題唔重複記），兩粒錯選並存；
+     撳返已揀錯嘅選項冇副作用 */
+  step = sb.drillAnswerState(sb.drillState[0], 2, pack.drills[0].answer_index);
+  assert.equal(step.first, false);
+  assert.equal(step.state.wrong.join(","), "1,2");
+  assert.equal(sb.drillAnswerState(step.state, 1, pack.drills[0].answer_index), null);
+  sb.drillState[0] = step.state;
+  /* 改啱：唔係第一次，錯選標記保留，出解釋同拆解 */
+  step = sb.drillAnswerState(sb.drillState[0], 0, pack.drills[0].answer_index);
+  assert.equal(step.first, false);
+  assert.equal(step.right, true);
+  assert.equal(sb.drillAnswerState(step.state, 1, pack.drills[0].answer_index), null);
+  sb.drillState[0] = step.state;
+  html = sb.drillHtml(pack, pack.drills[0], 0);
+  assert.ok(html.includes("✓ 啱喇，第一次揀錯咗"));
+  assert.ok(html.includes("✕ อยู่") && html.includes("ฉัน:我（女說）") && html.includes("นักเรียน:學生"));
   /* 答啱寫 seen 後 badge 同總進度一齊更新 */
-  sb.drillState[0] = { picked: 0, right: true };
   sb.Store.data().ex.seen["gd:1-0"] = 1;
   sb.updateDrillProgress(pack, 1);
   assert.equal(els["lesson-badge-1"].textContent, "drill 1/3");
