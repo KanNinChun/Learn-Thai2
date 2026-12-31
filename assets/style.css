@@ -408,7 +408,6 @@ details > summary .spk { flex: none; }
 .dline { display: flex; gap: var(--space-md); padding: 7px 0; border-bottom: 1px dashed var(--border); }
 .dline:last-child { border-bottom: 0; }
 .dline .who { flex: none; width: 34px; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; }
-.audiolabel { font-size: var(--fs-sm); font-weight: 700; margin-top: 8px; }
 
 /* ---------- lists ---------- */
 .rowlink {

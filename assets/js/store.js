@@ -11,7 +11,7 @@
    唔使任何伺服器：成個資料夾可以直接 deploy 上 Cloudflare Pages
    等靜態主機。
    朗讀全部用裝置本身嘅泰文語音（speechSynthesis）即場讀：逐句、
-   逐詞、分類慢速跟讀同自然對話都係，冇任何預錄 MP3、唔經任何
+   逐詞都係，冇任何預錄 MP3、唔經任何
    伺服器或線上串流；裝置冇泰文語音就提示加裝，唔會出聲。
    學習進度（學咗／收藏／繼續學習／測驗成績）存喺瀏覽器 localStorage。
    ================================================================ */
@@ -70,8 +70,7 @@ var ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
    就地易明嘅數字唔抽。呼叫處用常數名，唔散寫數字。 */
 var DEFAULT_SPEED = 0.75;              /* 朗讀速度預設（用戶可改） */
 var SPEAK_RATE = { slow: 0.6, sentence: 0.85, shortWord: 1.0,
-                   sequence: 0.95, min: 0.5, max: 1.1 }; /* 朗讀基速同上下限 */
-var SEQ_PAUSE_MS = { slow: 900, normal: 450 }; /* 成段朗讀行與行之間停頓 */
+                   min: 0.5, max: 1.1 }; /* 朗讀基速同上下限 */
 var GAME_ROUND_SIZE = 10;              /* 練習每輪題數（全站共用，造句/每日挑戰跟呢個） */
 var MATCH_BOARD_SIZE = 5;              /* 認詞配對每板對數 */
 var GAME_OPTION_COUNT = 4;             /* 挑戰模式選項數 */

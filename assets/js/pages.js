@@ -8,7 +8,7 @@
 "use strict";
 
 /* ================================================================
-   句子：分類列表 + 分類頁（句子／對話／分類朗讀）
+   句子：分類列表 + 分類頁（句子／對話）
    ================================================================ */
 function chipRow(meta, activeId) {
   return chipRowHtml([{ label: "全部", href: "#/sentences", on: !activeId, aria: "current" }]
@@ -19,12 +19,11 @@ function chipRow(meta, activeId) {
 }
 function renderSentences(meta) {
   setHtml(viewEl(), chipRow(meta, null) +
-    '<p class="lead">' + meta.stats.categories + " 個分類、" + meta.stats.phrases + ' 句日常對話句。每個分類入面撳「分類朗讀」，就可以成段跟讀（慢速逐句＋自然對話），用裝置語音即場讀出。撳分類入去學。</p>' +
+    '<p class="lead">' + meta.stats.categories + " 個分類、" + meta.stats.phrases + ' 句日常對話句。每句都有朗讀同慢速掣，用裝置語音即場讀出。撳分類入去學。</p>' +
     meta.categories.map(function (c, ci) {
       return '<a class="rowlink' + (ci < LIST_ENTER_CAP ? ' enter" style="--i:' + ci : "") + '" href="#/category/' + esc(c.id) + '"><span class="grow"><span class="t">' + esc(c.title_zh) + '</span><br><span class="d">' + esc(c.desc_zh) + "・" + c.phraseCount + ' 句</span></span>' + ICON_CHEV + "</a>";
     }).join("") +
-    "<h3 class='sec'>全部對話</h3>" +
-    '<a class="rowlink" href="#/dialogues"><span class="grow"><span class="t">全部對話</span><br><span class="d">' + meta.stats.dialogues + ' 段分類對話，一次睇晒，撳掣成段讀出嚟</span></span>' + ICON_CHEV + "</a>");
+    '<a class="rowlink" href="#/dialogues"><span class="grow"><span class="t">全部對話</span><br><span class="d">' + meta.stats.dialogues + ' 段分類對話，一次睇晒，每行都有朗讀同慢速</span></span>' + ICON_CHEV + "</a>");
 }
 function renderCategory(meta, data, id) {
   var cat = null;
@@ -34,12 +33,6 @@ function renderCategory(meta, data, id) {
   setHtml(viewEl(), chipRow(meta, id) +
     '<p class="lead">' + esc(cat.desc_zh) + "</p>" +
     '<p class="small dim" data-prog-cat="' + esc(cat.id) + '" data-prog-total="' + cat.phrases.length + '">已學 ' + catLearned(cat.id) + " / " + cat.phrases.length + " 句</p>" +
-    '<div class="card flat"><div style="font-weight:700">分類朗讀</div>' +
-      '<p class="small dim" style="margin:4px 0 2px">用裝置泰文語音即場讀出，唔使載入任何錄音檔。讀緊嗰陣撳多次個掣就會停。</p>' +
-      seqBlock("慢速跟讀（成個分類逐句慢讀）", cat.phrases.map(function (p) { return phraseTh(p); }), "slow",
-        { f: cat.phrases.map(function (p) { return p.th; }), m: cat.phrases.map(function (p) { return p.th_m || p.th; }) }) +
-      seqBlock("自然對話（成段對話讀出）", cat.dialogue.lines.map(function (l) { return l.th; }), "natural") +
-    "</div>" +
     "<h3 class='sec'>句子（" + cat.phrases.length + "）</h3>" +
     cat.phrases.map(function (p) { return phraseCard(p, null, phraseKey(p)); }).join("") +
     dialogueHtml(cat.dialogue, true));
@@ -52,7 +45,7 @@ function renderCategory(meta, data, id) {
    DOM 會去到幾千個節點，手機開頁明顯窒。所以每段只起殼，第一次
    展開嗰陣先起入面啲句子（lazy render），起過就唔再起。 */
 function renderDialogues(data) {
-  setHtml(viewEl(), '<h2 class="page">全部對話</h2><p class="lead">' + data.categories.length + ' 個分類各一段情境對話。撳開一段，撳「成段讀出」就會用裝置泰文語音以自然語速成段讀出嚟。</p>' +
+  setHtml(viewEl(), '<h2 class="page">全部對話</h2><p class="lead">' + data.categories.length + ' 個分類各一段情境對話。撳開一段，每行都有朗讀同慢速掣。</p>' +
     data.categories.map(function (c, i) {
       return '<details class="card catd" data-dlg="' + i + '"><summary><span class="zh">' + esc(c.title_zh) + '</span> <span class="dim small">・ ' + c.dialogue.lines.length + ' 句對話</span></summary>' +
         '<div class="dlg-body"><p class="dim small">載入緊…</p></div></details>';
@@ -63,8 +56,7 @@ function renderDialogues(data) {
       det.setAttribute("data-done", "1");
       var c = data.categories[parseInt(det.getAttribute("data-dlg"), 10)];
       if (!c) return;
-      setHtml(det.querySelector(".dlg-body"), seqBlock("自然對話", c.dialogue.lines.map(function (l) { return l.th; }), "natural") +
-        c.dialogue.lines.map(function (l) {
+      setHtml(det.querySelector(".dlg-body"), c.dialogue.lines.map(function (l) {
           return '<div class="dline"><div class="who">' + esc(l.speaker) + '</div><div style="flex:1;min-width:0">' + thHtml(l.th) +
             '<div class="romline rom">' + esc(l.rom) + '</div><div class="small">' + esc(l.zh) + "</div>" +
             '<div class="spkrow">' + spkBtn(l.th, false) + spkBtn(l.th, true) + favBtnFx(dialogueKey(l)) + "</div>" +
