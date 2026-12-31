@@ -307,9 +307,11 @@ function renderGenerator(extras) {
   }
   var pickRow = function (label, items, key, cur, allowNone) {
     var btns = items.map(function (w, i) {
-      return '<button class="wchip' + (i === cur ? '" style="border-color:var(--accent);background:var(--accent-soft)' : "") + '" data-build="' + key + ":" + i + '">' + (Prefs.showThai ? esc(w.th) + " · " : "") + '<span class="r rom">' + esc(w.rom) + "</span> " + esc(w.zh) + "</button>";
+      return '<button class="wchip' + (i === cur ? " picked" : "") + '" data-build="' + key + ":" + i + '" aria-pressed="' + (i === cur) + '">' + (Prefs.showThai ? esc(w.th) + " · " : "") + '<span class="r rom">' + esc(w.rom) + "</span> " + esc(w.zh) + "</button>";
     }).join("");
-    if (allowNone) btns = '<button class="wchip" data-build="' + key + ':-1">（唔用）</button>' + btns;
+    /* （唔用）係預設選項（cur=-1）：要同其他已揀詞片一樣
+       highlight＋aria-pressed，唔好睇落冇揀任何嘢 */
+    if (allowNone) btns = '<button class="wchip' + (cur === -1 ? " picked" : "") + '" data-build="' + key + ':-1" aria-pressed="' + (cur === -1) + '">（唔用）</button>' + btns;
     return '<p class="small dim" style="margin:10px 0 5px;font-weight:700">' + esc(label) + '</p><div class="wordchips">' + btns + "</div>";
   };
   setHtml(viewEl(), '<h2 class="page">' + esc(si.title_zh) + '</h2><p class="lead">' + esc(si.desc_zh) + "</p>" +

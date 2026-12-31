@@ -625,8 +625,8 @@ function asrDeleteButtonsHtml() {
   if (asrState.confirmDelete) {
     return '<div class="spkrow"><span class="small" style="font-weight:700">真係刪除模型？之後要用要重新下載約 ' +
       asrFormatMB(asrDownloadBytes()) + '。</span>' +
-      '<button class="spk plain" data-asr-delete-confirm>確認刪除</button>' +
-      '<button class="spk speak" data-asr-delete-cancel>取消</button></div>';
+      '<button class="spk plain ex-reset ex-reset-cancel" data-asr-delete-cancel aria-label="取消刪除模型">取消</button>' +
+      '<button class="spk plain ex-reset armed" data-asr-delete-confirm aria-label="確認刪除模型">確認刪除</button></div>';
   }
   return '<div class="spkrow"><button class="spk plain" data-asr-delete>刪除已下載模型</button></div>';
 }

@@ -955,3 +955,50 @@ test("audit 發音檢查守衛：外部 URL、模型入預載、寫進度全部�
   badProgress.jsFiles[0].src += " Store.recordMistake()";
   assert.ok(findAsrGuardProblems(badProgress).length >= 1);
 });
+
+test("跟讀判斷掣：未判斷兩粒中性，撳咗先著色＋aria-pressed", function () {
+  const sb = loadSite(null, { files: ["practice-shadow.js"] }).sandbox;
+  const before = sb.shadowJudgeHtml({ phase: "recorded", judgedRight: null });
+  /* 未判斷：兩粒同款 plain、冇選中色、aria-pressed 全 false、可撳 */
+  assert.ok(before.includes('class="spk plain" data-shadow-judge="right" aria-pressed="false">識讀</button>'));
+  assert.ok(before.includes('class="spk plain" data-shadow-judge="wrong" aria-pressed="false">未識</button>'));
+  assert.ok(!before.includes("spk speak") && !before.includes("judge-wrong") &&
+    !before.includes('class="spk plain on"') && !before.includes("disabled"));
+  assert.ok(before.includes("換一句"));
+  const right = sb.shadowJudgeHtml({ phase: "judged", judgedRight: true });
+  assert.ok(right.includes('class="spk plain on" data-shadow-judge="right" aria-pressed="true" disabled>✓ 識讀</button>'));
+  assert.ok(right.includes('class="spk plain" data-shadow-judge="wrong" aria-pressed="false" disabled>未識</button>'));
+  assert.ok(!right.includes("換一句"));
+  const wrong = sb.shadowJudgeHtml({ phase: "judged", judgedRight: false });
+  assert.ok(wrong.includes('class="spk plain" data-shadow-judge="right" aria-pressed="false" disabled>識讀</button>'));
+  assert.ok(wrong.includes('class="spk plain judge-wrong" data-shadow-judge="wrong" aria-pressed="true" disabled>✕ 未識</button>'));
+  /* 換句重置（shadowStart 設 judgedRight=null、phase=idle）即返中性 */
+  const reset = sb.shadowJudgeHtml({ phase: "idle", judgedRight: null });
+  assert.equal((reset.match(/aria-pressed="false"/g) || []).length, 2);
+  assert.ok(!reset.includes("judge-wrong") && !reset.includes('class="spk plain on"'));
+});
+
+test("audit 未作答選中色守衛：預設綠判斷掣／未把關選項色全部捉到", function () {
+  const { findPreAnswerSelectionProblems } = require("./audit-lib.js");
+  const good = [
+    { file: "practice-shadow.js",
+      src: "'<button class=\"spk plain\" data-shadow-judge=\"' + v + '\" aria-pressed=\"' + s + '\">'" },
+    { file: "practice-asr.js",
+      src: "'<button class=\"spk plain ex-reset ex-reset-cancel\" data-asr-delete-cancel>取消</button>'" },
+    { file: "extras.js", src: "（唔用） cur === -1 ? \" picked\" : \"\"" },
+    { file: "game.js", src: "if (st.result) { cls += \" right\"; }" }
+  ];
+  assert.deepEqual(findPreAnswerSelectionProblems(good), []);
+  const badJudge = JSON.parse(JSON.stringify(good));
+  badJudge[0].src = "'<button class=\"spk speak\" data-shadow-judge=\"right\">識讀</button>'";
+  assert.ok(findPreAnswerSelectionProblems(badJudge).length >= 1);
+  const badCancel = JSON.parse(JSON.stringify(good));
+  badCancel[1].src = "'<button class=\"spk speak\" data-asr-delete-cancel>取消</button>'";
+  assert.ok(findPreAnswerSelectionProblems(badCancel).length >= 1);
+  const badOpt = JSON.parse(JSON.stringify(good));
+  badOpt[3].src = "cls += \" right\";";
+  assert.ok(findPreAnswerSelectionProblems(badOpt).length >= 1);
+  const badNone = JSON.parse(JSON.stringify(good));
+  badNone[2].src = "（唔用）";
+  assert.ok(findPreAnswerSelectionProblems(badNone).length >= 1);
+});

@@ -298,6 +298,27 @@ function shadowAsrResultHtml(st) {
     (chips ? '<div class="asr-chips">' + chips + "</div>" : "") +
     '<p class="dim small" style="margin:8px 0 0">✓ 聽到・△ 聽到一部分・✕ 未聽到，撳詞可以聽返原音。呢個只係參考，唔計分、唔入錯題本，識唔識照自己判斷。</p></div>';
 }
+/* 自己判斷掣：未判斷之前兩粒同款中性色（spk plain），
+   唔可以一粒預設綠色扮已選中；撳咗邊粒，嗰粒先著色
+   （識讀綠／未識紅）＋✓／✕＋aria-pressed=true，另一粒
+   保持中性 aria-pressed=false，兩粒一齊 disabled 唔俾
+   改判重複計分。換句／換分類難度經 shadowStart 重置
+   judgedRight，兩粒即刻返中性。 */
+function shadowJudgeHtml(st) {
+  var judged = st.phase === "judged";
+  var btn = function (value, label, selected, selCls, mark) {
+    return '<button class="spk plain' + (selected ? " " + selCls : "") +
+      '" data-shadow-judge="' + value + '" aria-pressed="' + !!selected + '"' +
+      (judged ? " disabled" : "") + ">" +
+      (selected ? mark + " " : "") + label + "</button>";
+  };
+  return '<div class="xs dim" style="font-weight:700;margin-top:10px">自己判斷讀得點</div>' +
+    '<div class="spkrow" role="group" aria-label="自己判斷識唔識讀">' +
+    btn("right", "識讀", judged && st.judgedRight === true, "on", "✓") +
+    btn("wrong", "未識", judged && st.judgedRight === false, "judge-wrong", "✕") +
+    (judged ? "" : '<button class="spk plain" data-shadow-next>換一句</button>') +
+    "</div>";
+}
 function shadowCardHtml(st) {
   var it = st.item;
   var support = shadowMicSupport();
@@ -347,7 +368,8 @@ function shadowCardHtml(st) {
   }
   html += shadowAsrResultHtml(st);
   if (st.phase === "judged") {
-    html += '<p style="font-weight:700;color:' +
+    html += shadowJudgeHtml(st) +
+      '<p style="font-weight:700;color:' +
       (st.judgedRight ? "var(--accent)" : "var(--danger)") +
       ';margin:10px 0 0" role="status">' +
       (st.judgedRight
@@ -355,11 +377,7 @@ function shadowCardHtml(st) {
         : "未識，入咗錯題本，之後會喺今日溫習再出俾你讀。") + "</p>" +
       '<div class="spkrow"><button class="spk speak" data-shadow-next>下一句</button></div>';
   } else if (st.phase !== "recording") {
-    html += '<div class="xs dim" style="font-weight:700;margin-top:10px">自己判斷讀得點</div>' +
-      '<div class="spkrow">' +
-      '<button class="spk speak" data-shadow-judge="right">識讀</button>' +
-      '<button class="spk plain" data-shadow-judge="wrong">未識</button>' +
-      '<button class="spk plain" data-shadow-next>換一句</button></div>';
+    html += shadowJudgeHtml(st);
   }
   html += '<p class="dim small" style="margin:10px 0 0">錄音同發音檢查結果淨係留喺呢部機嘅記憶體，唔會上傳、唔會儲存、唔入備份；換句、切換男女聲或者離開呢頁即刻刪走。</p>' +
     "</article>";
