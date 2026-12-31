@@ -829,3 +829,129 @@ test("常數唔准寫死入單引號字串（畫面出程式碼）", function ()
       f + " 有常數寫死入單引號 HTML 字串");
   });
 });
+
+/* ---------- 跟讀發音檢查（practice-asr.js 純函數） ---------- */
+function loadAsr() {
+  const sb = loadSite(null, { files: ["practice-asr.js"] }).sandbox;
+  sb.crypto = require("crypto").webcrypto;
+  return sb;
+}
+
+test("發音檢查：正規化剝禮貌尾、統一組合符號同數字", function () {
+  const sb = loadAsr();
+  assert.equal(sb.asrNormalizeThai("สวัสดีครับ", true), sb.asrNormalizeThai("สวัสดีค่ะ", true));
+  assert.equal(sb.asrNormalizeThai("น้ำ", false), sb.asrNormalizeThai("น้ํา", false));
+  assert.equal(sb.asrNormalizeThai("ขอ น้ำ ๒ ขวด!", false), sb.asrNormalizeThai("ขอน้ำ2ขวด", false));
+  assert.notEqual(sb.asrNormalizeThai("สวัสดีครับ", false), sb.asrNormalizeThai("สวัสดี", false));
+});
+
+test("發音檢查：相似度同聽得明程度界線", function () {
+  const sb = loadAsr();
+  assert.equal(sb.asrSimilarity("ขอบคุณมากครับ", "ขอบคุณมากค่ะ"), 1);
+  assert.equal(sb.asrSimilarity("", "ขอบคุณมากค่ะ"), 0);
+  const wrongWord = sb.asrSimilarity("ขอข้าวผัดกุ้งเผ็ดมากครับ", "ขอข้าวผัดกุ้งไม่เผ็ดค่ะ");
+  assert.ok(wrongWord > 0.4 && wrongWord < 0.9, "讀錯一詞唔係零分都唔係滿分：" + wrongWord);
+  assert.ok(sb.asrSimilarity("สวัสดีครับ", "ขอข้าวผัดกุ้งไม่เผ็ดค่ะ") < 0.4);
+  assert.equal(sb.asrBandOf(0.8).label, "聽得好明");
+  assert.equal(sb.asrBandOf(0.79).label, "大致聽得明");
+  assert.equal(sb.asrBandOf(0.6).label, "大致聽得明");
+  assert.equal(sb.asrBandOf(0.4).label, "有啲難明");
+  assert.equal(sb.asrBandOf(0.39).label, "未聽得明");
+  /* 漏讀否定詞：相似度高都要封頂，唔可以話聽得好明 */
+  assert.equal(sb.asrBandOf(0.85, [{ status: "miss" }]).label, "大致聽得明");
+  assert.equal(sb.asrBandOf(0.85, [{ status: "part" }]).label, "聽得好明");
+});
+
+test("發音檢查：逐詞 chips 狀態、複合詞並列、男女版", function () {
+  const sb = loadAsr();
+  const words = [
+    { th: "ขอ", rom: "khǒo", zh: "請給我" },
+    { th: "ข้าวผัด", rom: "khâao-phàt", zh: "炒飯" },
+    { th: "กุ้ง", rom: "gûng", zh: "蝦" },
+    { th: "ไม่", rom: "mâi", zh: "不" },
+    { th: "เผ็ด", rom: "phèt", zh: "辣" },
+    { th: "ค่ะ", rom: "khâ", th_m: "ครับ", rom_m: "khráp", zh: "女聲禮貌尾音", zh_m: "男聲禮貌尾音" }
+  ];
+  const chips = sb.asrWordChips(words, "ขอข้าวผัดกุ้งไม่เผ็ดครับ",
+    "ขอข้าวผัดกุ้งเผ็ดครับ", "m");
+  assert.deepEqual(chips.map((c) => c.status), ["ok", "ok", "ok", "miss", "ok", "ok"]);
+  assert.equal(chips[5].rom, "khráp");
+  assert.equal(chips[5].zh, "男聲禮貌尾音");
+  const female = sb.asrWordChips(words, "ขอข้าวผัดกุ้งไม่เผ็ดค่ะ",
+    "ขอข้าวผัดกุ้งไม่เผ็ดค่ะ", "f");
+  assert.ok(female.every((c) => c.status === "ok"));
+  assert.equal(female[5].rom, "khâ");
+  /* 複合詞＋組成部分並列（เป็นยังไงบ้าง 之後再拆三張卡）全部對得中 */
+  const composite = sb.asrWordChips([
+    { th: "เป็นยังไงบ้าง", rom: "bpen yang-ngai bâang", zh: "怎麼樣呀" },
+    { th: "เป็น", rom: "bpen", zh: "是" },
+    { th: "ยังไง", rom: "yang-ngai", zh: "怎麼樣" },
+    { th: "บ้าง", rom: "bâang", zh: "一點" }
+  ], "เป็นยังไงบ้างคะ", "เป็นยังไงบ้างครับ", "f");
+  assert.deepEqual(composite.map((c) => c.status), ["ok", "ok", "ok", "ok"]);
+  const silent = sb.asrWordChips(words, "ขอข้าวผัดกุ้งไม่เผ็ดค่ะ", "", "f");
+  assert.ok(silent.every((c) => c.status === "miss"));
+});
+
+test("發音檢查：能力 gate 逐樣擋", function () {
+  const sb = loadAsr();
+  const all = { secure: true, mic: true, worker: true, wasm: true,
+    caches: true, subtle: true, decompress: true, worklet: true };
+  assert.equal(sb.asrCapability(all).ok, true);
+  ["secure", "mic", "worker", "wasm", "caches", "subtle", "decompress", "worklet"]
+    .forEach(function (k) {
+      const env = Object.assign({}, all); env[k] = false;
+      assert.equal(sb.asrCapability(env).ok, false, k + " 欠咗要擋");
+    });
+});
+
+test("發音檢查：manifest pin 死 bytes 同 SHA-256", function () {
+  const sb = loadAsr();
+  assert.equal(sb.ASR_CACHE_NAME, "thai-asr-model-v1");
+  assert.equal(sb.ASR_FILES.length, 4);
+  sb.ASR_FILES.forEach(function (f) {
+    assert.ok(f.bytes > 0 && /^[0-9a-f]{64}$/.test(f.sha256), f.id);
+    assert.ok(!/^\//.test(f.path) && f.path.indexOf("..") < 0, f.id);
+  });
+  assert.equal(sb.asrDownloadBytes(), 39622952);
+  assert.equal(sb.asrFormatMB(sb.asrDownloadBytes()), "39.6 MB");
+});
+
+test("發音檢查：hash 驗證啱先過，錯大細／錯 hash 拒收", async function () {
+  const sb = loadAsr();
+  const buf = new TextEncoder().encode("abc").buffer;
+  const good = { bytes: 3,
+    sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" };
+  assert.equal(await sb.asrVerifyBytes(good, buf), true);
+  assert.equal(await sb.asrVerifyBytes({ bytes: 4, sha256: good.sha256 }, buf), false);
+  assert.equal(await sb.asrVerifyBytes(
+    { bytes: 3, sha256: "0".repeat(64) }, buf), false);
+  assert.equal(await sb.asrVerifyBytes(good, null), false);
+});
+
+test("audit 發音檢查守衛：外部 URL、模型入預載、寫進度全部捉到", function () {
+  const { findAsrGuardProblems } = require("./audit-lib.js");
+  const asrSrc = "thai-asr-model-v1 https://dkaraush.github.io/tinyasr/ " +
+    "data-asr-delete-cancel Apache Silero YODAS " +
+    ["a", "b", "c", "d"].map((c) => c.repeat(64)).join(" ");
+  const good = {
+    jsFiles: [
+      { file: "practice-asr.js", src: asrSrc },
+      { file: "practice-shadow.js", src: "asrWordChips shadowGenderChanged" }
+    ],
+    indexHtml: "", swSrc: "thai-learning-v1", assetFiles: ["assets/js/app.js"]
+  };
+  assert.deepEqual(findAsrGuardProblems(good), []);
+  const badUrl = JSON.parse(JSON.stringify(good));
+  badUrl.jsFiles.push({ file: "app.js", src: "fetch('https://evil.example/x')" });
+  assert.ok(findAsrGuardProblems(badUrl).length >= 1);
+  const badSw = JSON.parse(JSON.stringify(good));
+  badSw.swSrc = "precache dkaraush model.wasm";
+  assert.ok(findAsrGuardProblems(badSw).length >= 1);
+  const badAsset = JSON.parse(JSON.stringify(good));
+  badAsset.assetFiles.push("assets/model.tzf.gz");
+  assert.ok(findAsrGuardProblems(badAsset).length >= 1);
+  const badProgress = JSON.parse(JSON.stringify(good));
+  badProgress.jsFiles[0].src += " Store.recordMistake()";
+  assert.ok(findAsrGuardProblems(badProgress).length >= 1);
+});

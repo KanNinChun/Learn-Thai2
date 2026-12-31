@@ -28,7 +28,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2026-12-30-4"; /* 2026-12-30 備份拆 backup.js／backup-page.js，預載清單加新檔 */
+var SW_VERSION = "2027-01-01-1"; /* 2027-01-01 跟讀發音檢查加 practice-asr.js，預載清單加新檔；模型 Cache 係獨立嘅，更新唔清 */
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -54,6 +54,7 @@ var PRECACHE = [
   "assets/js/practice-scenario.js",
   "assets/js/practice-order.js",
   "assets/js/practice-shadow.js",
+  "assets/js/practice-asr.js",
   "assets/js/practice-sentence.js",
   "assets/js/practice-fill-price.js",
   "assets/js/practice-daily.js",
@@ -88,7 +89,8 @@ self.addEventListener("install", function (event) {
 });
 
 self.addEventListener("activate", function (event) {
-  /* 刪走舊版本快取，唔好留低舊內容；即刻接管已經開住嘅頁，
+  /* 刪走舊版本快取（淨係 thai-learning- 開頭；發音檢查模型
+     Cache 唔喺呢度刪，用戶撳刪除掣先刪），唔好留低舊內容；即刻接管已經開住嘅頁，
      等用戶撳完更新 reload 嗰陣用緊新版。 */
   event.waitUntil(
     caches.keys().then(function (names) {

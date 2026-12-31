@@ -368,6 +368,8 @@ function applyGender() {
   $all("[data-gf]").forEach(function (el) { el.textContent = m ? el.getAttribute("data-gm") : el.getAttribute("data-gf"); });
   SPK.forEach(function (it) { if (it.textF != null) it.text = m ? it.textM : it.textF; });
   if (parseHash().head === "generator" && EXTRAS) renderGeneratorSoft(EXTRAS);
+  /* 跟讀頁：切男女聲清舊錄音同發音檢查結果（practice-shadow.js） */
+  if (typeof shadowGenderChanged === "function") shadowGenderChanged();
 }
 
 /* ---------- 平滑捲動小工具 ----------

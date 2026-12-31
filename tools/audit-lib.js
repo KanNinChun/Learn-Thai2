@@ -153,5 +153,62 @@ function findDuplicateGlobals(files) {
   return dups;
 }
 
+/* 發音檢查守衛：模型只可以由 practice-asr.js 喺用戶撳掣後
+   由第三方主源下載，唔入 repo／預載／zip，結果唔寫進度。
+   入參 { jsFiles:[{file,src}], indexHtml, swSrc, assetFiles:[path] }，
+   回傳問題陣列，空陣列先合格。 */
+const ASR_ALLOWED_URLS = [
+  "https://dkaraush.github.io/tinyasr/",
+  "https://github.com/dkaraush/tinyasr",
+  "https://github.com/snakers4/silero-vad",
+  "https://huggingface.co/datasets/espnet/yodas3"
+];
+function findAsrGuardProblems(input) {
+  const problems = [];
+  const jsFiles = input.jsFiles || [];
+  const noComments = (src) => String(src).replace(/\/\*[\s\S]*?\*\//g, "");
+  const scanUrls = (label, src, allowAsr) => {
+    Array.from(noComments(src).matchAll(/https?:\/\/[^\s"'<>)\\]+/g)).forEach((m) => {
+      const url = m[0];
+      if (allowAsr && ASR_ALLOWED_URLS.some((p) => url === p || url.startsWith(p))) return;
+      problems.push(label + " 有唔准嘅外部 URL：" + url);
+    });
+  };
+  jsFiles.forEach(({ file, src }) => scanUrls(file, src, file === "practice-asr.js"));
+  scanUrls("index.html", input.indexHtml, false);
+  scanUrls("sw.js", input.swSrc, false);
+  if (/dkaraush|thai-asr-model|\.(wasm|tzf|onnx)/.test(String(input.swSrc))) {
+    problems.push("sw.js 掂到發音檢查模型（唔准入預載／唔准刪模型 Cache）");
+  }
+  (input.assetFiles || []).forEach((p) => {
+    if (/\.(wasm|tzf|onnx|gz)$/.test(p)) {
+      problems.push("assets 入面有模型檔（唔准入 repo／zip）：" + p);
+    }
+  });
+  const asr = jsFiles.filter((f) => f.file === "practice-asr.js")[0];
+  if (!asr) {
+    problems.push("冇 practice-asr.js");
+  } else {
+    ["thai-asr-model-v1", "https://dkaraush.github.io/tinyasr/",
+     "data-asr-delete-cancel", "Apache", "Silero", "YODAS"].forEach((need) => {
+      if (asr.src.indexOf(need) < 0) problems.push("practice-asr.js 欠：" + need);
+    });
+    const hashes = asr.src.match(/\b[0-9a-f]{64}\b/g) || [];
+    if (hashes.length < 4) problems.push("practice-asr.js manifest SHA-256 少過 4 個");
+    ["localStorage", "recordMistake", "recordGame", "enrollSrs"].forEach((bad) => {
+      if (noComments(asr.src).indexOf(bad) >= 0) {
+        problems.push("practice-asr.js 掂到 " + bad + "（結果唔准寫進度／唔准存錄音）");
+      }
+    });
+  }
+  const shadow = jsFiles.filter((f) => f.file === "practice-shadow.js")[0];
+  if (!shadow || shadow.src.indexOf("asrWordChips") < 0 ||
+      shadow.src.indexOf("shadowGenderChanged") < 0) {
+    problems.push("practice-shadow.js 未接發音檢查逐詞對照／男女聲清結果");
+  }
+  return problems;
+}
+
 module.exports = { parseIndexScripts, parsePrecache, reconcileAssets,
-  PERF_BUDGET, checkPerfBudget, findLayoutAnimations, findDuplicateGlobals };
+  PERF_BUDGET, checkPerfBudget, findLayoutAnimations, findDuplicateGlobals,
+  findAsrGuardProblems };

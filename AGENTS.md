@@ -51,7 +51,10 @@ work.
 - **搜尋**：詞語搜尋唔擴大去例句／情景／文法；唔記錄搜尋字串。
 - **私隱／外部**：唔加 analytics、push 通知、付費 API、外部
   ticket；repo 唔留個人資料同 secret，文件／commit 唔引述來源
-  對話，淨寫做咗咩。
+  對話，淨寫做咗咩。唯一外部下載係跟讀發音檢查模型：撳掣先
+  由第三方 dkaraush.github.io 下載，畫面披露大小／Wi-Fi／IP，
+  檔案 pin bytes＋SHA-256 驗證先入獨立 Cache，模型唔入
+  repo／預載／zip，錄音唔上傳（細則見跟讀錄音節）。
 - **發布**：唔推 main against open PR，唔推已 merge 嘅 branch；
   衝突先 rebase 解決唔硬推；CI／CodeQL 未綠唔 merge。
 
@@ -259,7 +262,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 之後改 code 跟呢個邊界，唔好將嘢塞返入 `index.html`：
 
 - `index.html`（約 100 行）：head、header、底部六分頁骨架，同埋
-  載入 `assets/style.css` 同二十五份 JS。淨係加新檔案嗰陣先改佢。
+  載入 `assets/style.css` 同二十六份 JS。淨係加新檔案嗰陣先改佢。
 - `assets/style.css`：全部樣式。淺色版 `--gold` 對比由
   `tools/validate-data.js` 讀呢份檔把關，改色唔好跌穿 AA。
 - `assets/js/store.js`：boot guard、小工具（`$`／`esc`）、`Prefs`、
@@ -293,14 +296,15 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 - `assets/js/search.js`：主頁＋詞語搜尋（只搜詞庫＋分類詞彙，2026-12-29 ；句子／情景／文法／俚語／歌曲唔出結果；結果自成一頁 #/search/<字>，有返回主頁同清除搜尋，唔塞主頁下面；索引只用詞條本身泰文／拼音／中文意思＋同義詞，例句／拆解卡／備註唔入索引，唔好因為例句有嗰個字就出卡）。
 - `assets/js/pages.js`：句子、詞語、文法頁。
 - `assets/js/scenarios.js`：情景問答（分類格仔、頁內搜尋、最近睇過、詳情），2026-12-30 由 pages.js 原文搬出；排 pages 之後、practice-list 之前。
-- 練習十份（2026-12-28 由 4326 行 practice.js 按原 code 次序連續切做九份，
-  同日加聲調辨音 `practice-tone.js` 做第十份；
+- 練習十一份（2026-12-28 由 4326 行 practice.js 按原 code 次序連續切做九份，
+  同日加聲調辨音 `practice-tone.js` 做第十份，
+  2027-01-01 加跟讀發音檢查 `practice-asr.js` 做第十一份；
   邊項練習改邊份檔一睇名就知，唔好再合返做一份大檔）：
   `practice-list.js` 練習列表十四張卡＋進度摘要＋重置確認掣＋造句頁入口；
   `practice-games-basic.js` 學習遊戲共用引擎＋認詞配對／聽音揀意思／聽寫拼音；
   `practice-tone.js` 聲調辨音（用 games-basic 題池，排佢後面）；
   `practice-scenario.js` 情景對話；`practice-order.js` 點餐模擬；
-  `practice-shadow.js` 跟讀錄音；`practice-sentence.js` 造句練習動態出題
+  `practice-shadow.js` 跟讀錄音；`practice-asr.js` 跟讀發音檢查（模型下載／識別／逐詞對照，排 shadow 之後）；`practice-sentence.js` 造句練習動態出題
   （搜尋結果造句卡共用 exerciseHtml，practiceClick 開頁即綁）；
   `practice-fill-price.js` 填空功能詞＋數字價錢（共用 qg 引擎）；
   `practice-daily.js` 每日小挑戰；`practice-mistakes.js` 錯題本＋詞彙全量 SRS 間隔重複。
@@ -313,8 +317,9 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
 載入次序寫死喺 `index.html` 底部（store → toast → routes → speak → data →
 backup → ui → render → search → pages → scenarios → practice-list →
 practice-games-basic → practice-tone → practice-scenario → practice-order →
-practice-shadow → practice-sentence → practice-fill-price → practice-daily →
-practice-mistakes → extras → backup-page → favourites → app），二十五份都係
+practice-shadow → practice-asr → practice-sentence → practice-fill-price →
+practice-daily → practice-mistakes → extras → backup-page → favourites →
+app），二十六份都係
 普通 classic script、共用全域變數、每份開頭 `"use strict";`，
 唔用 module／import／build 工具。後面嘅
 檔案靠前面定義嘅嘢，調次序或者搬函數去另一份檔之前，要諗清楚
@@ -1051,6 +1056,27 @@ practice-mistakes → extras → backup-page → favourites → app），二十�
   未識，錄完即 mark seen）；備份驗證收 `shadow` 同 `ph:`
   key、錯題出處收 `shadow`，舊備份冇就當零。男女版
   泰文／拼音／朗讀一齊切。搜尋「跟讀／錄音」要有入口。
+  **發音檢查**（2027-01-01 加，`practice-asr.js`）：可選下載
+  TinyASR 泰文模型，撳掣先由第三方 dkaraush.github.io 下載
+  約 39.6 MB（引擎兩版／VAD／模型 manifest pin bytes＋
+  SHA-256，驗證唔過即丟棄唔載入），畫面披露大小、Wi-Fi
+  提示同對方會見到 IP；進度可取消，刪除兩步確認＋取消掣。
+  模型入獨立 Cache `thai-asr-model-v1`，唔入 repo／sw.js
+  預載／release zip，sw 更新唔清佢，刪除淨刪佢唔郁進度。
+  能力 gate（安全連線／咪／Worker／WASM／Cache／解壓／
+  AudioWorklet）唔齊出清楚訊息，照行 A/B。模型載入好先
+  用原始音錄音（未載入跟原本預設），同一支咪餵 A/B 同
+  本機 Worker 識別，錄音上限 30 秒自動停；結果係聽得明
+  程度（有 ✕ 詞封頂「大致聽得明」）＋逐詞 ✓△✕ chips
+  （拼音／中文／泰文，撳 chip 讀嗰個詞，禮貌尾音唔計入
+  相似度），**唔計分、唔入錯題本／SRS、唔改自己判斷**，
+  識別失敗照行 A/B。錄音、session 同結果淨留記憶體，
+  換句／換分類難度／離頁／切男女聲即清（已判斷保持判斷
+  狀態唔重複計分）；逐詞拆解展開區跟 `.detail` 自動收合。
+  License 喺面板標明：TinyASR Apache 2.0、Silero VAD MIT、
+  YODAS CC BY 3.0。audit 守衛：外部 URL 只准 asr 檔嘅
+  第三方主源同 license 連結，模型唔入預載／assets，
+  asr 檔唔准掂 localStorage／recordMistake／recordGame。
 - **造句練習動態出題**：
   造句頁（`#/practice/exercises`）入頁先載全站資料即場
   抽題（`loadExercisePool`，`assets/js/practice-sentence.js`，
