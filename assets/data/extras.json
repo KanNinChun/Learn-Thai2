@@ -1539,8 +1539,8 @@
               "zh": "吃",
               "pos_zh": "動詞",
               "example": {
-                "th": "กินข้าวยังคะ",
-                "rom": "gin khâao yang khá",
+                "th": "กินข้าวหรือยังคะ",
+                "rom": "gin khâao rǔue yang khá",
                 "zh": "吃飯了嗎？"
               },
               "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -3178,7 +3178,7 @@
                 "rom": "yang mâi gin khâ",
                 "zh": "還沒吃。"
               },
-              "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+              "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
             },
             {
               "th": "หน้า",
