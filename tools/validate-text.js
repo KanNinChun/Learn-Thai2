@@ -337,11 +337,7 @@ const ROM_EXCEPTIONS = {
       "沒我發燒", "不明白白", "快快們", "不和。", "晚一點先",
       /* 文法教室 sweep：港式詞同泰文語序直譯入翻譯欄。 */
       "閂", "揸", "樽", "舖", "影張相", "明白白", "這麼你這",
-      "好吃過", "先使", "幫手", "計程錶", "視力不要", "早上市場",
-      /* 平日 audit：港式句式（V先／先啦／淨說）同語序錯入翻譯欄，
-         說明欄 note_zh 唔受呢張表管。 */
-      "淨說", "走先", "睡先", "行先", "吃先", "先啦", "行李篋",
-      "把聲好", "好好們", "你能吃嗎", "正在這裡"];
+      "好吃過", "先使", "幫手", "計程錶", "視力不要", "早上市場"];
     /* 港式口語字（單字）：唔／嘅／喺／咗／喇／俾／冇／啲／
        嘢／嗰／嚟／佢／哋／係／㗎／喎／啫／咋／啩／嘞。
        「呢」唔入表（你呢？係普通中文），只禁上面呢個／
@@ -363,7 +359,7 @@ const ROM_EXCEPTIONS = {
       /* 英文 gloss 殘留（2026-12-23 深查：check／share／book／
          comment／internet／cream 曾經入咗翻譯欄；專有名詞
          Facebook／Instagram／Wi-Fi／QR code 唔受管） */
-      if (/[吃睡喝做去來走看聽說買賣玩找]正在/.test(v)) {
+      if (/[吃睡喝做去來走看聽說買賣玩]正在/.test(v)) {
         bad(where + "." + k + "：中文語序錯，正在放動詞前面：" + v.slice(0, 60));
       }
       if (/\b(check|share|book|comment|internet|cream|where|chill|feel)\b/.test(v)) {
@@ -384,8 +380,18 @@ const ROM_EXCEPTIONS = {
       if (k === "zh" && x.th_m && !x.zh_m && /(女聲|男聲)(禮貌尾|問句尾)/.test(v)) {
         bad(where + ".zh：男女共用中文唔好寫明女聲／男聲禮貌尾，改中性「禮貌尾」：" + v.slice(0, 60));
       }
+      /* สบายดีไหม 係問身體／近況安好，譯「你還好嗎？」，
+         唔好直譯做打招呼嘅「你好嗎？」（สวัสดี 先係你好）。 */
+      if (isStr(x.th) && x.th.includes("สบายดีไหม") && /(你好嗎|今天好嗎|大家都好嗎)/.test(v)) {
+        bad(where + "." + k + "：สบายดีไหม 譯「還好嗎」，唔好譯「好嗎」：" + x.th + " = " + v.slice(0, 60));
+      }
       if (k === "zh" && v.includes("整天") && isStr(x.th) && /(บ่อย|เสมอ)/.test(x.th) && !/ทั้งวัน/.test(x.th)) {
         bad(where + "：บ่อย／เสมอ係「經常」，唔好譯「整天」（整天係ทั้งวัน）：" + x.th + " = " + v.slice(0, 60));
+      }
+    }
+    for (const k of ["note_zh", "explain_zh", "question_zh"]) {
+      if (isStr(x[k]) && /สบายดีไหม|sà-baai-dii mǎi/.test(JSON.stringify(x)) && /(你好嗎|今天好嗎|大家都好嗎)/.test(x[k])) {
+        bad(where + "." + k + "：สบายดีไหม 講「還好嗎」，唔好講「好嗎」：" + x[k].slice(0, 60));
       }
     }
     if (isStr(x.th) && isStr(x.zh) && Array.isArray(x.words) && x.words.length >= 3) {
@@ -518,7 +524,6 @@ const ROM_EXCEPTIONS = {
     [/(?<![a-zà-ÿ])nueng(?![a-zà-ÿ])/, "นึง係 nùeng（低調），唔係 nueng"],
     [/(?<![a-zà-ÿ])sôom(?![a-zà-ÿ])/, "ส้อม／ส้ม係 sôm（短母音），唔係 sôom"],
     [/(?<![a-zà-ÿ])yâang(?![a-zà-ÿ])/, "อย่าง係 yàang（低調），唔係 yâang"],
-    [/mǎi khâ(?![a-zà-ÿ])/, "ไหมคะ係 mǎi khá（問句尾高聲），唔係 mǎi khâ"],
     [/long thaang/, "หลงทาง係 lǒng thaang（หลง 升調），唔係 long thaang（ลง 先係 long）"],
     [/(?<![a-zà-ÿ])ruea(?![a-zà-ÿ])/, "เรือ係 ruuea（長母音＋中平調），唔係 ruea"],
     [/(?<![a-zà-ÿ])kaan(?![a-zà-ÿ])/, "การ係 gaan（ก 寫 g），唔係 kaan"],

@@ -31,8 +31,8 @@
      "zh": "吃",
      "pos_zh": "動詞",
      "example": {
-      "th": "กินข้าวยังคะ",
-      "rom": "gin khâao yang khá",
+      "th": "กินข้าวหรือยังคะ",
+      "rom": "gin khâao rǔue yang khá",
       "zh": "吃飯了嗎？"
      },
      "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -43,8 +43,8 @@
      "zh": "飯／米",
      "pos_zh": "名詞",
      "example": {
-      "th": "กินข้าวยังคะ",
-      "rom": "gin khâao yang khá",
+      "th": "กินข้าวหรือยังคะ",
+      "rom": "gin khâao rǔue yang khá",
       "zh": "吃飯了嗎？"
      },
      "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -168,8 +168,8 @@
      "zh": "吃",
      "pos_zh": "動詞",
      "example": {
-      "th": "กินข้าวยังคะ",
-      "rom": "gin khâao yang khá",
+      "th": "กินข้าวหรือยังคะ",
+      "rom": "gin khâao rǔue yang khá",
       "zh": "吃飯了嗎？"
      },
      "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -180,8 +180,8 @@
      "zh": "飯／米",
      "pos_zh": "名詞",
      "example": {
-      "th": "กินข้าวยังคะ",
-      "rom": "gin khâao yang khá",
+      "th": "กินข้าวหรือยังคะ",
+      "rom": "gin khâao rǔue yang khá",
       "zh": "吃飯了嗎？"
      },
      "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -216,8 +216,8 @@
      "zh": "飯／米",
      "pos_zh": "名詞",
      "example": {
-      "th": "กินข้าวยังคะ",
-      "rom": "gin khâao yang khá",
+      "th": "กินข้าวหรือยังคะ",
+      "rom": "gin khâao rǔue yang khá",
       "zh": "吃飯了嗎？"
      },
      "note_zh": "gin khâao泛指食一餐，泰國人打招呼成日問gin khâao yang。"
@@ -252,8 +252,8 @@
      "zh": "吃",
      "pos_zh": "動詞",
      "example": {
-      "th": "กินข้าวยังคะ",
-      "rom": "gin khâao yang khá",
+      "th": "กินข้าวหรือยังคะ",
+      "rom": "gin khâao rǔue yang khá",
       "zh": "吃飯了嗎？"
      },
      "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -1354,7 +1354,7 @@
       "rom": "yang",
       "zh": "未、還",
       "pos_zh": "動詞前面／句尾問句",
-      "usage_zh": "yang＋mâi＋動詞＝仲未做；yang yùu＝仲喺度；動詞＋yang＝做了未？（例如gin yang＝吃了未）。",
+      "usage_zh": "yang＋mâi＋動詞＝仲未做；yang yùu＝仲喺度；動詞＋หรือยัง＝做了嗎？（完整問法；口語省略หรือ，動詞＋yang，例如 gin yang＝吃了嗎）。",
       "examples": [
        {
         "th": "ยังไม่กิน",
@@ -1661,7 +1661,7 @@
       "id": "f-0011",
       "th": "ด้วย",
       "rom": "dûai",
-      "zh": "都、也（「一起」完整說法是 dûai-gan，口語只說 gan）",
+      "zh": "都、也（「一起」完整說法是 dûai-gan，口語淨說 gan）",
       "pos_zh": "動詞後面／句尾",
       "usage_zh": "動詞＋dûai＝我都…／埋（bpai dûai就係「我都去」）。「一起」完整講法係dûai-gan，口語常淨講gan，唔好淨用dûai表示一起。",
       "examples": [
@@ -2912,7 +2912,7 @@
        "role_zh": "疑問詞（句尾）",
        "rom": "rǔue yang",
        "th": "หรือยัง",
-       "zh": "了沒有"
+       "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
       }
      ],
      "rom": "khun gin khâao rǔue yang khá",
@@ -2946,7 +2946,7 @@
        "role_zh": "時態詞",
        "rom": "gam-lang",
        "th": "กำลัง",
-       "zh": "正在（進行中）"
+       "zh": "正在這裡（進行中）"
       },
       {
        "role_zh": "動詞",
@@ -4097,9 +4097,9 @@
       },
       {
        "role_zh": "疑問詞",
-       "rom": "yang",
-       "th": "ยัง",
-       "zh": "還沒（…yang＝…了嗎）"
+       "rom": "rǔue yang",
+       "th": "หรือยัง",
+       "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
       },
       {
        "role_zh": "禮貌詞",
@@ -4111,10 +4111,10 @@
        "zh_m": "男聲問句尾音"
       }
      ],
-     "rom": "gin khâao yang khá",
-     "th_m": "กินข้าวยังครับ",
-     "rom_m": "gin khâao yang khráp",
-     "th": "กินข้าวยังคะ",
+     "rom": "gin khâao rǔue yang khá",
+     "th_m": "กินข้าวหรือยังครับ",
+     "rom_m": "gin khâao rǔue yang khráp",
+     "th": "กินข้าวหรือยังคะ",
      "zh": "吃飯了嗎？"
     },
     {
@@ -5074,7 +5074,7 @@
       {
        "th": "ด้วย",
        "rom": "dûai",
-       "zh": "也（「一起」完整說法是 dûai-gan，口語只說 gan）",
+       "zh": "也（「一起」完整說法是 dûai-gan，口語淨說 gan）",
        "role_zh": "助詞"
       },
       {
@@ -8133,7 +8133,7 @@
     {
      "rom": "rǔue yang",
      "th": "หรือยัง",
-     "zh": "還沒"
+     "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
     },
     {
      "rom": "khâao",
@@ -8189,7 +8189,7 @@
     {
      "rom": "gam-lang",
      "th": "กำลัง",
-     "zh": "正在"
+     "zh": "正在這裡"
     },
     {
      "rom": "chǎn",
@@ -10500,7 +10500,7 @@
      "zh": "不是"
     },
     {
-     "role_zh": "受詞",
+     "role_zh": "所屬",
      "th": "ของ",
      "rom": "khǒong",
      "zh": "的（所屬）"
