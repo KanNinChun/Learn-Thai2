@@ -130,7 +130,8 @@ var SEARCH_SYNONYMS = [
   ["手提電腦", "筆記型電腦"], ["醫生紙", "醫生證明"], ["散銀", "零錢"],
   /* 最後一批逐對 check 掃清後補搜尋入口。 */
   ["儲分", "積分"], ["火燭", "著火"], ["房匙", "鑰匙"],
-  ["吹頭", "吹頭髮"], ["受不住", "受不了"], ["邊班", "哪一路"]
+  ["吹頭", "吹頭髮"], ["受不住", "受不了"], ["邊班", "哪一路"],
+  ["你好嗎", "你還好嗎"]
 ];
 /** @param {string} qRaw 用戶輸入 @returns {{q:string, variants:Array<{q:string,bare:string,pen:number}>, bigrams:string[]}} */
 function makeSearchQuery(qRaw) {
