@@ -65558,6 +65558,13 @@
           "rom": "dtàeng-ngaan",
           "zh": "結婚",
           "note_zh": "結婚恭喜講法"
+        },
+        {
+          "id": "w-2390",
+          "th": "ธงชาติ",
+          "rom": "thong-châat",
+          "zh": "國旗",
+          "note_zh": "泰國國旗叫三色旗，紅白藍三色，詳情睇主頁探索「泰國小知識」"
         }
       ],
       "dialogue": {
@@ -119483,7 +119490,7 @@
   "stats": {
     "categories": 64,
     "phrases": 1061,
-    "vocab": 787,
+    "vocab": 788,
     "dialogues": 64,
     "dialogue_lines": 530
   }

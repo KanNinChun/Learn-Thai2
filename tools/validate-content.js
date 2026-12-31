@@ -307,6 +307,20 @@ for (const song of E.songs.songs || []) {
     checkWordExample(v.th, v.example, "歌曲 " + song.id + " 重點詞「" + (v.th || "?") + "」");
   }
 }
+/* 泰國小知識：每則要 id 唯一、泰文拼音中文、要點同出處齊，
+   冇出處唔准入（唔好 make up）。 */
+if (!E.culture || !isStr(E.culture.title_zh) || !isStr(E.culture.desc_zh) ||
+    !Array.isArray(E.culture.entries) || !E.culture.entries.length)
+  bad("小知識：culture 區塊缺失或缺 title_zh/desc_zh/entries");
+for (const e of (E.culture && E.culture.entries) || []) {
+  regSlugId(e.id, "小知識 " + (e.title_zh || "?"));
+  if (!isStr(e.cat_zh) || !isStr(e.title_zh) || !isStr(e.th) || !isStr(e.rom) ||
+      !isStr(e.zh) || !isStr(e.lead_zh) || !isStr(e.do_zh) || !isStr(e.source_zh))
+    bad("小知識 " + e.id + "：缺必填欄");
+  if (!Array.isArray(e.points_zh) || e.points_zh.length < 2 ||
+      e.points_zh.some((p) => !isStr(p)))
+    bad("小知識 " + e.id + "：points_zh 少於 2 點");
+}
 for (const sec of (E.appendix && E.appendix.sections) || []) {
   regSlugId(sec.id, "附錄章節 " + sec.title_zh);
 }
@@ -337,6 +351,7 @@ function scanThaiFields(obj, where) {
   }
 }
 scanThaiFields(E.slang, "extras.slang");
+scanThaiFields(E.culture, "extras.culture");
 scanThaiFields(E.songs, "extras.songs");
 scanThaiFields(E.appendix, "extras.appendix");
 
@@ -356,6 +371,7 @@ scanPlaceholders(G.sentence_patterns, "grammar.sentence_patterns");
 scanPlaceholders(G.function_words, "grammar.function_words");
 scanPlaceholders(E.quiz, "extras.quiz");
 scanPlaceholders(E.slang, "extras.slang");
+scanPlaceholders(E.culture, "extras.culture");
 
   return { phraseCount, catVocabCount, dialogueLines, vocabCount, answerCount, functionWordCount };
 }

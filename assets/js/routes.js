@@ -87,6 +87,8 @@ var ROUTES = {
   backup: { title: "進度備份／還原", render: "renderBackup", args: [] },
   slang: { title: "俚語聽得明", loading: true, load: ["extras"],
     extrasAt: 0, resetSpk: true, render: "renderSlang", args: ["load0"] },
+  culture: { title: "泰國小知識", loading: true, load: ["extras"],
+    extrasAt: 0, resetSpk: true, render: "renderCulture", args: ["load0", "tail"] },
   songs: { title: "歌曲學泰文", loading: true, load: ["extras"],
     extrasAt: 0, resetSpk: true, render: "renderSongs", args: ["load0"] },
   generator: { title: "產生器", nav: "grammar",

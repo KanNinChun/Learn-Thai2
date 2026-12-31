@@ -100,6 +100,7 @@ function buildDrawer(meta) {
     '<a class="ditem" href="#/path">學習路線<span class="n">新手次序</span></a>' +
     '<a class="ditem" href="#/favorites">我嘅收藏<span class="n" data-drawer-fav>' + favTotalCount() + ' 項</span></a>' +
     "<h4>探索</h4>" +
+    '<a class="ditem" href="#/culture">泰國小知識<span class="n">' + meta.cultureCount + ' 則</span></a>' +
     '<a class="ditem" href="#/slang">俚語聽得明<span class="n">' + meta.slangCount + ' 則</span></a>' +
     '<a class="ditem" href="#/songs">歌曲學泰文<span class="n">' + meta.songCount + ' 首</span></a>' +
     '<a class="ditem" href="#/guide">發音同附錄<span class="n">聲調・拼音・字母速查</span></a>' +

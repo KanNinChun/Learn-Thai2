@@ -50,7 +50,7 @@ var SEARCH_SYNONYMS = [
   ["幾多", "多少"], ["而家", "現在"], ["今日", "今天"],
   ["聽日", "明天"], ["尋日", "昨天"], ["呢度", "這裡"],
   ["嗰度", "那裡"], ["咩嘢", "什麼"], ["咩", "什麼"],
-  ["冇", "沒有"], ["枱", "桌"],
+  ["冇", "沒有"], ["枱", "桌"], ["三色旗", "國旗"], ["宋干節", "潑水節"],
   /* 2026-12-23 翻譯改普通正常講法之後，用舊香港講法搜尋
      都要搵得返（埋單→結賬、碌卡→刷卡、唱錢→換錢…）。 */
   ["埋單", "結賬"], ["碌卡", "刷卡"], ["唱錢", "換錢"],
@@ -575,6 +575,9 @@ function renderHome(meta) {
       '<p class="small home-prog" data-prog-home>' + homeProgressHtml() + "</p>" +
     "</div>" +
     "<h3 class='sec home-sec'>探索</h3>" +
+    '<a class="card flat navcard culture-wide" href="#/culture">' + thaiFlagHtml(true) +
+      '<span class="culture-wide-t"><span class="t">泰國小知識</span>' +
+      '<span class="d">國旗三色、合十禮、國歌起立、佛曆、宋干節・' + meta.cultureCount + ' 則</span></span></a>' +
     '<div class="grid2">' +
       navCard("#/slang", "俚語聽得明", meta.slangCount + " 則本地俚語同粗口，聽明唔亂講") +
       navCard("#/songs", "歌曲學泰文", meta.songCount + " 首歌・" + meta.songVocabCount + " 個重點詞") +

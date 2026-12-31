@@ -4,7 +4,7 @@
  "stats": {
   "categories": 64,
   "phrases": 1061,
-  "vocab": 787,
+  "vocab": 788,
   "dialogues": 64,
   "dialogue_lines": 530
  },
@@ -252,7 +252,7 @@
    "title_zh": "場合用語",
    "desc_zh": "生日、新年、恭喜、節哀同各種祝福，唔同場合講啱說話。",
    "phraseCount": 17,
-   "vocabCount": 10
+   "vocabCount": 11
   },
   {
    "id": "polite-refusals",
@@ -833,6 +833,7 @@
  "grammarPatternCount": 36,
  "grammarFunctionWordCount": 24,
  "grammarExerciseCount": 60,
+ "cultureCount": 6,
  "slangCount": 45,
  "songCount": 3,
  "songVocabCount": 105,
