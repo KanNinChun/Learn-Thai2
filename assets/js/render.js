@@ -852,9 +852,3 @@ function dialogueHtml(dlg, withSpeak) {
   }).join("");
   return '<h3 class="sec">' + esc(dlg.title_zh) + "</h3>" + lines;
 }
-/* 成段朗讀區塊（取代舊時嘅 MP3 播放器）：標籤 + 一個掣，撳落去用裝置
-   泰文語音逐句讀出 texts；mode="slow" 慢速跟讀，"natural" 自然對話。 */
-function seqBlock(label, texts, mode, pair) {
-  return '<div class="audiolabel">' + esc(label) + '</div><div class="spkrow" style="margin-top:6px">' +
-    seqBtn(texts, mode, mode === "slow" ? "逐句慢讀" : "成段讀出", pair) + "</div>";
-}

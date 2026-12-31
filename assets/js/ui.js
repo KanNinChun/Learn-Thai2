@@ -339,8 +339,8 @@ syncFullscreenUI();
    做法：句子卡／情景答案／例句（句子例句、詞庫例句、文法例句、
    造句練習答案）渲染嗰陣，將女版同男版泰文＋拼音一齊
    寫入 data-gth-f/m、data-grom-f/m 屬性（逐詞卡入面嘅禮貌尾／
-   代詞卡就用 data-gf/gm 標記泰文、拼音同中文解釋），朗讀掣同成段朗讀就喺
-   SPK／SEQ 登記表留低兩版文本；切換嗰陣淨係換 textContent 同
+   代詞卡就用 data-gf/gm 標記泰文、拼音同中文解釋），朗讀掣就喺
+   SPK 登記表留低兩版文本；切換嗰陣淨係換 textContent 同
    登記表文本，捲動位置、展開狀態、輸入緊嘅嘢全部原封不動。
    產生器頁嘅句子係即場砌出嚟、冇得逐行標記，嗰頁改用佢自己嘅
    soft 重繪（唔跳頂、保留輸入焦點）。 */
@@ -367,7 +367,6 @@ function applyGender() {
   $all("[data-grom-f]").forEach(function (el) { el.textContent = m ? el.getAttribute("data-grom-m") : el.getAttribute("data-grom-f"); });
   $all("[data-gf]").forEach(function (el) { el.textContent = m ? el.getAttribute("data-gm") : el.getAttribute("data-gf"); });
   SPK.forEach(function (it) { if (it.textF != null) it.text = m ? it.textM : it.textF; });
-  for (var k in SEQ) { if (SEQ[k].textsF) SEQ[k].texts = m ? SEQ[k].textsM : SEQ[k].textsF; }
   if (parseHash().head === "generator" && EXTRAS) renderGeneratorSoft(EXTRAS);
 }
 

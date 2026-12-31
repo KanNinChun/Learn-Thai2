@@ -309,7 +309,8 @@ function audit() {
   });
   const allSrc = indexHtml + swSrc + jsFiles.map((f) =>
     fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8")).join("\n");
-  ["gtag", "google-analytics", "pushManager", "Notification.requestPermission"]
+  ["gtag", "google-analytics", "pushManager", "Notification.requestPermission",
+   "分類朗讀", "seqBlock", "data-seq"] /* 成段朗讀區塊已移除，唔好加返 */
     .forEach((bad) => {
       if (allSrc.indexOf(bad) >= 0) problems.push("搵到唔應該有嘅嘢：" + bad);
     });

@@ -45,7 +45,7 @@ work.
   文字一 call 讀出（數字逐位、จึ้ง 讀 จึง 兩個已定例外除外）。
 - **練習**：作答前唔出答案、唔出中文 gloss，入頁／下一題唔自動
   出聲；確認彈窗一定要有取消掣。
-- **介面**：唔改定版 toast 款式同時間；動畫唔 animate 版面屬性
+- **介面**：唔加冇學習用途、已有逐句掣取代嘅冗餘區塊（分類朗讀／成段讀出已移除，唔好加返）；唔改定版 toast 款式同時間；動畫唔 animate 版面屬性
   （width／height／margin 等，audit 零容忍），淨 transform／opacity；
   分類 bar 撳分類唔 snap 返開頭。
 - **搜尋**：詞語搜尋唔擴大去例句／情景／文法；唔記錄搜尋字串。
@@ -278,7 +278,7 @@ ID 由腳本 `tools/assign-ids.js` 自動派發同驗證，維護者唔使、亦
   用 `ownValue(table, key)`（store.js）或者查自有 key，唔准直接
   `table[key]`：`#/constructor`、`#/practice/toString` 呢啲
   prototype key 會扮有值 crash，未知一律落 fallback 唔白屏。
-- `assets/js/speak.js`：朗讀引擎 `Speak`＋朗讀掣登記表 SPK／SEQ。
+- `assets/js/speak.js`：朗讀引擎 `Speak`＋朗讀掣登記表 SPK。
 - `assets/js/data.js`：資料載入、進度遷移。
 - `assets/js/backup.js`：備份核心（data 之後載入）：格式 version 1、
   驗證、建立備份，`window.ThaiProgressBackup` 介面名唔改。
@@ -509,7 +509,7 @@ practice-mistakes → extras → backup-page → favourites → app），二十�
   有嘢讀緊先 cancel 一次、即刻出新聲，唔等、唔輪詢。
   短詞有聲靠語速唔好壓得太低，唔靠加字、唔靠重複讀
   ：
-  基速單句正常 0.85、慢速 0.6，成段自然 0.95、慢速 0.6，
+  基速單句正常 0.85、慢速 0.6，
   乘用戶 `Prefs.speed`（預設 0.75）之後夾喺 0.5–1.1 之間
   （之前正常掣實際得 0.55、慢速掣得 0.39，拉長音節拉到似重讀）；
   改基速唔好覆蓋用戶設定。單個短詞（冇空格、6 字元內）正常掣
@@ -672,8 +672,7 @@ practice-mistakes → extras → backup-page → favourites → app），二十�
   （`short`／`mid`／`long`）：改時間只改常數，全站呼叫
   用常數名（例如 `ms: TOAST_MS.short`），唔准散寫秒數數字。
   同一原則：重複出現／會調整／跨檔案共用嘅設定（朗讀速度
-  `SPEAK_RATE`、預設速度 `DEFAULT_SPEED`、成段停頓
-  `SEQ_PAUSE_MS`、每輪題數 `GAME_ROUND_SIZE`）集中定義喺
+  `SPEAK_RATE`、預設速度 `DEFAULT_SPEED`、每輪題數 `GAME_ROUND_SIZE`）集中定義喺
   `assets/js/store.js` 全域設定常數區，呼叫處用名；一次性、
   就地易明嘅數字唔抽，唔好過度抽象。標題＋說明兩行，唔好塞成句
   長文入標題。動畫淨係 transform＋opacity，唔好 animate

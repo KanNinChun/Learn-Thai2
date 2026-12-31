@@ -1,5 +1,5 @@
 /* ================================================================
-   assets/js/speak.js — 朗讀引擎 Speak（裝置 speechSynthesis）同朗讀掣登記表 SPK／SEQ。
+   assets/js/speak.js — 朗讀引擎 Speak（裝置 speechSynthesis）同朗讀掣登記表 SPK。
      送去 TTS 嘅文字規則見 AGENTS.md「朗讀」段，唔好喺呢度加 padding。
    載入次序固定（見 index.html 底部 script 標籤次序），全站共用
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
@@ -24,8 +24,6 @@ var Speak = (function () {
   var speakingId = null;
   var speakingEls = [];
   var session = 0;
-  var seqTimer = null;
-  var seqId = null;
   var clearTimer = null;
   /* speakingUntil：估計而家嗰段聲播完嘅時間，淨係用嚟判斷
      「撳緊讀緊嗰張卡 = 停」；唔用嚟排隊、唔用嚟重讀。 */
@@ -78,7 +76,7 @@ var Speak = (function () {
     var hint = $("#voiceHint");
     if (!hint) return;
     if (thaiVoiceAvailable() === false) {
-      setHtml(hint, "你部裝置未有泰文語音，朗讀暫時用唔到（逐句、逐詞、分類慢速跟讀同自然對話都係用裝置語音讀出）。去裝置設定加裝泰文語音包之後，就會即撳即讀。");
+      setHtml(hint, "你部裝置未有泰文語音，朗讀暫時用唔到（逐句、逐詞都係用裝置語音讀出）。去裝置設定加裝泰文語音包之後，就會即撳即讀。");
       hint.classList.add("show");
     } else {
       hint.classList.remove("show");
@@ -103,11 +101,9 @@ var Speak = (function () {
     speakingId = id;
     if (el) { el.classList.add("speaking"); speakingEls.push(el); }
   }
-  function clearSeq() { if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; } seqId = null; }
   function clearLater() { if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; } }
   function giveUp(id, kind) {
     if (speakingId === id) setSpeaking(null);
-    if (seqId === id) clearSeq();
     var detail = {
       "no-engine": "呢個瀏覽器冇內置語音引擎，逐句朗讀用唔到。試下用 Chrome 開呢版，或者喺裝置加裝泰文語音。",
       "no-voice": "裝置冇泰文語音。去裝置設定加裝泰文語音包，之後逐句朗讀就會即撳即讀。",
@@ -263,10 +259,9 @@ var Speak = (function () {
        會令 interrupt 以為自己嗰段係上一段，每次撳都 cancel
        一次先出聲——cancel 完即刻 speak 係 Android 引擎出
        怪聲／重讀嘅常見原因，冇嘢讀緊就連 cancel 都唔好叫。 */
-    var wasSpeaking = speakingId !== null || seqId !== null;
+    var wasSpeaking = speakingId !== null;
     session += 1;
     var mySession = session;
-    clearSeq();
     clearLater();
     setSpeaking(id, el);
     prepare(id, mySession, function (synth, voice) {
@@ -277,7 +272,6 @@ var Speak = (function () {
   }
   function stop() {
     session += 1;
-    clearSeq();
     clearLater();
     try {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -285,57 +279,14 @@ var Speak = (function () {
     setSpeaking(null);
   }
 
-  /* 成段朗讀：逐行各起一個 utterance，讀完一行停一停先讀
-     下一行（慢速跟讀停 900ms、自然對話停 450ms）。每行都係
-     原文照 pass，唔加尾巴、唔拆段。再撳同一個掣就停。 */
-  function playSeq(id, texts, mode, el) {
-    var lines = [];
-    (texts || []).forEach(function (t) {
-      var s = ttsText(t);
-      if (s) lines.push(s);
-    });
-    if (!lines.length) return;
-    var now = Date.now();
-    if (id === lastTapId && now - lastTapAt < TAP_DEBOUNCE_MS) return;
-    lastTapId = id; lastTapAt = now;
-    if (seqId === id && now < speakingUntil) { stop(); return; }
-    var wasSpeaking = speakingId !== null || seqId !== null;
-    session += 1;
-    var mySession = session;
-    clearSeq();
-    clearLater();
-    seqId = id;
-    setSpeaking(id, el);
-    var rate = rateOf(mode === "slow" ? SPEAK_RATE.slow : SPEAK_RATE.sequence);
-    var pause = mode === "slow" ? SEQ_PAUSE_MS.slow : SEQ_PAUSE_MS.normal;
-    var i = 0;
-    prepare(id, mySession, function (synth, voice) {
-      if (mySession !== session) return;
-      interrupt(synth, wasSpeaking);
-      (function next() {
-        if (mySession !== session) return;
-        if (i >= lines.length) {
-          clearSeq();
-          if (speakingId === id) setSpeaking(null);
-          return;
-        }
-        var line = lines[i];
-        i += 1;
-        utterOnce(synth, voice, line, rate, mySession, id, function () {
-          if (mySession !== session) return;
-          seqTimer = setTimeout(next, pause);
-        });
-      })();
-    });
-  }
-  return { speak: speak, stop: stop, playSeq: playSeq, updateVoiceHint: updateVoiceHint };
+  return { speak: speak, stop: stop, updateVoiceHint: updateVoiceHint };
 })();
 
 /* 朗讀掣登記表：每次 render 重建，掣上面只放編號，避免泰文引號整爛 HTML。
    pair（可選）= {f: 女版泰文, m: 男版泰文}：有登記嘅掣喺切換男女聲嗰陣
    會俾 applyGender() 原地換走朗讀文本，唔使成頁重繪。 */
 var SPK = [];
-/* 編號一路遞增、永遠唔重用（同 SEQ 一樣）：SPK 每次 render
+/* 編號一路遞增、永遠唔重用：SPK 每次 render
    重置，但編號唔重置，舊頁面／舊卡嘅編號唔會撞到新卡，
    唔會撳新卡變咗停舊聲或者讀錯詞。 */
 var spkN = 0;
@@ -360,19 +311,3 @@ document.addEventListener("click", function (ev) {
   if (item) Speak.speak(item.id, item.text, item.slow, b);
 });
 
-/* 成段朗讀掣登記表：同 SPK 一樣，掣上面只放編號，泰文存喺呢度。
-   SEQ 唔會重置，編號一路遞增，舊頁面嘅掣唔會撞到新頁面嘅編號。 */
-var SEQ = {};
-var seqN = 0;
-function seqBtn(texts, mode, label, pair) {
-  var id = "q" + (seqN++);
-  SEQ[id] = { id: id, texts: texts || [], mode: mode || "natural", textsF: pair ? pair.f : null, textsM: pair ? pair.m : null };
-  return '<button class="spk' + (mode === "slow" ? " slow" : " speak") + '" data-seq="' + id + '">' +
-    (mode === "slow" ? ICON_SLOW : ICON_SPK) + esc(label || "播放") + "</button>";
-}
-document.addEventListener("click", function (ev) {
-  var b = ev.target.closest ? ev.target.closest("[data-seq]") : null;
-  if (!b) return;
-  var item = SEQ[b.getAttribute("data-seq")];
-  if (item) Speak.playSeq(item.id, item.texts, item.mode, b);
-});
