@@ -1130,17 +1130,21 @@
   {
    "id": "t-0032",
    "pattern_zh": "ทุก（每）＋時間名詞",
-   "th": "ทุกวันดื่มกาแฟค่ะ",
-   "rom": "thúk wan dùuem gaa-faae khâ",
-   "th_m": "ทุกวันดื่มกาแฟครับ",
-   "rom_m": "thúk wan dùuem gaa-faae khráp",
-   "zh": "每天喝咖啡。",
-   "note_zh": "ทุก 放時間名詞前面。",
+   "th": "ฉันดื่มกาแฟทุกวันค่ะ",
+   "rom": "chǎn dùuem gaa-faae thúk wan khâ",
+   "th_m": "ผมดื่มกาแฟทุกวันครับ",
+   "rom_m": "phǒm dùuem gaa-faae thúk wan khráp",
+   "zh": "我每天喝咖啡。",
+   "note_zh": "ทุก 講每一個，放時間名詞前面：ทุกวัน＝每天、ทุกเช้า＝每朝。",
    "words": [
     {
-     "th": "ทุกวัน",
-     "rom": "thúk wan",
-     "zh": "每天"
+     "role_zh": "主詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
     },
     {
      "th": "ดื่ม",
@@ -1151,6 +1155,11 @@
      "th": "กาแฟ",
      "rom": "gaa-faae",
      "zh": "咖啡"
+    },
+    {
+     "th": "ทุกวัน",
+     "rom": "thúk wan",
+     "zh": "每天"
     },
     {
      "th": "ค่ะ",
@@ -7358,17 +7367,20 @@
    ],
    "examples": [
     {
-     "th": "ทุกวันดื่มกาแฟค่ะ",
-     "rom": "thúk wan dùuem gaa-faae khâ",
-     "th_m": "ทุกวันดื่มกาแฟครับ",
-     "rom_m": "thúk wan dùuem gaa-faae khráp",
-     "zh": "每天喝咖啡。",
+     "th": "ฉันดื่มกาแฟทุกวันค่ะ",
+     "rom": "chǎn dùuem gaa-faae thúk wan khâ",
+     "th_m": "ผมดื่มกาแฟทุกวันครับ",
+     "rom_m": "phǒm dùuem gaa-faae thúk wan khráp",
+     "zh": "我每天喝咖啡。",
      "breakdown": [
       {
-       "th": "ทุกวัน",
-       "rom": "thúk wan",
-       "zh": "每天",
-       "role_zh": "時間"
+       "role_zh": "主詞",
+       "th": "ฉัน",
+       "rom": "chǎn",
+       "th_m": "ผม",
+       "rom_m": "phǒm",
+       "zh": "我（女說）",
+       "zh_m": "我（男說）"
       },
       {
        "th": "ดื่ม",
@@ -7381,6 +7393,12 @@
        "rom": "gaa-faae",
        "zh": "咖啡",
        "role_zh": "受詞"
+      },
+      {
+       "th": "ทุกวัน",
+       "rom": "thúk wan",
+       "zh": "每天",
+       "role_zh": "時間"
       },
       {
        "th": "ค่ะ",
@@ -7519,17 +7537,20 @@
      "wrong_th": "วันทุกดื่มกาแฟ",
      "wrong_rom": "wan thúk dùuem gaa-faae",
      "right": {
-      "th": "ทุกวันดื่มกาแฟค่ะ",
-      "rom": "thúk wan dùuem gaa-faae khâ",
-      "th_m": "ทุกวันดื่มกาแฟครับ",
-      "rom_m": "thúk wan dùuem gaa-faae khráp",
-      "zh": "每天喝咖啡。",
+      "th": "ฉันดื่มกาแฟทุกวันค่ะ",
+      "rom": "chǎn dùuem gaa-faae thúk wan khâ",
+      "th_m": "ผมดื่มกาแฟทุกวันครับ",
+      "rom_m": "phǒm dùuem gaa-faae thúk wan khráp",
+      "zh": "我每天喝咖啡。",
       "breakdown": [
        {
-        "th": "ทุกวัน",
-        "rom": "thúk wan",
-        "zh": "每天",
-        "role_zh": "時間"
+        "role_zh": "主詞",
+        "th": "ฉัน",
+        "rom": "chǎn",
+        "th_m": "ผม",
+        "rom_m": "phǒm",
+        "zh": "我（女說）",
+        "zh_m": "我（男說）"
        },
        {
         "th": "ดื่ม",
@@ -7542,6 +7563,12 @@
         "rom": "gaa-faae",
         "zh": "咖啡",
         "role_zh": "受詞"
+       },
+       {
+        "th": "ทุกวัน",
+        "rom": "thúk wan",
+        "zh": "每天",
+        "role_zh": "時間"
        },
        {
         "th": "ค่ะ",
@@ -9561,12 +9588,12 @@
   },
   {
    "id": "e-0046",
-   "prompt_zh": "每天喝咖啡。",
-   "answer_th": "ทุกวันดื่มกาแฟค่ะ",
-   "answer_rom": "thúk wan dùuem gaa-faae khâ",
-   "answer_th_m": "ทุกวันดื่มกาแฟครับ",
-   "answer_rom_m": "thúk wan dùuem gaa-faae khráp",
-   "answer_zh": "每天喝咖啡。",
+   "prompt_zh": "我每天喝咖啡。",
+   "answer_th": "ฉันดื่มกาแฟทุกวันค่ะ",
+   "answer_rom": "chǎn dùuem gaa-faae thúk wan khâ",
+   "answer_th_m": "ผมดื่มกาแฟทุกวันครับ",
+   "answer_rom_m": "phǒm dùuem gaa-faae thúk wan khráp",
+   "answer_zh": "我每天喝咖啡。",
    "explain_zh": "ทุกวัน＝每天。",
    "tags": [
     "quantity",
@@ -9576,9 +9603,13 @@
    "scenario_cat": "food",
    "words": [
     {
-     "th": "ทุกวัน",
-     "rom": "thúk wan",
-     "zh": "每天"
+     "role_zh": "主詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
     },
     {
      "th": "ดื่ม",
@@ -9589,6 +9620,11 @@
      "th": "กาแฟ",
      "rom": "gaa-faae",
      "zh": "咖啡"
+    },
+    {
+     "th": "ทุกวัน",
+     "rom": "thúk wan",
+     "zh": "每天"
     }
    ]
   },
@@ -10225,7 +10261,7 @@
    ],
    "answer_index": 0,
    "pattern_id": "t-0022",
-   "explain_zh": "講身份職業用 เป็น。",
+   "explain_zh": "เป็น 講身份、職業（我是學生）；อยู่ 講位置（在），มี 講有，意思唔同。",
    "th": "ฉันเป็นนักเรียนค่ะ",
    "rom": "chǎn bpen nák-riian khâ",
    "zh": "我是學生。",
@@ -10276,7 +10312,7 @@
    ],
    "answer_index": 1,
    "pattern_id": "t-0022",
-   "explain_zh": "講位置用 อยู่。",
+   "explain_zh": "อยู่ 講位置（我在酒店）；เป็น 講身份，คือ 講解釋定義，唔可以代位置。",
    "th": "ฉันอยู่โรงแรมค่ะ",
    "rom": "chǎn yùu roong-raaem khâ",
    "zh": "我在酒店。",
@@ -10327,7 +10363,7 @@
    ],
    "answer_index": 2,
    "pattern_id": "t-0022",
-   "explain_zh": "講有冇用 มี。",
+   "explain_zh": "มี 講有（這裡有洗手間）；อยู่ 講某人某物喺邊，เป็น 講身份。",
    "th": "ที่นี่มีห้องน้ำค่ะ",
    "rom": "thîi-nîi mii hôong-náam khâ",
    "zh": "這裡有洗手間。",
@@ -10423,7 +10459,7 @@
    ],
    "answer_index": 0,
    "pattern_id": "t-0030",
-   "explain_zh": "未試過用 ไม่เคย。",
+   "explain_zh": "ไม่เคย 講從來沒有（沒有吃過）；ไม่ได้ 講今次沒有做到，อย่า 講叫對方不要做。",
    "th": "ฉันไม่เคยกินทุเรียนค่ะ",
    "rom": "chǎn mâi khoei gin thú-riian khâ",
    "zh": "我沒有吃過榴槤。",
@@ -10480,7 +10516,7 @@
    ],
    "answer_index": 2,
    "pattern_id": "t-0031",
-   "explain_zh": "否定名詞用 ไม่ใช่。",
+   "explain_zh": "ไม่ใช่ 講不是（否定名詞）；ไม่ 講不做某事，ไม่ได้ 講沒有做到。",
    "th": "อันนี้ไม่ใช่ของฉันค่ะ",
    "rom": "an-níi mâi-châi khǒong chǎn khâ",
    "zh": "這個不是我的。",
@@ -10537,7 +10573,7 @@
    ],
    "answer_index": 1,
    "pattern_id": "t-0024",
-   "explain_zh": "問地方用 ที่ไหน 放句尾。",
+   "explain_zh": "ที่ไหน 問在哪裡；อะไร 問什麼，ใคร 問誰。",
    "th": "ห้องน้ำอยู่ที่ไหนคะ",
    "rom": "hôong-náam yùu thîi-nǎi khá",
    "zh": "洗手間在哪裡？",
@@ -10585,7 +10621,7 @@
    ],
    "answer_index": 0,
    "pattern_id": "t-0024",
-   "explain_zh": "問事物用 อะไร。",
+   "explain_zh": "อะไร 問什麼（想吃什麼）；ที่ไหน 問哪裡，ใคร 問誰。",
    "th": "คุณอยากกินอะไรคะ",
    "rom": "khun yàak gin à-rai khá",
    "zh": "你想吃什麼？",
@@ -10639,7 +10675,7 @@
    ],
    "answer_index": 2,
    "pattern_id": "t-0024",
-   "explain_zh": "ทำไม 常放句首。",
+   "explain_zh": "ทำไม 問為什麼；ใคร 問誰，อันไหน 問哪一個。",
    "th": "ทำไมวันนี้ร้อนจังคะ",
    "rom": "tham-mai wan-níi róon jang khá",
    "zh": "為什麼今天這麼熱？",
@@ -10693,7 +10729,7 @@
    ],
    "answer_index": 1,
    "pattern_id": "t-0025",
-   "explain_zh": "杯用量詞 แก้ว。",
+   "explain_zh": "แก้ว 是杯的量詞（兩杯咖啡）；คน 是人的量詞，ตัว 是動物、衣服等量詞。",
    "th": "กาแฟสองแก้วค่ะ",
    "rom": "gaa-faae sǒong gâaew khâ",
    "zh": "兩杯咖啡。",
@@ -10741,7 +10777,7 @@
    ],
    "answer_index": 0,
    "pattern_id": "t-0026",
-   "explain_zh": "เกินไป 放形容詞後面。",
+   "explain_zh": "เกินไป 講太過（太甜了）；นิดหน่อย 講一點點（有一點甜），ค่อนข้าง 講比較、相當，要放形容詞前面。",
    "th": "หวานเกินไปค่ะ",
    "rom": "wǎan gooen-bpai khâ",
    "zh": "太甜了。",
@@ -10764,9 +10800,9 @@
   },
   {
    "lesson": 4,
-   "prompt_zh": "每天喝咖啡。",
-   "stem_rom": "___ wan dùuem gaa-faae",
-   "stem_rom_m": "___ wan dùuem gaa-faae",
+   "prompt_zh": "我每天喝咖啡。",
+   "stem_rom": "chǎn dùuem gaa-faae ___ wan",
+   "stem_rom_m": "phǒm dùuem gaa-faae ___ wan",
    "options": [
     {
      "th": "บาง",
@@ -10783,18 +10819,21 @@
    ],
    "answer_index": 2,
    "pattern_id": "t-0032",
-   "explain_zh": "ทุก 放時間名詞前面。",
-   "th": "ทุกวันดื่มกาแฟค่ะ",
-   "rom": "thúk wan dùuem gaa-faae khâ",
-   "zh": "每天喝咖啡。",
-   "th_m": "ทุกวันดื่มกาแฟครับ",
-   "rom_m": "thúk wan dùuem gaa-faae khráp",
+   "explain_zh": "ทุก 講每一個（ทุกวัน＝每天）；บาง 講有些（บางวัน＝有些日子），หลาย 講很多（หลายวัน＝很多天），意思唔同。",
+   "th": "ฉันดื่มกาแฟทุกวันค่ะ",
+   "rom": "chǎn dùuem gaa-faae thúk wan khâ",
+   "zh": "我每天喝咖啡。",
+   "th_m": "ผมดื่มกาแฟทุกวันครับ",
+   "rom_m": "phǒm dùuem gaa-faae thúk wan khráp",
    "breakdown": [
     {
-     "role_zh": "時間",
-     "th": "ทุกวัน",
-     "rom": "thúk wan",
-     "zh": "每天"
+     "role_zh": "主詞",
+     "th": "ฉัน",
+     "rom": "chǎn",
+     "th_m": "ผม",
+     "rom_m": "phǒm",
+     "zh": "我（女說）",
+     "zh_m": "我（男說）"
     },
     {
      "role_zh": "動詞",
@@ -10807,6 +10846,12 @@
      "th": "กาแฟ",
      "rom": "gaa-faae",
      "zh": "咖啡"
+    },
+    {
+     "role_zh": "時間",
+     "th": "ทุกวัน",
+     "rom": "thúk wan",
+     "zh": "每天"
     }
    ]
   },
@@ -10831,7 +10876,7 @@
    ],
    "answer_index": 0,
    "pattern_id": "t-0004",
-   "explain_zh": "กำลัง 放動詞前面係正在。",
+   "explain_zh": "กำลัง 講正在（正在吃飯）；จะ 講將會，แล้ว 講已經，時間意思唔同。",
    "th": "ฉันกำลังกินข้าวค่ะ",
    "rom": "chǎn gam-lang gin khâao khâ",
    "zh": "我正在吃飯。",
@@ -10888,7 +10933,7 @@
    ],
    "answer_index": 1,
    "pattern_id": "t-0006",
-   "explain_zh": "แล้ว 放動詞後面係已經。",
+   "explain_zh": "แล้ว 講已經、完了（吃完了）；กำลัง 講正在，ก่อน 講之前。",
    "th": "กินแล้วค่ะ",
    "rom": "gin láew khâ",
    "zh": "吃完了。",
@@ -10930,7 +10975,7 @@
    ],
    "answer_index": 2,
    "pattern_id": "t-0033",
-   "explain_zh": "ก่อน 放前面係之前。",
+   "explain_zh": "ก่อน 講之前（睡覺之前喝水）；หลัง 講之後，ตอน 講在某個時候。",
    "th": "ก่อนนอนดื่มน้ำค่ะ",
    "rom": "gòon noon dùuem náam khâ",
    "zh": "睡覺之前喝水。",
@@ -10978,13 +11023,13 @@
      "rom": "gìiao-gàp"
     },
     {
-     "th": "สำหรับ",
-     "rom": "sǎm-ràp"
+     "th": "เพราะ",
+     "rom": "phró"
     }
    ],
    "answer_index": 0,
    "pattern_id": "t-0028",
-   "explain_zh": "เพื่อ 講目的。",
+   "explain_zh": "เพื่อ 講目的（做運動為了健康）；สำหรับ 講對象、給誰用，เกี่ยวกับ 講關於。",
    "th": "ออกกำลังกายเพื่อสุขภาพค่ะ",
    "rom": "òok-gam-lang-gaai phûuea sùk-khà-phâap khâ",
    "zh": "做運動為了健康。",
@@ -11032,7 +11077,7 @@
    ],
    "answer_index": 1,
    "pattern_id": "t-0034",
-   "explain_zh": "ออกมา 係出嚟。",
+   "explain_zh": "ออกมา 講出來（把電話拿出來）；เข้าไป 講進去，ขึ้นไป 講上去，方向唔同。",
    "th": "เอาโทรศัพท์ออกมาค่ะ",
    "rom": "ao thoo-rá-sàp òok maa khâ",
    "zh": "把電話拿出來。",
@@ -11066,8 +11111,8 @@
    "stem_rom_m": "khǒong-khwǎn níi ___ khun",
    "options": [
     {
-     "th": "เพื่อ",
-     "rom": "phûuea"
+     "th": "จาก",
+     "rom": "jàak"
     },
     {
      "th": "เกี่ยวกับ",
@@ -11080,7 +11125,7 @@
    ],
    "answer_index": 2,
    "pattern_id": "t-0035",
-   "explain_zh": "สำหรับ 講俾邊個。",
+   "explain_zh": "สำหรับ 講對象、給誰（這份禮物是給你的）；เพื่อ 講目的，เกี่ยวกับ 講關於。",
    "th": "ของขวัญนี้สำหรับคุณค่ะ",
    "rom": "khǒong-khwǎn níi sǎm-ràp khun khâ",
    "zh": "這份禮物是給你的。",
@@ -11134,7 +11179,7 @@
    ],
    "answer_index": 0,
    "pattern_id": "t-0027",
-   "explain_zh": "ลอง＋動詞＋ดู 係試下。",
+   "explain_zh": "ลอง＋動詞＋ดู 講試一下（試一下吃）；ควร 講應該，อาจจะ 講可能。",
    "th": "ลองกินดูค่ะ",
    "rom": "loong gin duu khâ",
    "zh": "試一下吃。",
@@ -11176,13 +11221,13 @@
      "rom": "khuuan"
     },
     {
-     "th": "ทุก",
-     "rom": "thúk"
+     "th": "อาจจะ",
+     "rom": "àat-jà"
     }
    ],
    "answer_index": 1,
    "pattern_id": "t-0036",
-   "explain_zh": "ควร 係應該。",
+   "explain_zh": "ควร 講應該（你應該休息）；ลอง 講試一下，อาจจะ 講可能。",
    "th": "คุณควรพักผ่อนค่ะ",
    "rom": "khun khuuan phák-phòon khâ",
    "zh": "你應該休息。",
@@ -11230,7 +11275,7 @@
    ],
    "answer_index": 2,
    "pattern_id": "t-0023",
-   "explain_zh": "動詞＋ได้ 係可以、識。",
+   "explain_zh": "動詞＋ได้ 講可以、會（我會說泰語）；อยู่ 講正在或位置，มี 講有。",
    "th": "ฉันพูดภาษาไทยได้ค่ะ",
    "rom": "chǎn phûut phaa-sǎa-thai dâi khâ",
    "zh": "我會說泰語。",
