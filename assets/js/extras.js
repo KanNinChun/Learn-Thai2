@@ -1,5 +1,5 @@
 /* ================================================================
-   assets/js/extras.js — 詞彙測驗、俚語、歌曲、附錄章節卡、自我介紹／造句產生器。
+   assets/js/extras.js — 詞彙測驗、俚語、歌曲、泰國小知識、附錄章節卡、自我介紹／造句產生器。
      進度備份核心喺 backup.js、備份頁畫面喺 backup-page.js。
    載入次序固定（見 index.html 底部 script 標籤次序），全站共用
    全域變數，唔用 module／build 工具；調次序之前諗清楚邊個靠邊個。
@@ -348,4 +348,43 @@ function renderGeneratorSoft(extras) {
   var wasName = active && active.id === "genName";
   renderGenerator(extras);
   if (wasName) { var n = $("#genName"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+}
+
+/* 泰國小知識：國旗用 CSS 畫（五橫紋 1:1:2:1:1，官方旗色
+   #a51931/#f4f5f8/#2d2a4a，唔跟主題變，邊框跟主題分得開底）。
+   內容逐項核實先入 extras.json culture，唔肯定唔加。 */
+function thaiFlagHtml(mini) {
+  return '<span class="thai-flag' + (mini ? " thai-flag--mini" : "") +
+    '" role="img" aria-label="泰國國旗：紅白藍白紅五條橫紋"></span>';
+}
+function cultureCard(e) {
+  var flag = e.id === "flag"
+    ? '<div class="flag-row">' + thaiFlagHtml(false) +
+      '<ul class="flag-legend">' +
+      '<li><span class="flag-sw flag-sw--red"></span>紅＝民族同人民</li>' +
+      '<li><span class="flag-sw flag-sw--white"></span>白＝宗教（佛教）</li>' +
+      '<li><span class="flag-sw flag-sw--blue"></span>藍＝王室（正中）</li></ul></div>'
+    : "";
+  return '<article class="card flat culture-card" id="culture-' + esc(e.id) + '">' +
+    '<div class="small dim">' + esc(e.cat_zh) + '</div>' +
+    '<div class="zh" style="font-size:16px">' + esc(e.title_zh) + "</div>" + flag +
+    thHtml(e.th) + '<div class="romline rom">' + esc(e.rom) + "</div>" +
+    '<div class="small">' + esc(e.zh) + "</div>" +
+    '<p class="note"><b>' + esc(e.lead_zh) + "</b></p>" +
+    '<ul class="culture-points">' + e.points_zh.map(function (p) {
+      return "<li>" + esc(p) + "</li>";
+    }).join("") + "</ul>" +
+    '<p class="note">點做：' + esc(e.do_zh) + "</p>" +
+    '<p class="small dim">' + esc(e.source_zh) + "</p>" +
+    '<div class="spkrow">' + spkBtn(e.th, false) + spkBtn(e.th, true) + "</div></article>";
+}
+function renderCulture(extras, tail) {
+  var c = extras.culture;
+  setHtml(viewEl(), '<h2 class="page">' + esc(c.title_zh) + "</h2>" +
+    '<p class="note">' + esc(c.desc_zh) + "</p>" +
+    c.entries.map(cultureCard).join(""));
+  if (tail) {
+    var el = document.getElementById("culture-" + tail);
+    if (el) el.scrollIntoView();
+  }
 }

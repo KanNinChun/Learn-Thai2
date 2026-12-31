@@ -1004,3 +1004,19 @@ details.favgroup[open] > summary .gchev { transform: rotate(90deg); }
 .scen-backrow { margin-top: 12px; }
 .scenfav { color: var(--gold); font-size: var(--fs-sm); }
 #scenSearchForm { position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); z-index: var(--z-sticky); background: var(--bg); padding: 4px 0; }
+
+/* 泰國小知識：國旗官方旗色例外，唔跟主題 token 變 */
+.thai-flag { display: inline-block; width: min(180px, 55%); aspect-ratio: 3 / 2;
+  border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); flex: none;
+  background: linear-gradient(to bottom, #a51931 0 16.667%, #f4f5f8 16.667% 33.333%,
+    #2d2a4a 33.333% 66.667%, #f4f5f8 66.667% 83.333%, #a51931 83.333% 100%); }
+.thai-flag--mini { width: 54px; }
+.culture-wide { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.culture-wide-t { display: flex; flex-direction: column; }
+.flag-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.flag-legend { list-style: none; margin: 0; padding: 0; font-size: var(--fs-sm); line-height: 1.9; }
+.flag-sw { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--border);
+  border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+.flag-sw--red { background: #a51931; } .flag-sw--white { background: #f4f5f8; }
+.flag-sw--blue { background: #2d2a4a; }
+.culture-points { margin: 6px 0; padding-left: 20px; line-height: 1.7; }

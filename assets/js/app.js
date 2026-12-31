@@ -42,7 +42,7 @@ var DISPATCH = {
   renderGrammar: renderGrammar, renderReview: renderReview,
   renderQuiz: renderQuiz, renderPractice: renderPractice,
   renderFavorites: renderFavorites, renderBackup: renderBackup,
-  renderSlang: renderSlang, renderSongs: renderSongs,
+  renderSlang: renderSlang, renderSongs: renderSongs, renderCulture: renderCulture,
   renderGenerator: renderGenerator
 };
 function renderRoute() {

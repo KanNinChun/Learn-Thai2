@@ -43,7 +43,7 @@
 - **詞語**：三階段詞庫，59 組共 1602 詞，連例句。
 - **情景**：40 個場景問答，先揀分類（飲食、社交、交通等八類）或者搜尋，撳入情景練對方點問、你可以點答；最近睇過同收藏咗嘅情景有快捷入口。
 - **文法**：逐課路徑 7 課（換詞 drill、對比小卡）、基本句型、實用功能詞（24 個）、文法講解（33 節，含介詞、疑問詞、量詞、方向補語同錯例對照）、自我介紹／造句產生器。
-- **探索**：俚語、歌曲、發音同附錄。
+- **探索**：泰國小知識（國旗、禮儀、佛曆、宋干節）、俚語、歌曲、發音同附錄。
 - **搜尋**：只搜詞語（中文／泰文／拼音），結果自成一頁。
 - **收藏**：句子、詞語、拆解詞都可撳星收藏，按原本分類分組。
 - **朗讀**：裝置泰文語音，正常＋慢速，可切換男聲（ครับ）／女聲（ค่ะ）。
@@ -98,7 +98,7 @@
 | `assets/js/pages.js` | 句子、詞語、文法頁 |
 | `assets/js/scenarios.js` | 情景問答（分類、搜尋、最近睇過、詳情） |
 | `assets/js/practice-*.js` | 練習十份檔案，按項分工（列表／遊戲／造句／錯題本等） |
-| `assets/js/extras.js` | 測驗、俚語、歌曲、產生器 |
+| `assets/js/extras.js` | 測驗、俚語、歌曲、泰國小知識、產生器 |
 | `assets/js/backup-page.js` | 進度備份／還原頁 |
 | `assets/js/favourites.js` | 收藏頁同今日溫習 |
 | `assets/js/app.js` | 主路由、啟動、service worker 登記（最後載入） |
@@ -110,7 +110,7 @@
 | `assets/data/vocab.json` | 詞庫 1602 詞 |
 | `assets/data/scenarios.json` | 40 個情景問答 |
 | `assets/data/grammar.json` | 功能詞、基本句型、文法講解 |
-| `assets/data/extras.json` | 測驗、俚語、歌曲、附錄、產生器選項 |
+| `assets/data/extras.json` | 測驗、俚語、歌曲、泰國小知識、附錄、產生器選項 |
 | `assets/manifest.webmanifest`、`assets/icon.svg` | 安裝做 App 用 |
 | `tools/assign-ids.js` | 派編號＋重新產生登記表 |
 | `tools/validate-data.js` | 檢查資料完整性（入口，拆做下面四份） |

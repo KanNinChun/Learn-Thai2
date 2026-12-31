@@ -53,6 +53,7 @@ function buildMeta(data, vocab, scen, gram, extras) {
     grammarFunctionWordCount: ((gram.function_words && gram.function_words.groups) || [])
       .reduce((n, g) => n + g.items.length, 0),
     grammarExerciseCount: (gram.exercises || []).length,
+    cultureCount: ((extras.culture && extras.culture.entries) || []).length,
     slangCount: (extras.slang.entries || []).length,
     songCount: (extras.songs.songs || []).length,
     songVocabCount: (extras.songs.songs || [])

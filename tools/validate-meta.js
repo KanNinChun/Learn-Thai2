@@ -41,6 +41,7 @@ const expect = [
   ["stats.dialogue_lines", M.stats.dialogue_lines, dialogueLines],
   ["vocabStats.words", M.vocabStats.words, vocabCount],
   ["quizCount", M.quizCount, (E.quiz.questions || []).length],
+  ["cultureCount", M.cultureCount, ((E.culture && E.culture.entries) || []).length],
   ["slangCount", M.slangCount, (E.slang.entries || []).length],
   ["songVocabCount", M.songVocabCount, (E.songs.songs || []).reduce((n, s) => n + (s.vocab || []).length, 0)],
   ["grammarSectionCount", M.grammarSectionCount, G.sections.length],
