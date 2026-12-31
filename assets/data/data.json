@@ -76,10 +76,10 @@
           ],
           "note_zh": "早上見面用，係比較完整嘅講法；日常多數淨講 sà-wàt-dii 就夠。",
           "example": {
-            "th": "สวัสดีตอนเช้าค่ะ กินกาแฟยังคะ",
-            "rom": "sà-wàt-dii dtoon-cháao khâ gin gaa-faae yang khá",
-            "th_m": "สวัสดีตอนเช้าครับ กินกาแฟยังครับ",
-            "rom_m": "sà-wàt-dii dtoon-cháao khráp gin gaa-faae yang khráp",
+            "th": "สวัสดีตอนเช้าค่ะ กินกาแฟหรือยังคะ",
+            "rom": "sà-wàt-dii dtoon-cháao khâ gin gaa-faae rǔue yang khá",
+            "th_m": "สวัสดีตอนเช้าครับ กินกาแฟหรือยังครับ",
+            "rom_m": "sà-wàt-dii dtoon-cháao khráp gin gaa-faae rǔue yang khráp",
             "zh": "早上好，喝咖啡了嗎？",
             "words": [
               {
@@ -103,9 +103,9 @@
                 "zh": "咖啡"
               },
               {
-                "th": "ยัง",
-                "rom": "yang",
-                "zh": "還／還沒"
+                "th": "หรือยัง",
+                "rom": "rǔue yang",
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               }
             ]
           }
@@ -186,12 +186,12 @@
           "rom": "sà-baai-dii mǎi khá",
           "th_m": "สบายดีไหมครับ",
           "rom_m": "sà-baai-dii mǎi khráp",
-          "zh": "你好嗎？",
+          "zh": "你還好嗎？",
           "words": [
             {
               "th": "สบายดี",
               "rom": "sà-baai-dii",
-              "zh": "舒服、安好"
+              "zh": "安好、舒服"
             },
             {
               "th": "ไหม",
@@ -221,7 +221,7 @@
             "rom": "khun sà-baai-dii mǎi khá",
             "th_m": "คุณสบายดีไหมครับ",
             "rom_m": "khun sà-baai-dii mǎi khráp",
-            "zh": "你好嗎？",
+            "zh": "你還好嗎？",
             "words": [
               {
                 "th": "คุณ",
@@ -231,7 +231,7 @@
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好"
+                "zh": "安好、舒服"
               },
               {
                 "th": "ไหมคะ",
@@ -255,12 +255,12 @@
             {
               "th": "สบายดี",
               "rom": "sà-baai-dii",
-              "zh": "舒服/安好"
+              "zh": "安好、舒服"
             },
             {
               "th": "สบาย",
               "rom": "sà-baai",
-              "zh": "舒服／安好（sà-baai-dii＝我很好）"
+              "zh": "安好、舒服（sà-baai-dii＝我很好）"
             },
             {
               "th": "ดี",
@@ -279,7 +279,7 @@
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好"
+                "zh": "安好、舒服"
               },
               {
                 "th": "ขอบคุณ",
@@ -309,10 +309,10 @@
         },
         {
           "id": "p-0006",
-          "th": "กินข้าวยังคะ",
-          "rom": "gin khâao yang khá",
-          "th_m": "กินข้าวยังครับ",
-          "rom_m": "gin khâao yang khráp",
+          "th": "กินข้าวหรือยังคะ",
+          "rom": "gin khâao rǔue yang khá",
+          "th_m": "กินข้าวหรือยังครับ",
+          "rom_m": "gin khâao rǔue yang khráp",
           "zh": "吃飯了嗎？",
           "words": [
             {
@@ -326,17 +326,17 @@
               "zh": "飯／米"
             },
             {
-              "th": "ยัง",
-              "rom": "yang",
-              "zh": "還沒（…yang＝…了嗎）"
+              "th": "หรือยัง",
+              "rom": "rǔue yang",
+              "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
             }
           ],
-          "note_zh": "泰國人經典寒暄，唔係真係想知你吃了未，係表示關心。午飯晚飯時間最常聽到。",
+          "note_zh": "完整講法 gin khâao rǔue yang（吃飯了嗎）；口語成日省略หรือ，淨講 gin khâao yang。泰國人經典寒暄，唔係真係想知你吃了未，係表示關心。午飯晚飯時間最常聽到。",
           "example": {
-            "th": "กินข้าวยังคะ ไปกินด้วยกันไหม",
-            "rom": "gin khâao yang khá bpai gin dûai-gan mǎi",
-            "th_m": "กินข้าวยังครับ ไปกินด้วยกันไหม",
-            "rom_m": "gin khâao yang khráp bpai gin dûai-gan mǎi",
+            "th": "กินข้าวหรือยังคะ ไปกินด้วยกันไหม",
+            "rom": "gin khâao rǔue yang khá bpai gin dûai-gan mǎi",
+            "th_m": "กินข้าวหรือยังครับ ไปกินด้วยกันไหม",
+            "rom_m": "gin khâao rǔue yang khráp bpai gin dûai-gan mǎi",
             "zh": "吃飯了嗎？一起去吃好不好？",
             "words": [
               {
@@ -350,9 +350,9 @@
                 "zh": "飯／米"
               },
               {
-                "th": "ยัง",
-                "rom": "yang",
-                "zh": "還沒（…yang＝…了嗎）"
+                "th": "หรือยัง",
+                "rom": "rǔue yang",
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               },
               {
                 "th": "ไป",
@@ -998,7 +998,7 @@
           "id": "w-1502",
           "th": "สบายดี",
           "rom": "sà-baai-dii",
-          "zh": "舒服、安好",
+          "zh": "安好、舒服（問候：你還好嗎？）",
           "example_zh": "สบายดีค่ะ／ครับ = 我很好"
         },
         {
@@ -1104,7 +1104,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -1184,19 +1184,19 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好",
+                "zh": "安好、舒服",
                 "pos_zh": "形容詞",
                 "example": {
                   "th": "สบายดีไหมครับ",
                   "rom": "sà-baai-dii mǎi khráp",
-                  "zh": "你好嗎？"
+                  "zh": "你還好嗎？"
                 },
                 "note_zh": "打招呼常用；答sà-baai-dii khráp/khâ。"
               },
@@ -1223,19 +1223,19 @@
           {
             "id": "d-0003",
             "speaker": "A",
-            "th": "สบายดีค่ะ กินข้าวยังคะ",
-            "rom": "sà-baai-dii khâ gin khâao yang khá",
+            "th": "สบายดีค่ะ กินข้าวหรือยังคะ",
+            "rom": "sà-baai-dii khâ gin khâao rǔue yang khá",
             "zh": "我很好，吃飯了嗎？",
             "words": [
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好",
+                "zh": "安好、舒服",
                 "pos_zh": "形容詞",
                 "example": {
                   "th": "สบายดีไหมครับ",
                   "rom": "sà-baai-dii mǎi khráp",
-                  "zh": "你好嗎？"
+                  "zh": "你還好嗎？"
                 },
                 "note_zh": "打招呼常用；答sà-baai-dii khráp/khâ。"
               },
@@ -1245,8 +1245,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -1257,31 +1257,31 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
               },
               {
-                "th": "ยัง",
-                "rom": "yang",
-                "zh": "還沒（…yang＝…了嗎）",
+                "th": "หรือยัง",
+                "rom": "rǔue yang",
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）",
                 "pos_zh": "功能詞",
                 "example": {
-                  "th": "ยังไม่กินค่ะ",
-                  "rom": "yang mâi gin khâ",
-                  "zh": "還沒吃。"
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
+                  "zh": "吃飯了嗎？"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               }
             ]
           },
           {
             "id": "d-0004",
             "speaker": "B",
-            "th": "ยังเลยครับ หิวมากเลย คุณกินยังครับ",
-            "rom": "yang loei khráp hǐu mâak loei khun gin yang khráp",
+            "th": "ยังเลยครับ หิวมากเลย คุณกินหรือยังครับ",
+            "rom": "yang loei khráp hǐu mâak loei khun gin rǔue yang khráp",
             "zh": "還沒，很餓，你吃了嗎？",
             "words": [
               {
@@ -1294,7 +1294,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               },
               {
                 "th": "เลย",
@@ -1356,23 +1356,23 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
               },
               {
-                "th": "ยัง",
-                "rom": "yang",
-                "zh": "還沒（…yang＝…了嗎）",
+                "th": "หรือยัง",
+                "rom": "rǔue yang",
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）",
                 "pos_zh": "功能詞",
                 "example": {
-                  "th": "ยังไม่กินค่ะ",
-                  "rom": "yang mâi gin khâ",
-                  "zh": "還沒吃。"
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
+                  "zh": "吃飯了嗎？"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               }
             ]
           },
@@ -1389,8 +1389,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -2814,7 +2814,7 @@
           "th": "อายุ",
           "rom": "aa-yú",
           "zh": "年齡",
-          "example_zh": "อายุเท่าไหร่ = 多少歲？（熟人之間才問）"
+          "example_zh": "อายุเท่าไหร่ = 多少歲？（熟人先好問）"
         },
         {
           "id": "w-1527",
@@ -2828,7 +2828,7 @@
           "th": "ประเทศ",
           "rom": "bprà-thêet",
           "zh": "國家",
-          "example_zh": "ประเทศอะไร = 哪個國家？"
+          "example_zh": "ประเทศอะไร = 誰／哪個國家？"
         },
         {
           "id": "w-1529",
@@ -2856,7 +2856,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -2930,7 +2930,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -3369,14 +3369,14 @@
               {
                 "th": "ยัง",
                 "rom": "yang",
-                "zh": "還沒（…yang＝…了嗎）",
+                "zh": "還沒；句尾ยัง＝了嗎（完整或ยัง rǔue yang，口語省略或）",
                 "pos_zh": "功能詞",
                 "example": {
                   "th": "ยังไม่กินค่ะ",
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               }
             ]
           },
@@ -3562,7 +3562,7 @@
           "rom": "sà-wàt-dii khâ sà-baai-dii mǎi khá",
           "th_m": "สวัสดีครับ สบายดีไหมครับ",
           "rom_m": "sà-wàt-dii khráp sà-baai-dii mǎi khráp",
-          "zh": "你好，你好嗎？",
+          "zh": "你好，你還好嗎？",
           "words": [
             {
               "th": "สวัสดี",
@@ -3572,7 +3572,7 @@
             {
               "th": "สบายดี",
               "rom": "sà-baai-dii",
-              "zh": "身體舒服、狀態好"
+              "zh": "安好、舒服"
             },
             {
               "th": "ไหม",
@@ -3594,7 +3594,7 @@
             "rom": "sà-wàt-dii khâ wan-níi sà-baai-dii mǎi khá",
             "th_m": "สวัสดีครับ วันนี้สบายดีไหมครับ",
             "rom_m": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-            "zh": "你好，今天好嗎？",
+            "zh": "你好，今天還好嗎？",
             "words": [
               {
                 "th": "สวัสดี",
@@ -3609,7 +3609,7 @@
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好"
+                "zh": "安好、舒服"
               },
               {
                 "th": "ไหมคะ",
@@ -3633,7 +3633,7 @@
             {
               "th": "สบายดี",
               "rom": "sà-baai-dii",
-              "zh": "舒服/安好"
+              "zh": "安好、舒服"
             },
             {
               "th": "ขอบคุณ",
@@ -3921,7 +3921,7 @@
             {
               "th": "หรือยัง",
               "rom": "rǔue yang",
-              "zh": "了沒有"
+              "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
             },
             {
               "th": "กินข้าว",
@@ -4321,7 +4321,7 @@
           "rom": "noon dùek bpai nòi khâ ngûang jang",
           "th_m": "นอนดึกไปหน่อยครับ ง่วงจัง",
           "rom_m": "noon dùek bpai nòi khráp ngûang jang",
-          "zh": "睡得有點晚，很想睡。",
+          "zh": "睡得有一點點夜，很想睡。",
           "words": [
             {
               "th": "นอนดึก",
@@ -5587,7 +5587,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -5608,12 +5608,12 @@
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好",
+                "zh": "安好、舒服",
                 "pos_zh": "形容詞",
                 "example": {
                   "th": "สบายดีไหมครับ",
                   "rom": "sà-baai-dii mǎi khráp",
-                  "zh": "你好嗎？"
+                  "zh": "你還好嗎？"
                 },
                 "note_zh": "打招呼常用；答sà-baai-dii khráp/khâ。"
               },
@@ -5738,7 +5738,7 @@
             "speaker": "B",
             "th": "นอนดึกไปหน่อยครับ วันนี้เลยง่วงนิดหน่อย",
             "rom": "noon dùek bpai nòi khráp wan-níi loei ngûang nít-nòi",
-            "zh": "睡得有點晚，所以今天有點想睡。",
+            "zh": "睡得有一點點夜，所以今天有一點點想睡。",
             "words": [
               {
                 "rom": "noon",
@@ -5947,8 +5947,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -5959,8 +5959,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -5999,7 +5999,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               }
             ]
           },
@@ -6020,7 +6020,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               },
               {
                 "th": "เลย",
@@ -6076,8 +6076,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -7487,7 +7487,7 @@
                 "example": {
                   "th": "กินก่อนนะ",
                   "rom": "gin gòon ná",
-                  "zh": "先吃吧。"
+                  "zh": "吃先啦。"
                 },
                 "note_zh": "放動詞後表示「先做」。"
               },
@@ -8800,8 +8800,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -8812,8 +8812,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -11171,7 +11171,7 @@
               {
                 "th": "นิดเดียว",
                 "rom": "nít-diao",
-                "zh": "一點點（比 nít-nòi 更少）"
+                "zh": "一點點／一點點"
               }
             ]
           }
@@ -11555,7 +11555,7 @@
           "rom": "gin phèt dâi mǎi khá",
           "th_m": "กินเผ็ดได้ไหมครับ",
           "rom_m": "gin phèt dâi mǎi khráp",
-          "zh": "你能吃辣嗎？",
+          "zh": "你能吃嗎辣呀？",
           "words": [
             {
               "th": "กิน",
@@ -11579,7 +11579,7 @@
             "rom": "gin phèt dâi mǎi khá an-níi phèt mâak khâ",
             "th_m": "กินเผ็ดได้ไหมครับ อันนี้เผ็ดมากครับ",
             "rom_m": "gin phèt dâi mǎi khráp an-níi phèt mâak khráp",
-            "zh": "你能吃辣嗎？這個很辣。",
+            "zh": "你能吃嗎辣？這個很辣。",
             "words": [
               {
                 "th": "กิน",
@@ -15975,7 +15975,7 @@
               "zh_m": "啦（นะ＋男聲禮貌尾）"
             }
           ],
-          "zh": "等我先想一下吧"
+          "zh": "等我想一下先啦"
         },
         {
           "id": "p-0128",
@@ -17681,7 +17681,7 @@
             {
               "rom": "rǔue yang",
               "th": "หรือยัง",
-              "zh": "了沒有"
+              "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
             }
           ],
           "zh": "就到了嗎？"
@@ -18306,7 +18306,7 @@
             "rom": "khâam thà-nǒn dtrong thaang-máa-laai ná khá bplòot-phai gwàa fai-khǐiao láew khôi khâam ná khá",
             "th_m": "ข้ามถนนตรงทางม้าลายนะครับ ปลอดภัยกว่า ไฟเขียวแล้วค่อยข้ามนะครับ",
             "rom_m": "khâam thà-nǒn dtrong thaang-máa-laai ná khráp bplòot-phai gwàa fai-khǐiao láew khôi khâam ná khráp",
-            "zh": "在斑馬線過馬路吧，安全一點。綠燈了才可以過。",
+            "zh": "在斑馬線過馬路啦，安全些。綠燈先好過呀。",
             "words": [
               {
                 "th": "ข้ามถนน",
@@ -20377,7 +20377,7 @@
             "th_m": "กลับบ้านก่อนนะครับ เจอกันพรุ่งนี้ครับ",
             "rom_m": "glàp bâan gòon ná khráp, joe gan phrûng-níi khráp",
             "th": "กลับบ้านก่อนนะคะ เจอกันพรุ่งนี้ค่ะ",
-            "zh": "我先回家了，明天見。",
+            "zh": "我回家先啦，明天見。",
             "words": [
               {
                 "th": "กลับ",
@@ -20454,7 +20454,7 @@
               "zh_m": "啦（นะ＋男聲禮貌尾）"
             }
           ],
-          "zh": "我先回家了"
+          "zh": "我回家先啦"
         },
         {
           "id": "p-1035",
@@ -20708,7 +20708,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -20771,7 +20771,7 @@
             "rom": "mii nóong-sǎao nùeng khon khráp, oom lâ khráp",
             "speaker": "B",
             "th": "มีน้องสาวหนึ่งคนครับ ออมล่ะครับ",
-            "zh": "有一個妹妹。Aom 你呢？",
+            "zh": "有一個妹。Aom 你呢？",
             "words": [
               {
                 "rom": "mii",
@@ -20826,7 +20826,7 @@
             "rom": "chǎn mii phîi-chaai nùeng khon khâ, phîi-chaai yùu hôong-gong khâ",
             "speaker": "A",
             "th": "ฉันมีพี่ชายหนึ่งคนค่ะ พี่ชายอยู่ฮ่องกงค่ะ",
-            "zh": "我有一個哥哥，哥哥在香港。",
+            "zh": "我有一個哥，哥哥在香港。",
             "words": [
               {
                 "th": "ฉัน",
@@ -21246,7 +21246,7 @@
             "th_m": "คุณมีพี่น้องไหมครับ ผมมีน้องสาวครับ",
             "rom_m": "khun mii phîi-nóong mǎi khráp, phǒm mii nóong-sǎao khráp",
             "th": "คุณมีพี่น้องไหมคะ ฉันมีน้องสาวค่ะ",
-            "zh": "你有兄弟姊妹嗎？我有一個妹妹。（你問、對方答）",
+            "zh": "你有兄弟姊妹嗎？我有個妹。（你問、對方答）",
             "words": [
               {
                 "th": "คุณ",
@@ -21335,7 +21335,7 @@
             "th_m": "ผมมีน้องสาวหนึ่งคนครับ อยู่ฮ่องกงครับ",
             "rom_m": "phǒm mii nóong-sǎao nùeng khon khráp, yùu hôong-gong khráp",
             "th": "ฉันมีน้องสาวหนึ่งคนค่ะ อยู่ฮ่องกงค่ะ",
-            "zh": "我有一個妹妹，在香港。",
+            "zh": "我有一個妹，在香港。",
             "words": [
               {
                 "th": "ฉัน",
@@ -21414,7 +21414,7 @@
               "zh": "人（量詞：sǒong khon＝兩個人）"
             }
           ],
-          "zh": "我有一個妹妹"
+          "zh": "我有一個妹"
         },
         {
           "id": "p-0165",
@@ -21614,7 +21614,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）"
+                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）"
               }
             ]
           },
@@ -22755,8 +22755,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -23689,7 +23689,7 @@
               {
                 "th": "สบาย",
                 "rom": "sà-baai",
-                "zh": "舒服／安好（sà-baai-dii＝我很好）"
+                "zh": "安好、舒服（sà-baai-dii＝我很好）"
               },
               {
                 "th": "ดีค่ะ",
@@ -24371,8 +24371,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -24383,8 +24383,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -26291,7 +26291,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -26395,7 +26395,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）",
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）",
                 "example_zh": "我擔心你呀，要吃飯呀。"
               },
               {
@@ -27684,7 +27684,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
               },
               {
                 "th": "กัน",
@@ -30608,8 +30608,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -30671,8 +30671,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -33920,9 +33920,9 @@
         "lines": [
           {
             "id": "d-0147",
-            "rom": "gin khâao yang à",
+            "rom": "gin khâao rǔue yang à",
             "speaker": "A",
-            "th": "กินข้าวยังอะ",
+            "th": "กินข้าวหรือยังอะ",
             "zh": "吃飯了嗎？",
             "words": [
               {
@@ -33931,8 +33931,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -33943,23 +33943,23 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
               },
               {
-                "th": "ยัง",
-                "rom": "yang",
-                "zh": "還沒（…yang＝…了嗎）",
+                "th": "หรือยัง",
+                "rom": "rǔue yang",
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）",
                 "pos_zh": "功能詞",
                 "example": {
-                  "th": "ยังไม่กินค่ะ",
-                  "rom": "yang mâi gin khâ",
-                  "zh": "還沒吃。"
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
+                  "zh": "吃飯了嗎？"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               },
               {
                 "th": "อะ",
@@ -33992,7 +33992,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               },
               {
                 "th": "เลย",
@@ -34048,8 +34048,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -35245,7 +35245,7 @@
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好"
+                "zh": "安好、舒服"
               },
               {
                 "th": "คุณ",
@@ -36570,7 +36570,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
               },
               {
                 "th": "กัน",
@@ -37124,14 +37124,14 @@
           "example_zh": "อันนี้อะไร = 這個是什麼？",
           "rom": "à-rai",
           "th": "อะไร",
-          "zh": "什麼（口語可只說 rai）"
+          "zh": "什麼（口語可淨說 rai）"
         },
         {
           "id": "w-1801",
           "example_zh": "อยู่ไหน = 口語版，問位置。",
           "rom": "thîi-nǎi",
           "th": "ที่ไหน",
-          "zh": "哪裡（口語可只說 nǎi）"
+          "zh": "哪裡（口語可淨說 nǎi nǎi）"
         },
         {
           "id": "w-1802",
@@ -38592,7 +38592,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -40630,7 +40630,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -42679,7 +42679,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -43255,7 +43255,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -43311,7 +43311,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -44976,7 +44976,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -47932,7 +47932,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -47982,7 +47982,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -50319,7 +50319,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -50374,7 +50374,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -52500,7 +52500,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -56433,7 +56433,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -56507,7 +56507,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -58444,7 +58444,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -60287,7 +60287,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -61938,7 +61938,7 @@
             "rom": "khòop-khun khâ khâo-jai láew khâ bpai gòon ná khá",
             "th_m": "ขอบคุณครับ เข้าใจแล้วครับ ไปก่อนนะครับ",
             "rom_m": "khòop-khun khráp khâo-jai láew khráp bpai gòon ná khráp",
-            "zh": "謝謝，我明白了，我先走了。",
+            "zh": "謝謝，我明了，行先了。",
             "words": [
               {
                 "th": "ขอบคุณ",
@@ -63253,7 +63253,7 @@
           "note_zh": "tham-bun係做功德，包括捐款、供僧、放生等。講呢句職員會帶你去啱嘅位置。",
           "example": {
             "th": "ทำบุญถวายสังฆทานได้ไหมคะ",
-            "rom": "tham-bun thà-wǎai sǎng-khá-thaan dâi mǎi khá",
+            "rom": "tham-bun thà-wǎai sǎng-khá-thaan dâi mǎi khâ",
             "th_m": "ทำบุญถวายสังฆทานได้ไหมครับ",
             "rom_m": "tham-bun thà-wǎai sǎng-khá-thaan dâi mǎi khráp",
             "zh": "可以供僧嗎？",
@@ -64458,7 +64458,7 @@
             {
               "th": "ด้วย",
               "rom": "dûai",
-              "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）"
+              "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）"
             }
           ],
           "note_zh": "yin-dii dûai係恭喜，畢業、升職、生BB、買新屋都用得，係萬用恭喜句。",
@@ -64477,7 +64477,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）"
+                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）"
               },
               {
                 "th": "เก่ง",
@@ -64708,7 +64708,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）"
+                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）"
               },
               {
                 "th": "นะคะ",
@@ -65037,7 +65037,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）"
+                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）"
               },
               {
                 "th": "ขอ",
@@ -65794,8 +65794,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -66098,7 +66098,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               }
@@ -67264,7 +67264,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -67558,7 +67558,7 @@
             "speaker": "A",
             "th": "ขอโทษค่ะ รีบอยู่ค่ะ ไว้ก่อนค่ะ",
             "rom": "khǒo-thôot khâ rîip yùu khâ wái gòon khâ",
-            "zh": "不好意思，我趕時間，之後再說吧。",
+            "zh": "不好意思，我趕時間，之後先啦。",
             "words": [
               {
                 "th": "ขอโทษค่ะ",
@@ -67674,7 +67674,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               }
@@ -69225,8 +69225,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -69636,7 +69636,7 @@
             "rom": "rîit-phâa dûai dâi mǎi khá rîit sûuea-chóet sǒong dtua khâ",
             "th_m": "รีดผ้าด้วยได้ไหมครับ รีดเสื้อเชิ้ตสองตัวครับ",
             "rom_m": "rîit-phâa dûai dâi mǎi khráp rîit sûuea-chóet sǒong dtua khráp",
-            "zh": "可以也熨衣服嗎？熨兩件襯衫。",
+            "zh": "可以也熨衣服嗎？熨兩件搭配的衣服。",
             "words": [
               {
                 "th": "รีดผ้า",
@@ -69924,7 +69924,7 @@
               {
                 "th": "นิดเดียว",
                 "rom": "nít-diao",
-                "zh": "一點點（比 nít-nòi 更少）"
+                "zh": "一點點／一點點"
               }
             ]
           },
@@ -71071,7 +71071,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -71239,7 +71239,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）",
+                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）",
                 "pos_zh": "介系詞",
                 "example": {
                   "th": "ไปด้วยค่ะ",
@@ -71638,7 +71638,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               }
@@ -73317,7 +73317,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -73380,7 +73380,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -73820,8 +73820,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -73995,10 +73995,10 @@
             {
               "th": "หรือยัง",
               "rom": "rǔue yang",
-              "zh": "還沒"
+              "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
             }
           ],
-          "note_zh": "泰國人最日常嘅關心句，意思接近「你好嗎」，唔係真係要請食飯；熟人之間好常用。",
+          "note_zh": "泰國人最日常嘅關心句，意思接近「你還好嗎」，唔係真係要請食飯；熟人之間好常用。",
           "example": {
             "th": "กินข้าวหรือยังคะ วันนี้กินอะไรดี",
             "rom": "gin khâao rǔue yang khá wan-níi gin à-rai dii",
@@ -75104,7 +75104,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）"
+                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）"
               },
               {
                 "th": "นะคะ",
@@ -75366,7 +75366,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）"
+                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）"
               },
               {
                 "th": "นะคะ",
@@ -75759,8 +75759,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -75771,8 +75771,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -75799,7 +75799,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               }
             ]
           },
@@ -75820,7 +75820,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               },
               {
                 "th": "เลย",
@@ -75845,8 +75845,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -75883,8 +75883,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -75895,8 +75895,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -77231,7 +77231,7 @@
             {
               "th": "ด้วย",
               "rom": "dûai",
-              "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+              "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
             },
             {
               "th": "กัน",
@@ -77270,7 +77270,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
               },
               {
                 "th": "กัน",
@@ -77937,7 +77937,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語只說 gan）"
+                "zh": "都、也、用（「一起」完整說法是 dûai-gan，口語淨說 gan）"
               }
             ]
           },
@@ -78726,8 +78726,8 @@
           ],
           "note_zh": "朝早第一句關心用呢句好自然，唔使講教科書式嘅à-run-sà-wàt（早安）。làp sà-baai即係瞓得舒服、瞓得好；對方答làp sà-baai mâak即係瞓得好好，答noon mâi khôi làp即係唔係好瞓得著。熟人打字唔加khráp都得，禮貌啲就加。",
           "example": {
-            "th": "เมื่อคืนหลับสบายไหมคะ ตื่นยังคะ",
-            "rom": "mûuea-khuuen làp sà-baai mǎi khá, dtùuen yang khá",
+            "th": "เมื่อคืนหลับสบายไหมคะ ตื่นหรือยังคะ",
+            "rom": "mûuea-khuuen làp sà-baai mǎi khá, dtùuen rǔue yang khá",
             "zh": "昨晚睡得好不好？起床了嗎？",
             "words": [
               {
@@ -78756,21 +78756,21 @@
                 "zh": "睡醒、起床"
               },
               {
-                "th": "ยัง",
-                "rom": "yang",
-                "zh": "還沒（…yang＝…了嗎）"
+                "th": "หรือยัง",
+                "rom": "rǔue yang",
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               }
             ],
-            "th_m": "เมื่อคืนหลับสบายไหมครับ ตื่นยังครับ",
-            "rom_m": "mûuea-khuuen làp sà-baai mǎi khráp, dtùuen yang khráp"
+            "th_m": "เมื่อคืนหลับสบายไหมครับ ตื่นหรือยังครับ",
+            "rom_m": "mûuea-khuuen làp sà-baai mǎi khráp, dtùuen rǔue yang khráp"
           }
         },
         {
           "id": "p-1025",
-          "th": "วันนี้ดีขึ้นยังคะ",
-          "rom": "wan-níi dii khûen yang khá",
-          "th_m": "วันนี้ดีขึ้นยังครับ",
-          "rom_m": "wan-níi dii khûen yang khráp",
+          "th": "วันนี้ดีขึ้นหรือยังคะ",
+          "rom": "wan-níi dii khûen rǔue yang khá",
+          "th_m": "วันนี้ดีขึ้นหรือยังครับ",
+          "rom_m": "wan-níi dii khûen rǔue yang khráp",
           "zh": "今天好一點了嗎？",
           "words": [
             {
@@ -78789,15 +78789,15 @@
               "zh": "變得更（dii khûen＝好一點，不是真是起床）"
             },
             {
-              "th": "ยัง",
-              "rom": "yang",
-              "zh": "還沒（句尾問「…了嗎」：好一點了嗎）"
+              "th": "หรือยัง",
+              "rom": "rǔue yang",
+              "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
             }
           ],
-          "note_zh": "對方之前唔舒服，朝早關心就用呢句。yang放句尾即係問「…咗未」，打字比wan-níi dii khûen mǎi（今日好啲嗎）再口語、親切啲。對方答dii khûen láew即係好返啲啦，答yang mâi dii khûen loei即係仲未好返呀。早晨問候揀一句就夠，唔好幾句一齊send。",
+          "note_zh": "對方之前唔舒服，朝早關心就用呢句。完整講法 wan-níi dii khûen rǔue yang（今天好一點了嗎），หรือยัง放句尾問「…了嗎」；口語省略หรือ，淨講 yang。對方答 dii khûen láew 即係好返啲啦，答 yang mâi dii khûen loei 即係仲未好返呀。早晨問候揀一句就夠，唔好幾句一齊 send。",
           "example": {
-            "th": "วันนี้ดีขึ้นยังคะ เป็นห่วงนะคะ",
-            "rom": "wan-níi dii khûen yang khá, bpen-hùuang ná khá",
+            "th": "วันนี้ดีขึ้นหรือยังคะ เป็นห่วงนะคะ",
+            "rom": "wan-níi dii khûen rǔue yang khá, bpen-hùuang ná khá",
             "zh": "今天好一點了嗎？很擔心你呀。",
             "words": [
               {
@@ -78816,9 +78816,9 @@
                 "zh": "變得更（dii khûen＝好一點）"
               },
               {
-                "th": "ยัง",
-                "rom": "yang",
-                "zh": "還沒（好一點了嗎）"
+                "th": "หรือยัง",
+                "rom": "rǔue yang",
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               },
               {
                 "th": "เป็นห่วง",
@@ -78831,8 +78831,8 @@
                 "zh": "呀（親切柔和）"
               }
             ],
-            "th_m": "วันนี้ดีขึ้นยังครับ เป็นห่วงนะครับ",
-            "rom_m": "wan-níi dii khûen yang khráp, bpen-hùuang ná khráp"
+            "th_m": "วันนี้ดีขึ้นหรือยังครับ เป็นห่วงนะครับ",
+            "rom_m": "wan-níi dii khûen rǔue yang khráp, bpen-hùuang ná khráp"
           }
         },
         {
@@ -79922,7 +79922,7 @@
               {
                 "th": "กำลัง",
                 "rom": "gam-lang",
-                "zh": "正在／將會（gam-lang jà＝就來）"
+                "zh": "正在這裡／將會（gam-lang jà＝就來）"
               },
               {
                 "th": "จะ",
@@ -80350,7 +80350,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -80365,8 +80365,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -80377,8 +80377,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -80405,7 +80405,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               }
             ]
           },
@@ -80424,7 +80424,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -80434,8 +80434,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -80470,8 +80470,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -81496,7 +81496,7 @@
           "id": "p-0706",
           "th": "ที่บ้านเป็นยังไงบ้างคะ",
           "rom": "thîi bâan bpen yang-ngai bâang khá",
-          "zh": "家那邊點？",
+          "zh": "家裡怎麼樣？",
           "words": [
             {
               "th": "ที่บ้าน",
@@ -81515,7 +81515,7 @@
             "rom": "thîi bâan bpen yang-ngai bâang khá thúk-khon sà-baai-dii mǎi",
             "th_m": "ที่บ้านเป็นยังไงบ้างครับ ทุกคนสบายดีไหม",
             "rom_m": "thîi bâan bpen yang-ngai bâang khráp thúk-khon sà-baai-dii mǎi",
-            "zh": "家點？大家都好嗎？",
+            "zh": "家裡怎麼樣？大家都還好嗎？",
             "words": [
               {
                 "th": "ที่",
@@ -81550,7 +81550,7 @@
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好"
+                "zh": "安好、舒服"
               },
               {
                 "th": "ไหม",
@@ -83006,7 +83006,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               },
               {
                 "th": "มี",
@@ -83813,7 +83813,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
               },
               {
                 "th": "กัน",
@@ -83967,7 +83967,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
               },
               {
                 "th": "กัน",
@@ -84311,7 +84311,7 @@
           "id": "p-0729",
           "th": "ขอตัวกลับก่อนนะคะ",
           "rom": "khǒo dtua glàp gòon ná khá",
-          "zh": "不好意思，我要先走了。",
+          "zh": "不好意思，我要走先啦。",
           "words": [
             {
               "th": "ขอตัว",
@@ -84321,7 +84321,7 @@
             {
               "th": "กลับก่อน",
               "rom": "glàp gòon",
-              "zh": "先走"
+              "zh": "走先"
             },
             {
               "th": "นะ",
@@ -84343,12 +84343,12 @@
             "rom": "khǒo dtua glàp gòon ná khá phrûng-níi dtông dtùuen cháao",
             "th_m": "ขอตัวกลับก่อนนะครับ พรุ่งนี้ต้องตื่นเช้า",
             "rom_m": "khǒo dtua glàp gòon ná khráp phrûng-níi dtông dtùuen cháao",
-            "zh": "不好意思，我要先走了，明天要早起。",
+            "zh": "不好意思我要走先，明天要早起。",
             "words": [
               {
                 "th": "ขอ",
                 "rom": "khǒo",
-                "zh": "請／想（khǒo dtua＝告辭先走）"
+                "zh": "請／想（khǒo dtua＝告辭走先）"
               },
               {
                 "th": "ตัว",
@@ -84470,7 +84470,7 @@
           "id": "p-0731",
           "th": "ขอไลน์กลุ่มได้ไหมคะ",
           "rom": "khǒo lai glùm dâi mǎi khá",
-          "zh": "可以給我群組的 LINE 嗎？",
+          "zh": "可以加我入群組嗎？",
           "words": [
             {
               "th": "ขอ",
@@ -84499,7 +84499,7 @@
             "rom": "khǒo lai glùm dâi mǎi khá jà sòng rûup hâi khâ",
             "th_m": "ขอไลน์กลุ่มได้ไหมครับ จะส่งรูปให้ครับ",
             "rom_m": "khǒo lai glùm dâi mǎi khráp jà sòng rûup hâi khráp",
-            "zh": "可以給我群組的 LINE 嗎？我傳照片給大家。",
+            "zh": "可以加我入群組嗎？我傳照片給大家。",
             "words": [
               {
                 "th": "ขอ",
@@ -84931,7 +84931,7 @@
           "id": "w-2078",
           "th": "เพื่อนๆ",
           "rom": "phûuean-phûuean",
-          "zh": "朋友（phûuean 是朋友；加疊詞符號泛指一群朋友）",
+          "zh": "朋友（phûuean 是朋友；加ๆ泛指一群朋友）",
           "example_zh": "เพื่อนๆ น่ารัก（朋友很可愛）"
         },
         {
@@ -85077,7 +85077,7 @@
                 "example": {
                   "th": "สวัสดีครับ วันนี้สบายดีไหมครับ",
                   "rom": "sà-wàt-dii khráp wan-níi sà-baai-dii mǎi khráp",
-                  "zh": "你好，今天好嗎？"
+                  "zh": "你好，今天還好嗎？"
                 },
                 "note_zh": "打招呼同道別都用得，朝早到夜晚都啱；加khráp（男）／khâ（女）最禮貌。唔係只係「早安」。"
               },
@@ -85230,7 +85230,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）",
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）",
                 "example_zh": "我擔心你呀，要吃飯呀。"
               },
               {
@@ -85554,7 +85554,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）",
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）",
                 "example_zh": "我擔心你呀，要吃飯呀。"
               },
               {
@@ -85758,7 +85758,7 @@
               {
                 "th": "หรือยัง",
                 "rom": "rǔue yang",
-                "zh": "了沒有"
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               }
             ]
           }
@@ -86913,8 +86913,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -86925,8 +86925,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -86952,8 +86952,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -87298,7 +87298,7 @@
               {
                 "th": "หรือยัง",
                 "rom": "rǔue yang",
-                "zh": "還沒"
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               },
               {
                 "th": "ฝัน",
@@ -87369,7 +87369,7 @@
               {
                 "th": "หรือยัง",
                 "rom": "rǔue yang",
-                "zh": "還沒"
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               },
               {
                 "th": "วันนี้",
@@ -88026,7 +88026,7 @@
             {
               "th": "เธอ",
               "rom": "thoe",
-              "zh": "你（親密稱呼，情侶之間才用）"
+              "zh": "你（親密稱呼，情侶之間先用）"
             }
           ],
           "note_zh": "情侶瞓前或者朝早講嘅甜句，意思係一瞓醒就見到你，好幸福。thoe係親密稱呼，未確認關係唔好用。",
@@ -88162,7 +88162,7 @@
           "id": "w-2098",
           "th": "หรือยัง",
           "rom": "rǔue yang",
-          "zh": "還沒（睡了未）",
+          "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）",
           "note_zh": "瞓咗未？"
         },
         {
@@ -88241,7 +88241,7 @@
               {
                 "th": "หรือยัง",
                 "rom": "rǔue yang",
-                "zh": "還沒"
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               },
               {
                 "th": "ฝัน",
@@ -88292,7 +88292,7 @@
                   "rom": "yang mâi gin khâ",
                   "zh": "還沒吃。"
                 },
-                "note_zh": "yang mâi = 仲未；gin yang = 食咗未（問句）。"
+                "note_zh": "yang mâi = 仲未；gin rǔue yang = 吃了嗎（完整問法，口語省略หรือ講 gin yang）。"
               },
               {
                 "th": "เลย",
@@ -89798,7 +89798,7 @@
             {
               "th": "เธอ",
               "rom": "thoe",
-              "zh": "你（親密稱呼，情侶之間才用）"
+              "zh": "你（親密稱呼，情侶之間先用）"
             },
             {
               "th": "จัง",
@@ -91290,7 +91290,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
               },
               {
                 "th": "กัน",
@@ -91344,7 +91344,7 @@
             {
               "th": "เธอ",
               "rom": "thoe",
-              "zh": "你（親密稱呼，情侶之間才用）"
+              "zh": "你（親密稱呼，情侶之間先用）"
             },
             {
               "th": "ทั้งคืน",
@@ -92135,7 +92135,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）",
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）",
                 "example_zh": "我擔心你呀，要吃飯呀。"
               },
               {
@@ -93964,7 +93964,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
               },
               {
                 "th": "กัน",
@@ -94010,7 +94010,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）"
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）"
               },
               {
                 "th": "กัน",
@@ -94502,7 +94502,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）",
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）",
                 "example_zh": "我擔心你呀，要吃飯呀。"
               },
               {
@@ -94589,7 +94589,7 @@
           "example": {
             "th": "เป็นยังไงบ้างคะ ไม่ได้เจอกันนานเลย สบายดีไหมคะ",
             "rom": "bpen yang-ngai bâang khá mâi dâi joe gan naan loei sà-baai-dii mǎi khá",
-            "zh": "最近怎麼樣？好久不見，你好嗎？",
+            "zh": "最近怎麼樣？好久不見，你還好嗎？",
             "words": [
               {
                 "th": "เป็นยังไงบ้าง",
@@ -94629,7 +94629,7 @@
               {
                 "th": "สบายดี",
                 "rom": "sà-baai-dii",
-                "zh": "舒服/安好"
+                "zh": "安好、舒服"
               },
               {
                 "th": "ไหม",
@@ -95493,7 +95493,7 @@
           "example": {
             "th": "ฝนตกหนักมากค่ะ รอฝนหยุดก่อนดีกว่าค่ะ",
             "rom": "fǒn dtòk nàk mâak khâ roo fǒn yùt gòon dii gwàa khâ",
-            "zh": "雨下得很大，等雨停了比較好。",
+            "zh": "下雨下到很大，等雨停先好一點。",
             "words": [
               {
                 "th": "ฝน",
@@ -95759,8 +95759,8 @@
         },
         {
           "id": "p-0810",
-          "th": "ตื่นยังคะ",
-          "rom": "dtùuen yang khá",
+          "th": "ตื่นหรือยังคะ",
+          "rom": "dtùuen rǔue yang khá",
           "zh": "起床了嗎？",
           "words": [
             {
@@ -95769,15 +95769,15 @@
               "zh": "起床、睡醒"
             },
             {
-              "th": "ยัง",
-              "rom": "yang",
-              "zh": "還沒（…yang＝…了嗎）"
+              "th": "หรือยัง",
+              "rom": "rǔue yang",
+              "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
             }
           ],
-          "note_zh": "dtùuen yang係dtùuen rǔue yang嘅超短口語版，泰國人傳訊息打招呼好常用（兩個字搞掂）。只啱好熟嘅朋友用；對唔熟嘅人咁問會好似催人起身，要用 khráp（男）／khá（女，問句）／khâ（女，答句）同完整句。",
+          "note_zh": "完整講法 dtùuen rǔue yang（起床了嗎）；口語省略หรือ，淨講 dtùuen yang，泰國人傳訊息打招呼好常用。只啱好熟嘅朋友用；對唔熟嘅人咁問會好似催人起身，要用 khráp（男）／khá（女，問句）／khâ（女，答句）同完整句。",
           "example": {
-            "th": "ตื่นยังคะ ไปกินข้าวกันค่ะ",
-            "rom": "dtùuen yang khá bpai gin khâao gan khâ",
+            "th": "ตื่นหรือยังคะ ไปกินข้าวกันค่ะ",
+            "rom": "dtùuen rǔue yang khá bpai gin khâao gan khâ",
             "zh": "起床了嗎？去吃飯啦。",
             "words": [
               {
@@ -95786,9 +95786,9 @@
                 "zh": "起床、睡醒"
               },
               {
-                "th": "ยัง",
-                "rom": "yang",
-                "zh": "還沒（…yang＝…了嗎）"
+                "th": "หรือยัง",
+                "rom": "rǔue yang",
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               },
               {
                 "th": "ไป",
@@ -95811,22 +95811,22 @@
                 "zh": "一起、互相（完整說法 dûai-gan）"
               }
             ],
-            "th_m": "ตื่นยังครับ ไปกินข้าวกันครับ",
-            "rom_m": "dtùuen yang khráp bpai gin khâao gan khráp"
+            "th_m": "ตื่นหรือยังครับ ไปกินข้าวกันครับ",
+            "rom_m": "dtùuen rǔue yang khráp bpai gin khâao gan khráp"
           },
-          "th_m": "ตื่นยังครับ",
-          "rom_m": "dtùuen yang khráp"
+          "th_m": "ตื่นหรือยังครับ",
+          "rom_m": "dtùuen rǔue yang khráp"
         },
         {
           "id": "p-0811",
           "th": "นอนก่อนนะคะ ง่วงมาก",
           "rom": "noon gòon ná khá ngûang mâak",
-          "zh": "我先睡了，很想睡。",
+          "zh": "我睡先了，很想睡。",
           "words": [
             {
               "th": "นอนก่อน",
               "rom": "noon gòon",
-              "zh": "先睡（gòon＝先）"
+              "zh": "睡先（gòon＝先）"
             },
             {
               "th": "นะ",
@@ -95843,7 +95843,7 @@
           "example": {
             "th": "นอนก่อนนะคะ ง่วงมาก ฝันดีนะคะ",
             "rom": "noon gòon ná khá ngûang mâak fǎn dii ná khá",
-            "zh": "我先睡了，很想睡，晚安。",
+            "zh": "我睡先了，很想睡，晚安呀。",
             "words": [
               {
                 "th": "นอน",
@@ -95911,7 +95911,7 @@
             {
               "th": "หรือยัง",
               "rom": "rǔue yang",
-              "zh": "還沒"
+              "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
             }
           ],
           "note_zh": "「…sèt rǔue yang」即係「……完未」，問進度萬用句式（gin khâao sèt rǔue yang＝食完飯未）。問人做完嘢未多數係想約人下班後見面，問完可以接lôek-ngaan gìi moong（幾點下班）。",
@@ -95933,7 +95933,7 @@
               {
                 "th": "หรือยัง",
                 "rom": "rǔue yang",
-                "zh": "還沒"
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               },
               {
                 "th": "ไป",
@@ -97473,7 +97473,7 @@
           "id": "w-2150",
           "th": "ด้วย",
           "rom": "dûai",
-          "zh": "都也要（「一起」完整說法是 dûai-gan，口語只說 gan）",
+          "zh": "都也要（「一起」完整說法是 dûai-gan，口語淨說 gan）",
           "note_zh": "返到屋企都要話我知呀。"
         },
         {
@@ -97852,7 +97852,7 @@
             "id": "d-0448",
             "speaker": "A",
             "th": "ว่างค่ะ ไปกินข้าวกันไหมคะ",
-            "rom": "wâang khâ bpai gin khâao gan mǎi khá",
+            "rom": "wâang khâ bpai gin khâao gan mǎi khâ",
             "zh": "有空呀，一起去吃飯好不好？",
             "words": [
               {
@@ -97885,8 +97885,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -97897,8 +97897,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -98779,7 +98779,7 @@
             {
               "th": "หารกัน",
               "rom": "hǎan gan",
-              "zh": "分攤、平分（hǎan＝除、平分）"
+              "zh": "分攤、平分（หาร＝除、平分）"
             },
             {
               "th": "คนละ",
@@ -98811,7 +98811,7 @@
               {
                 "th": "หารกัน",
                 "rom": "hǎan gan",
-                "zh": "分攤、平分（hǎan＝除、平分）"
+                "zh": "分攤、平分（หาร＝除、平分）"
               },
               {
                 "th": "คนละ",
@@ -100151,7 +100151,7 @@
             {
               "th": "แสดงว่า",
               "rom": "sà-daaeng wâa",
-              "zh": "表示、說明（sà-daaeng＝顯示）"
+              "zh": "表示、說明（แสดง＝顯示）"
             },
             {
               "th": "อร่อย",
@@ -100183,7 +100183,7 @@
               {
                 "th": "แสดงว่า",
                 "rom": "sà-daaeng wâa",
-                "zh": "表示、說明（sà-daaeng＝顯示）"
+                "zh": "表示、說明（แสดง＝顯示）"
               },
               {
                 "th": "อร่อย",
@@ -100572,7 +100572,7 @@
             {
               "th": "น้ำจิ้ม",
               "rom": "náam-jîm",
-              "zh": "醬汁（jîm＝點、蘸）"
+              "zh": "醬汁（จิ้ม＝點、蘸）"
             },
             {
               "th": "หน่อย",
@@ -101065,7 +101065,7 @@
             {
               "th": "น้ำใส",
               "rom": "náam-sǎi",
-              "zh": "清湯（sǎi＝清）"
+              "zh": "清湯（ใส＝清）"
             },
             {
               "th": "ไม่ใส่ผักชี",
@@ -101094,7 +101094,7 @@
               {
                 "th": "น้ำใส",
                 "rom": "náam-sǎi",
-                "zh": "清湯（sǎi＝清）"
+                "zh": "清湯（ใส＝清）"
               },
               {
                 "th": "ไม่",
@@ -101430,7 +101430,7 @@
           "id": "w-2164",
           "th": "ด้วย",
           "rom": "dûai",
-          "zh": "也、都（「一起」完整說法是 dûai-gan，口語只說 gan）",
+          "zh": "也、都（「一起」完整說法是 dûai-gan，口語淨說 gan）",
           "note_zh": "幫我食埋嗰份啦。"
         },
         {
@@ -104671,7 +104671,7 @@
               {
                 "th": "หรือยัง",
                 "rom": "rǔue yang",
-                "zh": "還沒"
+                "zh": "了嗎（完整或ยัง；口語省略或，淨講ยัง）"
               },
               {
                 "th": "จะ",
@@ -108344,7 +108344,7 @@
           "id": "p-0930",
           "th": "พักสองวันค่ะ ดื่มน้ำเยอะๆ นะคะ",
           "rom": "phák sǒong wan khâ dùuem náam yóe-yóe ná khá",
-          "zh": "（醫生交代：）休息兩天，多喝一點水吧。",
+          "zh": "（醫生交代：）休息兩日，喝多一點水啦。",
           "words": [
             {
               "th": "พัก",
@@ -108721,8 +108721,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -108861,8 +108861,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -108925,7 +108925,7 @@
             "speaker": "B",
             "th": "พักสองวันครับ ดื่มน้ำเยอะๆ นะครับ",
             "rom": "phák sǒong wan khráp dùuem náam yóe-yóe ná khráp",
-            "zh": "休息兩天，多喝一點水。",
+            "zh": "休息兩日，喝多一點水。",
             "words": [
               {
                 "example_zh": "休息下說「ขอพักหน่อย」。",
@@ -114512,8 +114512,8 @@
                 "zh": "吃",
                 "pos_zh": "動詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "gin+食物；本地人打招呼成日問gin khâao yang，唔一定真係問食飯。"
@@ -114524,8 +114524,8 @@
                 "zh": "飯／米",
                 "pos_zh": "名詞",
                 "example": {
-                  "th": "กินข้าวยังคะ",
-                  "rom": "gin khâao yang khá",
+                  "th": "กินข้าวหรือยังคะ",
+                  "rom": "gin khâao rǔue yang khá",
                   "zh": "吃飯了嗎？"
                 },
                 "note_zh": "泰國人打招呼就係問 gin khâao yang，khâao 係飲食核心。"
@@ -114533,7 +114533,7 @@
               {
                 "th": "ด้วย",
                 "rom": "dûai",
-                "zh": "也（dûai-gan＝一起，口語可只說 gan）",
+                "zh": "也（dûai-gan＝一起，口語可淨說 gan）",
                 "example_zh": "我擔心你呀，要吃飯呀。"
               },
               {
@@ -115734,7 +115734,7 @@
           "id": "w-2255",
           "th": "ที่ไหน",
           "rom": "thîi-nǎi",
-          "zh": "哪裡（口語可只說 nǎi）",
+          "zh": "哪裡（口語可淨說 nǎi nǎi）",
           "note_zh": "行李喺邊度寄倉呀？"
         },
         {
