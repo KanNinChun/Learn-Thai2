@@ -30,7 +30,8 @@ const vm = require("vm");
 const zlib = require("zlib");
 const { execFileSync } = require("child_process");
 const { parseIndexScripts, parsePrecache, reconcileAssets, PERF_BUDGET,
-  checkPerfBudget, findLayoutAnimations, findDuplicateGlobals } = require("./audit-lib.js");
+  checkPerfBudget, findLayoutAnimations, findDuplicateGlobals,
+  findAsrGuardProblems } = require("./audit-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -373,6 +374,21 @@ function audit() {
     problems.push("卡外孤兒掣：phraseCard 之後駁 button 行，應該入卡內操作行");
   if (allJs.indexOf("mb-unknown-row") >= 0 || cssSrc.indexOf("mb-unknown-row") >= 0)
     problems.push("mb-unknown-row 殘留（唔識掣已入卡內，唔好加返卡外行）");
+  /* 發音檢查守衛：外部 URL 只准 practice-asr.js 嘅第三方主源
+     同 license 連結，模型唔入 repo／預載，結果唔寫進度 */
+  const assetFiles = [];
+  (function walkAssets(dir, rel) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+      const r = rel ? rel + "/" + e.name : e.name;
+      if (e.isDirectory()) walkAssets(path.join(dir, e.name), r);
+      else assetFiles.push("assets/" + r);
+    });
+  })(path.join(ROOT, "assets"), "");
+  findAsrGuardProblems({
+    jsFiles: jsFiles.map((f) => ({ file: f,
+      src: fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8") })),
+    indexHtml: indexHtml, swSrc: swSrc, assetFiles: assetFiles
+  }).forEach((p) => problems.push(p));
 
   /* 7. 檔案大細＋效能預算（量度唔估；超標出警告唔即刻 fail，
         俾人手決定係內容增長定係失控。INP/CLS 要真機量，
@@ -491,7 +507,8 @@ function audit() {
     precache.filter((p) => p.startsWith("assets/js/")).length + "/" + diskJs.length +
     "、資料檔 " + diskData.length + " 份預載齊、manifest icon 齊、" +
     "冇 analytics/push、tap highlight 熄、scrollbar 單色、" +
-    "確認取消掣標記 " + cancelCount + " 處、分類 bar scrollLeft 保存邏輯存在。");
+    "確認取消掣標記 " + cancelCount + " 處、分類 bar scrollLeft 保存邏輯存在、" +
+    "發音檢查外部 URL／模型唔入預載守衛通過。");
   lines.push("- Code quality：函數 " + fnNames.length + " 個、死函數 " + deadFns.length + " 個、全域重名 " + dupGlobals.length + " 個、散寫 toast 秒數 " + scatteredMs + " 處。");
   lines.push("- 檔案大細：" + sizes + "；效能預算（gzip 逐檔計）：首屏 " +
     Math.round(firstGzipKB) + "/" + PERF_BUDGET.firstScreenGzipKB + "KB、最大單 JS " +
@@ -512,7 +529,8 @@ function audit() {
   lines.push("");
   lines.push("## 未實測");
   lines.push("- 真機出聲、收藏/搜尋/分類 bar 手感、PWA 安裝更新、" +
-    "INP/CLS、screen reader、live manifest icon 載入、站內搜尋排序。");
+    "INP/CLS、screen reader、live manifest icon 載入、站內搜尋排序、" +
+    "發音檢查真機下載／識別。");
   console.log(lines.join("\n"));
   if (problems.length) process.exit(1);
 }

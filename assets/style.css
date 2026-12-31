@@ -795,6 +795,55 @@ p.lead.ex-lead { margin-bottom: 8px; font-size: 13.5px; }
   }
   .ex-panel { box-shadow: none; }
 }
+/* 跟讀發音檢查（practice-asr.js）：模型面板、載入進度、逐詞 chips。
+   chips 狀態唔淨靠顏色：✓／△／✕ 符號＋頂邊色一齊分。 */
+.asr-panel { padding: 10px 12px; margin-bottom: 8px; }
+.asr-progress {
+  height: 10px; border-radius: var(--radius-pill); overflow: hidden;
+  background: var(--accent-soft); border: 1px solid var(--chip-border); margin-top: 6px;
+}
+.asr-progress span {
+  display: block; width: 100%; height: 100%; background: var(--accent);
+  border-radius: var(--radius-pill); transform-origin: left center;
+  transition: transform var(--dur-state) linear;
+}
+.asr-meter {
+  height: 6px; border-radius: var(--radius-pill); overflow: hidden;
+  background: var(--surface-alt); border: 1px solid var(--border); margin-top: 6px;
+}
+.asr-meter span {
+  display: block; width: 100%; height: 100%; background: var(--danger);
+  transform: scaleX(0); transform-origin: left center;
+}
+.asr-result { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 8px; }
+.asr-band { font-size: var(--fs-lg); font-weight: 800; color: var(--accent); margin-top: 2px; }
+.asr-pct { font-size: var(--fs-sm); font-weight: 700; color: var(--dim); }
+.asr-chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: 8px; }
+.asr-chip {
+  display: inline-flex; align-items: stretch; gap: var(--space-sm);
+  max-width: 100%; padding: 6px 10px; text-align: left; line-height: 1.3;
+  background: var(--chip-bg); border: 1px solid var(--chip-border);
+  border-top: 3px solid var(--dim); border-radius: var(--radius); color: var(--text);
+  transition: transform var(--dur-press) ease, background var(--dur-state) ease;
+}
+.asr-chip:active { transform: scale(.97); }
+.asr-chip.ok { border-top-color: var(--accent); }
+.asr-chip.part { border-top-color: var(--gold); }
+.asr-chip.miss { border-top-color: var(--danger); }
+.asr-chip-sym { font-weight: 800; font-size: var(--fs-md); align-self: center; }
+.asr-chip.ok .asr-chip-sym { color: var(--accent); }
+.asr-chip.part .asr-chip-sym { color: var(--gold); }
+.asr-chip.miss .asr-chip-sym { color: var(--danger); }
+.asr-chip-main { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.asr-chip .wc-rom { color: var(--rom-c); font-weight: 700; font-size: 14px; }
+.asr-chip .wc-zh { font-size: var(--fs-sm); }
+.asr-chip .wc-th { font-size: var(--fs-sm); color: var(--thai-c); }
+.asr-chip.speaking { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.asr-chip.speaking .wc-rom, .asr-chip.speaking .wc-zh,
+.asr-chip.speaking .wc-th, .asr-chip.speaking .asr-chip-sym { color: var(--on-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .asr-progress span, .asr-chip { transition: none; }
+}
 .errbox {
   border: 1px solid var(--danger); color: var(--danger); border-radius: var(--radius);
   padding: 12px; font-size: 14px; background: var(--surface);
