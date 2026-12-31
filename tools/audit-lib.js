@@ -209,6 +209,42 @@ function findAsrGuardProblems(input) {
   return problems;
 }
 
+/* 未作答／未判斷唔准有選中色：自評判斷掣未撳之前兩粒要
+   同款中性，選項 right/wrong 色要等 result/answered 先加。
+   真狀態（已學／收藏／難度／分類 chip／seg／導航／朗讀中）
+   同主 CTA 綠色唔喺呢度管。入參 [{file,src}]，回傳問題陣列。 */
+function findPreAnswerSelectionProblems(jsFiles) {
+  const problems = [];
+  (jsFiles || []).forEach(({ file, src }) => {
+    const s = String(src);
+    if (/class="spk speak" data-shadow-judge/.test(s)) {
+      problems.push(file + " 跟讀判斷掣未判斷已有選中綠色（spk speak）");
+    }
+    if (/class="spk speak" data-asr-delete-cancel/.test(s)) {
+      problems.push(file + " 刪除確認取消掣唔准綠色（跟全站取消中性）");
+    }
+    if (/class="optbtn[^"]*\b(right|wrong)\b/.test(s)) {
+      problems.push(file + " 選項掣未作答已有 right/wrong 色");
+    }
+    Array.from(s.matchAll(/cls \+= " (right|wrong)"/g)).forEach((m) => {
+      const before = s.slice(Math.max(0, m.index - 220), m.index);
+      if (!/if \((st\.result|cur\.result|answered)\)/.test(before)) {
+        problems.push(file + " 選項 " + m[1] + " 色冇 result/answered 把關");
+      }
+    });
+  });
+  const shadow = (jsFiles || []).filter((f) => f.file === "practice-shadow.js")[0];
+  if (shadow && !/data-shadow-judge="[\s\S]{0,80}aria-pressed=/.test(shadow.src)) {
+    problems.push("practice-shadow.js 判斷掣冇 aria-pressed 同步選中狀態");
+  }
+  const extras = (jsFiles || []).filter((f) => f.file === "extras.js")[0];
+  if (extras && extras.src.indexOf("（唔用）") >= 0 &&
+      !/cur === -1 \? " picked"/.test(extras.src)) {
+    problems.push("extras.js 造句（唔用）預設選項冇 highlight");
+  }
+  return problems;
+}
+
 module.exports = { parseIndexScripts, parsePrecache, reconcileAssets,
   PERF_BUDGET, checkPerfBudget, findLayoutAnimations, findDuplicateGlobals,
-  findAsrGuardProblems };
+  findAsrGuardProblems, findPreAnswerSelectionProblems };

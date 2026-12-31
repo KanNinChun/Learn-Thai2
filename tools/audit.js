@@ -31,7 +31,7 @@ const zlib = require("zlib");
 const { execFileSync } = require("child_process");
 const { parseIndexScripts, parsePrecache, reconcileAssets, PERF_BUDGET,
   checkPerfBudget, findLayoutAnimations, findDuplicateGlobals,
-  findAsrGuardProblems } = require("./audit-lib.js");
+  findAsrGuardProblems, findPreAnswerSelectionProblems } = require("./audit-lib.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "assets", "data");
@@ -384,11 +384,15 @@ function audit() {
       else assetFiles.push("assets/" + r);
     });
   })(path.join(ROOT, "assets"), "");
+  const jsFileSrcs = jsFiles.map((f) => ({ file: f,
+    src: fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8") }));
   findAsrGuardProblems({
-    jsFiles: jsFiles.map((f) => ({ file: f,
-      src: fs.readFileSync(path.join(ROOT, "assets/js", f), "utf8") })),
+    jsFiles: jsFileSrcs,
     indexHtml: indexHtml, swSrc: swSrc, assetFiles: assetFiles
   }).forEach((p) => problems.push(p));
+  /* 未作答／未判斷唔准有選中色（跟讀判斷掣、選項 right/wrong） */
+  findPreAnswerSelectionProblems(jsFileSrcs)
+    .forEach((p) => problems.push(p));
 
   /* 7. 檔案大細＋效能預算（量度唔估；超標出警告唔即刻 fail，
         俾人手決定係內容增長定係失控。INP/CLS 要真機量，
@@ -452,6 +456,7 @@ function audit() {
   const darkVars = Object.assign({}, lightVars, cssVars(darkBlock));
   const contrastPairs = [["--text", "--bg"], ["--dim", "--bg"],
     ["--accent", "--bg"], ["--gold", "--gold-soft"], ["--on-accent", "--accent"],
+    ["--on-accent", "--danger"],
     ["--hero-gold", "--hero-bg"], ["--hero-text", "--hero-bg"],
     ["--hero-dim", "--hero-bg"]];
   let contrastChecked = 0;

@@ -311,6 +311,10 @@ p.lead { margin: 0 0 10px; color: var(--dim); font-size: 14px; }
 .spk.star-only { padding: 0 10px; min-width: 42px; justify-content: center; font-size: 16px; flex: none; }
 details > summary .spk { flex: none; }
 .spk.plain { background: transparent; }
+/* 跟讀自己判斷揀咗「未識」先著紅（未判斷兩粒都係 plain 中性，
+   揀咗「識讀」用 .spk.on 綠）；字色 on-accent 對 danger 雙模式
+   對比由 tools/audit.js 驗 >= 4.5:1。 */
+.spk.judge-wrong { background: var(--danger); border-color: var(--danger); color: var(--on-accent); }
 .toggle {
   height: 32px; padding: 0 10px; border-radius: var(--radius-pill); font-size: var(--fs-sm);
   border: 0; background: transparent; color: var(--accent); font-weight: 600;
