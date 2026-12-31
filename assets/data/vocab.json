@@ -15025,6 +15025,38 @@
           "note_zh": "形容詞+gooen-bpai=太…；口語成日縮做…bpai，phaaeng bpai=太貴。"
         },
         {
+          "id": "w-2389",
+          "th": "ไม่ค่อย",
+          "rom": "mâi khôi",
+          "zh": "不太（程度）",
+          "pos_zh": "副詞",
+          "example": {
+            "th": "วันนี้ไม่ค่อยร้อนค่ะ",
+            "rom": "wan-níi mâi khôi róon khâ",
+            "th_m": "วันนี้ไม่ค่อยร้อนครับ",
+            "rom_m": "wan-níi mâi khôi róon khráp",
+            "zh": "今天不太熱。",
+            "words": [
+              {
+                "th": "วันนี้",
+                "rom": "wan-níi",
+                "zh": "今天"
+              },
+              {
+                "th": "ไม่ค่อย",
+                "rom": "mâi khôi",
+                "zh": "不太"
+              },
+              {
+                "th": "ร้อน",
+                "rom": "róon",
+                "zh": "熱"
+              }
+            ]
+          },
+          "note_zh": "mâi khôi 放形容詞或動詞前面表示不太；mâi khôi chôop 是不太喜歡，mâi khôi sà-baai 是不太舒服。"
+        },
+        {
           "id": "w-0303",
           "th": "พอดี",
           "rom": "phoo-dii",
@@ -85710,9 +85742,9 @@
   ],
   "stats": {
     "groups": 59,
-    "words": 1601,
+    "words": 1602,
     "stage1": 235,
-    "stage2": 139,
+    "stage2": 140,
     "stage3_nouns": 1227
   }
 }
