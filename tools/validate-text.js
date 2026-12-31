@@ -385,13 +385,24 @@ const ROM_EXCEPTIONS = {
       if (isStr(x.th) && x.th.includes("สบายดีไหม") && /(你好嗎|今天好嗎|大家都好嗎)/.test(v)) {
         bad(where + "." + k + "：สบายดีไหม 譯「還好嗎」，唔好譯「好嗎」：" + x.th + " = " + v.slice(0, 60));
       }
+      /* อย่า 係叫對方停手；點餐「不放糖」常用 ไม่ใส่น้ำตาล。
+         題目淨寫「請不要放糖」判 อย่า 啱、ไม่ 錯係歧義，
+         要寫明叫停語境先可以判 อย่า。 */
+      if (k === "prompt_zh" && /^(請)?不要(放|加)(糖|辣椒)[。！]?$/.test(v) && JSON.stringify(x).includes("อย่าใส่")) {
+        bad(where + ".prompt_zh：題目「" + v + "」有歧義，點餐講 ไม่ใส่＋食材 都啱；判 อย่า 要寫明叫對方停手語境");
+      }
       if (k === "zh" && v.includes("整天") && isStr(x.th) && /(บ่อย|เสมอ)/.test(x.th) && !/ทั้งวัน/.test(x.th)) {
         bad(where + "：บ่อย／เสมอ係「經常」，唔好譯「整天」（整天係ทั้งวัน）：" + x.th + " = " + v.slice(0, 60));
       }
     }
-    for (const k of ["note_zh", "explain_zh", "question_zh"]) {
+    for (const k of ["note_zh", "explain_zh", "question_zh", "why_zh", "usage_zh", "rule_zh", "vs_chinese_zh", "pattern_zh"]) {
       if (isStr(x[k]) && /สบายดีไหม|sà-baai-dii mǎi/.test(JSON.stringify(x)) && /(你好嗎|今天好嗎|大家都好嗎)/.test(x[k])) {
         bad(where + "." + k + "：สบายดีไหม 講「還好嗎」，唔好講「好嗎」：" + x[k].slice(0, 60));
+      }
+      /* 講 อย่า 叫人唔好做，要同時分清點餐 ไม่ใส่＋食材
+         係提出要求，唔好令學習者以為 ไม่ใส่ 係錯。 */
+      if (isStr(x[k]) && /(叫人不要|叫人唔好做|叫對方停手|叫對方不要做|叫人停手|叫停)/.test(x[k]) && x[k].includes("อย่า") && /(ใส่|食材|放糖|放辣椒)/.test(x[k]) && !x[k].includes("ไม่ใส่")) {
+        bad(where + "." + k + "：講 อย่า 叫停要補點餐 ไม่ใส่＋食材分清語境：" + x[k].slice(0, 60));
       }
     }
     if (isStr(x.th) && isStr(x.zh) && Array.isArray(x.words) && x.words.length >= 3) {
