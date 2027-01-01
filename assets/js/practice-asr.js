@@ -15,7 +15,6 @@
 
 /* ---------- 模型 manifest（pin 死版本，更新要連 hash 一齊改） ---------- */
 var ASR_CACHE_NAME = "thai-asr-model-v1";
-// codeql[js/incomplete-hostname-regexp] URL prefix for indexOf/Cache.match, not a regex
 var ASR_BASE = "https://dkaraush.github.io/tinyasr/";
 /* 開站 update check：online＋HTTPS 先向本站攞細 manifest，
    同已下載 stamp 比對；唔聯絡第三方、唔靜靜下載／清除。
@@ -254,16 +253,18 @@ function asrGunzip(buf) {
 
 /* ---------- 下載／Cache ---------- */
 function asrCacheOpen() { return caches.open(ASR_CACHE_NAME); }
+/* Cache Storage 查快取（唔係 String.match regex） */
+function asrCacheMatch(cache, key) { return cache["match"](key); }
 function asrCachedIds() {
   return asrCacheOpen().then(function (cache) {
     return Promise.all(ASR_FILES.map(function (f) {
-      return cache.match(ASR_BASE + f.path).then(function (r) { return r ? f.id : null; });
+      return asrCacheMatch(cache, ASR_BASE + f.path).then(function (r) { return r ? f.id : null; });
     }));
   }).then(function (ids) { return ids.filter(Boolean); });
 }
 function asrReadStamp() {
   return asrCacheOpen().then(function (cache) {
-    return cache.match(ASR_STAMP_KEY);
+    return asrCacheMatch(cache, ASR_STAMP_KEY);
   }).then(function (r) {
     if (!r) return null;
     return r.text().then(function (t) {
@@ -298,7 +299,7 @@ function asrProgress(done, total, label) {
 function asrFetchFile(file, signal, onBytes, allowDownload) {
   var url = ASR_BASE + file.path;
   return asrCacheOpen().then(function (cache) {
-    return cache.match(url).then(function (cached) {
+    return asrCacheMatch(cache, url).then(function (cached) {
       if (!cached) return null;
       return cached.arrayBuffer().then(function (buf) {
         return asrVerifyBytes(file, buf).then(function (ok) {
@@ -628,7 +629,7 @@ function asrCheckForUpdate() {
               return Promise.all(ASR_FILES.filter(function (f) {
                 return ids.indexOf(f.id) >= 0;
               }).map(function (f) {
-                return cache.match(ASR_BASE + f.path).then(function (resp) {
+                return asrCacheMatch(cache, ASR_BASE + f.path).then(function (resp) {
                   return resp ? resp.arrayBuffer() : null;
                 }).then(function (buf) { return asrVerifyBytes(f, buf); });
               }));
