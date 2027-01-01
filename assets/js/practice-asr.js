@@ -655,11 +655,25 @@ function asrShowUpdatePrompt() {
   bar.id = "asrUpdate";
   bar.setAttribute("role", "region");
   bar.setAttribute("aria-labelledby", "asrUpdateTitle");
-  bar.innerHTML = '<span class="grow"><b id="asrUpdateTitle">發音檢查模型有更新</b><br>' +
-    '清除舊版後要重新下載約 ' + asrFormatMB(asrDownloadBytes()) +
-    '，唔更新 A/B 跟讀照得。</span>' +
-    '<button type="button" class="btn ghost" id="asrUpdateLater">稍後</button>' +
-    '<button type="button" class="btn" id="asrUpdateView">查看更新</button>';
+  var grow = document.createElement("span");
+  grow.className = "grow";
+  var title = document.createElement("b");
+  title.id = "asrUpdateTitle";
+  title.textContent = "發音檢查模型有更新";
+  grow.appendChild(title);
+  grow.appendChild(document.createElement("br"));
+  grow.appendChild(document.createTextNode(
+    "清除舊版後要重新下載約 " + asrFormatMB(asrDownloadBytes()) +
+    "，唔更新 A/B 跟讀照得。"));
+  bar.appendChild(grow);
+  var later = document.createElement("button");
+  later.type = "button"; later.className = "btn ghost";
+  later.id = "asrUpdateLater"; later.textContent = "稍後";
+  bar.appendChild(later);
+  var view = document.createElement("button");
+  view.type = "button"; view.className = "btn";
+  view.id = "asrUpdateView"; view.textContent = "查看更新";
+  bar.appendChild(view);
   document.body.appendChild(bar);
   requestAnimationFrame(function () { bar.classList.add("show"); });
   var close = function () {
