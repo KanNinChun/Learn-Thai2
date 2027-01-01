@@ -15,6 +15,8 @@
 
 /* ---------- 模型 manifest（pin 死版本，更新要連 hash 一齊改） ---------- */
 var ASR_CACHE_NAME = "thai-asr-model-v1";
+/* codeql[js/incomplete-hostname-regexp]: 呢串係下載 URL 前綴，
+   用 indexOf／Cache.match 查快取，唔係 regex，點號唔使 escape */
 var ASR_BASE = "https://dkaraush.github.io/tinyasr/";
 /* 開站 update check：online＋HTTPS 先向本站攞細 manifest，
    同已下載 stamp 比對；唔聯絡第三方、唔靜靜下載／清除。
