@@ -187,6 +187,23 @@ function migrateProgress(data, bank) {
     bank.groups.forEach(function (g) {
       g.words.forEach(function (w) { regHash(hashWordKey(w), wordKey(w)); });
     });
+    /* 舊 gloss 寫法（「一 1」、「久、久」）嘅 v2 hash key：
+       中文改咗寫法之後 hash 對唔返現行資料，靠 store.js
+       LEGACY_GLOSS_ALIASES 將舊 hash 對返新寫法嗰條條目，
+       還原舊備份嗰陣學咗／收藏唔會唔見。 */
+    var wordItemsAll = [];
+    data.categories.forEach(function (c) {
+      (c.vocab || []).forEach(function (w) { wordItemsAll.push(w); });
+    });
+    bank.groups.forEach(function (g) {
+      g.words.forEach(function (w) { wordItemsAll.push(w); });
+    });
+    LEGACY_GLOSS_ALIASES.forEach(function (row) {
+      var oldHash = "wd:" + contentHash(row[0] + "\u0001" + row[1]);
+      wordItemsAll.forEach(function (w) {
+        if (w.th === row[0] && w.zh === row[2]) regHash(oldHash, wordKey(w));
+      });
+    });
     var changed = false;
     ["lp", "lw", "fp", "fw"].forEach(function (kind) {
       var map = d[kind];

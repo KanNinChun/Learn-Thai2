@@ -55,13 +55,15 @@ const CHECK_ONLY = process.argv.includes("--check");
 function readJSON(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
-/* 寫返嗰陣跟返檔案原本嘅排版：data/vocab/scenarios 係緊湊一行，
-   grammar/extras 係 1 格縮排排版。唔好將排版好嘅檔案壓成一行，
-   唔係之後睇 diff 會成份檔案都變晒。 */
+/* 寫返嗰陣跟返檔案原本嘅排版：data/vocab/extras 係 2 格縮排，
+   scenarios/grammar/meta 係 1 格縮排，registry/bd-alias 係
+   緊湊一行。縮排跟返第二行原本幾多格，唔好改排版搞到成份
+   檔案 diff 都變晒，睇唔出真係改咗咩內容。 */
 function writeJSON(p, obj) {
   const raw = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
-  const pretty = raw.startsWith("{\n");
-  fs.writeFileSync(p, pretty ? JSON.stringify(obj, null, 1) + "\n" : JSON.stringify(obj), "utf8");
+  const m = raw.match(/^\{\n( +)"/);
+  const indent = m ? m[1].length : 0;
+  fs.writeFileSync(p, indent ? JSON.stringify(obj, null, indent) + "\n" : JSON.stringify(obj), "utf8");
 }
 function fmt(prefix, n) {
   return prefix + "-" + String(n).padStart(4, "0");
