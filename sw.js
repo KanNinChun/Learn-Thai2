@@ -28,7 +28,7 @@
    ================================================================ */
 "use strict";
 
-var SW_VERSION = "2027-01-01-1"; /* 2027-01-01 跟讀發音檢查加 practice-asr.js，預載清單加新檔；模型 Cache 係獨立嘅，更新唔清 */
+var SW_VERSION = "2027-01-02-1"; /* 2027-01-02 發音檢查 update check：asr-manifest network-only，唔入預載／快取；模型 Cache 獨立，更新唔清 */
 var CACHE_NAME = "thai-learning-" + SW_VERSION;
 
 /* 預載清單：app 本體＋全部內容資料，離線搜尋同各專區都要用。
@@ -160,6 +160,10 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return; /* 外部請求唔掂 */
+  if (url.pathname.endsWith("/assets/asr-manifest.json")) {
+    event.respondWith(fetch(request)); /* network-only：離線唔餵舊副本扮 check 成功 */
+    return;
+  }
   if (request.mode === "navigate" || isDataOrPage(url)) {
     event.respondWith(networkFirst(request));
   } else {

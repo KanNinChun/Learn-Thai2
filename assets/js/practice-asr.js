@@ -16,6 +16,15 @@
 /* ---------- 模型 manifest（pin 死版本，更新要連 hash 一齊改） ---------- */
 var ASR_CACHE_NAME = "thai-asr-model-v1";
 var ASR_BASE = "https://dkaraush.github.io/tinyasr/";
+/* 開站 update check：online＋HTTPS 先向本站攞細 manifest，
+   同已下載 stamp 比對；唔聯絡第三方、唔靜靜下載／清除。
+   改模型版本要連 assets/asr-manifest.json 一齊改，audit 鎖死。 */
+var ASR_MANIFEST_VERSION = "2027-01-01";
+var ASR_MANIFEST_URL = "assets/asr-manifest.json";
+var ASR_STAMP_KEY = ASR_BASE + "__manifest_stamp__";
+var ASR_CHECK_TIMEOUT_MS = 5000;
+var ASR_MANIFEST_MAX_BYTES = 8192;
+var ASR_PROMPT_REMOVE_MS = 350;
 /* bytes／sha256 係實際收到嘅檔案（.gz 未解壓）；wasm 兩版都 pin，
    relaxed 唔支援先用普通版，fallback 都要驗證。 */
 var ASR_FILES = [
@@ -44,6 +53,7 @@ var asrState = {
   phase: "unknown", /* unknown／unsupported／idle／cached／downloading／loading／ready／error */
   reason: "", error: "", confirmDelete: false, checked: false,
   cachedCount: 0, cacheFailed: false,
+  updateAvailable: false, updateChecked: false, confirmUpdateClear: false,
   progress: { done: 0, total: 0, label: "" },
   worker: null, workerUrl: "", aborter: null, loadWait: null
 };
@@ -58,6 +68,32 @@ function asrDownloadBytes() {
   return asrFile("wasmRelaxed").bytes + asrFile("vad").bytes + asrFile("model").bytes;
 }
 function asrFormatMB(bytes) { return (bytes / 1000000).toFixed(1) + " MB"; }
+function asrManifestId(files) {
+  return (files || []).map(function (f) {
+    return f.id + ":" + f.bytes + ":" + f.sha256;
+  }).join("|");
+}
+/* 本站 manifest 驗證：只准版本＋4 個已知檔，唔准帶 host／URL；
+   同 JS pin 逐項相等先算數，唔一致當 check 失敗靜靜算。 */
+function asrValidateManifest(m) {
+  if (!m || typeof m !== "object" || m.version !== ASR_MANIFEST_VERSION) return false;
+  if (!Array.isArray(m.files) || m.files.length !== ASR_FILES.length) return false;
+  for (var i = 0; i < ASR_FILES.length; i++) {
+    var f = m.files[i], pin = ASR_FILES[i];
+    if (!f || f.id !== pin.id || f.path !== pin.path ||
+        f.bytes !== pin.bytes || f.sha256 !== pin.sha256) return false;
+  }
+  return true;
+}
+/* 開站 check 決策（純函數）：離線／明文／未完整下載一律唔 check */
+function asrUpdateDecision(env) {
+  if (!env || env.protocol !== "https:") return "skip-insecure";
+  if (!env.online) return "skip-offline";
+  if (!env.hasFullCache) return "skip-no-model";
+  if (!env.manifestValid) return "skip-manifest";
+  if (!env.stampId) return "verify-legacy";
+  return env.stampId === env.manifestId ? "current" : "update";
+}
 
 /* ---------- 能力檢查（純函數，env 係布林旗） ---------- */
 function asrCapability(env) {
@@ -224,6 +260,30 @@ function asrCachedIds() {
     }));
   }).then(function (ids) { return ids.filter(Boolean); });
 }
+function asrReadStamp() {
+  return asrCacheOpen().then(function (cache) {
+    return cache.match(ASR_STAMP_KEY);
+  }).then(function (r) {
+    if (!r) return null;
+    return r.text().then(function (t) {
+      try {
+        var o = JSON.parse(t);
+        return o && typeof o.manifestId === "string" ? o.manifestId : null;
+      } catch (e) { return null; }
+    });
+  }).catch(function () { return null; });
+}
+function asrWriteStamp() {
+  return asrCacheOpen().then(function (cache) {
+    return cache.put(ASR_STAMP_KEY, new Response(JSON.stringify({
+      version: ASR_MANIFEST_VERSION, manifestId: asrManifestId(ASR_FILES)
+    }), { headers: { "Content-Type": "application/json" } }));
+  }).catch(function () { /* stamp 寫唔到下次再驗，唔阻使用 */ });
+}
+function asrHasFullCache(ids) {
+  return ids.indexOf("model") >= 0 && ids.indexOf("vad") >= 0 &&
+    (ids.indexOf("wasmRelaxed") >= 0 || ids.indexOf("wasm") >= 0);
+}
 function asrProgress(done, total, label) {
   asrState.progress = { done: done, total: total, label: label };
   var fill = document.getElementById("asrProgFill");
@@ -234,7 +294,7 @@ function asrProgress(done, total, label) {
 }
 /* 攞一個檔案：Cache 有就驗證完用；冇就下載、驗證、先入 Cache。
    驗證唔過即丟棄報錯。onBytes 報進度。 */
-function asrFetchFile(file, signal, onBytes) {
+function asrFetchFile(file, signal, onBytes, allowDownload) {
   var url = ASR_BASE + file.path;
   return asrCacheOpen().then(function (cache) {
     return cache.match(url).then(function (cached) {
@@ -242,14 +302,24 @@ function asrFetchFile(file, signal, onBytes) {
       return cached.arrayBuffer().then(function (buf) {
         return asrVerifyBytes(file, buf).then(function (ok) {
           if (ok) { onBytes(file.bytes); return buf; }
+          if (!allowDownload) return null; /* 載入模式唔准靜靜刪舊檔 */
           return cache.delete(url).then(function () { return null; });
         });
       });
     }).then(function (buf) {
       if (buf) return buf;
-      return fetch(url, { signal: signal, credentials: "omit", referrerPolicy: "no-referrer" })
+      if (!allowDownload) {
+        throw new Error("模型檔案唔完整或者已損壞，冇自動下載。" +
+          "要重新下載約 " + asrFormatMB(asrDownloadBytes()) +
+          "（建議 Wi-Fi），撳下面下載掣先會用數據。");
+      }
+      return fetch(url, { signal: signal, credentials: "omit",
+        referrerPolicy: "no-referrer", cache: "no-store" })
         .then(function (r) {
           if (!r.ok) throw new Error(file.label + "下載失敗（" + r.status + "）");
+          if (r.url && r.url.indexOf(ASR_BASE) !== 0) {
+            throw new Error(file.label + "下載來源唔一致，已丟棄，冇載入。");
+          }
           if (!r.body || !r.body.getReader) {
             return r.arrayBuffer().then(function (b) { onBytes(b.byteLength); return b; });
           }
@@ -394,7 +464,7 @@ function asrTranscriptText() {
 }
 
 /* 下載（或由 Cache 攞）＋驗證＋載入；撳掣先行，入頁唔自動下載。 */
-function asrDownloadAndLoad() {
+function asrDownloadAndLoad(allowDownload) {
   if (asrState.phase === "downloading" || asrState.phase === "loading" ||
       asrState.phase === "ready") return;
   var cap = asrCapabilityNow();
@@ -412,7 +482,7 @@ function asrDownloadAndLoad() {
     var base = doneBase;
     return asrFetchFile(file, signal, function (got) {
       asrProgress(base + got, total, "下載" + file.label);
-    }).then(function (buf) { doneBase = base + file.bytes; return buf; });
+    }, allowDownload).then(function (buf) { doneBase = base + file.bytes; return buf; });
   };
   var wasmBuf = null;
   fetchStep(asrFile("wasmRelaxed")).then(function (buf) {
@@ -423,7 +493,7 @@ function asrDownloadAndLoad() {
     return fetchStep(asrFile("wasm")).then(function (plain) { wasmBuf = plain; });
   }, function (err) {
     if (err && err.name === "AbortError") throw err;
-    if (err && /唔一致/.test(err.message)) throw err; /* hash 對唔上唔好靜靜換版 */
+    if (err && (/唔一致/.test(err.message) || !allowDownload)) throw err;
     total = total - asrFile("wasmRelaxed").bytes + asrFile("wasm").bytes;
     doneBase = 0;
     return fetchStep(asrFile("wasm")).then(function (plain) { wasmBuf = plain; });
@@ -457,6 +527,8 @@ function asrDownloadAndLoad() {
         });
       });
   }).then(function () {
+    if (!asrState.cacheFailed) asrWriteStamp();
+    asrState.updateAvailable = false;
     asrState.phase = "ready";
     asrState.aborter = null;
     asrState.cachedCount = 3;
@@ -487,19 +559,120 @@ function asrCancelDownload() {
 function asrDeleteModel() {
   asrAbortSession();
   asrKillWorker();
-  var done = function () {
+  var finish = function (ok) {
+    if (!ok) {
+      toast({ type: "warning", title: "模型未清到",
+        detail: "清除唔成功，模型仲喺部機，可以再試一次。" });
+      asrRefreshPanel();
+      return false;
+    }
     asrState.phase = "idle";
     asrState.cachedCount = 0;
     asrState.confirmDelete = false;
+    asrState.confirmUpdateClear = false;
+    asrState.updateAvailable = false;
     asrState.error = "";
     toast({ type: "error", title: "發音檢查模型已刪除",
       detail: "學習進度、收藏同離線內容冇郁；要用再下載一次。" });
     if (typeof shadowClearAsr === "function") shadowClearAsr();
     asrRefreshPanel();
+    return true;
   };
   if (typeof caches !== "undefined" && caches.delete) {
-    caches.delete(ASR_CACHE_NAME).then(done, done);
-  } else done();
+    return caches.delete(ASR_CACHE_NAME).then(function () { return finish(true); },
+      function () { return finish(false); });
+  }
+  return Promise.resolve(finish(true));
+}
+/* 開站 update check：online＋HTTPS＋已完整下載先向本站攞
+   manifest；離線／明文／未下載零請求、零提示。唔聯絡第三方。 */
+function asrCheckForUpdate() {
+  if (asrState.updateChecked) return Promise.resolve(false);
+  asrState.updateChecked = true;
+  var env = {
+    protocol: typeof location !== "undefined" ? location.protocol : "",
+    online: typeof navigator !== "undefined" && navigator.onLine !== false,
+    hasFullCache: false, manifestValid: false,
+    stampId: null, manifestId: asrManifestId(ASR_FILES)
+  };
+  if (asrUpdateDecision(env) === "skip-insecure" ||
+      asrUpdateDecision(env) === "skip-offline") return Promise.resolve(false);
+  if (typeof caches === "undefined" || !caches.open) return Promise.resolve(false);
+  return asrCachedIds().then(function (ids) {
+    env.hasFullCache = asrHasFullCache(ids);
+    if (!env.hasFullCache) return false;
+    var aborter = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = aborter ? setTimeout(function () { aborter.abort(); },
+      ASR_CHECK_TIMEOUT_MS) : null;
+    return fetch(ASR_MANIFEST_URL, { credentials: "omit",
+      referrerPolicy: "no-referrer", cache: "no-store",
+      signal: aborter ? aborter.signal : undefined }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) return false;
+      if (r.url && location.origin && r.url.indexOf(location.origin + "/") !== 0) return false;
+      return r.text().then(function (t) {
+        if (t.length > ASR_MANIFEST_MAX_BYTES) return false;
+        var manifest = null;
+        try { manifest = JSON.parse(t); } catch (e) { return false; }
+        env.manifestValid = asrValidateManifest(manifest);
+        if (!env.manifestValid) return false;
+        return asrReadStamp().then(function (stampId) {
+          env.stampId = stampId;
+          var decision = asrUpdateDecision(env);
+          if (decision === "current") return false;
+          if (decision === "update") { asrShowUpdatePrompt(); return true; }
+          if (decision === "verify-legacy") {
+            /* 舊用戶冇 stamp：本地 hash 驗一次，對得上補 stamp 唔彈 */
+            return asrCacheOpen().then(function (cache) {
+              return Promise.all(ASR_FILES.filter(function (f) {
+                return ids.indexOf(f.id) >= 0;
+              }).map(function (f) {
+                return cache.match(ASR_BASE + f.path).then(function (resp) {
+                  return resp ? resp.arrayBuffer() : null;
+                }).then(function (buf) { return asrVerifyBytes(f, buf); });
+              }));
+            }).then(function (oks) {
+              if (oks.every(Boolean)) { asrWriteStamp(); return false; }
+              asrShowUpdatePrompt(); return true;
+            });
+          }
+          return false;
+        });
+      });
+    }).catch(function () { if (timer) clearTimeout(timer); return false; });
+  }).catch(function () { return false; });
+}
+function asrShowUpdatePrompt() {
+  asrState.updateAvailable = true;
+  asrRefreshPanel();
+  var route = typeof parseHash === "function" ? parseHash() : null;
+  if (route && route.head === "practice" && route.tail === "shadow") return;
+  if (typeof document === "undefined" || document.getElementById("asrUpdate") ||
+      document.getElementById("swUpdate")) return;
+  if (typeof shadowState !== "undefined" && shadowState &&
+      (shadowState.phase === "recording" || shadowState.asrChecking)) return;
+  var bar = document.createElement("div");
+  bar.id = "asrUpdate";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-labelledby", "asrUpdateTitle");
+  bar.innerHTML = '<span class="grow"><b id="asrUpdateTitle">發音檢查模型有更新</b><br>' +
+    '清除舊版後要重新下載約 ' + asrFormatMB(asrDownloadBytes()) +
+    '，唔更新 A/B 跟讀照得。</span>' +
+    '<button type="button" class="btn ghost" id="asrUpdateLater">稍後</button>' +
+    '<button type="button" class="btn" id="asrUpdateView">查看更新</button>';
+  document.body.appendChild(bar);
+  requestAnimationFrame(function () { bar.classList.add("show"); });
+  var close = function () {
+    bar.classList.remove("show");
+    setTimeout(function () { bar.remove(); }, ASR_PROMPT_REMOVE_MS);
+  };
+  var laterBtn = document.getElementById("asrUpdateLater");
+  var viewBtn = document.getElementById("asrUpdateView");
+  if (laterBtn) laterBtn.addEventListener("click", close);
+  if (viewBtn) viewBtn.addEventListener("click", function () {
+    close();
+    location.hash = "#/practice/shadow";
+  });
 }
 function asrRefreshCacheState() {
   var cap = asrCapabilityNow();
@@ -630,6 +803,29 @@ function asrDeleteButtonsHtml() {
   }
   return '<div class="spkrow"><button class="spk plain" data-asr-delete>刪除已下載模型</button></div>';
 }
+function asrUpdateBannerHtml() {
+  if (!asrState.updateAvailable) return "";
+  if (asrState.phase === "downloading" || asrState.phase === "loading") return "";
+  if (asrState.confirmUpdateClear) {
+    return '<div class="backup-confirm show" role="alertdialog" ' +
+      'aria-labelledby="asrUpdateConfirmTitle">' +
+      '<h3 id="asrUpdateConfirmTitle">真係清除舊模型？</h3>' +
+      '<p>清除之後唔會自動下載；要用發音檢查，要重新下載約 ' +
+      asrFormatMB(asrDownloadBytes()) + '（建議 Wi-Fi，下載來源 ' +
+      'dkaraush.github.io，對方會見到你嘅 IP；錄音唔會上傳）。' +
+      '學習進度同收藏唔受影響。</p>' +
+      '<div class="spkrow">' +
+      '<button class="spk plain" data-asr-update-cancel>取消</button>' +
+      '<button class="spk plain ex-reset armed" data-asr-update-confirm>確認清除</button>' +
+      '</div></div>';
+  }
+  return '<div class="backup-confirm show" role="status">' +
+    '<h3>發音檢查模型有更新</h3>' +
+    '<p>你部機係舊版。清除舊版之後要重新下載約 ' +
+    asrFormatMB(asrDownloadBytes()) + '；唔更新住，舊版照用得，' +
+    'A/B 跟讀同學習進度唔受影響。</p>' +
+    '<div class="spkrow"><button class="spk plain" data-asr-update-clear>清除舊模型</button></div></div>';
+}
 function asrPanelHtml() {
   if (!asrState.checked && asrState.phase === "unknown") {
     /* 入頁先查一次 Cache 有冇模型（唔下載、唔開咪） */
@@ -659,7 +855,8 @@ function asrPanelHtml() {
       asrDeleteButtonsHtml();
   } else if (asrState.phase === "cached") {
     body = '<p class="note">模型已經下載喺呢部機，載入唔使用數據。錄音唔上傳，識別喺呢部機做。</p>' +
-      '<div class="spkrow"><button class="spk speak" data-asr-download>載入發音檢查模型</button></div>' +
+      (asrState.updateAvailable ? "" :
+        '<div class="spkrow"><button class="spk speak" data-asr-download>載入發音檢查模型</button></div>') +
       asrDeleteButtonsHtml();
   } else {
     if (asrState.phase === "error" && asrState.error) {
@@ -676,7 +873,8 @@ function asrPanelHtml() {
         asrFormatMB(asrDownloadBytes()) + "）") + "</button></div>" +
       (asrState.cachedCount ? asrDeleteButtonsHtml() : "");
   }
-  return '<div class="card flat asr-panel">' + head + body + asrLicenseHtml() + "</div>";
+  return '<div class="card flat asr-panel">' + head + asrUpdateBannerHtml() +
+    body + asrLicenseHtml() + "</div>";
 }
 function asrBusyGuard() {
   if (typeof shadowState !== "undefined" && shadowState &&
@@ -691,8 +889,23 @@ function asrClick(ev) {
   if (!ev.target.closest) return;
   var route = parseHash();
   if (route.head !== "practice" || route.tail !== "shadow") return;
-  if (ev.target.closest("[data-asr-download]")) {
-    if (!asrBusyGuard()) asrDownloadAndLoad();
+  if (ev.target.closest("[data-asr-update-cancel]")) {
+    asrState.confirmUpdateClear = false;
+    toast({ type: "info", title: "已取消清除", detail: "發音檢查模型冇郁。" });
+    asrRefreshPanel();
+  } else if (ev.target.closest("[data-asr-update-clear]")) {
+    if (asrBusyGuard()) return;
+    asrState.confirmUpdateClear = true;
+    asrRefreshPanel();
+    if (!ev.detail) {
+      var uc = document.querySelector("[data-asr-update-cancel]");
+      if (uc) uc.focus();
+    }
+  } else if (ev.target.closest("[data-asr-update-confirm]")) {
+    if (!asrBusyGuard()) asrDeleteModel();
+  } else if (ev.target.closest("[data-asr-download]")) {
+    /* cached 撳「載入」只准用 Cache，唔准靜靜用數據下載 */
+    if (!asrBusyGuard()) asrDownloadAndLoad(asrState.phase !== "cached");
   } else if (ev.target.closest("[data-asr-cancel]")) {
     asrCancelDownload();
   } else if (ev.target.closest("[data-asr-delete-cancel]")) {
@@ -724,5 +937,7 @@ window.ThaiASR = {
   capability: asrCapability, normalizeThai: asrNormalizeThai,
   similarity: asrSimilarity, bandOf: asrBandOf,
   alignTarget: asrAlignTarget, wordChips: asrWordChips,
-  verifyBytes: asrVerifyBytes, ready: asrReady
+  verifyBytes: asrVerifyBytes, ready: asrReady,
+  manifestId: asrManifestId, validateManifest: asrValidateManifest,
+  updateDecision: asrUpdateDecision, checkForUpdate: asrCheckForUpdate
 };

@@ -156,6 +156,11 @@ loadMeta().then(function (meta) {
   render();
   Speak.updateVoiceHint();
   ensureProgressReady();
+  /* 發音檢查 update check：開站背景行一次，離線／明文／未下載
+     喺 asrCheckForUpdate 入面直接跳過，唔阻塞首屏 */
+  if (typeof asrCheckForUpdate === "function") {
+    setTimeout(function () { asrCheckForUpdate(); }, 0);
+  }
 }).catch(function () {
   setHtml(viewEl(), loadFailHtml("內容載入失敗，可能係網絡問題。"));
 });

@@ -177,6 +177,10 @@ function findAsrGuardProblems(input) {
   jsFiles.forEach(({ file, src }) => scanUrls(file, src, file === "practice-asr.js"));
   scanUrls("index.html", input.indexHtml, false);
   scanUrls("sw.js", input.swSrc, false);
+  if (String(input.swSrc).indexOf("asr-manifest.json") >= 0 &&
+      /PRECACHE[\s\S]*asr-manifest/.test(String(input.swSrc).split("];")[0])) {
+    problems.push("asr-manifest.json 入咗預載（update check 要 network-only）");
+  }
   if (/dkaraush|thai-asr-model|\.(wasm|tzf|onnx)/.test(String(input.swSrc))) {
     problems.push("sw.js 掂到發音檢查模型（唔准入預載／唔准刪模型 Cache）");
   }
@@ -190,7 +194,9 @@ function findAsrGuardProblems(input) {
     problems.push("冇 practice-asr.js");
   } else {
     ["thai-asr-model-v1", "https://dkaraush.github.io/tinyasr/",
-     "data-asr-delete-cancel", "Apache", "Silero", "YODAS"].forEach((need) => {
+     "data-asr-delete-cancel", "Apache", "Silero", "YODAS",
+     "asr-manifest.json", "navigator.onLine", '"https:"',
+     'cache: "no-store"'].forEach((need) => {
       if (asr.src.indexOf(need) < 0) problems.push("practice-asr.js 欠：" + need);
     });
     const hashes = asr.src.match(/\b[0-9a-f]{64}\b/g) || [];

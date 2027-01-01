@@ -1028,7 +1028,8 @@ test("發音檢查：hash 驗證啱先過，錯大細／錯 hash 拒收", async 
 test("audit 發音檢查守衛：外部 URL、模型入預載、寫進度全部捉到", function () {
   const { findAsrGuardProblems } = require("./audit-lib.js");
   const asrSrc = "thai-asr-model-v1 https://dkaraush.github.io/tinyasr/ " +
-    "data-asr-delete-cancel Apache Silero YODAS " +
+    "data-asr-delete-cancel Apache Silero YODAS asr-manifest.json " +
+    "navigator.onLine \"https:\" cache: \"no-store\" " +
     ["a", "b", "c", "d"].map((c) => c.repeat(64)).join(" ");
   const good = {
     jsFiles: [
@@ -1050,6 +1051,36 @@ test("audit 發音檢查守衛：外部 URL、模型入預載、寫進度全部�
   const badProgress = JSON.parse(JSON.stringify(good));
   badProgress.jsFiles[0].src += " Store.recordMistake()";
   assert.ok(findAsrGuardProblems(badProgress).length >= 1);
+});
+
+test("發音檢查 update check：離線／明文／未下載唔 check，有新版先彈", function () {
+  const sb = loadAsr();
+  const base = { protocol: "https:", online: true, hasFullCache: true,
+    manifestValid: true, stampId: "old", manifestId: "new" };
+  assert.equal(sb.asrUpdateDecision(base), "update");
+  assert.equal(sb.asrUpdateDecision(Object.assign({}, base, { online: false })), "skip-offline");
+  assert.equal(sb.asrUpdateDecision(Object.assign({}, base, { protocol: "http:" })), "skip-insecure");
+  assert.equal(sb.asrUpdateDecision(Object.assign({}, base, { hasFullCache: false })), "skip-no-model");
+  assert.equal(sb.asrUpdateDecision(Object.assign({}, base, { manifestValid: false })), "skip-manifest");
+  assert.equal(sb.asrUpdateDecision(Object.assign({}, base, { stampId: "new" })), "current");
+  assert.equal(sb.asrUpdateDecision(Object.assign({}, base, { stampId: null })), "verify-legacy");
+});
+
+test("發音檢查 manifest：本站 manifest 同 JS pin 逐項相等，改一處即捉", function () {
+  const sb = loadAsr();
+  const fs = require("fs"), path = require("path");
+  const manifest = JSON.parse(fs.readFileSync(
+    path.join(__dirname, "..", "assets", "asr-manifest.json"), "utf8"));
+  assert.equal(sb.asrValidateManifest(manifest), true);
+  assert.equal(manifest.version, sb.ASR_MANIFEST_VERSION);
+  const bad = JSON.parse(JSON.stringify(manifest));
+  bad.files[3].sha256 = "0".repeat(64);
+  assert.equal(sb.asrValidateManifest(bad), false);
+  const badHost = JSON.parse(JSON.stringify(manifest));
+  badHost.files[0].path = "https://evil.example/x.wasm";
+  assert.equal(sb.asrValidateManifest(badHost), false);
+  assert.equal(sb.asrManifestId(sb.ASR_FILES),
+    sb.asrManifestId(manifest.files));
 });
 
 test("跟讀判斷掣：未判斷兩粒中性，撳咗先著色＋aria-pressed", function () {

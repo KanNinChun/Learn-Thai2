@@ -1,0 +1,29 @@
+{
+  "version": "2027-01-01",
+  "files": [
+    {
+      "id": "wasmRelaxed",
+      "path": "web/tinyasr-relaxed.wasm",
+      "bytes": 881201,
+      "sha256": "02f5b68c069a71596817992adfdfeb1657e979b39fdb9463c48ecbef7acf1e1d"
+    },
+    {
+      "id": "wasm",
+      "path": "web/tinyasr.wasm",
+      "bytes": 885977,
+      "sha256": "feaf674f85b66ff80243397f3c10f103d5eef92ffae277490601ea45af2eb0e7"
+    },
+    {
+      "id": "vad",
+      "path": "models/silero_vad.onnx.gz",
+      "bytes": 1936861,
+      "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
+    },
+    {
+      "id": "model",
+      "path": "models/th-lo.tzf.gz",
+      "bytes": 36804890,
+      "sha256": "eb8454822468b5d6b84846cd51ad92b1714278d435cefb818f8b43de68916e5c"
+    }
+  ]
+}
