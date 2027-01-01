@@ -257,6 +257,25 @@ function bdTokens(zh) {
   return out;
 }
 function bdKeyOf(w) { return "bw:" + bdContentHash(String(w.th) + "\u0001" + bdCore(w.zh)); }
+/* 舊 gloss 寫法 → 新寫法（數字「一 1」改純中文、重複 gloss
+   「久、久」改寫一次）：⚠️ 必須同 assets/js/store.js
+   LEGACY_GLOSS_ALIASES 一模一樣，改一邊改埋另一邊，tests
+   有交叉對照。舊 bw: 身份靠呢張表入 bd-alias，網站套用
+   對照嗰陣將舊收藏搬去新身份對應嘅條目，唔會唔見。 */
+var LEGACY_GLOSS_ALIASES = [
+  ["ศูนย์", "零 0", "零"], ["หนึ่ง", "一 1", "一"], ["สอง", "二 2", "二"],
+  ["สาม", "三 3", "三"], ["สี่", "四 4", "四"], ["ห้า", "五 5", "五"],
+  ["หก", "六 6", "六"], ["เจ็ด", "七 7", "七"], ["แปด", "八 8", "八"],
+  ["เก้า", "九 9", "九"], ["สิบ", "十 10", "十"], ["สิบเอ็ด", "十一 11", "十一"],
+  ["ยี่สิบ", "二十 20", "二十"], ["ยี่สิบเอ็ด", "二十一 21", "二十一"],
+  ["สามสิบ", "三十 30", "三十"], ["ร้อย", "百 100", "百"],
+  ["พัน", "千 1,000", "千"], ["หมื่น", "萬 10,000", "萬"],
+  ["แสน", "十萬 100,000", "十萬"], ["ล้าน", "百萬 1,000,000", "百萬"],
+  ["นาน", "久、久", "久"], ["เลิกงาน", "下班／下班", "下班"],
+  ["กับ", "和、和", "和"], ["นิดเดียว", "一點點／一點點", "一點點"],
+  ["หมด", "完／完（gin mâi mòt＝吃不完）", "完（gin mâi mòt＝吃不完）"],
+  ["เก็บ", "收起／收起（gèp wái＝忍在心裡）", "收起（gèp wái＝忍在心裡）"]
+];
 function bdWordKey(w) {
   if (!w || !w.th) return null;
   return w.id ? "wd:" + w.id : "wd:" + bdContentHash(String(w.th) + "\u0001" + String(w.zh || ""));
@@ -386,6 +405,15 @@ function buildBdAlias(data, bank, scen, gram, extras) {
     var id = ident[k];
     if (id.target) alias[k] = [id.target.kind, id.target.key];
   });
+  /* 舊 gloss 寫法嘅 bw: 身份入埋 alias（同 render.js
+     buildBreakdownIndex 一致）：舊身份跟新身份去同一目的地，
+     對唔上條目就去新 bw: 身份，舊收藏搬移唔唔見。 */
+  LEGACY_GLOSS_ALIASES.forEach(function (row) {
+    var oldBw = bdKeyOf({ th: row[0], zh: row[1] });
+    var newBw = bdKeyOf({ th: row[0], zh: row[2] });
+    if (oldBw === newBw || alias[oldBw] || !ident[newBw]) return;
+    alias[oldBw] = alias[newBw] || ["fx", newBw];
+  });
   var parent = {};
   Object.keys(ident).forEach(function (k) { if (!ident[k].target) parent[k] = k; });
   function findRoot(x) {
@@ -433,5 +461,5 @@ function buildBdAlias(data, bank, scen, gram, extras) {
   };
 }
 
-module.exports = { buildRegistry: buildRegistry, buildBdAlias: buildBdAlias, favContentKey: favContentKey };
+module.exports = { buildRegistry: buildRegistry, buildBdAlias: buildBdAlias, favContentKey: favContentKey, LEGACY_GLOSS_ALIASES: LEGACY_GLOSS_ALIASES, bdKeyOf: bdKeyOf };
 

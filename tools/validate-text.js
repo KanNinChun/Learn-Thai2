@@ -5,6 +5,34 @@
    ================================================================ */
 "use strict";
 
+/* gloss 重複寫法守衛（純函數，tests 負向測試用）：
+   1. 中文數字加阿拉伯數字重複（「一 1」、「千 1,000」）——
+      數字詞中文寫純中文，打阿拉伯數字靠搜尋別名搵返
+      （assets/js/search.js NUMBER_SEARCH_ALIASES），唔好
+      喺 gloss 入面兩種寫法一齊寫，題目／卡面會重複顯示。
+      時間寫法「夜晚八點（20:00）」唔受管（八後面係點，
+      唔係直接黐住阿拉伯數字）。
+   2. 同一個 gloss 寫兩次（「久、久」、「下班／下班」）——
+      意思寫一次就夠。淨查短 gloss（核心 ≤12 字、冇句號
+      問號），長句翻譯入面重複列舉唔受管。 */
+function glossDupProblems(zh) {
+  const out = [];
+  const s = String(zh || "");
+  if (/(^|[、／，;；\s（(])[零一二三四五六七八九十百千萬億兩]+\s*[0-9][0-9,]*(?=$|[、／，;；\s）)])/.test(s)) {
+    out.push("中文數字加阿拉伯數字重複（數字詞寫純中文，阿拉伯數字靠搜尋別名）");
+  }
+  const core = s.replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").trim();
+  if (core && core.length <= 12 && !/[。？！]/.test(core)) {
+    const toks = core.split(/[／、，;；\/·・：:\s]+/).map((t) => t.trim()).filter(Boolean);
+    const seen = new Set();
+    for (const t of toks) {
+      if (seen.has(t)) { out.push("同一個 gloss「" + t + "」寫咗兩次，寫一次就夠"); break; }
+      seen.add(t);
+    }
+  }
+  return out;
+}
+
 function checkText(ctx) {
   const { D, V, S, G, E, M, ids, slugIds, bad, isStr, flat, regId, regSlugId,
     checkCards, checkDuplicateGloss, checkGender, checkExample,
@@ -674,6 +702,26 @@ const ROM_EXCEPTIONS = {
   }
 }
 
+/* ---------- gloss 重複寫法（數字兩種寫法／同一意思寫兩次） ----------
+   數字詞以前寫「一 1」、少數 gloss 寫「久、久」，每日小挑戰
+   題目同卡面會將同一意思顯示兩次。全部改返純中文／寫一次，
+   阿拉伯數字搜尋靠 search.js 別名；呢度機械防再犯，
+   規則同負向測試見 glossDupProblems。 */
+{
+  const scan = (o, where) => {
+    if (Array.isArray(o)) return o.forEach((v, i) => scan(v, where + "[" + i + "]"));
+    if (!o || typeof o !== "object") return;
+    for (const k of ["zh", "zh_m"]) {
+      if (!isStr(o[k])) continue;
+      for (const p of glossDupProblems(o[k])) {
+        bad(where + "." + k + "「" + o[k] + "」" + p);
+      }
+    }
+    for (const [k, v] of Object.entries(o)) scan(v, where + "." + k);
+  };
+  scan([D, V, S, G, E], "data");
+}
+
 /* ---------- registry.json 登記表要同資料一致（第 14 點） ---------- */
 {
   const expected = JSON.stringify(buildRegistry(D, V, S, G, E));
@@ -936,4 +984,4 @@ const ROM_EXCEPTIONS = {
 
 }
 
-module.exports = { checkText };
+module.exports = { checkText, glossDupProblems };

@@ -528,6 +528,20 @@ function buildBreakdownIndex(data, bank, scen, gram, extras) {
     var id = ident[k];
     if (id.target) aliasMap[k] = { kind: id.target.kind, key: id.target.key };
   });
+  /* 舊 gloss 寫法（「一 1」、「久、久」，見 store.js
+     LEGACY_GLOSS_ALIASES）嘅 bw: 身份：中文改寫法之後舊 hash
+     喺新資料入面唔存在，唔加呢段舊收藏就會變成對唔返嘅
+     記錄。舊身份跟新身份去同一個目的地——新身份對得上條目
+     就搬去條目 key，對唔上（拆解獨有詞）就搬去新 bw: 身份；
+     applyBreakdownTail 會刪舊 key、開新 key，收藏唔唔見。
+     bd-alias.json 嗰條路靠 tools/registry-lib.js 同一張表
+     預先計好呢啲舊身份入 alias，兩邊結果一致。 */
+  LEGACY_GLOSS_ALIASES.forEach(function (row) {
+    var oldBw = bdKeyOf({ th: row[0], zh: row[1] });
+    var newBw = bdKeyOf({ th: row[0], zh: row[2] });
+    if (oldBw === newBw || aliasMap[oldBw] || !ident[newBw]) return;
+    aliasMap[oldBw] = aliasMap[newBw] || { kind: "fx", key: newBw };
+  });
   /* 對唔上嘅：同一泰文、意思詞有重疊嘅寫法變體登記做同一組，
      狀態同步、收藏頁只出一張（union-find 分組）。 */
   var parent = {};

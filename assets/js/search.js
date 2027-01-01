@@ -9,9 +9,13 @@
 /* ================================================================
    主頁 + 全站搜尋
    ================================================================ */
-function normQ(s) { return String(s || "").toLowerCase().trim(); }
+function normQ(s) {
+  /* 全形數字（１１）當半形（11）搜，手機鍵盤好易打到全形 */
+  return String(s || "").toLowerCase().trim()
+    .replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+}
 function stripTones(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-function looseForm(s) { return stripTones(s).replace(/[\s-]+/g, ""); }
+function looseForm(s) { return stripTones(s).replace(/[\s,-]+/g, ""); } /* 逗號都剝：搜 1,000 要中數字別名 1000，唔好俾 haystack 誤殺 */
 /* 情景搜尋共用原語（只共用正規化／排序，唔共用索引範圍：
    詞語搜尋只搜詞條、情景搜尋搜情景，兩邊欄位各自砌）。
    normLooseLatin：細楷＋拉丁拼音去聲調符＋去空格連字號；
@@ -176,6 +180,15 @@ function searchFieldScore(f, query) {
   var best = Infinity;
   query.variants.forEach(function (v) {
       if (!v.q) return;
+      /* 數字別名欄（alias）淨係完全一樣先算中：搜「1」出「一」，
+         唔好因為「11／100」入面有個 1 就撈埋十一／百出嚟；
+         千分位逗號唔計（搜 1000 同 1,000 一樣中「千」）。 */
+      if (f.kind === "alias") {
+        if (stripSearchPunct(f.low) === stripSearchPunct(v.q)) {
+          best = Math.min(best, v.pen);
+        }
+        return;
+      }
       var idx = f.low.indexOf(v.q);
       var looseIdx = v.bare? f.loose.indexOf(v.bare): -1;
       if (idx < 0 && looseIdx < 0) return;
@@ -279,11 +292,27 @@ function scoreSearchCached(obj, buildFields, query) {
   if (!possible) return null;
   return scoreSearchFields(obj.__sf, query);
 }
+/* 數字詞搜尋別名：數字詞中文寫純中文（「一」、「十一」、「千」，
+   唔寫「一 1」重複兩種寫法），打阿拉伯數字照搵得返——
+   搜 1／11／1000／1,000 出返對應數字詞。別名淨係入詞語
+   搜尋索引（primarySearchFields 專用），唔入數據、唔顯示；
+   完全一樣先算中（見 searchFieldScore alias 欄），搜 1
+   唔會撈埋一齊／十一嗰啲。加新數字詞要喺呢度補別名。 */
+var NUMBER_SEARCH_ALIASES = {
+  "零": "0", "一": "1", "二": "2", "三": "3", "四": "4", "五": "5",
+  "六": "6", "七": "7", "八": "8", "九": "9", "十": "10",
+  "十一": "11", "二十": "20", "二十一": "21", "三十": "30",
+  "百": "100", "千": "1000", "萬": "10000", "十萬": "100000",
+  "百萬": "1000000"
+};
 function primarySearchFields(item) {
-  return [
+  var fields = [
     [item.zh, "zh"], [item.th, "throm"], [item.th_m, "throm"],
     [item.rom, "throm"], [item.rom_m, "throm"]
   ];
+  var alias = ownValue(NUMBER_SEARCH_ALIASES, String(item.zh || "").trim());
+  if (alias) fields.push([alias, "alias"]);
+  return fields;
 }
 /* hits：[{score, snipLabel, snipText, len, idx, …}]。
    有真結果（主翻譯／泰文拼音／例句／可見欄）嗰陣，淨係

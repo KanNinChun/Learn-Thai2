@@ -83,6 +83,102 @@ test("搜尋：拼音唔使聲調符號都中", function () {
   assert.ok(isFinite(scoreOf(sb, item, "ขอบคุณ")));
 });
 
+test("搜尋：數字詞打阿拉伯數字搵到，完全一樣先中唔撈埋其他數", function () {
+  const sb = loadSite().sandbox;
+  const one = { th: "หนึ่ง", rom: "nùeng", zh: "一" };
+  const eleven = { th: "สิบเอ็ด", rom: "sìp-èt", zh: "十一" };
+  const thousand = { th: "พัน", rom: "phan", zh: "千" };
+  const together = { th: "ด้วยกัน", rom: "dûai-gan", zh: "一齊、一起（口語 กัน gan）" };
+  assert.ok(isFinite(scoreOf(sb, one, "1")));
+  assert.ok(isFinite(scoreOf(sb, one, "一")));
+  assert.ok(isFinite(scoreOf(sb, eleven, "11")));
+  assert.ok(isFinite(scoreOf(sb, eleven, "十一")));
+  assert.ok(isFinite(scoreOf(sb, eleven, "１１")), "全形數字照中");
+  assert.ok(isFinite(scoreOf(sb, thousand, "1000")));
+  assert.ok(isFinite(scoreOf(sb, thousand, "1,000")), "千分位逗號照中");
+  /* 別名完全一樣先中：搜 1 唔出十一／一起，搜 11 唔出「一」 */
+  assert.equal(scoreOf(sb, eleven, "1"), Infinity);
+  assert.equal(scoreOf(sb, together, "1"), Infinity);
+  assert.equal(scoreOf(sb, one, "11"), Infinity);
+  assert.equal(scoreOf(sb, thousand, "100"), Infinity);
+});
+
+test("gloss 重複守衛：數字兩種寫法同同一意思寫兩次都捉，正常寫法放行", function () {
+  const { glossDupProblems } = require("./validate-text.js");
+  assert.ok(glossDupProblems("一 1").length >= 1);
+  assert.ok(glossDupProblems("千 1,000").length >= 1);
+  assert.ok(glossDupProblems("十一 11").length >= 1);
+  assert.ok(glossDupProblems("久、久").length >= 1);
+  assert.ok(glossDupProblems("下班／下班").length >= 1);
+  assert.deepEqual(glossDupProblems("一"), []);
+  assert.deepEqual(glossDupProblems("十一"), []);
+  assert.deepEqual(glossDupProblems("千"), []);
+  assert.deepEqual(glossDupProblems("夜晚八點（20:00）"), [], "時間寫法唔受管");
+  assert.deepEqual(glossDupProblems("一齊、一起（口語 กัน gan）"), []);
+  assert.deepEqual(glossDupProblems("我買了蘋果、香蕉、蘋果，還有橙子。"), [], "長句列舉唔受管");
+  /* 全語料 zh／zh_m 零違例（數據修完唔准再入） */
+  let n = 0;
+  ["data", "vocab", "scenarios", "grammar", "extras"].forEach(function (name) {
+    const raw = fs.readFileSync(path.join(ROOT, "assets/data", name + ".json"), "utf8");
+    JSON.parse(raw, function (k, v) {
+      if ((k === "zh" || k === "zh_m") && typeof v === "string") {
+        assert.deepEqual(glossDupProblems(v), [], name + "「" + v + "」");
+        n++;
+      }
+      return v;
+    });
+  });
+  assert.ok(n > 10000, "全語料掃描數量 " + n);
+});
+
+test("舊 gloss 收藏遷移：舊 bw 身份搬去條目／新身份，唔唔見", function () {
+  const sb = loadSite(null, { files: ["data.js", "render.js"] }).sandbox;
+  const reg = require("./registry-lib.js");
+  /* 兩份 LEGACY_GLOSS_ALIASES（store.js／registry-lib.js）要一致 */
+  assert.deepEqual(JSON.parse(JSON.stringify(sb.LEGACY_GLOSS_ALIASES)),
+    JSON.parse(JSON.stringify(reg.LEGACY_GLOSS_ALIASES)));
+  /* bd-alias.json 要有齊全部舊身份 alias */
+  const bdAlias = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/data/bd-alias.json"), "utf8"));
+  reg.LEGACY_GLOSS_ALIASES.forEach(function (row) {
+    const oldBw = reg.bdKeyOf({ th: row[0], zh: row[1] });
+    assert.ok(bdAlias.alias[oldBw], row[0] + "「" + row[1] + "」舊身份要有 alias");
+  });
+  /* 套用對照：舊 bw 收藏搬去詞條 key，舊 key 刪走 */
+  sb.PROGRESS_INDEX = { catKeys: null, bankKeys: null, weakCats: null };
+  sb.META = null;
+  const oldOne = reg.bdKeyOf({ th: "หนึ่ง", zh: "一 1" });
+  const oldMot = reg.bdKeyOf({ th: "หมด", zh: "完／完（gin mâi mòt＝吃不完）" });
+  const newMot = reg.bdKeyOf({ th: "หมด", zh: "完（gin mâi mòt＝吃不完）" });
+  sb.Store.set("fx", oldOne, true);
+  sb.Store.set("fx", oldMot, true);
+  const aliasMap = {};
+  Object.keys(bdAlias.alias).forEach(function (k) {
+    aliasMap[k] = { kind: bdAlias.alias[k][0], key: bdAlias.alias[k][1] };
+  });
+  sb.applyBreakdownTail(aliasMap, bdAlias.dupGroups);
+  assert.equal(sb.Store.has("fw", "wd:w-0129"), true, "「一 1」舊收藏搬去詞條");
+  assert.equal(sb.Store.has("fx", oldOne), false);
+  assert.equal(sb.Store.has("fx", newMot), true, "對唔上條目嘅搬去新 bw 身份");
+  assert.equal(sb.Store.has("fx", oldMot), false);
+});
+
+test("舊 gloss 進度遷移：v2 hash key 對返現行條目 id", function () {
+  const sb = loadSite(null, { files: ["data.js", "render.js"] }).sandbox;
+  const d = sb.Store.data();
+  const oldHash = "wd:" + sb.contentHash("หนึ่ง\u0001一 1");
+  d.v = 2;
+  d.fw[oldHash] = 1;
+  d.lw[oldHash] = 1;
+  const data = { categories: [] };
+  const bank = { groups: [{ id: "numbers", title_zh: "數字", words: [
+    { id: "w-0129", th: "หนึ่ง", rom: "nùeng", zh: "一" }] }] };
+  sb.migrateProgress(data, bank);
+  assert.equal(sb.Store.has("fw", "wd:w-0129"), true);
+  assert.equal(sb.Store.has("lw", "wd:w-0129"), true);
+  assert.equal(sb.Store.has("fw", oldHash), false);
+  assert.equal(sb.Store.data().v, 3);
+});
+
 /* ---------- 備份還原 ---------- */
 test("備份：合併唔覆蓋，舊備份唔刪新進度", function () {
   const sb = loadSite().sandbox;
