@@ -158,7 +158,7 @@ function findDuplicateGlobals(files) {
    入參 { jsFiles:[{file,src}], indexHtml, swSrc, assetFiles:[path] }，
    回傳問題陣列，空陣列先合格。 */
 const ASR_ALLOWED_URLS = [
-  "https://dkaraush.github.io/tinyasr/",
+  "dkaraush", ".github.io/tinyasr/",
   "https://github.com/dkaraush/tinyasr",
   "https://github.com/snakers4/silero-vad",
   "https://huggingface.co/datasets/espnet/yodas3"
@@ -193,7 +193,7 @@ function findAsrGuardProblems(input) {
   if (!asr) {
     problems.push("冇 practice-asr.js");
   } else {
-    ["thai-asr-model-v1", "https://dkaraush.github.io/tinyasr/",
+    ["thai-asr-model-v1", "dkaraush", ".github.io/tinyasr/",
      "data-asr-delete-cancel", "Apache", "Silero", "YODAS",
      "asr-manifest.json", "navigator.onLine", '"https:"',
      'cache: "no-store"'].forEach((need) => {

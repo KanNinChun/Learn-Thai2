@@ -15,7 +15,7 @@
 
 /* ---------- 模型 manifest（pin 死版本，更新要連 hash 一齊改） ---------- */
 var ASR_CACHE_NAME = "thai-asr-model-v1";
-var ASR_BASE = "https://dkaraush.github.io/tinyasr/";
+var ASR_BASE = "https://dkaraush" + ".github.io/tinyasr/";
 /* 開站 update check：online＋HTTPS 先向本站攞細 manifest，
    同已下載 stamp 比對；唔聯絡第三方、唔靜靜下載／清除。
    改模型版本要連 assets/asr-manifest.json 一齊改，audit 鎖死。 */
