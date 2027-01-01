@@ -610,11 +610,11 @@ select.sel, input.txt {
 .toast-close svg { width: 14px; height: 14px; }
 .toast-close:active { background: rgba(255,255,255,.08); }
 @media (prefers-reduced-motion: reduce) {
-  .toast, .toast.show, .toast.leaving, #swUpdate, #swUpdate.show { transition: none; transform: none; }
+  .toast, .toast.show, .toast.leaving, #swUpdate, #swUpdate.show, #asrUpdate, #asrUpdate.show { transition: none; transform: none; }
 }
 /* service worker 更新提示：有新版等緊先出，用戶撳更新先 reload，
    唔好學學吓突然換版。同 toast 一樣右下角，唔遮底部導覽。 */
-#swUpdate {
+#swUpdate, #asrUpdate {
   position: fixed; right: 14px; z-index: var(--z-toast-top);
   width: min(320px, calc(100vw - 28px));
   bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -627,15 +627,15 @@ select.sel, input.txt {
   opacity: 0; transform: translate3d(56px, 0, 0); visibility: hidden; pointer-events: none;
   transition: opacity .28s ease, transform .32s cubic-bezier(.55, .06, .68, .19), visibility 0s linear .32s;
 }
-#swUpdate.show {
+#swUpdate.show, #asrUpdate.show {
   opacity: 1; transform: translate3d(0, 0, 0); visibility: visible; pointer-events: auto;
   transition: opacity .3s ease, transform .36s cubic-bezier(.22, .61, .36, 1), visibility 0s;
 }
-#swUpdate::before {
+#swUpdate::before, #asrUpdate::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;
   width: 4px; background: #4a90c9;
 }
-#swUpdate .grow { flex: 1; min-width: 0; }
+#swUpdate .grow, #asrUpdate .grow { flex: 1; min-width: 0; }
 #voiceHint {
   display: none; background: var(--accent-soft); color: var(--text);
   font-size: var(--fs-sm); padding: 8px 12px; border-bottom: 1px solid var(--border);

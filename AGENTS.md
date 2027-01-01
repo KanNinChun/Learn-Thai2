@@ -1098,7 +1098,16 @@ app），二十六份都係
   換句／換分類難度／離頁／切男女聲即清（已判斷保持判斷
   狀態唔重複計分）；逐詞拆解展開區跟 `.detail` 自動收合。
   License 喺面板標明：TinyASR Apache 2.0、Silero VAD MIT、
-  YODAS CC BY 3.0。audit 守衛：外部 URL 只准 asr 檔嘅
+  YODAS CC BY 3.0。Update check（2027-01-02）：開站 online＋
+  HTTPS＋已完整下載先向本站攞 `assets/asr-manifest.json`
+  （network-only，唔入預載）同 Cache stamp 比對，離線／明文／
+  未下載零請求零提示，check 唔聯絡第三方、唔靜下載／清除；
+  有新版彈非模態提示，查看更新去跟讀面板兩步確認先清除，
+  清除後唔自動下載。改模型版本 JS pin＋manifest 同一 commit
+  一齊改，audit／test 鎖死逐項相等。撳「載入」只准用 Cache，
+  缺檔／損壞停披露面板，唔准靜靜用數據；下載 fetch
+  `cache:"no-store"`＋最終 URL 要係第三方 HTTPS 主源。
+  audit 守衛：外部 URL 只准 asr 檔嘅
   第三方主源同 license 連結，模型唔入預載／assets，
   asr 檔唔准掂 localStorage／recordMistake／recordGame。
 - **造句練習動態出題**：
